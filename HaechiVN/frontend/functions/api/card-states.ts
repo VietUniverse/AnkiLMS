@@ -16,6 +16,18 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       ]);
       return jsonResponse({ days: vocabGrowth((states.results || []) as Parameters<typeof vocabGrowth>[0], (logs.results || []) as Parameters<typeof vocabGrowth>[1], null) });
     }
+    if (url.searchParams.get("forecast")) {
+      // Số thẻ ôn đến hạn mỗi ngày trong 7 ngày tới (giờ Việt Nam); thẻ quá hạn dồn vào hôm nay.
+      const day = (offset: number) => new Date(Date.now() + 7 * 3_600_000 + offset * 86_400_000).toISOString().slice(0, 10);
+      const today = day(0);
+      const last = day(6);
+      const rows = await env.DB.prepare(
+        `SELECT CASE WHEN due_date < ? THEN ? ELSE due_date END AS day, COUNT(*) AS count
+         FROM card_states WHERE user_id = ? AND state != 'new' AND due_date <= ? GROUP BY 1`,
+      ).bind(today, today, user.id, last).all<{ day: string; count: number }>();
+      const counts = new Map((rows.results || []).map((r) => [r.day, Number(r.count) || 0]));
+      return jsonResponse({ days: Array.from({ length: 7 }, (_, i) => ({ date: day(i), count: counts.get(day(i)) || 0 })) });
+    }
     const deckId = url.searchParams.get("deckId");
 
     let query = "SELECT * FROM card_states WHERE user_id = ?";

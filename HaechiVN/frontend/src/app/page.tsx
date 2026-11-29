@@ -6,6 +6,7 @@ import { AppShell } from "../components/AppShell";
 import { OnigiriHeatmap } from "../components/OnigiriHeatmap";
 import { StudyStatsPanel } from "../components/StudyStatsPanel";
 import { StreakPanel } from "../components/StreakPanel";
+import { ReviewForecast } from "../components/ReviewForecast";
 import { LandingPage } from "../components/LandingPage";
 import { InstallAppButton } from "../components/InstallAppButton";
 import { useApp } from "../contexts/AppProvider";
@@ -188,6 +189,8 @@ export default function Home() {
             </div>
 
             <StudyStatsPanel userId={currentUser.id} />
+
+            {isFeatureEnabled("flashcards") && <ReviewForecast />}
 
             {/* Gợi ý cài ứng dụng, chỉ hiện trên điện thoại và máy tính bảng; người dùng có thể để sau */}
             {!installDismissed && (

@@ -1,0 +1,18 @@
+{
+  "name": "haechivn-review-reminder",
+  "main": "index.ts",
+  "compatibility_date": "2026-10-17",
+  "triggers": {
+    "crons": ["30 22 * * *"]
+  },
+  "vars": {
+    "VAPID_SUBJECT": "mailto:noreply@haechivn.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "haechivn-korean-db",
+      "database_id": "03f24d93-89c1-4648-9555-94e3167845d2"
+    }
+  ]
+}

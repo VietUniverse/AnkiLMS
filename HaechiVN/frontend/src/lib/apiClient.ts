@@ -332,6 +332,14 @@ export class ApiClient {
     return (await res.json()).days || [];
   }
 
+  /** Số thẻ ôn đến hạn mỗi ngày trong 7 ngày tới (hôm nay gồm cả thẻ quá hạn). */
+  public static async getReviewForecast(): Promise<{ date: string; count: number }[]> {
+    const res = await fetch("/api/card-states?forecast=7", { credentials: "same-origin" });
+    if (!res.ok) throw new Error("Không tải được dự báo ôn tập.");
+    const data = await res.json();
+    return Array.isArray(data.days) ? data.days : [];
+  }
+
   public static async saveCardState(deckId: string, cardId: number, state: { interval: number; easeFactor: number; reps: number; lapses: number; state: string; dueDate: string; dueAt?: string; stability: number; difficulty: number; learningSteps?: number; lastReview: string | null; lastReviewLog?: any }): Promise<void> {
     const res = await fetch("/api/card-states", {
       method: "POST", credentials: "same-origin",
@@ -476,6 +484,36 @@ export class ApiClient {
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.assignment) throw new Error(data.error || "Không tải được bộ thẻ của bài tập.");
     return data.assignment;
+  }
+
+  public static async getClassLeaderboard(classId: string, period: "today" | "week" | "all"): Promise<{
+    period: string;
+    totalAssignments: number;
+    students: { userId: string; name: string; newCards: number; reviewCards: number; completed: number; memory: number | null; answered: number }[];
+  }> {
+    const res = await fetch("/api/classes", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "leaderboard", classId, period }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !Array.isArray(data.students)) throw new Error(data.error || "Không tải được bảng xếp hạng.");
+    return data;
+  }
+
+  public static async getClassAssignmentToday(classId: string, assignmentId: string): Promise<{
+    date: string;
+    subdecks: { name: string; total: number }[];
+    students: { userId: string; newCards: number; reviewCards: number; subdecks: Record<string, { newCards: number; reviewCards: number }> }[];
+  }> {
+    const res = await fetch("/api/classes", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "assignment_today", classId, assignmentId }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !Array.isArray(data.students)) throw new Error(data.error || "Không tải được tiến độ hôm nay.");
+    return data;
   }
 
   public static async recordClassAssignmentReview(classId: string, assignmentId: string, cardId: number, correct: boolean): Promise<{ reviewedCards: number; totalCards: number; correctCards: number; lastStudiedAt: string | null; completed: boolean }> {

@@ -9,5 +9,5 @@
     "moduleResolution": "Bundler",
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts", "../workers/**/*.ts"]
 }
