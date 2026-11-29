@@ -11,3 +11,7 @@
 
 /api/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+# Service worker phải được kiểm bản mới mỗi lần, không cache ở CDN.
+/sw.js
+  Cache-Control: no-cache
