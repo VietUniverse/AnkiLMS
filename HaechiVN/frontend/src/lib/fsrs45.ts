@@ -42,12 +42,16 @@ export const FSRS45_DEFAULTS = {
   version: "ts-fsrs@6.0.1/fsrs-6",
   desiredRetention: 0.9,
   maxInterval: 36_500,
+  // Fuzz như Anki: xê dịch nhẹ khoảng ôn từ 2,5 ngày trở lên (±5–15%) để thẻ học cùng buổi
+  // không dồn về cùng một ngày. ts-fsrs lấy hạt giống từ thời điểm chấm + reps + trí nhớ
+  // nên cùng một lần chấm luôn ra cùng một ngày (tải lại trang không nhảy ngày).
+  enableFuzz: true,
 } as const;
 
 const scheduler = fsrs({
   request_retention: FSRS45_DEFAULTS.desiredRetention,
   maximum_interval: FSRS45_DEFAULTS.maxInterval,
-  enable_fuzz: false,
+  enable_fuzz: FSRS45_DEFAULTS.enableFuzz,
   enable_short_term: true,
 });
 
@@ -247,7 +251,7 @@ export function calculateFSRS45(
   const schedulerOptions: Record<string, unknown> = {
     request_retention: effectiveRetention,
     maximum_interval: presetNumber(importedConfig, ["maximum_interval", "maxInterval"], FSRS45_DEFAULTS.maxInterval),
-    enable_fuzz: false,
+    enable_fuzz: FSRS45_DEFAULTS.enableFuzz,
     enable_short_term: true,
   };
   if (Array.isArray(importedConfig?.w) && importedConfig.w.every((value) => Number.isFinite(Number(value)))) schedulerOptions.w = importedConfig.w;

@@ -109,7 +109,23 @@ thì cần gói trả phí hoặc chuyển sang Queue (đã ghi `shortcut:` tron
 - Điều kiện mở khoá trước đây chỉ lưu trong localStorage máy giáo viên, **không chuyển lên server được**:
   giáo viên cần đặt lại trong form Sửa bài. Nên báo giáo viên trước khi deploy.
 
-## 6. File đã đổi liên quan backend
+## 6. Đã bật fuzz FSRS (đọc khi pull về)
+
+`src/lib/fsrs45.ts`: `FSRS45_DEFAULTS.enableFuzz = true`, dùng cho cả scheduler mặc định lẫn scheduler theo preset
+(trọng số riêng / bộ nhập .apkg). Trước đây `enable_fuzz: false`.
+
+- Hành vi: giống Anki, khoảng ôn ≥ 2,5 ngày bị xê dịch nhẹ (≈ ±15% với 2,5–7 ngày, ±10% với 7–20, ±5% trên 20).
+  Khoảng ôn dưới 2,5 ngày và learning steps không đổi.
+- Không cần migration, không đổi dữ liệu cũ: ngày đến hạn đã lưu giữ nguyên, chỉ lần chấm tiếp theo mới có fuzz.
+- Kết quả vẫn xác định: ts-fsrs lấy seed từ thời điểm chấm + reps + trí nhớ, nên cùng một lần chấm luôn ra cùng
+  một ngày. `scripts/check-fsrs-learning-steps.mjs` đã có thêm assert cho việc này.
+- **Ảnh hưởng tới plan nâng cấp ts-fsrs** (`2026-11-28-nang-cap-ts-fsrs.md`): script/snapshot so khớp (T6, phụ lục A,
+  "56/56 khớp") được viết khi fuzz tắt. Khi làm T4/T6 phải **tắt fuzz trong script so khớp** (truyền
+  `enable_fuzz: false` hoặc dùng middleware không Fuzzing) rồi mới so, nếu không số liệu sẽ lệch vài ngày và tưởng là lỗi.
+  App production thì giữ fuzz bật.
+- Kiểm nhanh: `node scripts/check-fsrs-learning-steps.mjs` phải in dòng `fuzz is deterministic and small`.
+
+## 7. File đã đổi liên quan backend
 
 - `functions/api/classes.ts`: điều kiện, mốc hạn, chặn bài khoá (423), `assignment_today`, `leaderboard`.
 - `functions/api/_dueDate.ts` (mới), `functions/api/_webpush.ts` (mới), `functions/api/push.ts` (mới).

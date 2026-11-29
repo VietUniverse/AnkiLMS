@@ -10,6 +10,11 @@ Tài liệu gốc của thư viện: <https://open-spaced-repetition.github.io/t
 > - **Theo dõi:** trang [Releases của Anki](https://github.com/ankitects/anki/releases) và [PR #5687](https://github.com/ankitects/anki/pull/5687), nơi đang bàn tích hợp FSRS-7. Mỗi lần Anki có bản chính thức mới thì đọc ghi chú phát hành, tìm chữ "FSRS-7".
 > - **Các đề xuất cấu hình ở mục 6 chỉ là tạm thời.** Khi Anki đã chốt cách làm thì thay bằng cách của Anki.
 
+> **Cập nhật 2026-11-29: app đã bật fuzz** (`FSRS45_DEFAULTS.enableFuzz = true` trong `src/lib/fsrs45.ts`), giống Anki.
+> Mọi số liệu so khớp trong file này (56/56 khớp, phụ lục A, T6) được đo khi fuzz **tắt**. Khi viết lại `fsrs45.ts` lên API v6
+> phải giữ fuzz bật cho app, nhưng **tắt fuzz trong script so khớp** trước khi so, nếu không kết quả lệch vài ngày là do fuzz chứ không phải lỗi.
+> Chi tiết: mục 6 của `2026-11-29-deploy-lop-hoc-nhac-on-cho-backend.md`.
+
 ## Đọc nhanh
 
 - Commit `714a2d0` đã đổi `package.json` sang `ts-fsrs@6.0.1`, và app vẫn chạy. Còn ba việc dở:
