@@ -25,6 +25,11 @@
   --color-brand-peach: #f5a89a;
   --color-brand-butter: #fff2a5;
   --color-brand-ink: #194350;
+
+  /* Màu "Mới" của thẻ: cố định, KHÔNG đổi theo bộ màu giao diện (bộ màu ghi đè sky-*). */
+  --color-srs-new: #0284c7;
+  --color-srs-new-strong: #0369a1;
+  --color-srs-new-soft: #38bdf8;
 }
 
 /* Bộ màu giao diện chọn ở /profile/settings.
@@ -4279,3 +4284,40 @@ html[data-theme] body .study-card-tinted .hint-display .ch.incorrect {
 }
 html[data-theme] body .study-card-tinted .hint-display .ch.active-cursor { border-bottom-color: #fff; }
 html[data-theme] body .study-card-tinted input.study-input:focus { border-color: #fff !important; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25) !important; }
+
+/* VIP (hiện là admin): tên chữ cầu vồng, viền cầu vồng, chip VIP. Giảm chuyển động thì đứng yên. */
+.vip-name {
+  background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: vip-flow 6s linear infinite;
+}
+.vip-ring {
+  position: relative;
+  border-color: transparent !important;
+  background:
+    linear-gradient(var(--vip-surface, #fff), var(--vip-surface, #fff)) padding-box,
+    linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444) border-box;
+  background-size: 100% 100%, 200% 100%;
+  animation: vip-flow 6s linear infinite;
+  box-shadow: 0 10px 30px -14px rgb(168 85 247 / 0.55);
+}
+html[data-theme="dark"] .vip-ring { --vip-surface: #1c1917; }
+.vip-chip {
+  background: linear-gradient(90deg, #f97316, #eab308, #22c55e, #3b82f6, #a855f7);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
+}
+@keyframes vip-flow {
+  to { background-position: 0 0, 200% 0; }
+}
+.vip-name { animation-name: vip-flow-text; }
+@keyframes vip-flow-text {
+  to { background-position: 200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vip-name, .vip-ring { animation: none; }
+}

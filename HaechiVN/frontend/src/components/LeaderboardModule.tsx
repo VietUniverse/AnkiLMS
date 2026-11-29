@@ -23,7 +23,13 @@ type BoardRow = {
   streak?: number;
   vocab_total?: number;
   vocab_today?: number;
+  /** VIP (hiện là admin): viền và tên cầu vồng. */
+  vip?: boolean;
 };
+
+const VipChip = () => (
+  <span className="vip-chip shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-black uppercase leading-none tracking-wide">VIP</span>
+);
 
 const TABS: { key: TabKey; label: string; icon: typeof Zap }[] = [
   { key: "xp", label: "XP", icon: Zap },
@@ -213,7 +219,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
       {!loading && hasPodium && (
         <div aria-label="Top 3" className="mt-5 grid grid-cols-3 items-end gap-2 sm:gap-3">
           {top.map((user, idx) => (
-            <div key={user.id || idx} className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border border-stone-200 bg-white px-2 text-center sm:px-4 dark:border-stone-800 dark:bg-stone-900/60 ${["order-2 py-6", "order-1 py-4", "order-3 py-3"][idx]}`}>
+            <div key={user.id || idx} className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border border-stone-200 bg-white px-2 text-center sm:px-4 dark:border-stone-800 dark:bg-stone-900/60 ${user.vip ? "vip-ring border-2" : ""} ${["order-2 py-6", "order-1 py-4", "order-3 py-3"][idx]}`}>
               <span className="inline-flex items-center rounded-full border border-stone-200 px-2 py-0.5 text-[11px] font-black tabular-nums text-stone-600 dark:border-stone-700 dark:text-stone-300">
                 #{idx + 1}
               </span>
@@ -227,7 +233,10 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-blue-600 text-base font-black text-white">{user.name?.charAt(0)?.toUpperCase() || "?"}</span>
                 )}
               </Link>
-              <Link href={`/member?id=${encodeURIComponent(user.id)}`} title={user.name} className="block w-full truncate text-sm font-bold text-stone-900 underline-offset-2 hover:underline dark:text-white">{user.name}</Link>
+              <span className="flex w-full min-w-0 items-center justify-center gap-1">
+                <Link href={`/member?id=${encodeURIComponent(user.id)}`} title={user.name} className={`block min-w-0 truncate text-sm font-bold text-stone-900 underline-offset-2 hover:underline dark:text-white ${user.vip ? "vip-name font-black" : ""}`}>{user.name}</Link>
+                {user.vip && <VipChip />}
+              </span>
               <p className={`text-base font-black tabular-nums ${medal[idx]}`}>{score(user)}</p>
               {tab === "vocab" && (
                 <p className="flex items-center gap-1 text-[11px] font-bold tabular-nums text-stone-500 dark:text-stone-400">
@@ -281,7 +290,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                   <li
                     key={user.id || idx}
                     aria-current={isCurrentUser ? "true" : undefined}
-                    className={`flex items-center gap-3 border-b border-stone-100 px-4 py-3 last:border-0 dark:border-stone-800/70 ${isCurrentUser ? "bg-blue-50 dark:bg-blue-500/10" : ""}`}
+                    className={`flex items-center gap-3 border-b border-stone-100 px-4 py-3 last:border-0 dark:border-stone-800/70 ${isCurrentUser ? "bg-blue-50 dark:bg-blue-500/10" : ""} ${user.vip ? "vip-ring mx-2 my-1.5 rounded-xl border-2" : ""}`}
                   >
                     <span className={`w-6 shrink-0 text-right text-base font-black tabular-nums ${tableOffset ? "text-stone-400" : medal[idx]}`}>
                       {idx + 1 + tableOffset}
@@ -295,7 +304,8 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                     </Link>
                     <div className="min-w-0 flex-1">
                       <p className="flex min-w-0 items-baseline gap-2">
-                        <Link href={`/member?id=${encodeURIComponent(user.id)}`} className="truncate text-sm font-bold text-stone-900 underline-offset-2 hover:underline dark:text-white">{user.name}</Link>
+                        <Link href={`/member?id=${encodeURIComponent(user.id)}`} className={`truncate text-sm font-bold text-stone-900 underline-offset-2 hover:underline dark:text-white ${user.vip ? "vip-name font-black" : ""}`}>{user.name}</Link>
+                        {user.vip && <VipChip />}
                         {isCurrentUser && <span className="shrink-0 text-xs font-bold text-blue-700 dark:text-blue-400">(bạn)</span>}
                       </p>
                       <p className="truncate text-xs text-stone-500 dark:text-stone-400">{getStudyRank(user.level || 1)} · cấp {user.level || 1}</p>

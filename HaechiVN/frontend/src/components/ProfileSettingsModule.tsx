@@ -31,7 +31,14 @@ function saveLocalUser(user: Record<string, unknown>) {
   window.dispatchEvent(new CustomEvent("haechivn:user-updated", { detail: updated }));
 }
 
+// Tài khoản nạp xong mới dựng form (key theo id) để các ô nhận đúng giá trị ban đầu.
 export function ProfileSettingsModule() {
+  const { currentUser } = useApp();
+  if (!currentUser) return null;
+  return <SettingsForm key={currentUser.id} />;
+}
+
+function SettingsForm() {
   const { currentUser, setCurrentUser } = useApp();
   const [name, setName] = useState(currentUser?.name || "");
   const [bio, setBio] = useState(currentUser?.bio || "");
@@ -41,11 +48,21 @@ export function ProfileSettingsModule() {
   const [equipped, setEquipped] = useState<Equipped>({});
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
-  const [translationLanguage, setTranslationLanguage] = useTranslationLanguage();
+  const [savedLanguage, setSavedLanguage] = useTranslationLanguage();
+  // null = chưa sửa, dùng ngôn ngữ đã lưu.
+  const [languageDraft, setTranslationLanguage] = useState<TranslationLanguage | null>(null);
+  const translationLanguage = languageDraft ?? savedLanguage;
   const [accent, setAccent] = useState("blue");
+  const [savedAccent, setSavedAccent] = useState("blue");
+  // Hiệu ứng chọn xong chưa lưu ngay: gom vào nút Lưu chung.
+  const [effectDraft, setEffectDraft] = useState<Partial<Record<"badge" | "frame" | "background", string>>>({});
+  // Mốc đã lưu của các ô hồ sơ, để biết có thay đổi chưa lưu.
+  const [savedProfile, setSavedProfile] = useState({ name: currentUser?.name || "", bio: currentUser?.bio || "", isPublic });
 
   useEffect(() => {
-    setAccent(localStorage.getItem(ACCENT_STORAGE_KEY) || "blue");
+    const stored = localStorage.getItem(ACCENT_STORAGE_KEY) || "blue";
+    setAccent(stored);
+    setSavedAccent(stored);
   }, []);
 
   useEffect(() => {
@@ -69,17 +86,45 @@ export function ProfileSettingsModule() {
     background: rewards.filter((item) => item.kind === "background" && owned.includes(item.id)),
   }), [rewards, owned]);
 
-  async function saveProfile(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy("profile"); setMessage("");
+  const profileDirty = name !== savedProfile.name || bio !== savedProfile.bio || isPublic !== savedProfile.isPublic || translationLanguage !== savedLanguage;
+  const effectKeys = (Object.keys(effectDraft) as ("badge" | "frame" | "background")[])
+    .filter((key) => (effectDraft[key] || "") !== ((key === "badge" ? equipped.active_badge : key === "frame" ? equipped.active_frame : equipped.active_background) || ""));
+  const dirty = profileDirty || effectKeys.length > 0 || accent !== savedAccent;
+
+  function discardChanges() {
+    setName(savedProfile.name);
+    setBio(savedProfile.bio);
+    setIsPublic(savedProfile.isPublic);
+    setTranslationLanguage(null);
+    setEffectDraft({});
+    setAccent(savedAccent);
+    applyAccent(savedAccent);
+    setMessage("");
+  }
+
+  // Một nút Lưu cho cả trang: hồ sơ, ngôn ngữ, hiệu ứng và màu giao diện.
+  async function saveAll(event?: React.FormEvent) {
+    event?.preventDefault();
+    if (!dirty || busy) return;
+    if (name.trim().length < 2) { setMessage("Tên hiển thị cần ít nhất 2 ký tự."); return; }
+    setBusy("save"); setMessage("");
     try {
-      const response = await fetch("/api/profile", { method: "PATCH", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, bio, profilePublic: isPublic, translationLanguage }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Không lưu được hồ sơ.");
-      setCurrentUser((previous) => ({ ...previous, ...data.user } as NonNullable<typeof previous>));
-      saveLocalUser(data.user);
-      setMessage("Đã lưu hồ sơ của bạn.");
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Không lưu được hồ sơ."); }
+      if (profileDirty) {
+        const response = await fetch("/api/profile", { method: "PATCH", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, bio, profilePublic: isPublic, translationLanguage }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Không lưu được hồ sơ.");
+        setCurrentUser((previous) => ({ ...previous, ...data.user } as NonNullable<typeof previous>));
+        saveLocalUser(data.user);
+        setSavedProfile({ name, bio, isPublic });
+        if (translationLanguage !== savedLanguage) setSavedLanguage(translationLanguage);
+        setTranslationLanguage(null);
+      }
+      for (const key of effectKeys) await equip(key, effectDraft[key] || "");
+      setEffectDraft({});
+      if (accent !== savedAccent) setSavedAccent(accent);
+      localStorage.setItem(ACCENT_STORAGE_KEY, accent);
+      setMessage("Đã lưu thay đổi.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Không lưu được thay đổi."); }
     finally { setBusy(""); }
   }
 
@@ -99,17 +144,12 @@ export function ProfileSettingsModule() {
   }
 
   async function equip(kind: "badge" | "frame" | "background", rewardId: string) {
-    setBusy(kind); setMessage("");
-    try {
-      const response = await fetch("/api/rewards", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rewardId ? { action: "equip", rewardId } : { action: "unequip", slot: kind }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Không đổi được hiệu ứng.");
-      setEquipped((previous) => ({ ...previous, ...data.user }));
-      setCurrentUser((previous) => ({ ...previous, ...data.user } as NonNullable<typeof previous>));
-      saveLocalUser(data.user);
-      setMessage("Đã cập nhật hiệu ứng hồ sơ.");
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Không đổi được hiệu ứng."); }
-    finally { setBusy(""); }
+    const response = await fetch("/api/rewards", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rewardId ? { action: "equip", rewardId } : { action: "unequip", slot: kind }) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Không đổi được hiệu ứng.");
+    setEquipped((previous) => ({ ...previous, ...data.user }));
+    setCurrentUser((previous) => ({ ...previous, ...data.user } as NonNullable<typeof previous>));
+    saveLocalUser(data.user);
   }
 
   const effects: { key: "badge" | "frame" | "background"; title: string; current: string | null | undefined }[] = [
@@ -137,7 +177,7 @@ export function ProfileSettingsModule() {
       </div>
 
       <form
-        onSubmit={saveProfile}
+        onSubmit={saveAll}
         className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-[#1e3466] dark:bg-[#0f1b38] sm:p-6"
       >
         <section className="flex flex-col gap-4 border-b border-slate-200 pb-4 dark:border-white/10 sm:flex-row sm:items-center">
@@ -237,14 +277,6 @@ export function ProfileSettingsModule() {
           </span>
         </label>
 
-        <button
-          type="submit"
-          disabled={busy === "profile"}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 py-2.5 text-sm font-black text-white transition-colors hover:bg-sky-600 disabled:opacity-60"
-        >
-          {busy === "profile" ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          Lưu hồ sơ
-        </button>
       </form>
 
       <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-[#1e3466] dark:bg-[#0f1b38] sm:p-6">
@@ -254,7 +286,7 @@ export function ProfileSettingsModule() {
             Màu giao diện
           </h2>
           <p className="mt-1 text-[11px] font-semibold leading-5 text-slate-700">
-            Đổi bộ màu nhấn của toàn app (nút, tab, chip, viền). Lựa chọn lưu trên thiết bị này.
+            Đổi bộ màu nhấn của toàn app (nút, tab, chip, viền). Màu Mới/Ôn của thẻ giữ nguyên. Lưu trên thiết bị này.
           </p>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -266,8 +298,10 @@ export function ProfileSettingsModule() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
+                  // Xem trước ngay; chỉ ghi nhớ khi bấm Lưu.
                   setAccent(option.id);
-                  applyAccent(option.id);
+                  if (option.id === "blue") delete document.documentElement.dataset.accent;
+                  else document.documentElement.dataset.accent = option.id;
                 }}
                 className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors ${
                   active
@@ -311,9 +345,9 @@ export function ProfileSettingsModule() {
               <label key={effect.key} className="space-y-1.5">
                 <span className="block text-[11px] font-bold text-slate-700">{effect.title}</span>
                 <select
-                  value={effect.current || ""}
-                  disabled={busy === effect.key}
-                  onChange={(event) => void equip(effect.key, event.target.value)}
+                  value={effectDraft[effect.key] ?? (effect.current || "")}
+                  disabled={busy === "save"}
+                  onChange={(event) => setEffectDraft((draft) => ({ ...draft, [effect.key]: event.target.value }))}
                   className="w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
                 >
                   <option value="">Không dùng</option>
@@ -336,7 +370,7 @@ export function ProfileSettingsModule() {
         </Link>
       </section>
 
-      {message && (
+      {message && !dirty && (
         <p
           role="status"
           className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-xs font-bold text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200"
@@ -344,6 +378,35 @@ export function ProfileSettingsModule() {
           <Check className="mr-2 inline h-4 w-4" />
           {message}
         </p>
+      )}
+
+      {/* Thanh Lưu chung: chỉ hiện khi có thay đổi, dính đáy cột nội dung (trên thanh điều hướng đáy ở điện thoại). */}
+      {dirty && (
+        <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 animate-fadeIn md:bottom-4">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-[0_12px_40px_-12px_rgba(15,23,42,0.35)] backdrop-blur dark:border-[#1e3466] dark:bg-[#0f1b38]/95">
+            <p className="min-w-0 flex-1 truncate text-xs font-bold text-slate-700 dark:text-slate-200">
+              {message ? <span className="text-rose-600">{message}</span> : "Bạn có thay đổi chưa lưu"}
+            </p>
+            <button
+              type="button"
+              onClick={discardChanges}
+              disabled={busy === "save"}
+              className="shrink-0 cursor-pointer rounded-xl px-3 py-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 disabled:opacity-50 dark:text-slate-300 dark:hover:bg-white/5"
+            >
+              Huỷ
+            </button>
+            <button
+              type="button"
+              onClick={() => void saveAll()}
+              disabled={busy === "save"}
+              style={{ color: "#fff" }}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-sky-700 px-4 py-2 text-xs font-black transition-colors hover:bg-sky-600 disabled:opacity-60"
+            >
+              {busy === "save" ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+              Lưu
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

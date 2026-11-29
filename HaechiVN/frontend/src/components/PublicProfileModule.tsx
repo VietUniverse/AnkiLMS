@@ -12,6 +12,8 @@ type PublicProfile = {
   id: string; name: string; bio: string | null; avatar_url: string | null; profile_public: number;
   streak: number; longest_streak: number; xp: number; level: number; active_badge: string | null;
   active_frame: string | null; active_background: string | null; created_at: string;
+  /** VIP (hiện là admin). */
+  vip?: boolean;
 };
 type ProfileData = {
   profile: PublicProfile;
@@ -91,7 +93,7 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
       {isMine && <Link href="/profile/settings" className="inline-flex min-h-10 items-center rounded-xl bg-sky-700 px-3 text-xs font-bold text-stone-900 dark:text-stone-100 transition-colors hover:bg-sky-800">Chỉnh sửa hồ sơ</Link>}
     </div>
 
-    <section className="relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900/70 sm:p-8">
+    <section className={`relative overflow-hidden rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900/70 sm:p-8 ${profile.vip ? "vip-ring border-2" : ""}`}>
       {profile.active_background && backgrounds[profile.active_background] && <>
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: backgrounds[profile.active_background] }} />
         <div className="absolute inset-0 bg-white/85" />
@@ -101,7 +103,10 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
           <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl bg-stone-100 dark:bg-stone-800 text-4xl font-black text-stone-600 dark:text-stone-300">{profile.avatar_url ? <img src={profile.avatar_url} alt={profile.name} width={96} height={96} decoding="async" className="h-full w-full object-cover" /> : profile.name.slice(0, 1).toUpperCase()}</div>
         </div>
         <div className="min-w-0 flex-1">
-          <h1 className="mt-2 break-words text-2xl font-black text-stone-900 dark:text-stone-100 sm:text-3xl">{profile.name}</h1>
+          <h1 className="mt-2 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <span className={`break-words text-2xl font-black text-stone-900 dark:text-stone-100 sm:text-3xl ${profile.vip ? "vip-name" : ""}`}>{profile.name}</span>
+            {profile.vip && <span className="vip-chip rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide">VIP</span>}
+          </h1>
           {profile.bio && <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-stone-600 dark:text-stone-300 sm:mx-0">{profile.bio}</p>}
           <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
             <span className="rounded-full bg-stone-100 dark:bg-stone-800 px-3 py-1 text-xs font-bold text-stone-600 dark:text-stone-300">{getStudyRank(profile.level)}, cấp {profile.level || 1}</span>

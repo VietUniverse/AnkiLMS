@@ -6,7 +6,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const profile = await env.DB.prepare(
       `SELECT id, name, bio, avatar_url, profile_public, streak, longest_streak, xp, level,
-              active_badge, active_frame, active_background, created_at
+              active_badge, active_frame, active_background, created_at, role
        FROM users WHERE id = ?`,
     ).bind(userId).first<any>();
     if (!profile) return errorResponse("Không tìm thấy hồ sơ này.", 404);
@@ -54,7 +54,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
          FROM study_sessions WHERE user_id = ? ORDER BY created_at DESC LIMIT 8`,
       ).bind(userId).all(),
     ]);
-    return jsonResponse({ profile, summary, days: days.results || [], sessions: sessions.results || [] });
+    // Không trả role ra ngoài, chỉ cờ vip (hiện là admin).
+    const { role, ...publicProfile } = profile;
+    return jsonResponse({ profile: { ...publicProfile, vip: role === "admin" }, summary, days: days.results || [], sessions: sessions.results || [] });
   } catch {
     return errorResponse("Không tải được hồ sơ.", 500);
   }

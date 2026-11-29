@@ -59,7 +59,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     const topUsers = await env.DB.prepare(
       `SELECT * FROM (
-         SELECT u.id, u.name, u.avatar_url, u.level,
+         SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role,
                 COALESCE((SELECT SUM(c.xp_earned) FROM checkins c WHERE c.user_id = u.id AND c.checkin_date BETWEEN ? AND ?), 0)
                 + COALESCE((SELECT SUM(s.xp_earned) FROM study_sessions s WHERE s.user_id = u.id AND date(s.created_at, '+7 hours') BETWEEN ? AND ?), 0) AS xp,
                 u.streak AS streak
@@ -72,7 +72,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     // Xếp hạng Từ vựng: chỉ quét thẻ có last_review trong khoảng thời gian đã chọn để tiết kiệm row reads
     const vocabulary = await env.DB.prepare(
-      `SELECT u.id, u.name, u.avatar_url, u.level,
+      `SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role,
               COUNT(*) AS vocab_total,
               SUM(CASE WHEN cs.last_review = date('now', '+7 hours') THEN 1 ELSE 0 END) AS vocab_today
        FROM card_states cs
@@ -112,8 +112,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       from,
       to,
       periodLabel: from === to && to === vnToday() ? PERIOD_LABEL.day : `${from} → ${to}`,
-      leaderboard: rows.map((row: any) => ({
+      leaderboard: rows.map(({ role, ...row }: any) => ({
         ...row,
+        vip: role === "admin",
         streak: streaks.get(String(row.id)) ?? 0,
       })),
       vocabulary: vocabRows.map((row) => ({
@@ -121,6 +122,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         name: row.name,
         avatar_url: row.avatar_url ?? null,
         level: row.level ?? 1,
+        vip: (row as VocabRow & { role?: string }).role === "admin",
         vocab_total: Number(row.vocab_total) || 0,
         vocab_today: Number(row.vocab_today) || 0,
       })),
