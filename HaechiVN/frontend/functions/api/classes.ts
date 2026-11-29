@@ -1,4 +1,5 @@
 import { Env, authenticateRequest, errorResponse, isSameOriginRequest, jsonResponse } from "./_utils";
+import { dueAnchorOf, resolveAssignmentDueDate } from "./_dueDate";
 
 type ClassRole = "owner" | "admin" | "staff" | "student";
 type ClassVisibility = "public" | "private" | "secret";
@@ -43,12 +44,6 @@ async function getDiscoverClasses(env: Env, userId: string) {
   }));
 }
 
-function addDaysToDate(date: string, days: number) {
-  const parsed = new Date(`${date}T00:00:00Z`);
-  if (Number.isNaN(parsed.getTime())) return "";
-  parsed.setUTCDate(parsed.getUTCDate() + days);
-  return parsed.toISOString().slice(0, 10);
-}
 
 // `null` = giao cho toàn bộ học viên (kể cả người vào lớp sau).
 function parseAssignedUserIds(raw: unknown): string[] | null {
@@ -88,24 +83,6 @@ async function getValidRecipientIds(env: Env, classId: string, ids: string[]) {
   return (rows.results || []).map((row) => row.id);
 }
 
-// A duration-based assignment starts when it was assigned, or when the student
-// joined the class if they arrived afterwards.
-function resolveAssignmentDueDate(
-  assignment: { dueDate?: string | null; dueMode?: string | null; durationDays?: number | null; createdAt?: string | null },
-  joinedAt?: string | null,
-) {
-  if (assignment.dueMode !== "duration" || !Number.isFinite(Number(assignment.durationDays))) {
-    return assignment.dueDate || "";
-  }
-  const durationDays = Number(assignment.durationDays);
-  if (durationDays <= 0) return assignment.dueDate || "";
-  const starts = [assignment.createdAt, joinedAt]
-    .map((value) => String(value || "").slice(0, 10))
-    .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value))
-    .sort();
-  const start = starts[starts.length - 1];
-  return start ? addDaysToDate(start, durationDays) : assignment.dueDate || "";
-}
 
 async function getClasses(env: Env, userId: string) {
   const memberships = await env.DB.prepare(
@@ -132,7 +109,8 @@ async function getClasses(env: Env, userId: string) {
       env.DB.prepare(
          `SELECT a.id, a.title, a.deck_name AS deckName, a.due_date AS dueDate,
                 a.due_mode AS dueMode, a.duration_days AS durationDays, a.created_at AS createdAt,
-                a.assigned_user_ids AS assignedUserIds,
+                a.assigned_user_ids AS assignedUserIds, a.requires_assignment_id AS requiresId,
+                a.due_anchor AS dueAnchor, a.due_anchor_assignment_id AS dueAnchorId,
                 a.total_cards AS totalCards, creator.name AS assignedBy,
                 p.completed_at AS completedAt, p.reviewed_cards AS reviewedCards,
                 p.correct_cards AS correctCards, p.last_studied_at AS lastStudiedAt
@@ -161,16 +139,20 @@ async function getClasses(env: Env, userId: string) {
       completedAssignments: member.completed ? member.completed.split(",") : [],
     }));
     const isManager = ["owner", "admin", "staff"].includes(cls.myRole);
+    const completedAtById = new Map((assignmentsResult.results || []).map((a: any) => [a.id, a.completedAt || null]));
     classes.push({
       id: cls.id, code: cls.code, name: cls.name, description: cls.description,
       visibility: (cls.visibility || "secret") as ClassVisibility,
       ownerId: cls.ownerId, ownerName: cls.ownerName, createdAt: cls.createdAt,
       members, assignments: (assignmentsResult.results || []).map((a: any) => ({
         id: a.id, title: a.title, deckName: a.deckName,
-        dueDate: resolveAssignmentDueDate(a, cls.myJoinedAt),
-        dueMode: a.dueMode === "duration" ? "duration" : "date",
+        dueDate: resolveAssignmentDueDate(a, cls.myJoinedAt, (id) => completedAtById.get(id)),
+        dueMode: a.dueMode === "duration" ? "duration" : a.dueMode === "none" ? "none" : "date",
         durationDays: a.durationDays || 0,
         assignedUserIds: parseAssignedUserIds(a.assignedUserIds),
+        requiresId: a.requiresId || null,
+        dueAnchor: dueAnchorOf(a).anchor,
+        dueAnchorId: dueAnchorOf(a).anchorId,
         totalCards: a.totalCards || 0, reviewedCards: a.reviewedCards || 0,
         correctCards: a.correctCards || 0, lastStudiedAt: a.lastStudiedAt,
         assignedBy: a.assignedBy, completed: Boolean(a.completedAt),
@@ -185,6 +167,22 @@ async function getClasses(env: Env, userId: string) {
     });
   }
   return classes;
+}
+
+// Bài điều kiện phải cùng lớp và khác chính nó; sai thì bỏ (mở ngay).
+async function validRequiresId(env: Env, classId: string, assignmentId: string, requiresId: unknown) {
+  if (typeof requiresId !== "string" || !requiresId || requiresId === assignmentId) return null;
+  const row = await env.DB.prepare("SELECT id FROM class_assignments WHERE id = ? AND class_id = ?").bind(requiresId, classId).first<{ id: string }>();
+  return row ? row.id : null;
+}
+
+// Mốc đếm hạn: "completed" cần bài mốc cùng lớp, khác chính nó; sai thì về "assigned".
+async function validDueAnchor(env: Env, classId: string, assignmentId: string, anchor: unknown, anchorId: unknown) {
+  if (anchor === "completed") {
+    const id = await validRequiresId(env, classId, assignmentId, anchorId);
+    if (id) return { anchor: "completed", anchorId: id };
+  }
+  return { anchor: "assigned", anchorId: null as string | null };
 }
 
 async function getMembership(env: Env, classId: string, userId: string) {
@@ -270,7 +268,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       target?: string;
       memberId?: string; role?: string; title?: string; deckName?: string; dueDate?: string;
       dueMode?: string; durationDays?: number; assignedUserIds?: string[] | null;
-      assignmentId?: string; xpEarned?: number; cardId?: number; correct?: boolean;
+      assignmentId?: string; xpEarned?: number; cardId?: number; correct?: boolean; requiresId?: string | null; period?: string;
+      dueAnchor?: string; dueAnchorId?: string | null;
       deckCards?: { id: number; korean: string; meaning: string; example?: string; pronunciation?: string; deckPath?: string; mediaAssetIds?: string[] }[];
       mediaAssets?: { id: string; filename: string; contentType: string; size: number }[];
     };
@@ -425,7 +424,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
          `SELECT a.id, a.title, a.deck_name AS deckName, a.due_date AS dueDate,
                 a.due_mode AS dueMode, a.duration_days AS durationDays, a.created_at AS createdAt,
                 a.assigned_user_ids AS assignedUserIds,
-                a.total_cards AS totalCards, a.deck_json AS deckJson,
+                a.total_cards AS totalCards, a.deck_json AS deckJson, a.requires_assignment_id AS requiresId,
+                a.due_anchor AS dueAnchor, a.due_anchor_assignment_id AS dueAnchorId,
                 p.reviewed_cards AS reviewedCards, p.correct_cards AS correctCards,
                 p.last_studied_at AS lastStudiedAt, p.completed_at AS completedAt
          FROM class_assignments a LEFT JOIN assignment_progress p ON p.assignment_id = a.id AND p.user_id = ?
@@ -436,6 +436,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       if (!isManager && assignedUserIds && !assignedUserIds.includes(user.id)) {
         return errorResponse("Bài tập này không được giao cho bạn.", 403);
       }
+      const unlocked = row.requiresId
+        ? await env.DB.prepare("SELECT completed_at AS at FROM assignment_progress WHERE assignment_id = ? AND user_id = ? AND completed_at IS NOT NULL")
+            .bind(row.requiresId, user.id).first<{ at: string }>()
+        : null;
+      if (!isManager && row.requiresId && !unlocked) return errorResponse("Bài này chưa mở khoá. Hãy hoàn thành bài trước.", 423);
       let deckCards = [];
       try { deckCards = JSON.parse(row.deckJson || "[]"); } catch { deckCards = []; }
       const assetRows = await env.DB.prepare("SELECT asset_id AS id, content_type AS contentType FROM class_assignment_media WHERE assignment_id = ?")
@@ -454,12 +459,125 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       }));
       return jsonResponse({ assignment: {
         id: row.id, classId, title: row.title, deckName: row.deckName,
-        dueDate: resolveAssignmentDueDate(row, membership?.joinedAt),
+        dueDate: await (async () => {
+          const anchorId = dueAnchorOf(row).anchorId;
+          if (!anchorId || anchorId === row.requiresId) return resolveAssignmentDueDate(row, membership?.joinedAt, () => unlocked?.at);
+          const done = await env.DB.prepare("SELECT completed_at AS at FROM assignment_progress WHERE assignment_id = ? AND user_id = ?")
+            .bind(anchorId, user.id).first<{ at: string | null }>();
+          return resolveAssignmentDueDate(row, membership?.joinedAt, () => done?.at);
+        })(),
         dueMode: row.dueMode === "duration" ? "duration" : "date",
         durationDays: row.durationDays || 0,
         assignedUserIds,
         totalCards: row.totalCards || deckCards.length, reviewedCards: row.reviewedCards || 0, correctCards: row.correctCards || 0, lastStudiedAt: row.lastStudiedAt, completed: Boolean(row.completedAt), deckCards,
       } });
+    }
+
+    if (body.action === "leaderboard") {
+      // Xếp hạng học viên theo thẻ Mới, Ôn, Trí nhớ, bài Hoàn thành trong khoảng thời gian (giờ Việt Nam).
+      const period = body.period === "today" || body.period === "week" ? body.period : "all";
+      const vnToday = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+      const startDay = period === "today" ? vnToday : period === "week" ? new Date(Date.parse(`${vnToday}T00:00:00Z`) - 6 * 86_400_000).toISOString().slice(0, 10) : "1970-01-01";
+      const since = new Date(`${startDay}T00:00:00+07:00`).toISOString();
+      const students = await env.DB.prepare(
+        "SELECT u.id, u.name FROM classroom_members cm JOIN users u ON u.id = cm.user_id WHERE cm.class_id = ? AND cm.status = 'approved' AND cm.role = 'student'",
+      ).bind(classId).all<{ id: string; name: string }>();
+      const decks = await env.DB.prepare("SELECT id, COALESCE(NULLIF(deck_name, ''), title) AS deckName FROM class_assignments WHERE class_id = ?")
+        .bind(classId).all<{ id: string; deckName: string }>();
+      const ids = (students.results || []).map((r) => r.id);
+      const deckNames = [...new Set((decks.results || []).map((d) => d.deckName))];
+      const stats = new Map<string, { newCards: number; reviewCards: number; correct: number; answered: number; completed: number }>();
+      for (const id of ids) stats.set(id, { newCards: 0, reviewCards: 0, correct: 0, answered: 0, completed: 0 });
+      if (ids.length && deckNames.length) {
+        // shortcut: lọc theo tên bộ thẻ của bài trong lớp; bộ trùng tên học ngoài lớp cũng được tính.
+        const logs = await env.DB.prepare(
+          `SELECT user_id AS userId,
+                  COUNT(DISTINCT CASE WHEN state = 0 THEN deck_id || ':' || card_id END) AS newCards,
+                  COUNT(DISTINCT CASE WHEN state != 0 THEN deck_id || ':' || card_id END) AS reviewCards,
+                  SUM(CASE WHEN state IN (2, 3) AND rating > 1 THEN 1 ELSE 0 END) AS correct,
+                  SUM(CASE WHEN state IN (2, 3) THEN 1 ELSE 0 END) AS answered
+           FROM review_logs
+           WHERE user_id IN (${ids.map(() => "?").join(",")}) AND deck_id IN (${deckNames.map(() => "?").join(",")})
+             AND datetime(review_time) >= datetime(?)
+           GROUP BY user_id`,
+        ).bind(...ids, ...deckNames, since).all<{ userId: string; newCards: number; reviewCards: number; correct: number; answered: number }>();
+        for (const row of logs.results || []) {
+          const entry = stats.get(row.userId);
+          if (!entry) continue;
+          entry.newCards = Number(row.newCards) || 0;
+          entry.reviewCards = Number(row.reviewCards) || 0;
+          entry.correct = Number(row.correct) || 0;
+          entry.answered = Number(row.answered) || 0;
+        }
+      }
+      if (ids.length) {
+        const done = await env.DB.prepare(
+          `SELECT p.user_id AS userId, COUNT(*) AS n FROM assignment_progress p JOIN class_assignments a ON a.id = p.assignment_id
+           WHERE a.class_id = ? AND p.completed_at IS NOT NULL AND datetime(p.completed_at) >= datetime(?) GROUP BY p.user_id`,
+        ).bind(classId, since).all<{ userId: string; n: number }>();
+        for (const row of done.results || []) {
+          const entry = stats.get(row.userId);
+          if (entry) entry.completed = Number(row.n) || 0;
+        }
+      }
+      return jsonResponse({
+        period,
+        totalAssignments: (decks.results || []).length,
+        students: (students.results || []).map((st) => {
+          const e = stats.get(st.id)!;
+          return { userId: st.id, name: st.name, newCards: e.newCards, reviewCards: e.reviewCards, completed: e.completed, memory: e.answered ? Math.round((e.correct / e.answered) * 100) : null, answered: e.answered };
+        }),
+      });
+    }
+
+    if (body.action === "assignment_today") {
+      // Số thẻ Mới/Ôn hôm nay (giờ Việt Nam) của từng học viên trong bài, chia theo subdeck.
+      if (!isManager || !body.assignmentId) return errorResponse("Chỉ giáo viên mới xem được tiến độ hôm nay.", 403);
+      const asg = await env.DB.prepare("SELECT deck_name AS deckName, title, deck_json AS deckJson FROM class_assignments WHERE id = ? AND class_id = ?")
+        .bind(body.assignmentId, classId).first<{ deckName: string | null; title: string; deckJson: string | null }>();
+      if (!asg) return errorResponse("Không tìm thấy bài tập.", 404);
+      let cards: { id: number; deckPath?: string }[] = [];
+      try { cards = JSON.parse(asg.deckJson || "[]"); } catch { cards = []; }
+      const paths = cards.map((c) => (c.deckPath || "").split("::").map((x) => x.trim()).filter(Boolean));
+      const withPath = paths.filter((x) => x.length);
+      let common = withPath.length ? Math.min(...withPath.map((x) => x.length)) : 0;
+      while (common > 0 && !withPath.every((x) => x.slice(0, common).join("::") === withPath[0].slice(0, common).join("::"))) common -= 1;
+      // Subdeck = tầng đầu tiên dưới phần đường dẫn chung của cả bộ.
+      const subOf = new Map<number, string>();
+      const subTotals = new Map<string, number>();
+      cards.forEach((c, i) => {
+        const sub = paths[i][common] || "";
+        subOf.set(Number(c.id), sub);
+        subTotals.set(sub, (subTotals.get(sub) || 0) + 1);
+      });
+      const students = await env.DB.prepare("SELECT user_id AS id FROM classroom_members WHERE class_id = ? AND status = 'approved' AND role = 'student'")
+        .bind(classId).all<{ id: string }>();
+      const ids = (students.results || []).map((r) => r.id);
+      const vnToday = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+      const dayStart = new Date(`${vnToday}T00:00:00+07:00`).toISOString();
+      const rows = ids.length
+        ? await env.DB.prepare(
+            `SELECT user_id AS userId, card_id AS cardId, MIN(state) AS firstState FROM review_logs
+             WHERE deck_id = ? AND user_id IN (${ids.map(() => "?").join(",")}) AND datetime(review_time) >= datetime(?)
+             GROUP BY user_id, card_id`,
+          ).bind(asg.deckName || asg.title, ...ids, dayStart).all<{ userId: string; cardId: number; firstState: number }>()
+        : { results: [] as { userId: string; cardId: number; firstState: number }[] };
+      const byUser = new Map<string, { newCards: number; reviewCards: number; subdecks: Record<string, { newCards: number; reviewCards: number }> }>();
+      for (const row of rows.results || []) {
+        // Thẻ Typing lưu id âm; cùng từ với thẻ Review.
+        const sub = subOf.get(Math.abs(Number(row.cardId)));
+        if (sub === undefined) continue;
+        const entry = byUser.get(row.userId) || { newCards: 0, reviewCards: 0, subdecks: {} };
+        const bucket = entry.subdecks[sub] || (entry.subdecks[sub] = { newCards: 0, reviewCards: 0 });
+        if (Number(row.firstState) === 0) { entry.newCards += 1; bucket.newCards += 1; }
+        else { entry.reviewCards += 1; bucket.reviewCards += 1; }
+        byUser.set(row.userId, entry);
+      }
+      return jsonResponse({
+        date: vnToday,
+        subdecks: [...subTotals.entries()].filter(([name]) => name).map(([name, total]) => ({ name, total })),
+        students: ids.map((id) => ({ userId: id, ...(byUser.get(id) || { newCards: 0, reviewCards: 0, subdecks: {} }) })),
+      });
     }
 
     if (body.action === "update_assignment") {
@@ -493,6 +611,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
             .bind(title, dueMode === "date" ? dueDate : "", dueMode, durationDays, assignedUserIdsJson, assignmentId, classId).run()
         : await env.DB.prepare("UPDATE class_assignments SET title = ?, due_date = ?, due_mode = ?, duration_days = ? WHERE id = ? AND class_id = ?")
             .bind(title, dueMode === "date" ? dueDate : "", dueMode, durationDays, assignmentId, classId).run();
+      if (body.requiresId !== undefined && updated.meta.changes) {
+        await env.DB.prepare("UPDATE class_assignments SET requires_assignment_id = ? WHERE id = ? AND class_id = ?")
+          .bind(await validRequiresId(env, classId, assignmentId, body.requiresId), assignmentId, classId).run();
+      }
+      if (body.dueAnchor !== undefined && updated.meta.changes) {
+        const anchor = await validDueAnchor(env, classId, assignmentId, body.dueAnchor, body.dueAnchorId);
+        await env.DB.prepare("UPDATE class_assignments SET due_anchor = ?, due_anchor_assignment_id = ? WHERE id = ? AND class_id = ?")
+          .bind(anchor.anchor, anchor.anchorId, assignmentId, classId).run();
+      }
       if (!updated.meta.changes) return errorResponse("Không tìm thấy bài tập.", 404);
       return jsonResponse({ success: true, classes: await getClasses(env, user.id) });
     }
@@ -570,8 +697,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         }
         assignedUserIdsJson = JSON.stringify(validIds);
       }
-      await env.DB.prepare("INSERT INTO class_assignments (id, class_id, title, deck_name, due_date, due_mode, duration_days, created_by, deck_json, total_cards, assigned_user_ids) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-        .bind(assignmentId, classId, title, deckName, dueMode === "duration" ? "" : dueDate, dueMode, durationDays, user.id, deckJson, deckCards.length, assignedUserIdsJson).run();
+      const requiresId = await validRequiresId(env, classId, assignmentId, body.requiresId);
+      const anchor = await validDueAnchor(env, classId, assignmentId, body.dueAnchor, body.dueAnchorId);
+      await env.DB.prepare("INSERT INTO class_assignments (id, class_id, title, deck_name, due_date, due_mode, duration_days, created_by, deck_json, total_cards, assigned_user_ids, requires_assignment_id, due_anchor, due_anchor_assignment_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(assignmentId, classId, title, deckName, dueMode === "duration" ? "" : dueDate, dueMode, durationDays, user.id, deckJson, deckCards.length, assignedUserIdsJson, requiresId, anchor.anchor, anchor.anchorId).run();
       try {
         for (let index = 0; index < mediaAssets.length; index += 100) {
           const chunk = mediaAssets.slice(index, index + 100);

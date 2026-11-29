@@ -19,27 +19,27 @@ type Field = keyof typeof LABEL;
 function ConfigCard({ limits, progress, onOpen }: { limits: DailyLimits; progress: DailyProgress; onOpen: () => void }) {
   const newLimit = limits.newPerDay === 0 ? 0 : limits.newPerDay + progress.extraNew;
   const rows: { field: Field; done: number; value: number; tone: string }[] = [
-    { field: "newPerDay", done: progress.newDone, value: newLimit, tone: "text-sky-600 dark:text-sky-400" },
-    { field: "reviewPerDay", done: progress.reviewDone, value: limits.reviewPerDay, tone: "text-rose-600 dark:text-rose-400" },
+    { field: "newPerDay", done: progress.newDone, value: newLimit, tone: "text-srs-new dark:text-srs-new-soft" },
+    { field: "reviewPerDay", done: progress.reviewDone, value: limits.reviewPerDay === 0 ? 0 : limits.reviewPerDay + (progress.extraReview ?? 0), tone: "text-rose-600 dark:text-rose-400" },
   ];
   return (
-    <div className="flex h-full w-full flex-col justify-center gap-0.5 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/60 px-3 py-1.5 sm:px-4 sm:py-2">
+    // Cả khối là một nút: bấm chỗ nào cũng mở hộp chỉnh hạn mức.
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={rows.map((row) => `${LABEL[row.field]} hôm nay ${row.done} trên ${row.value || "không giới hạn"}`).join(", ") + ". Bấm để đổi hạn mức"}
+      className="flex h-full w-full cursor-pointer flex-col justify-center gap-0.5 rounded-2xl border border-stone-200 bg-white px-3 py-1.5 text-left transition-colors hover:border-stone-300 hover:bg-stone-50 sm:px-4 sm:py-2 dark:border-stone-800 dark:bg-stone-900/60 dark:hover:border-stone-700 dark:hover:bg-stone-800/60"
+    >
       {rows.map((row) => (
-        <button
-          key={row.field}
-          type="button"
-          onClick={onOpen}
-          aria-label={`${LABEL[row.field]} hôm nay: ${row.done} trên ${row.value || "không giới hạn"}. Bấm để đổi cả từ mới và ôn lại`}
-          className="flex cursor-pointer items-baseline justify-between gap-2 whitespace-nowrap text-sm font-black tabular-nums hover:opacity-80 sm:text-base"
-        >
+        <span key={row.field} className="flex w-full items-baseline justify-between gap-2 whitespace-nowrap text-sm font-black tabular-nums sm:text-base">
           <span className={`text-xs font-bold ${row.tone}`}>{LABEL[row.field]}</span>
           <span className={row.tone}>
             {row.done}
             <span className="text-stone-400 dark:text-stone-500">{row.value === 0 ? "/∞" : `/${row.value}`}</span>
           </span>
-        </button>
+        </span>
       ))}
-    </div>
+    </button>
   );
 }
 
@@ -118,11 +118,11 @@ export const DailyLimitsPanel: React.FC<Props> = ({ limits, progress, onChange, 
               <h3 id="goal-title" className="text-base font-black text-stone-900 dark:text-white">Hạn mức mỗi ngày</h3>
               <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Số thẻ tối đa mỗi ngày (1–9999).</p>
               {showRemaining && remainingNew && (
-                <p className="mt-1 text-xs font-bold text-sky-600 dark:text-sky-400">Số từ mới còn lại: {remainingNew.words} ({remainingNew.cards} thẻ)</p>
+                <p className="mt-1 text-xs font-bold text-srs-new dark:text-srs-new-soft">Số từ mới còn lại: {remainingNew.words} ({remainingNew.cards} thẻ)</p>
               )}
             </div>
             <div className="space-y-3">
-              <NumberRow label={LABEL.newPerDay} value={draftNew} onChange={setDraftNew} accent="text-sky-600 dark:text-sky-400" />
+              <NumberRow label={LABEL.newPerDay} value={draftNew} onChange={setDraftNew} accent="text-srs-new dark:text-srs-new-soft" />
               <NumberRow label={LABEL.reviewPerDay} value={draftReview} onChange={setDraftReview} accent="text-rose-600 dark:text-rose-400" />
             </div>
             {(draftNew !== "" || draftReview !== "") && !valid && (

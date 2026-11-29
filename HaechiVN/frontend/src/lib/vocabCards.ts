@@ -9,6 +9,8 @@ export type AssignedDeckItem = {
   deckName: string;
   totalCards: number; reviewedCards: number; completed: boolean;
   dueLabel: string;
+  /** Tên bài phải xong trước; có nghĩa là bài này đang khoá với học viên. */
+  lockedBy?: string;
 };
 
 export type AssignmentCardJson = {
@@ -33,7 +35,7 @@ export type AssignedDeckClassJson = {
   name?: string;
   ownerId?: string;
   members?: Array<{ id: string; role?: string }>;
-  assignments?: Array<{ id: string; title: string; deckName?: string; totalCards?: number; reviewedCards?: number; completed?: boolean; dueDate?: string }>;
+  assignments?: Array<{ id: string; title: string; deckName?: string; totalCards?: number; reviewedCards?: number; completed?: boolean; dueDate?: string; requiresId?: string | null }>;
 };
 
 /** Tên bộ thẻ được giao → các tầng deck: "A::B" (Anki) hoặc "A · B" (bộ có sẵn), bỏ hậu tố "(Trọn bài)". */

@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
   Users,
   Plus,
@@ -87,6 +86,11 @@ export interface ClassAssignment {
   deckCards?: AssignmentPreviewCard[];
   /** Danh sách học viên được giao; null/undefined nghĩa là cả lớp. */
   assignedUserIds?: string[] | null;
+  /** Bài phải hoàn thành trước khi bài này mở (lưu trên máy chủ). */
+  requiresId?: string | null;
+  /** Mốc đếm hạn "trong N ngày": lúc nhận bài, hoặc lúc xong bài dueAnchorId. */
+  dueAnchor?: "assigned" | "completed";
+  dueAnchorId?: string | null;
 }
 
 export type ClassVisibility = "public" | "private" | "secret";
@@ -117,28 +121,6 @@ const dueCountdownLabel = (value?: string | null) => {
   return `Còn ${days} ngày`;
 };
 
-// Điều kiện mở khoá bài tập: frontend-only, lưu ở máy người giao bài.
-// ponytail: luật chỉ nằm trong localStorage của trình duyệt giáo viên, chưa đồng bộ
-// sang máy học viên; cần backend lưu cột prerequisite_id khi có API.
-const ASSIGNMENT_REQUIRES_KEY = "haechivn_class_assignment_requires";
-type AssignmentRequiresMap = Record<string, string>;
-
-function readAssignmentRequires(): AssignmentRequiresMap {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(ASSIGNMENT_REQUIRES_KEY) || "{}");
-    return parsed && typeof parsed === "object" ? parsed as AssignmentRequiresMap : {};
-  } catch {
-    return {};
-  }
-}
-
-function writeAssignmentRequires(map: AssignmentRequiresMap) {
-  try {
-    localStorage.setItem(ASSIGNMENT_REQUIRES_KEY, JSON.stringify(map));
-  } catch {
-    // localStorage đầy hoặc bị chặn: bỏ qua, luật điều kiện chỉ là tiện ích.
-  }
-}
 
 const dueModeLabel = (
   assignment: Pick<ClassAssignment, "dueDate" | "dueMode" | "durationDays">,
@@ -146,32 +128,26 @@ const dueModeLabel = (
 ) => {
   if (assignment.dueMode === "duration" && assignment.durationDays) {
     return managerView
-      ? `${assignment.durationDays} ngày kể từ khi vào lớp`
+      ? `Trong ${assignment.durationDays} ngày`
       : dueCountdownLabel(assignment.dueDate);
   }
   return assignment.dueDate ? dueCountdownLabel(assignment.dueDate) : "Không hạn";
 };
 
-const addDaysIso = (utc: string, days: number) => {
-  const base = new Date(`${utc.replace(" ", "T")}Z`);
-  if (Number.isNaN(base.getTime())) return "";
-  return new Date(base.getTime() + days * 86400000).toISOString().slice(0, 10);
-};
-
-/** Hạn của bài có điều kiện: đếm từ lúc bài điều kiện được hoàn thành, không phải lúc giao. */
+/** Nhãn hạn. Giáo viên: mô tả luật ("Trong 3 ngày sau khi xong “Mẫu 1”"); học viên: hạn máy chủ đã tính theo mốc. */
 const dueFromUnlockLabel = (
-  assignment: Pick<ClassAssignment, "dueDate" | "dueMode" | "durationDays">,
-  requiredAssignment: ClassAssignment | undefined,
+  assignment: Pick<ClassAssignment, "dueDate" | "dueMode" | "durationDays" | "dueAnchor">,
+  anchorAssignment: ClassAssignment | undefined,
   managerView = false,
 ) => {
   const days = assignment.durationDays || 0;
-  if (!requiredAssignment || assignment.dueMode !== "duration" || days <= 0) {
-    return dueModeLabel(assignment, managerView);
+  if (assignment.dueMode !== "duration" || days <= 0) return dueModeLabel(assignment, managerView);
+  if (managerView) {
+    return assignment.dueAnchor === "completed" && anchorAssignment
+      ? `Trong ${days} ngày sau khi xong “${anchorAssignment.title}”`
+      : `Trong ${days} ngày`;
   }
-  const unlockAt = requiredAssignment.completedAt;
-  const due = unlockAt ? addDaysIso(unlockAt, days) : "";
-  if (managerView) return `${days} ngày kể từ khi mở khoá`;
-  return due ? dueCountdownLabel(due) : "Chưa tính hạn";
+  return assignment.dueDate ? dueCountdownLabel(assignment.dueDate) : "Chưa tính hạn";
 };
 
 type AssignmentDeckCard = {
@@ -418,7 +394,6 @@ interface ClassroomModuleProps {
 
 export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, demo = false, onClassesChange, initialClassId = null, initialClassCode = null, onSelectedClassChange, onBack, assignPage = false, assignEditId = null }) => {
   const { handleOpenAuth, userDecks } = useApp();
-  const router = useRouter();
   const isAdmin = currentUser?.role === "admin";
 
   const [classes, setClasses] = useState<Classroom[]>([]);
@@ -514,15 +489,12 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   const deckPickerRef = useRef<HTMLDivElement>(null);
   const deckOptionRefs = useRef(new Map<string, HTMLButtonElement>());
   const [assignDueDate, setAssignDueDate] = useState("");
-  const [assignDueMode, setAssignDueMode] = useState<"date" | "duration" | "none">("date");
+  const [assignDueMode, setAssignDueMode] = useState<"date" | "duration" | "none">("duration");
   const [assignDurationDays, setAssignDurationDays] = useState("7");
   const [assignRequiresId, setAssignRequiresId] = useState("");
-  const [assignmentRequires, setAssignmentRequires] = useState<AssignmentRequiresMap>({});
-
-  // Đọc luật điều kiện sau khi mount để không lệch hydrate.
-  useEffect(() => {
-    setAssignmentRequires(readAssignmentRequires());
-  }, []);
+  // Mốc đếm hạn dùng chung cho form giao và form sửa, như assignRequiresId.
+  const [assignDueAnchor, setAssignDueAnchor] = useState<"assigned" | "completed">("assigned");
+  const [assignDueAnchorId, setAssignDueAnchorId] = useState("");
   const [editAssignmentId, setEditAssignmentId] = useState<string | null>(null);
   const [editAssignmentTitle, setEditAssignmentTitle] = useState("");
   const [editAssignmentDueDate, setEditAssignmentDueDate] = useState("");
@@ -541,6 +513,15 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
 
   // Per-assignment student progress modal
   const [progressAssignmentId, setProgressAssignmentId] = useState<string | null>(null);
+  const [progressToday, setProgressToday] = useState<Awaited<ReturnType<typeof ApiClient.getClassAssignmentToday>> | null>(null);
+  const [progressTodayError, setProgressTodayError] = useState<string | null>(null);
+  const [progressSubdeck, setProgressSubdeck] = useState<string>("");
+  const [lbPeriod, setLbPeriod] = useState<"today" | "week" | "all">("week");
+  const [lbMetric, setLbMetric] = useState<"newCards" | "reviewCards" | "memory" | "completed">("newCards");
+  const [lbData, setLbData] = useState<Awaited<ReturnType<typeof ApiClient.getClassLeaderboard>> | null>(null);
+  const [lbError, setLbError] = useState<string | null>(null);
+  // /classes/<mã>/assign/<id>: bài đã mở form sửa (tránh mở lại khi dữ liệu lớp tải lại).
+  const openedAssignEditRef = useRef<string | null>(null);
 
   // Confirm remove member dialog
   const [removeMemberTarget, setRemoveMemberTarget] = useState<{
@@ -946,24 +927,40 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   // Giữ query hiện tại (?demo=1) khi đổi route.
   const currentSearch = () => (typeof window === "undefined" ? "" : window.location.search);
 
+  // Mở form giao/sửa bài: chỉ đổi URL bằng history.pushState (Next đồng bộ usePathname),
+  // không router.push vì route khác sẽ remount cả trang, tải lại /api/classes rồi mới hiện form.
+  const pushClassUrl = (suffix: string) => {
+    if (!selectedClass?.code) return;
+    const target = `/classes/${encodeURIComponent(selectedClass.code)}${suffix}${currentSearch()}`;
+    if (window.location.pathname + window.location.search !== target) window.history.pushState(null, "", target);
+    window.scrollTo({ top: 0 });
+  };
+
   const goToEditAssignmentPage = (assignmentId: string) => {
-    if (assignPage && selectedClass?.code) return;
-    if (selectedClass?.code) {
-      router.push(
-        `/classes/${encodeURIComponent(selectedClass.code)}/assign/${encodeURIComponent(assignmentId)}${currentSearch()}`
-      );
-      return;
-    }
     const target = selectedClass?.assignments.find((asg) => asg.id === assignmentId);
-    if (target) openEditAssignment(target);
+    if (!target) return;
+    openedAssignEditRef.current = assignmentId;
+    openEditAssignment(target);
+    pushClassUrl(`/assign/${encodeURIComponent(assignmentId)}`);
   };
 
   const goToAssignPage = () => {
-    if (!assignPage && selectedClass?.code) {
-      router.push(`/classes/${encodeURIComponent(selectedClass.code)}/assign${currentSearch()}`);
-      return;
-    }
     openAssignModal();
+    pushClassUrl("/assign");
+  };
+
+  const duePayloadAnchor = () =>
+    assignDueAnchor === "completed" && assignDueAnchorId
+      ? { dueAnchor: "completed", dueAnchorId: assignDueAnchorId }
+      : { dueAnchor: "assigned", dueAnchorId: null };
+
+  // Đổi điều kiện mở: mốc hạn đang "đi theo" điều kiện cũ thì đi theo điều kiện mới.
+  const changeAssignRequires = (value: string) => {
+    const following = (assignDueAnchor === "assigned" && !assignRequiresId) || (assignDueAnchor === "completed" && assignDueAnchorId === assignRequiresId);
+    setAssignRequiresId(value);
+    if (!following) return;
+    setAssignDueAnchor(value ? "completed" : "assigned");
+    setAssignDueAnchorId(value);
   };
 
   const openAssignModal = () => {
@@ -979,6 +976,8 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   const selectAssignmentDeck = (deck: AssignmentDeckOption) => {
     if (!isAssignableAssignmentDeck(deck)) return;
     setAssignDeckId(deck.id);
+    // Tên bài trống hoặc vẫn là tên tự điền lần trước thì đổi theo bộ mới chọn.
+    setAssignTitle((title) => (!title.trim() || title === (selectedAssignmentDeck ? assignmentDeckLabel(selectedAssignmentDeck) : "") ? assignmentDeckLabel(deck) : title));
     closeAssignDeckPicker();
   };
 
@@ -1027,7 +1026,9 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   // 6. Assign New Deck / Assignment
   const handleAssignDeck = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedClassId || !assignTitle.trim()) return;
+    // Bỏ trống tên bài thì dùng tên bộ thẻ.
+    const title = assignTitle.trim() || (selectedAssignmentDeck ? assignmentDeckLabel(selectedAssignmentDeck) : "");
+    if (!selectedClassId || title.length < 3) return;
 
     const dueDate = assignDueDate || (() => {
       const due = new Date();
@@ -1076,7 +1077,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       ...card,
       mediaAssetIds: (card.mediaRefs || []).map((filename) => assetIds.get(filename)).filter((id): id is string => !!id),
     }));
-    const saved = await runClassAction({ action: "assignment", classId: selectedClassId, assignmentId, title: assignTitle, deckName: selectedAssignmentDeck.name, ...duePayload, deckCards, mediaAssets, assignedUserIds: assignRecipients });
+    const saved = await runClassAction({ action: "assignment", classId: selectedClassId, assignmentId, title, deckName: selectedAssignmentDeck.name, ...duePayload, deckCards, mediaAssets, assignedUserIds: assignRecipients, requiresId: assignRequiresId || null, ...duePayloadAnchor() });
     if (!saved) return;
     try {
       for (let index = 0; index < sourceAssets.length; index += 8) {
@@ -1089,23 +1090,16 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       return;
     }
     if (sourceAssets.length) setClasses(await ApiClient.getClasses().catch(() => classes));
-    setAssignmentRequires((prev) => {
-      const next = { ...prev };
-      if (assignRequiresId) next[assignmentId] = assignRequiresId;
-      else delete next[assignmentId];
-      writeAssignmentRequires(next);
-      return next;
-    });
     setAssignRequiresId("");
+    setAssignDueAnchor("assigned");
+    setAssignDueAnchorId("");
     setShowAssignModal(false);
     setAssignTitle("");
     setAssignRecipients(null);
-    setAssignDueMode("date");
+    setAssignDueMode("duration");
     setAssignDurationDays("7");
     // Ở chế độ trang: giao xong quay về trang lớp để thấy bài vừa giao.
-    if (assignPage && selectedClass?.code) {
-      router.push(`/classes/${encodeURIComponent(selectedClass.code)}${currentSearch()}`);
-    }
+    if (assignPage) pushClassUrl("");
   };
 
   const openEditAssignment = (assignment: ClassAssignment) => {
@@ -1117,6 +1111,9 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
     setEditAssignmentDurationDays(String(assignment.durationDays || 7));
     setEditAssignmentDeckName(assignment.deckName || "");
     setEditAssignmentRecipients(assignment.assignedUserIds?.length ? assignment.assignedUserIds : null);
+    setAssignRequiresId(assignment.requiresId || "");
+    setAssignDueAnchor(assignment.dueAnchor === "completed" && assignment.dueAnchorId ? "completed" : "assigned");
+    setAssignDueAnchorId(assignment.dueAnchor === "completed" ? assignment.dueAnchorId || "" : "");
     setEditAssignmentCards(null);
     setEditAssignmentCardsError(null);
     const requestId = ++editAssignmentCardsRequest.current;
@@ -1175,10 +1172,16 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       dueMode: editAssignmentDueMode,
       durationDays: editAssignmentDueMode === "duration" ? durationDays : 0,
       assignedUserIds: editAssignmentRecipients,
+      requiresId: assignRequiresId || null,
+      ...duePayloadAnchor(),
     });
     setSavingAssignmentEdit(false);
     if (!saved) return;
+    setAssignRequiresId("");
+    setAssignDueAnchor("assigned");
+    setAssignDueAnchorId("");
     setEditAssignmentId(null);
+    if (assignPage) pushClassUrl("");
   };
 
   const toggleAssignmentRecipient = (studentId: string) => {
@@ -1202,10 +1205,11 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   const closeAssignmentForm = () => {
     setShowAssignModal(false);
     setEditAssignmentId(null);
+    setAssignRequiresId("");
+    setAssignDueAnchor("assigned");
+    setAssignDueAnchorId("");
     // Ở chế độ trang, đóng form = quay lại trang lớp.
-    if (assignPage && selectedClass?.code) {
-      router.push(`/classes/${encodeURIComponent(selectedClass.code)}${currentSearch()}`);
-    }
+    if (assignPage) pushClassUrl("");
   };
 
   // Một khung duy nhất cho 2 chế độ: tạo mới dùng state assign*, sửa dùng state editAssignment*.
@@ -1256,6 +1260,31 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
 
   const selectedClass = classes.find((c) => c.id === selectedClassId);
 
+  // Tab Xếp hạng: tải số liệu theo khoảng thời gian (bản demo dùng số liệu có sẵn trong lớp mẫu).
+  useEffect(() => {
+    if (activeTab !== "leaderboard" || !selectedClassId || demo) return;
+    let cancelled = false;
+    ApiClient.getClassLeaderboard(selectedClassId, lbPeriod)
+      .then((data) => { if (!cancelled) { setLbData(data); setLbError(null); } })
+      .catch((error) => { if (!cancelled) setLbError(error instanceof Error ? error.message : "Không tải được bảng xếp hạng."); });
+    return () => { cancelled = true; };
+  }, [activeTab, selectedClassId, lbPeriod, demo]);
+
+  // Bảng Tiến độ: tải số thẻ Mới/Ôn hôm nay của từng học viên (chỉ giáo viên, không có ở bản demo).
+  useEffect(() => {
+    if (!progressAssignmentId || !selectedClassId || demo) return;
+    let cancelled = false;
+    ApiClient.getClassAssignmentToday(selectedClassId, progressAssignmentId)
+      .then((data) => { if (!cancelled) setProgressToday(data); })
+      .catch((error) => { if (!cancelled) setProgressTodayError(error instanceof Error ? error.message : "Không tải được số liệu hôm nay."); });
+    return () => {
+      cancelled = true;
+      setProgressToday(null);
+      setProgressTodayError(null);
+      setProgressSubdeck("");
+    };
+  }, [progressAssignmentId, selectedClassId, demo]);
+
   // Deep link /classes/<mã lớp>: mở đúng lớp sau khi danh sách tải xong (một lần).
   const appliedInitialCodeRef = useRef(false);
   useEffect(() => {
@@ -1286,7 +1315,18 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   // Đồng bộ URL theo lớp đang mở: chỉ báo khi người dùng thật sự đổi lớp
   // (bỏ qua render đầu, nếu không sẽ đẩy /classes/<mã> về /classes).
   // /classes/<mã>/assign/<id>: mở form sửa đúng bài tập một lần khi dữ liệu lớp đã có.
-  const openedAssignEditRef = useRef<string | null>(null);
+  // URL rời /assign (Trở về, Back) thì đóng form; vào /assign (Forward) thì mở form giao bài.
+  useEffect(() => {
+    if (!assignPage) {
+      openedAssignEditRef.current = null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- đồng bộ form theo URL do trình duyệt đổi
+      setShowAssignModal(false);
+      setEditAssignmentId(null);
+    } else if (!assignEditId) {
+      setEditAssignmentId(null);
+      setShowAssignModal(true);
+    }
+  }, [assignPage, assignEditId]);
   useEffect(() => {
     if (!assignEditId || !selectedClass) return;
     if (openedAssignEditRef.current === assignEditId) return;
@@ -1326,25 +1366,11 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
     const myProgressPercent = totalAssignments > 0 ? Math.round((myCompletedCount / totalAssignments) * 100) : 0;
 
     const studentMembers = approvedMembers.filter((m) => m.role === "student");
-    const totalSlots = selectedClass.assignments.length * Math.max(studentMembers.length, 1);
-    const completedSlots = selectedClass.assignments.reduce(
-      (sum, asg) => sum + (asg.progress || []).filter((p) => p.completed).length,
-      0
-    );
-    const classPercent = totalSlots > 0 ? Math.round((completedSlots / totalSlots) * 100) : 0;
     const nextAssignment =
       selectedClass.assignments.find((asg) => !asg.completed) || selectedClass.assignments[0];
     const studyHref = nextAssignment
       ? `/flashcards?assignment=${encodeURIComponent(nextAssignment.id)}&classId=${encodeURIComponent(selectedClass.id)}`
       : "/flashcards";
-    const roleLabel =
-      myMemberRecord?.role === "owner"
-        ? "Giáo viên chủ lớp"
-        : myMemberRecord?.role === "admin"
-          ? "Quản trị viên"
-          : myMemberRecord?.role === "staff"
-            ? "Giáo vụ"
-            : "Học viên";
     const shortDate = (value?: string | null) =>
       value
         ? new Date(value).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })
@@ -1372,17 +1398,8 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       if (bDone !== aDone) return bDone - aDone;
       return (b.xp ?? 0) - (a.xp ?? 0);
     });
-    const myRankIndex = rankedStudents.findIndex((m) => m.id === currentUser?.id);
     const openAssignments = selectedClass.assignments.filter((asg) => !asg.completed).length;
     const totalCardCount = selectedClass.assignments.reduce((sum, asg) => sum + (asg.totalCards || 0), 0);
-    const nextAgg = nextAssignment
-      ? (() => {
-          const rows = nextAssignment.progress || [];
-          const reviewed = rows.reduce((sum, point) => sum + (point.reviewedCards || 0), 0);
-          const total = rows.reduce((sum, point) => sum + (point.totalCards || 0), 0) || nextAssignment.totalCards || 0;
-          return { reviewed, total, pct: percentOf(reviewed, total) };
-        })()
-      : { reviewed: 0, total: 0, pct: 0 };
     const joinLink = `${typeof window !== "undefined" ? window.location.origin : ""}/classes?join=${encodeURIComponent(selectedClass.code)}`;
 
     const progressAssignment = progressAssignmentId
@@ -1538,141 +1555,122 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
         )}
 
         <section
-          className="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-center dark:border-[#1e3466] dark:bg-[#0f1b38]"
+          className="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 dark:border-[#1e3466] dark:bg-[#0f1b38]"
           aria-labelledby="cd-class-title"
         >
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {canManageClass && (
-              <span className="rounded-full bg-sky-100 px-2.5 py-1 text-[10px] font-black text-sky-800">Bạn phụ trách</span>
-            )}
-            {isClassOwner ? (
-              <select
-                value={selectedClass.visibility}
-                onChange={(e) => setVisibilityConfirm(e.target.value as ClassVisibility)}
-                title="Quyền truy cập của lớp"
-                className="cd-select cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-black text-slate-700 dark:border-white/10 dark:bg-[#132247] dark:text-slate-200"
-              >
-                {CLASS_VISIBILITY_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-700">
-                {visibilityLabel(selectedClass.visibility)}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => copyToClipboard(selectedClass.code)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-black text-slate-700 dark:border-white/10 dark:bg-[#132247] dark:text-slate-200"
-              title="Sao chép mã lớp"
-              aria-label={`Sao chép mã lớp ${selectedClass.code}`}
-            >
-              {selectedClass.code}
-              {copiedCode === selectedClass.code ? <CheckCircle2 className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-            </button>
+          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+            <div className="min-w-0 flex-1 basis-72">
+              <h1 className="text-xl font-black leading-tight text-white" id="cd-class-title">
+                {selectedClass.name}
+              </h1>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                {isClassOwner ? (
+                  <select
+                    value={selectedClass.visibility}
+                    onChange={(e) => setVisibilityConfirm(e.target.value as ClassVisibility)}
+                    title="Quyền truy cập của lớp"
+                    aria-label="Quyền truy cập của lớp"
+                    className="-ml-1 cursor-pointer rounded-md bg-transparent px-1 py-0.5 font-bold text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5"
+                  >
+                    {CLASS_VISIBILITY_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <span>{visibilityLabel(selectedClass.visibility)}</span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => copyToClipboard(selectedClass.code)}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1 py-0.5 font-mono font-bold tracking-wide text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5"
+                  title="Sao chép mã lớp"
+                  aria-label={`Sao chép mã lớp ${selectedClass.code}`}
+                >
+                  {selectedClass.code}
+                  {copiedCode === selectedClass.code ? <CheckCircle2 className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                </button>
+                <span className="inline-flex items-center gap-1">
+                  <Users className="h-3.5 w-3.5" aria-hidden />
+                  {studentMembers.length} học viên
+                </span>
+                {!canManageClass && <span>GV {selectedClass.ownerName}</span>}
+              </div>
+              {selectedClass.description && (
+                <p className="mt-2 max-w-xl text-xs leading-relaxed text-slate-600 dark:text-slate-300">{selectedClass.description}</p>
+              )}
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2">
+              {canManageClass ? (
+                <>
+                  <button
+                    type="button"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
+                    onClick={() => setActiveTab("members")}
+                  >
+                    <UserPlus className="h-4 w-4" />
+                    Mời
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-700 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600"
+                    onClick={goToAssignPage}
+                  >
+                    <Plus className="h-4 w-4" />
+                    Giao bài tập
+                  </button>
+                </>
+              ) : (
+                <>
+                  {myMemberRecord && !isClassOwner && (
+                    <button
+                      type="button"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-black text-rose-700 transition-colors hover:bg-rose-50 dark:border-rose-500/30 dark:bg-transparent dark:text-rose-300"
+                      onClick={() => setShowLeaveClassModal(true)}
+                    >
+                      <LogOut className="h-4 w-4" />
+                      Rời lớp
+                    </button>
+                  )}
+                  <a
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600"
+                    href={studyHref}
+                  >
+                    {nextAssignment?.completed ? "Ôn lại bài học" : "Vào học"}
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </>
+              )}
+            </div>
           </div>
 
-          <h1 className="mt-2 text-base font-black text-white sm:text-lg" id="cd-class-title">
-            {selectedClass.name}
-          </h1>
-          {selectedClass.description && (
-            <p className="mx-auto mt-1 max-w-xl text-xs font-semibold text-slate-700">{selectedClass.description}</p>
-          )}
-          <p className="mt-1 text-[11px] font-bold text-slate-700">
-            {selectedClass.ownerName}, tạo {shortDate(selectedClass.createdAt)}
-          </p>
-
-          <dl className="mt-3 grid grid-cols-3 divide-x divide-slate-200 dark:divide-white/10">
-            <div className="px-5 text-center">
-              <dd className="text-base font-black text-white">{approvedMembers.length}</dd>
-              <dt className="text-[11px] font-bold leading-tight text-slate-700">thành viên</dt>
+          {!canManageClass && totalAssignments > 0 && (
+            <div className="mt-4">
+              <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+                <span>Đã xong {myCompletedCount}/{totalAssignments} bài</span>
+                <span className="tabular-nums">{myProgressPercent}%</span>
+              </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                <span className="block h-full rounded-full bg-sky-600" style={{ width: `${myProgressPercent}%` }} />
+              </div>
             </div>
-            <div className="px-5 text-center">
-              <dd className="text-base font-black text-white">{selectedClass.assignments.length}</dd>
-              <dt className="text-[11px] font-bold leading-tight text-slate-700">bài tập</dt>
-            </div>
-            <div className="px-5 text-center">
-              <dd className="text-base font-black text-white">
-                {canManageClass ? `${classPercent}%` : `${myProgressPercent}%`}
-              </dd>
-              <dt className="text-[11px] font-bold leading-tight text-slate-700">hoàn thành</dt>
-            </div>
-          </dl>
-
-          {nextAssignment && (
-            <p className="mt-3 text-[11px] font-bold text-slate-700">
-              Đang mở: {nextAssignment.title}
-              <span className="ml-2 font-black text-slate-900 dark:text-white">
-                {nextAgg.reviewed}/{nextAgg.total} thẻ
-              </span>
-            </p>
           )}
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            {canManageClass ? (
-              <>
-                <button
-                  type="button"
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-700 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600"
-                  onClick={goToAssignPage}
-                >
-                  <Plus className="h-4 w-4" />
-                  Giao bài tập
-                </button>
-                <button
-                  type="button"
-                  className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
-                  onClick={() => setActiveTab("members")}
-                >
-                  Mời thành viên
-                </button>
-              </>
-            ) : (
-              <>
-                <a
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600"
-                  href={studyHref}
-                >
-                  {nextAssignment?.completed ? "Ôn lại bài học" : "Vào học"}
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <button
-                  type="button"
-                  className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
-                  onClick={() => setActiveTab("assignments")}
-                >
-                  Xem bài tập
-                </button>
-              </>
-            )}
-            {myMemberRecord && !isClassOwner && (
-              <button
-                type="button"
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-black text-rose-700 transition-colors hover:bg-rose-50 dark:border-rose-500/30 dark:bg-transparent dark:text-rose-300"
-                onClick={() => setShowLeaveClassModal(true)}
-              >
-                <LogOut className="h-4 w-4" />
-                Rời lớp
-              </button>
-            )}
-          </div>
-
-          {pendingMembers.length > 0 && (
+          {canManageClass && pendingMembers.length > 0 && (
             <button
               type="button"
               onClick={() => setActiveTab("members")}
-              className="mt-3 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-left transition hover:bg-amber-100 dark:border-amber-500/40 dark:bg-amber-500/10 dark:hover:bg-amber-500/20"
+              className="mt-4 flex w-full cursor-pointer items-center gap-2.5 rounded-xl bg-amber-50 px-3 py-2 text-left transition hover:bg-amber-100 dark:bg-amber-500/10 dark:hover:bg-amber-500/20"
             >
-              <span className="badge-on-solid flex h-6 min-w-6 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-black leading-none text-white">
+              <span className="badge-on-solid flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-black leading-none text-white">
                 {pendingMembers.length}
               </span>
-              <span className="flex-1 text-[12px] font-black text-amber-900 dark:text-amber-200">
-                {pendingMembers.length} người xin vào lớp, chờ bạn duyệt
+              <span className="flex-1 text-xs font-bold text-amber-900 dark:text-amber-200">người xin vào lớp</span>
+              <span className="inline-flex items-center text-xs font-black text-amber-900 dark:text-amber-200">
+                Duyệt <ChevronRight className="h-3.5 w-3.5" />
               </span>
-              <span className="text-[11px] font-black text-amber-900 underline dark:text-amber-200">Duyệt</span>
             </button>
           )}
         </section>
@@ -1686,10 +1684,12 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 aria-label="Bài tập của lớp"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-sm font-black text-white">Bài tập của lớp</h2>
-                  <p className="text-[11px] font-bold text-slate-700">
-                    {selectedClass.assignments.length} bài, {totalCardCount} thẻ
-                  </p>
+                  <h2 className="text-sm font-black text-white">Bài tập</h2>
+                  {selectedClass.assignments.length > 0 && (
+                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      {selectedClass.assignments.length} bài · {totalCardCount} thẻ
+                    </p>
+                  )}
                 </div>
 
                 {selectedClass.assignments.length === 0 ? (
@@ -1713,7 +1713,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                     )}
                   </div>
                 ) : (
-                  <div className="mt-4 grid gap-3">
+                  <div className={canManageClass ? "-mx-5 mt-3 divide-y divide-slate-200 border-t border-slate-200 dark:divide-white/10 dark:border-white/10" : "mt-4 grid gap-3"}>
                     {selectedClass.assignments.map((asg) => {
                       const myPct = percentOf(asg.reviewedCards || 0, asg.totalCards || 0);
                       const rows = (asg.progress || [])
@@ -1726,12 +1726,89 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                       const isDone = canManageClass
                         ? rows.length > 0 && rows.every((point) => point.completed)
                         : asg.completed;
-                      const requiredId = assignmentRequires[asg.id];
+                      const requiredId = asg.requiresId || undefined;
                       const requiredAssignment = requiredId
                         ? selectedClass.assignments.find((item) => item.id === requiredId)
                         : undefined;
                       // Học viên chỉ bị khoá khi bài điều kiện của chính họ chưa xong.
                       const locked = !canManageClass && !!requiredAssignment && !requiredAssignment.completed;
+                      const anchorAssignment = asg.dueAnchorId ? selectedClass.assignments.find((item) => item.id === asg.dueAnchorId) : undefined;
+                      const dueText = dueFromUnlockLabel(asg, anchorAssignment, canManageClass);
+
+                      if (canManageClass) {
+                        const overdue = /quá hạn/i.test(dueText) && !isDone;
+                        return (
+                          <div key={asg.id} className="px-5 py-3.5">
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                              <div className="min-w-0 flex-1 basis-56">
+                                <div className="flex items-center gap-2">
+                                  <span
+                                    className={`h-2 w-2 shrink-0 rounded-full ${isDone ? "bg-emerald-500" : overdue ? "bg-rose-500" : "bg-sky-500"}`}
+                                    aria-hidden="true"
+                                  />
+                                  <h3 className="truncate text-sm font-black text-white">{asg.title}</h3>
+                                  {isDone && <span className="sr-only">(đã hoàn thành)</span>}
+                                </div>
+                                <p className="mt-0.5 pl-4 text-xs font-semibold text-slate-500 sm:truncate dark:text-slate-400">
+                                  {asg.deckName.split("::").join(" · ")} · {asg.totalCards ?? 0} thẻ ·{" "}
+                                  <span className={overdue ? "font-bold text-rose-600 dark:text-rose-400" : ""}>{isDone ? "Cả lớp đã xong" : dueText}</span>
+                                </p>
+                                {requiredAssignment && (
+                                  <p className="mt-0.5 flex items-center gap-1 truncate pl-4 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                                    <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                    Mở sau “{requiredAssignment.title}”
+                                  </p>
+                                )}
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => setProgressAssignmentId(asg.id)}
+                                title="Xem tiến độ từng học viên"
+                                className="group min-w-0 flex-1 basis-40 cursor-pointer rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-slate-50 sm:w-44 sm:flex-none sm:basis-auto dark:hover:bg-white/5"
+                              >
+                                <span className="flex items-baseline justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                  <span>
+                                    <strong className="font-black text-white">{doneCount}</strong>/{rows.length} xong
+                                  </span>
+                                  <span className="inline-flex items-center gap-0.5 font-bold tabular-nums text-slate-700 group-hover:text-sky-700 dark:text-slate-200">
+                                    {avg}%
+                                    <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+                                  </span>
+                                </span>
+                                <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                                  <span className={`block h-full rounded-full ${isDone ? "bg-emerald-500" : "bg-sky-600"}`} style={{ width: `${avg}%` }} />
+                                </span>
+                              </button>
+
+                              <div className="ml-auto flex items-center gap-0.5">
+                                <button
+                                  type="button"
+                                  onClick={() => goToEditAssignmentPage(asg.id)}
+                                  title="Sửa bài tập"
+                                  aria-label={`Sửa bài tập ${asg.title}`}
+                                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/5 dark:hover:text-white"
+                                >
+                                  <Pencil className="h-4 w-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDeleteAssignmentTarget(asg)}
+                                  title="Xoá bài tập"
+                                  aria-label={`Xoá bài tập ${asg.title}`}
+                                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-white/5"
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </button>
+                              </div>
+                            </div>
+
+                            {rows.length === 0 && (
+                              <p className="mt-1.5 pl-4 text-xs font-semibold text-slate-500 dark:text-slate-400">Chưa có học viên mở bài này.</p>
+                            )}
+                          </div>
+                        );
+                      }
 
                       return (
                         <article key={asg.id} className="rounded-xl border border-slate-200 p-4 dark:border-white/10">
@@ -1747,7 +1824,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                               {asg.totalCards ?? 0} thẻ
                             </span>
                             <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                              {dueFromUnlockLabel(asg, requiredAssignment, canManageClass)}
+                              {dueText}
                             </span>
                             {requiredAssignment && (
                               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-black text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
@@ -1760,87 +1837,6 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                           <h3 className="mt-2 text-sm font-black text-white">{asg.title}</h3>
                           <p className="mt-0.5 text-xs font-semibold text-slate-700">{asg.deckName}</p>
 
-                          {canManageClass ? (
-                            <>
-                              <div
-                                className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
-                                aria-hidden="true"
-                              >
-                                <span className="block h-full rounded-full bg-sky-600" style={{ width: `${avg}%` }} />
-                              </div>
-                              <div className="mt-1.5 flex flex-wrap justify-between gap-2 text-[11px] font-bold text-slate-700">
-                                <span>
-                                  <strong className="text-white">{doneCount}</strong>/{rows.length} học viên hoàn thành
-                                </span>
-                                <span>TB tiến độ {avg}%</span>
-                              </div>
-
-                              {rows.length === 0 && (
-                                <p className="mt-2 text-[11px] font-semibold text-slate-700">
-                                  Chưa có dữ liệu tiến độ, học viên cần mở bộ thẻ trong mục Từ vựng.
-                                </p>
-                              )}
-
-                              <div className="mt-3 flex items-center gap-2">
-                                <Lock className="h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
-                                <select
-                                  aria-label={`Điều kiện mở khoá bài ${asg.title}`}
-                                  value={requiredId ?? ""}
-                                  onChange={(e) => {
-                                    const value = e.target.value;
-                                    setAssignmentRequires((prev) => {
-                                      const next = { ...prev };
-                                      if (value) next[asg.id] = value;
-                                      else delete next[asg.id];
-                                      writeAssignmentRequires(next);
-                                      return next;
-                                    });
-                                  }}
-                                  className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-700 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-slate-200"
-                                >
-                                  <option value="">Điều kiện: không cần</option>
-                                  {selectedClass.assignments
-                                    .filter((item) => item.id !== asg.id)
-                                    .map((item) => (
-                                      <option key={item.id} value={item.id}>Phải xong: {item.title}</option>
-                                    ))}
-                                </select>
-                              </div>
-
-                              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 dark:border-white/10">
-                                <span className="text-[11px] font-semibold text-slate-700">
-                                  {asg.assignedBy ? `Giao bởi ${asg.assignedBy}` : `${asg.totalCards ?? 0} thẻ`}
-                                </span>
-                                <div className="flex items-center gap-2">
-                                  <button
-                                    type="button"
-                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
-                                    onClick={() => goToEditAssignmentPage(asg.id)}
-                                  >
-                                    <Pencil className="h-3.5 w-3.5" />
-                                    Sửa
-                                  </button>
-                                  <button
-                                    type="button"
-                                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-rose-600 transition-colors hover:bg-rose-50 dark:border-[#1e3466] dark:bg-[#0f1b38]"
-                                    onClick={() => setDeleteAssignmentTarget(asg)}
-                                    title="Xoá bài tập"
-                                    aria-label={`Xoá bài tập ${asg.title}`}
-                                  >
-                                    <Trash2 className="h-3.5 w-3.5" />
-                                    Xoá
-                                  </button>
-                                  <button
-                                    type="button"
-                                    className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
-                                    onClick={() => setProgressAssignmentId(asg.id)}
-                                  >
-                                    Xem tiến độ
-                                  </button>
-                                </div>
-                              </div>
-                            </>
-                          ) : (
                             <>
                               <div
                                 className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
@@ -1889,7 +1885,6 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                                 )}
                               </div>
                             </>
-                          )}
                         </article>
                       );
                     })}
@@ -1898,143 +1893,186 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
               </section>
             )}
 
-            {activeTab === "leaderboard" && (
+            {activeTab === "leaderboard" && (() => {
+              type Row = { userId: string; name: string; newCards: number | null; reviewCards: number | null; completed: number; memory: number | null };
+              const rows: Row[] = demo || !lbData
+                ? rankedStudents.map((m) => ({ userId: m.id, name: m.name, newCards: null, reviewCards: null, completed: m.completedAssignments?.length || 0, memory: memberMemoryByStudent.get(m.id) ?? null }))
+                : lbData.students;
+              const valueOf = (r: Row) => (lbMetric === "memory" ? r.memory : r[lbMetric]) ?? -1;
+              const sorted = [...rows].sort((x, y) => valueOf(y) - valueOf(x) || (y.newCards ?? 0) + (y.reviewCards ?? 0) - ((x.newCards ?? 0) + (x.reviewCards ?? 0)) || x.name.localeCompare(y.name, "vi"));
+              const leader = Math.max(1, ...sorted.map(valueOf));
+              const metrics = [
+                { key: "newCards", label: "Mới", tone: "text-srs-new-strong dark:text-srs-new-soft", bar: "bg-srs-new" },
+                { key: "reviewCards", label: "Ôn", tone: "text-rose-600 dark:text-rose-400", bar: "bg-rose-500" },
+                { key: "memory", label: "Trí nhớ", tone: "text-emerald-600 dark:text-emerald-400", bar: "bg-emerald-500" },
+                { key: "completed", label: "Hoàn thành", tone: "text-amber-700 dark:text-amber-300", bar: "bg-amber-500" },
+              ] as const;
+              const active = metrics.find((m) => m.key === lbMetric)!;
+              const show = (r: Row, key: (typeof metrics)[number]["key"]) => {
+                const v = key === "memory" ? r.memory : r[key];
+                if (v === null) return "—";
+                return key === "memory" ? `${v}%` : key === "completed" ? `${v}/${lbData?.totalAssignments ?? totalAssignments}` : String(v);
+              };
+              const medal = ["bg-amber-400 text-amber-950", "bg-slate-300 text-slate-800", "bg-orange-300 text-orange-950"];
+              const segBtn = (on: boolean) => `shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${on ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.12)] dark:bg-[#132247] dark:text-white" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`;
+              return (
               <section
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#1e3466] dark:bg-[#0f1b38]"
+                className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-[#1e3466] dark:bg-[#0f1b38]"
                 aria-label="Bảng xếp hạng"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-sm font-black text-white">Bảng xếp hạng</h2>
-                  <p className="text-[11px] font-bold text-slate-700">{rankedStudents.length} học viên</p>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-sm font-black text-slate-900 dark:text-white">Xếp hạng</h2>
+                  {!demo && (
+                    <div className="flex rounded-xl bg-slate-100 p-1 dark:bg-white/5" role="tablist" aria-label="Khoảng thời gian">
+                      {([["today", "Hôm nay"], ["week", "7 ngày"], ["all", "Tất cả"]] as const).map(([key, label]) => (
+                        <button key={key} type="button" role="tab" aria-selected={lbPeriod === key} onClick={() => setLbPeriod(key)} className={segBtn(lbPeriod === key)}>
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                {rankedStudents.length === 0 ? (
+                <div className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="tablist" aria-label="Xếp theo">
+                  {metrics.map((m) => (
+                    <button
+                      key={m.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={lbMetric === m.key}
+                      onClick={() => setLbMetric(m.key)}
+                      className={`shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-black transition-colors ${
+                        lbMetric === m.key ? "border-sky-700 bg-sky-700 text-white" : "border-slate-200 text-slate-600 hover:border-slate-300 dark:border-white/10 dark:text-slate-300"
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                {lbError && <p className="mt-3 text-xs font-semibold text-rose-600">{lbError}</p>}
+
+                {sorted.length === 0 ? (
                   <div className="mt-4 rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center dark:border-white/15">
                     <Trophy className="mx-auto h-6 w-6 text-slate-400" />
-                    <p className="mt-2 text-xs font-semibold text-slate-700">Chưa có học viên nào trong bảng xếp hạng.</p>
+                    <p className="mt-2 text-xs font-semibold text-slate-500">Chưa có học viên nào.</p>
                   </div>
                 ) : (
                   <>
-                    <p className="mt-3 flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-[11px] font-bold text-slate-700 dark:bg-white/5">
-                      <Trophy className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
-                      <span>
-                        {myRankIndex === 0
-                          ? `Bạn đang đứng đầu lớp với ${myCompletedCount}/${totalAssignments} bài tập.`
-                          : `${rankedStudents[0].name} đang dẫn đầu lớp với ${
-                              rankedStudents[0].completedAssignments?.length || 0
-                            }/${totalAssignments} bài tập.`}
-                      </span>
-                    </p>
-
-                    <div className="mt-3 divide-y divide-slate-200 dark:divide-white/10">
-                      {rankedStudents.map((member, index) => {
-                        const done = member.completedAssignments?.length || 0;
-                        const pct = percentOf(done, totalAssignments);
-                        const isYou = member.id === currentUser?.id;
+                    <div className="mt-4 hidden grid-cols-[2rem_minmax(0,1fr)_3.5rem_3.5rem_4rem_5rem] items-center gap-x-3 border-b border-slate-200 pb-2 text-[11px] font-bold text-slate-500 sm:grid dark:border-white/10 dark:text-slate-400">
+                      <span>#</span>
+                      <span>Học viên</span>
+                      {metrics.map((m) => (
+                        <span key={m.key} className={`text-right ${lbMetric === m.key ? m.tone : ""}`}>{m.label}</span>
+                      ))}
+                    </div>
+                    <ol className="divide-y divide-slate-100 dark:divide-white/5">
+                      {sorted.map((r, index) => {
+                        const isYou = r.userId === currentUser?.id;
+                        const v = valueOf(r);
                         return (
-                          <div
-                            key={member.id}
-                            className={`flex items-center gap-3 py-2.5 ${isYou ? "rounded-xl bg-sky-50 px-2 dark:bg-sky-500/10" : ""}`}
+                          <li
+                            key={r.userId}
+                            className={`grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3 py-3 sm:grid-cols-[2rem_minmax(0,1fr)_3.5rem_3.5rem_4rem_5rem] ${isYou ? "-mx-2 rounded-xl bg-sky-50 px-2 dark:bg-sky-500/10" : ""}`}
                           >
-                            <span className="w-6 shrink-0 text-xs font-black text-slate-500">
-                              {String(index + 1).padStart(2, "0")}
+                            <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-black tabular-nums ${index < 3 && v > 0 ? medal[index] : "text-slate-500"}`}>
+                              {index + 1}
                             </span>
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                              {initialsOf(member.name)}
-                            </span>
-                            <div className="min-w-0 flex-1">
-                              <span className="flex flex-wrap items-center gap-1.5 text-xs font-black text-white">
-                                <Link href={`/member?id=${encodeURIComponent(member.id)}`} className="truncate hover:underline">
-                                  {member.name}
-                                </Link>
-                                {isYou && (
-                                  <span className="rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-black text-sky-800">
-                                    Bạn
-                                  </span>
-                                )}
+                            <div className="min-w-0">
+                              <p className="flex items-center gap-1.5 truncate text-sm font-bold text-slate-900 dark:text-white">
+                                <span className="truncate">{r.name}</span>
+                                {isYou && <span className="shrink-0 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-black text-sky-800">Bạn</span>}
+                              </p>
+                              <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10" aria-hidden="true">
+                                <span className={`block h-full rounded-full ${active.bar}`} style={{ width: `${v > 0 ? Math.max(4, (v / leader) * 100) : 0}%` }} />
                               </span>
-                              <span className="mt-0.5 block text-[11px] font-semibold text-slate-700">
-                                Học viên, {member.xp} XP, {member.streak} ngày
+                              <p className="mt-1 text-[11px] font-semibold text-slate-500 sm:hidden dark:text-slate-400">
+                                {metrics.filter((m) => m.key !== lbMetric).map((m) => `${m.label} ${show(r, m.key)}`).join(" · ")}
+                              </p>
+                            </div>
+                            <span className={`text-right text-base font-black tabular-nums sm:hidden ${active.tone}`}>{show(r, lbMetric)}</span>
+                            {metrics.map((m) => (
+                              <span
+                                key={m.key}
+                                className={`hidden text-right text-sm tabular-nums sm:block ${lbMetric === m.key ? `font-black ${m.tone}` : "font-semibold text-slate-600 dark:text-slate-300"}`}
+                              >
+                                {show(r, m.key)}
                               </span>
-                            </div>
-                            <div className="shrink-0 text-right">
-                              <strong className="block text-xs font-black text-white">
-                                {done}/{totalAssignments}
-                              </strong>
-                              <span className="text-[11px] font-bold text-slate-700">{pct}%</span>
-                            </div>
-                          </div>
+                            ))}
+                          </li>
                         );
                       })}
-                      {myMemberRecord && myMemberRecord.role !== "student" && (
-                        <div className="flex items-center gap-3 py-2.5">
-                          <span className="w-6 shrink-0 text-xs font-black text-slate-500">—</span>
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                            {initialsOf(myMemberRecord.name)}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <span className="block text-xs font-black text-white">{myMemberRecord.name}</span>
-                            <span className="mt-0.5 block text-[11px] font-semibold text-slate-700">{roleLabel}</span>
-                          </div>
-                          <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                            Phụ trách
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                    <p className="mt-3 text-[11px] font-semibold text-slate-700">
-                      Giáo viên không tham gia xếp hạng, bảng chỉ tính học viên trong lớp.
-                    </p>
+                    </ol>
                   </>
                 )}
               </section>
-            )}
+              );
+            })()}
 
-            {activeTab === "members" && (
+            {activeTab === "members" && (() => {
+              const staffMembers = approvedMembers.filter((m) => m.role !== "student");
+              const canEditMember = (member: ClassMember) =>
+                member.role !== "owner" && (isClassOwner || (canManageClass && myMemberRecord?.role !== "staff"));
+              const iconBtn = "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-white/5";
+              const roleSelect = (member: ClassMember) => (
+                <select
+                  value={member.role}
+                  onChange={(e) =>
+                    setRoleChangeTarget({
+                      id: member.id,
+                      name: member.name,
+                      currentRole: member.role as "admin" | "staff" | "student",
+                      nextRole: e.target.value as "admin" | "staff" | "student",
+                    })
+                  }
+                  aria-label={`Vai trò của ${member.name}`}
+                  className="cursor-pointer rounded-md bg-transparent px-1 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5"
+                >
+                  <option value="student">Học sinh</option>
+                  <option value="staff">Giáo vụ</option>
+                  <option value="admin">Quản trị viên</option>
+                </select>
+              );
+              const removeBtn = (member: ClassMember) => (
+                <button
+                  type="button"
+                  onClick={() => setRemoveMemberTarget({ id: member.id, name: member.name, pending: false })}
+                  title="Xoá khỏi lớp"
+                  aria-label={`Xoá ${member.name} khỏi lớp`}
+                  className={iconBtn}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              );
+              const avatar = (name: string) => (
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
+                  {initialsOf(name)}
+                </span>
+              );
+              const nameLink = (member: ClassMember) => (
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <Link href={`/member?id=${encodeURIComponent(member.id)}`} className="truncate text-sm font-black text-slate-900 hover:underline dark:text-slate-100">
+                    {member.name}
+                  </Link>
+                  {member.id === currentUser?.id && (
+                    <span className="shrink-0 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-black text-sky-800">Bạn</span>
+                  )}
+                </span>
+              );
+              return (
               <section
                 className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#1e3466] dark:bg-[#0f1b38]"
                 aria-label="Thành viên lớp"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="text-sm font-black text-white">Thành viên</h2>
-                  <p className="text-[11px] font-bold text-slate-700">{approvedMembers.length} thành viên</p>
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{studentMembers.length} học viên</p>
                 </div>
 
                 {canManageClass && (
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/5">
-                    <div className="min-w-0">
-                      <strong className="block text-xs font-black text-white">Mời vào lớp</strong>
-                      <span className="mt-0.5 block text-[11px] font-semibold text-slate-700">
-                        Gửi link hoặc mã lớp, học viên tham gia rồi bạn duyệt ở danh sách chờ.
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
-                        onClick={() => copyToClipboard(joinLink)}
-                      >
-                        {copiedCode?.includes("?join=") ? (
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" />
-                        )}
-                        <span aria-live="polite">
-                          {copiedCode?.includes("?join=") ? "Đã chép link" : "Chép link mời"}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
-                        onClick={() => copyToClipboard(selectedClass.code)}
-                        title="Sao chép mã lớp"
-                      >
-                        <KeyRound className="h-3.5 w-3.5" />
-                        <span>{copiedCode === selectedClass.code ? "Đã chép mã" : selectedClass.code}</span>
-                      </button>
-                    </div>
+                  <div className="mt-3">
                     <form
-                      className="flex w-full flex-wrap items-center gap-2"
+                      className="flex items-center gap-2"
                       onSubmit={(event) => {
                         event.preventDefault();
                         void handleInviteMember();
@@ -2044,164 +2082,167 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                         type="text"
                         value={inviteTarget}
                         onChange={(event) => setInviteTarget(event.target.value)}
-                        placeholder="Email hoặc tên hiển thị của thành viên"
+                        placeholder="Mời bằng email hoặc tên hiển thị"
                         aria-label="Email hoặc tên hiển thị của thành viên"
-                        className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
+                        className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15 dark:border-white/10 dark:bg-[#132247] dark:text-white"
                       />
                       <button
                         type="submit"
-                        disabled={inviteBusy}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-700 px-3 py-2 text-[11px] font-black text-white transition-colors hover:bg-sky-600 disabled:opacity-60"
+                        disabled={inviteBusy || !inviteTarget.trim()}
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-sky-700 px-3.5 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        {inviteBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UserPlus className="h-3.5 w-3.5" />}
-                        Gửi lời mời
+                        {inviteBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
+                        Mời
                       </button>
                     </form>
+                    <p className="mt-2 flex flex-wrap items-center gap-x-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      hoặc gửi
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(joinLink)}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1 py-0.5 font-bold text-sky-700 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-white/5"
+                      >
+                        {copiedCode?.includes("?join=") ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                        <span aria-live="polite">{copiedCode?.includes("?join=") ? "đã chép link" : "link mời"}</span>
+                      </button>
+                      hoặc mã
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(selectedClass.code)}
+                        title="Sao chép mã lớp"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1 py-0.5 font-mono font-bold tracking-wide text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5"
+                      >
+                        {selectedClass.code}
+                        {copiedCode === selectedClass.code ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                      </button>
+                    </p>
                   </div>
                 )}
 
                 {canManageClass && pendingMembers.length > 0 && (
-                  <div className="mt-3 space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-500/30 dark:bg-amber-500/10">
-                    <p className="text-[11px] font-black text-amber-800 dark:text-amber-300">
-                      {pendingMembers.length} yêu cầu chờ duyệt
-                    </p>
-                    {pendingMembers.map((member) => (
-                      <div key={member.id} className="flex flex-wrap items-center gap-2">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                          {initialsOf(member.name)}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <strong className="block text-xs font-black text-white">{member.name}</strong>
-                          <span className="mt-0.5 block text-[11px] font-semibold text-slate-700">
-                            {member.email}, xin vào {shortDate(member.joinedAt)}
+                  <div className="mt-5">
+                    <h3 className="flex items-center gap-2 text-xs font-black text-amber-800 dark:text-amber-300">
+                      Chờ duyệt
+                      <span className="badge-on-solid rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] leading-none text-white">{pendingMembers.length}</span>
+                    </h3>
+                    <div className="mt-2 divide-y divide-amber-200/70 rounded-xl bg-amber-50 dark:divide-amber-500/20 dark:bg-amber-500/10">
+                      {pendingMembers.map((member) => (
+                        <div key={member.id} className="flex flex-wrap items-center gap-3 px-3 py-2.5">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
+                            {initialsOf(member.name)}
                           </span>
+                          <div className="min-w-0 flex-1 basis-40">
+                            <strong className="block truncate text-sm font-black text-white">{member.name}</strong>
+                            <span className="block truncate text-xs font-semibold text-slate-500 dark:text-slate-400">
+                              {member.email} · {shortDate(member.joinedAt)}
+                            </span>
+                          </div>
+                          <div className="ml-auto flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              className="cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:bg-white dark:text-slate-300 dark:hover:bg-white/10"
+                              onClick={() => setRemoveMemberTarget({ id: member.id, name: member.name, pending: true })}
+                            >
+                              Từ chối
+                            </button>
+                            <button
+                              type="button"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-black text-white transition-colors hover:bg-sky-600"
+                              onClick={() => handleApproveMember(selectedClass.id, member.id)}
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Duyệt
+                            </button>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            className="cursor-pointer rounded-xl bg-sky-700 px-3 py-1.5 text-[11px] font-black text-white transition-colors hover:bg-sky-600"
-                            onClick={() => handleApproveMember(selectedClass.id, member.id)}
-                          >
-                            Chấp nhận
-                          </button>
-                          <button
-                            type="button"
-                            className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
-                            onClick={() =>
-                              setRemoveMemberTarget({ id: member.id, name: member.name, pending: true })
-                            }
-                          >
-                            Từ chối
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 )}
 
-                <p className="mt-4 text-[11px] font-black text-slate-500">Danh sách thành viên</p>
-                <div className="mt-1 divide-y divide-slate-200 dark:divide-white/10">
-                  {approvedMembers.map((member) => {
-                    const memberDone = member.completedAssignments?.length || 0;
-                    const memberPercent = percentOf(memberDone, totalAssignments);
-                    const isYou = member.id === currentUser?.id;
-                    const memberMemory = memberMemoryByStudent.get(member.id) ?? null;
-                    const memberRoleText =
-                      member.role === "owner"
-                        ? "Giáo viên, phụ trách lớp"
-                        : member.role === "admin"
-                          ? "Quản trị viên"
-                          : member.role === "staff"
-                            ? "Giáo vụ"
-                            : `Học viên, tham gia ${shortDate(member.joinedAt)}`;
-                    return (
-                      <div key={member.id} className="flex flex-wrap items-center gap-3 py-2.5">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                          {initialsOf(member.name)}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-1.5 text-xs font-black text-white">
-                            <Link href={`/member?id=${encodeURIComponent(member.id)}`} className="truncate hover:underline">
-                              {member.name}
-                            </Link>
-                            {isYou && (
-                              <span className="rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-black text-sky-800">
-                                Bạn
-                              </span>
-                            )}
-                          </span>
-                          <span className="mt-0.5 block text-[11px] font-semibold text-slate-700">{memberRoleText}</span>
+                {staffMembers.length > 0 && (
+                  <div className="mt-5">
+                    <h3 className="text-xs font-black text-slate-500 dark:text-slate-400">Giáo viên</h3>
+                    <div className="mt-1 divide-y divide-slate-200 dark:divide-white/10">
+                      {staffMembers.map((member) => (
+                        <div key={member.id} className="flex items-center gap-3 py-2">
+                          {avatar(member.name)}
+                          <div className="min-w-0 flex-1">{nameLink(member)}</div>
+                          {isClassOwner && member.role !== "owner" ? (
+                            roleSelect(member)
+                          ) : (
+                            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                              {member.role === "owner" ? "Chủ lớp" : memberRoleName(member.role)}
+                            </span>
+                          )}
+                          {canEditMember(member) ? removeBtn(member) : <span className="w-8" aria-hidden />}
                         </div>
-                        <div className="flex flex-wrap items-center justify-end gap-2 text-[11px] font-bold text-slate-700">
-                          {member.role === "student" ? (
-                            <>
-                              <span>{memberDone}/{totalAssignments} bài</span>
-                              <div
-                                className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
-                                aria-hidden="true"
-                              >
-                                <span className="block h-full rounded-full bg-sky-600" style={{ width: `${memberPercent}%` }} />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-5">
+                  <div className="grid grid-cols-[1fr_auto] items-center gap-3 text-xs font-black text-slate-500 sm:grid-cols-[1fr_9rem_4rem_8.5rem] dark:text-slate-400">
+                    <h3>Học viên</h3>
+                    <span className="hidden sm:block">Bài đã xong</span>
+                    {(canManageClass || myMemberRecord?.role === "student") && (
+                      <span className="hidden text-right sm:block" title="Tỷ lệ trả lời đúng trên các thẻ đã ôn trong bài tập của lớp">Ghi nhớ</span>
+                    )}
+                    <span className="hidden w-8 sm:block" aria-hidden />
+                  </div>
+                  {studentMembers.length === 0 ? (
+                    <p className="mt-2 rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-xs font-semibold text-slate-500 dark:border-white/15 dark:text-slate-400">
+                      Chưa có học viên. Gửi link mời hoặc mã lớp để học viên tham gia.
+                    </p>
+                  ) : (
+                    <div className="mt-1 divide-y divide-slate-200 dark:divide-white/10">
+                      {studentMembers.map((member) => {
+                        const memberDone = member.completedAssignments?.length || 0;
+                        const memberPercent = percentOf(memberDone, totalAssignments);
+                        const isYou = member.id === currentUser?.id;
+                        const memberMemory = memberMemoryByStudent.get(member.id) ?? null;
+                        const showMemory = canManageClass || isYou;
+                        return (
+                          <div key={member.id} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 py-2.5 sm:grid-cols-[1fr_9rem_4rem_8.5rem]">
+                            <div className="flex min-w-0 items-center gap-3">
+                              {avatar(member.name)}
+                              <div className="min-w-0">
+                                {nameLink(member)}
+                                <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">Vào {shortDate(member.joinedAt)}</span>
                               </div>
-                              {(canManageClass || isYou) && (
-                                <span
-                                  className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
-                                    memberMemory !== null && memberMemory >= 85
-                                      ? "bg-emerald-100 text-emerald-800"
-                                      : "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200"
-                                  }`}
-                                  title="Tỷ lệ trả lời đúng trên các thẻ đã ôn trong bài tập của lớp"
-                                >
-                                  Ghi nhớ {memberMemory === null ? "—" : `${memberMemory}%`}
+                            </div>
+                            <div className="col-start-1 row-start-2 flex items-center gap-2 pl-11 sm:col-start-auto sm:row-start-auto sm:pl-0">
+                              <span className="w-9 shrink-0 text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">{memberDone}/{totalAssignments}</span>
+                              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                                <span className="block h-full rounded-full bg-sky-600" style={{ width: `${memberPercent}%` }} />
+                              </span>
+                            </div>
+                            <span
+                              className={`hidden text-right text-xs font-black tabular-nums sm:block ${
+                                memberMemory === null ? "text-slate-400" : memberMemory >= 85 ? "text-emerald-600 dark:text-emerald-400" : memberMemory < 60 ? "text-rose-600 dark:text-rose-400" : "text-slate-700 dark:text-slate-200"
+                              }`}
+                            >
+                              {showMemory ? (memberMemory === null ? "—" : `${memberMemory}%`) : ""}
+                            </span>
+                            <div className="col-start-2 row-start-1 flex items-center justify-end gap-0.5 sm:col-start-auto sm:row-start-auto">
+                              {showMemory && memberMemory !== null && (
+                                <span className={`mr-1 text-xs font-black tabular-nums sm:hidden ${memberMemory >= 85 ? "text-emerald-600" : memberMemory < 60 ? "text-rose-600" : "text-slate-700"}`}>
+                                  {memberMemory}%
                                 </span>
                               )}
-                            </>
-                          ) : (
-                            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">
-                              {member.role === "owner" ? "Quản trị" : member.role === "admin" ? "Quản trị viên" : "Giáo vụ"}
-                            </span>
-                          )}
-                          {((isClassOwner && member.role !== "owner") ||
-                            (canManageClass && myMemberRecord?.role !== "staff" && member.role !== "owner")) && (
-                            <span className="flex items-center gap-1.5">
-                              {isClassOwner && (
-                                <select
-                                  value={member.role}
-                                  onChange={(e) =>
-                                    setRoleChangeTarget({
-                                      id: member.id,
-                                      name: member.name,
-                                      currentRole: member.role as "admin" | "staff" | "student",
-                                      nextRole: e.target.value as "admin" | "staff" | "student",
-                                    })
-                                  }
-                                  aria-label={`Vai trò của ${member.name}`}
-                                  className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-black text-slate-700 dark:border-white/10 dark:bg-[#132247] dark:text-slate-200"
-                                >
-                                  <option value="student">Học sinh</option>
-                                  <option value="staff">Giáo vụ</option>
-                                  <option value="admin">Quản trị viên</option>
-                                </select>
-                              )}
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setRemoveMemberTarget({ id: member.id, name: member.name, pending: false })
-                                }
-                                title="Xóa khỏi lớp"
-                                aria-label={`Xóa ${member.name} khỏi lớp`}
-                                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white p-1 text-rose-600 transition-colors hover:bg-rose-50 dark:border-white/10 dark:bg-[#132247]"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
+                              {isClassOwner && <span className="hidden sm:inline">{roleSelect(member)}</span>}
+                              {canEditMember(member) ? removeBtn(member) : <span className="hidden w-8 sm:block" aria-hidden />}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </section>
-            )}
+              );
+            })()}
 
             {canManageClass && activeTab === "settings" && (
               <section
@@ -2323,95 +2364,153 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
         </>
         )}
 
-        {progressAssignment && (
+        {progressAssignment && (() => {
+          const todayOf = (userId: string) => {
+            const row = progressToday?.students.find((st) => st.userId === userId);
+            if (!row) return null;
+            return progressSubdeck ? row.subdecks[progressSubdeck] || { newCards: 0, reviewCards: 0 } : row;
+          };
+          const todayTotals = progressRows.reduce(
+            (sum, r) => {
+              const t = todayOf(r.id);
+              return { newCards: sum.newCards + (t?.newCards || 0), reviewCards: sum.reviewCards + (t?.reviewCards || 0) };
+            },
+            { newCards: 0, reviewCards: 0 }
+          );
+          const studiedToday = progressRows.filter((r) => { const t = todayOf(r.id); return t && t.newCards + t.reviewCards > 0; }).length;
+          const subdecks = progressToday?.subdecks || [];
+          const cols = "grid grid-cols-[minmax(0,1fr)_2.75rem_2.75rem_3.25rem] items-center gap-x-3 sm:grid-cols-[minmax(0,1fr)_10rem_3rem_3rem_3.5rem]";
+          const num = (v: number | undefined) => (progressToday ? (v ? v : <span className="text-slate-300 dark:text-slate-600">0</span>) : "—");
+          return (
           <div
-            className="cd-modal fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4"
             role="dialog"
             aria-modal="true"
             aria-label={`Tiến độ ${progressAssignment.title}`}
             onClick={(event) => {
               if (event.target === event.currentTarget) setProgressAssignmentId(null);
             }}
+            onKeyDown={(event) => { if (event.key === "Escape") setProgressAssignmentId(null); }}
           >
-            <div className="cd-modal-card cd-progress-modal card-duo p-6 bg-[#0f1b38] border-[#1e3466] max-w-2xl w-full space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="cd-progress-kicker">Tiến độ &amp; ghi nhớ</p>
-                  <h3 className="cd-progress-title">{progressAssignment.title}</h3>
-                  <p className="cd-progress-meta">
-                    {progressAssignment.deckName} · {progressAssignment.totalCards ?? 0} thẻ · {dueModeLabel(progressAssignment, true)}
+            <div className="flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-[0_20px_60px_-20px_rgba(15,23,42,0.45)] sm:rounded-2xl dark:bg-[#0f1b38]">
+              <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-5">
+                <div className="min-w-0">
+                  <h3 className="truncate text-lg font-black text-slate-900 dark:text-white">{progressAssignment.title}</h3>
+                  <p className="mt-0.5 truncate text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    {progressAssignment.deckName.split("::").join(" · ")} · {progressAssignment.totalCards ?? 0} thẻ · {dueModeLabel(progressAssignment, true)}
                   </p>
                 </div>
                 <button
                   type="button"
+                  autoFocus
                   onClick={() => setProgressAssignmentId(null)}
-                  className="cd-modal-close"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/5 dark:hover:text-white"
                   aria-label="Đóng"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="cd-progress-stats">
-                <span>
-                  <strong>{progressDone}</strong>/{progressRows.length} hoàn thành
-                </span>
-                <span>
-                  TB tiến độ <strong>{progressAvg}%</strong>
-                </span>
-                <span>
-                  Ghi nhớ TB{" "}
-                  <strong>{progressMemorySamples.length ? `${progressMemory}%` : "—"}</strong>
-                </span>
-              </div>
-              <div className="rd-progress cd-progress-memorybar" aria-hidden="true">
-                <span style={{ width: `${progressMemory}%` }} />
-              </div>
+              <dl className="grid grid-cols-3 gap-px border-y border-slate-200 bg-slate-200 dark:border-white/10 dark:bg-white/10">
+                {[
+                  { label: "Hoàn thành", value: `${progressDone}/${progressRows.length}` },
+                  { label: "Tiến độ TB", value: `${progressAvg}%` },
+                  { label: "Ghi nhớ TB", value: progressMemorySamples.length ? `${progressMemory}%` : "—" },
+                ].map((item) => (
+                  <div key={item.label} className="bg-white px-5 py-3 dark:bg-[#0f1b38]">
+                    <dt className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{item.label}</dt>
+                    <dd className="mt-0.5 text-lg font-black tabular-nums text-slate-900 dark:text-white">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
 
-              {progressRows.length === 0 ? (
-                <p className="cd-muted">Chưa có học viên nào trong lớp.</p>
-              ) : (
-                <div className="cd-students cd-progress-list">
-                  {progressRows.map((row) => (
-                    <div key={row.id} className="cd-studentrow">
-                      <span className="rd-avatar cd-avatar-xs">{initialsOf(row.name)}</span>
-                      <div className="cd-student-main">
-                        <div className="cd-student-name">
-                          <span>{row.name}</span>
-                          <small>
-                            {row.reviewed}/{row.total} từ
-                            {row.lastStudiedAt ? ` · ${shortDate(row.lastStudiedAt)}` : ""}
-                          </small>
-                        </div>
-                        <div className="rd-progress cd-progress-thin cd-progress-memorybar" aria-hidden="true">
-                          <span style={{ width: `${row.memory ?? 0}%` }} />
-                        </div>
-                      </div>
-                      <span
-                        className={`cd-memory ${
-                          row.memory !== null && row.memory >= 85 ? "is-strong" : ""
-                        }`}
-                        title={
-                          row.memory === null
-                            ? "Chưa có dữ liệu ghi nhớ"
-                            : `Tỷ lệ ghi nhớ: ${row.correctCards}/${row.reviewed} thẻ trả lời đúng`
-                        }
-                      >
-                        <strong>{row.memory === null ? "—" : `${row.memory}%`}</strong>
-                        <small>{row.memory === null ? "chưa học" : "ghi nhớ"}</small>
-                      </span>
-                    </div>
-                  ))}
+              <div className="px-5 pt-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 className="text-sm font-black text-slate-900 dark:text-white">Hôm nay</h4>
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    {progressToday
+                      ? <>{studiedToday}/{progressRows.length} học viên đã học · <span className="font-bold text-srs-new-strong dark:text-srs-new-soft">{todayTotals.newCards} mới</span> · <span className="font-bold text-rose-600 dark:text-rose-400">{todayTotals.reviewCards} ôn</span></>
+                      : progressTodayError
+                        ? <span className="text-rose-600">{progressTodayError}</span>
+                        : demo ? "Không có ở bản mẫu" : "Đang tải…"}
+                  </p>
                 </div>
-              )}
+                {subdecks.length > 1 && (
+                  <div className="-mx-5 mt-2.5 flex gap-1.5 overflow-x-auto px-5 pb-1" role="tablist" aria-label="Lọc theo subdeck">
+                    {[{ name: "", total: progressAssignment.totalCards ?? 0 }, ...subdecks].map((sub) => (
+                      <button
+                        key={sub.name || "__all"}
+                        type="button"
+                        role="tab"
+                        aria-selected={progressSubdeck === sub.name}
+                        onClick={() => setProgressSubdeck(sub.name)}
+                        className={`shrink-0 cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                          progressSubdeck === sub.name
+                            ? "bg-sky-700 text-white"
+                            : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10"
+                        }`}
+                      >
+                        {sub.name || "Cả bài"} <span className="opacity-60">{sub.total}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-              <p className="cd-muted">
-                50/50 từ = số từ học viên đã học trên tổng số từ của bài. % ghi nhớ = số thẻ trả lời
-                đúng trên số thẻ đã học.
-              </p>
+              <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-3">
+                {progressRows.length === 0 ? (
+                  <p className="py-8 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">Chưa có học viên nào trong lớp.</p>
+                ) : (
+                  <>
+                    <div className={`${cols} border-b border-slate-200 pb-2 text-[11px] font-bold text-slate-500 dark:border-white/10 dark:text-slate-400`}>
+                      <span>Học viên</span>
+                      <span className="hidden sm:block" title="Số từ đã học trên tổng số từ của bài">Đã học</span>
+                      <span className="text-right text-srs-new-strong dark:text-srs-new-soft" title="Thẻ mới học lần đầu hôm nay">Mới</span>
+                      <span className="text-right text-rose-600 dark:text-rose-400" title="Thẻ ôn lại hôm nay">Ôn</span>
+                      <span className="text-right" title="Tỷ lệ thẻ trả lời đúng trên số thẻ đã học">Ghi nhớ</span>
+                    </div>
+                    <div className="divide-y divide-slate-100 dark:divide-white/5">
+                      {progressRows.map((row) => {
+                        const t = todayOf(row.id);
+                        return (
+                          <div key={row.id} className={`${cols} py-2.5`}>
+                            <div className="min-w-0">
+                              <p className="flex items-center gap-1.5 truncate text-sm font-bold text-slate-900 dark:text-white">
+                                {row.completed && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-label="Đã xong" />}
+                                <span className="truncate">{row.name}</span>
+                              </p>
+                              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                {row.lastStudiedAt ? `Học gần nhất ${shortDate(row.lastStudiedAt)}` : "Chưa học"}
+                                <span className="sm:hidden"> · {row.reviewed}/{row.total}</span>
+                              </p>
+                            </div>
+                            <div className="hidden items-center gap-2 sm:flex">
+                              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                                <span className={`block h-full rounded-full ${row.completed ? "bg-emerald-500" : "bg-sky-600"}`} style={{ width: `${row.percent}%` }} />
+                              </span>
+                              <span className="w-14 text-right text-[11px] font-bold tabular-nums text-slate-600 dark:text-slate-300">{row.reviewed}/{row.total}</span>
+                            </div>
+                            <span className="text-right text-sm font-black tabular-nums text-srs-new-strong dark:text-srs-new-soft">{num(t?.newCards)}</span>
+                            <span className="text-right text-sm font-black tabular-nums text-rose-600 dark:text-rose-400">{num(t?.reviewCards)}</span>
+                            <span
+                              className={`text-right text-sm font-black tabular-nums ${
+                                row.memory === null ? "text-slate-400" : row.memory >= 85 ? "text-emerald-600 dark:text-emerald-400" : row.memory < 60 ? "text-rose-600 dark:text-rose-400" : "text-slate-700 dark:text-slate-200"
+                              }`}
+                              title={row.memory === null ? "Chưa có dữ liệu" : `${row.correctCards}/${row.reviewed} thẻ trả lời đúng`}
+                            >
+                              {row.memory === null ? "—" : `${row.memory}%`}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
           </div>
-        )}
+          );
+        })()}
 
         {(editAssignmentId || showAssignModal) && (
           <div
@@ -2461,24 +2560,12 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 </button>
               </div>
 
-              <form onSubmit={assignmentFormIsCreate ? handleAssignDeck : handleUpdateAssignment} className="space-y-4">
-                <div>
-                  <label className="mb-1 block text-[11px] font-bold text-slate-700">Tiêu đề bài tập</label>
-                  <input
-                    type="text"
-                    required
-                    minLength={3}
-                    maxLength={120}
-                    placeholder={assignmentFormIsCreate ? "Ví dụ: Ôn tập Từ vựng Bài 01 - 03" : undefined}
-                    value={assignmentForm.title}
-                    onChange={(e) => assignmentForm.setTitle(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
-                  />
-                </div>
-
+              <form onSubmit={assignmentFormIsCreate ? handleAssignDeck : handleUpdateAssignment} className="space-y-6">
+                <section className="space-y-3" aria-labelledby="asg-sec-content">
+                <h3 id="asg-sec-content" className="text-sm font-black text-slate-900 dark:text-white">Nội dung</h3>
                 {assignmentFormIsCreate && (
                 <div>
-                  <label htmlFor="assignDeckSearch" className="mb-1 block text-[11px] font-bold text-slate-700">Bộ Thẻ *</label>
+                  <label htmlFor="assignDeckSearch" className="mb-1 block text-xs font-bold text-slate-700">Bộ thẻ</label>
                   <div className="cd-deck-picker" ref={deckPickerRef}>
                     <div className="cd-deck-field">
                       <Search className="h-4 w-4" aria-hidden="true" />
@@ -2580,136 +2667,22 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                       </div>
                     )}
                   </div>
-                  <p className="mt-2 text-[10px] leading-4 text-slate-500">Tìm theo tên bài, chủ đề, quyển hoặc bộ thẻ. Mỗi bài tối đa 2000 thẻ.</p>
                 </div>
                 )}
 
                 <div>
-                  <label className="mb-1 block text-[11px] font-bold text-slate-700">Hạn nộp</label>
-                  <div className="mb-2 grid grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => assignmentForm.setDueMode("date")}
-                      className={`cursor-pointer rounded-xl border px-3 py-2 text-[11px] font-bold ${assignmentForm.dueMode === "date" ? "border-sky-700 bg-sky-700 text-white dark:border-sky-700 dark:bg-sky-700" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:bg-[#132247] dark:text-slate-300"}`}
-                    >
-                      Chọn ngày cụ thể
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => assignmentForm.setDueMode("duration")}
-                      className={`cursor-pointer rounded-xl border px-3 py-2 text-[11px] font-bold ${assignmentForm.dueMode === "duration" ? "border-sky-700 bg-sky-700 text-white dark:border-sky-700 dark:bg-sky-700" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:bg-[#132247] dark:text-slate-300"}`}
-                    >
-                      Số ngày hoàn thành
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => assignmentForm.setDueMode("none")}
-                      className={`cursor-pointer rounded-xl border px-3 py-2 text-[11px] font-bold ${assignmentForm.dueMode === "none" ? "border-sky-700 bg-sky-700 text-white dark:border-sky-700 dark:bg-sky-700" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:bg-[#132247] dark:text-slate-300"}`}
-                    >
-                      Không hạn
-                    </button>
-                  </div>
-                  {assignmentForm.dueMode === "none" ? (
-                    <p className="text-[11px] font-semibold text-slate-700">Học viên học lúc nào cũng được, không tính hạn.</p>
-                  ) : assignmentForm.dueMode === "date" ? (
-                    <>
-                      <input
-                        type="date"
-                        value={assignmentForm.dueDate}
-                        onChange={(e) => assignmentForm.setDueDate(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
-                      />
-                      <p className="mt-1 text-[11px] font-semibold text-slate-700">Để trống nếu bài tập không đặt hạn.</p>
-                    </>
-                  ) : (
-                    <>
-                      <div className="flex items-center gap-2">
-                        <input
-                          type="number"
-                          min={1}
-                          max={365}
-                          value={assignmentForm.durationDays}
-                          onChange={(e) => assignmentForm.setDurationDays(e.target.value)}
-                          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
-                        />
-                        <span className="text-[11px] font-bold text-slate-700">ngày</span>
-                      </div>
-                      <p className="text-[11px] text-slate-400 mt-1">
-                        Học viên vào lớp sau sẽ có đủ {Number(assignmentForm.durationDays) || 7} ngày kể từ ngày tham gia.
-                      </p>
-                    </>
-                  )}
-                </div>
-
-                {assignmentFormIsCreate && (
-                  <div>
-                    <label htmlFor="assignRequires" className="mb-1 block text-[11px] font-bold text-slate-700">Điều kiện</label>
-                    <select
-                      id="assignRequires"
-                      value={assignRequiresId}
-                      onChange={(e) => setAssignRequiresId(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
-                    >
-                      <option value="">Không cần điều kiện — mở ngay</option>
-                      {selectedClass?.assignments.map((asg) => (
-                        <option key={asg.id} value={asg.id}>{asg.title} · {asg.totalCards ?? 0} thẻ</option>
-                      ))}
-                    </select>
-                    <p className="mt-1 text-[11px] font-semibold text-slate-700">
-                      Phải hoàn thành bài đã chọn thì bộ thẻ này mới mở. Hạn "{Number(assignmentForm.durationDays) || 7} ngày" tính từ lúc học viên mở khoá.
-                    </p>
-                  </div>
-                )}
-
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-white/5">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-xs font-black text-white">Giao cho</p>
-                      <p className="mt-0.5 text-[11px] text-slate-400">
-                        {assignmentForm.recipients === null
-                          ? `Cả lớp · ${assignableStudents.length} học viên`
-                          : assignmentForm.recipients.length === 0
-                            ? "Chưa chọn học viên nào"
-                            : `${assignmentForm.recipients.length} học viên được chọn`}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => assignmentForm.setRecipients(null)}
-                      className={`shrink-0 rounded-full px-3 py-1.5 text-[10px] font-bold transition ${assignmentForm.recipients === null ? "bg-sky-700 text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-white/10 dark:text-slate-200"}`}
-                    >
-                      Cả lớp
-                    </button>
-                  </div>
-
-                  <div className="mt-3 space-y-1.5">
-                    {assignableStudents.length === 0 && (
-                      <p className="text-[11px] text-slate-400">Lớp chưa có học viên nào được duyệt.</p>
-                    )}
-                    {assignableStudents.map((student) => {
-                      const checked = assignmentForm.recipients?.includes(student.id) ?? false;
-                      return (
-                        <label
-                          key={student.id}
-                          className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition ${checked ? "border-sky-600 bg-sky-50 dark:border-sky-500 dark:bg-sky-500/10" : "border-slate-200 bg-white hover:bg-slate-50 dark:border-white/10 dark:bg-[#132247] dark:hover:bg-white/5"}`}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => assignmentForm.toggleRecipient(student.id)}
-                            className="h-4 w-4 shrink-0 accent-sky-600"
-                          />
-                          <span className="min-w-0">
-                            <span className="block truncate text-xs font-bold text-white">{student.name}</span>
-                            <span className="block truncate text-[10px] text-slate-400">{student.email}</span>
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
-                    Chọn “Cả lớp” để học viên vào sau cũng nhận bài. Chọn từng bạn nếu chỉ giao cho một nhóm.
-                  </p>
+                  <label htmlFor="assignTitle" className="mb-1 block text-xs font-bold text-slate-700">Tên bài</label>
+                  <input
+                    id="assignTitle"
+                    type="text"
+                    required={!assignmentFormIsCreate}
+                    minLength={assignmentFormIsCreate ? undefined : 3}
+                    maxLength={120}
+                    placeholder={assignmentFormIsCreate && selectedAssignmentDeck ? assignmentDeckLabel(selectedAssignmentDeck) : undefined}
+                    value={assignmentForm.title}
+                    onChange={(e) => assignmentForm.setTitle(e.target.value)}
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
+                  />
                 </div>
 
                 {!assignmentFormIsCreate && (
@@ -2760,12 +2733,197 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 </div>
                 )}
 
+                </section>
+
+                <section className="space-y-3 border-t border-slate-200 pt-5 dark:border-white/10" aria-labelledby="asg-sec-who">
+                  <h3 id="asg-sec-who" className="text-sm font-black text-slate-900 dark:text-white">Người nhận</h3>
+                  <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-white/5" role="radiogroup" aria-label="Giao cho">
+                    {([[true, `Cả lớp · ${assignableStudents.length}`], [false, "Chọn học viên"]] as const).map(([whole, label]) => {
+                      const on = (assignmentForm.recipients === null) === whole;
+                      return (
+                        <button
+                          key={String(whole)}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          onClick={() => assignmentForm.setRecipients(whole ? null : assignmentForm.recipients ?? [])}
+                          className={`cursor-pointer rounded-lg px-2 py-2 text-xs font-bold transition-colors ${on ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.12)] dark:bg-[#132247] dark:text-white" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {assignmentForm.recipients === null ? (
+                    <p className="text-[11px] font-semibold text-slate-500">Học viên vào lớp sau cũng nhận bài này.</p>
+                  ) : assignableStudents.length === 0 ? (
+                    <p className="text-[11px] font-semibold text-slate-500">Lớp chưa có học viên nào được duyệt.</p>
+                  ) : (
+                    <div className="max-h-64 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 dark:divide-white/5 dark:border-white/10">
+                      {assignableStudents.map((student) => {
+                        const checked = assignmentForm.recipients?.includes(student.id) ?? false;
+                        return (
+                          <label key={student.id} className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 transition-colors ${checked ? "bg-sky-50 dark:bg-sky-500/10" : "hover:bg-slate-50 dark:hover:bg-white/5"}`}>
+                            <input type="checkbox" checked={checked} onChange={() => assignmentForm.toggleRecipient(student.id)} className="h-4 w-4 shrink-0 accent-sky-600" />
+                            <span className="min-w-0">
+                              <span className="block truncate text-xs font-bold text-slate-900 dark:text-white">{student.name}</span>
+                              <span className="block truncate text-[11px] text-slate-500">{student.email}</span>
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+
+                {(() => {
+                  const others = (selectedClass?.assignments || []).filter((asg) => assignmentFormIsCreate || asg.id !== editAssignmentId);
+                  const titleOf = (id: string) => others.find((asg) => asg.id === id)?.title || "";
+                  const days = Number(assignmentForm.durationDays) || 7;
+                  const anchorValue = assignDueAnchor === "completed" && assignDueAnchorId ? assignDueAnchorId : "";
+                  const openText = assignRequiresId ? `Khi xong “${titleOf(assignRequiresId)}”` : "Ngay khi giao";
+                  const dueText = assignmentForm.dueMode === "none"
+                    ? "Không hạn"
+                    : assignmentForm.dueMode === "date"
+                      ? (assignmentForm.dueDate ? assignmentForm.dueDate.split("-").reverse().join("/") : "7 ngày sau hôm nay")
+                      : anchorValue
+                        ? `${days} ngày sau khi xong “${titleOf(anchorValue)}”`
+                        : `${days} ngày sau khi nhận bài`;
+                  const steps = [
+                    { label: "Giao", text: assignmentFormIsCreate ? "Hôm nay" : "Đã giao" },
+                    { label: "Mở", text: openText },
+                    { label: "Hạn", text: dueText },
+                  ];
+                  return (
+                <section className="space-y-4 border-t border-slate-200 pt-5 dark:border-white/10" aria-labelledby="asg-sec-time">
+                  <h3 id="asg-sec-time" className="text-sm font-black text-slate-900 dark:text-white">Lịch</h3>
+
+                  {others.length > 0 && (
+                    <div>
+                      <label htmlFor="assignRequires" className="mb-1 block text-xs font-bold text-slate-700">Mở khi</label>
+                      <select
+                        id="assignRequires"
+                        value={assignRequiresId}
+                        onChange={(e) => changeAssignRequires(e.target.value)}
+                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
+                      >
+                        <option value="">Ngay khi giao</option>
+                        {others.map((asg) => (
+                          <option key={asg.id} value={asg.id}>Học viên xong “{asg.title}”</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  <div>
+                    <p className="mb-1 block text-xs font-bold text-slate-700">Hạn hoàn thành</p>
+                    <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-white/5" role="radiogroup" aria-label="Hạn hoàn thành">
+                      {([["none", "Không hạn"], ["duration", "Số ngày"], ["date", "Đến ngày"]] as const).map(([mode, label]) => {
+                        const on = assignmentForm.dueMode === mode;
+                        return (
+                          <button key={mode} type="button" role="radio" aria-checked={on} onClick={() => assignmentForm.setDueMode(mode)} className={`cursor-pointer rounded-lg px-2 py-2 text-xs font-bold transition-colors ${on ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.12)] dark:bg-[#132247] dark:text-white" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`}>
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {assignmentForm.dueMode === "duration" && (
+                      <div className="mt-3 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <input
+                            type="number"
+                            min={1}
+                            max={365}
+                            inputMode="numeric"
+                            aria-label="Số ngày để hoàn thành"
+                            value={assignmentForm.durationDays}
+                            onChange={(e) => assignmentForm.setDurationDays(e.target.value)}
+                            className="w-16 rounded-xl border border-slate-200 bg-white px-2 py-2 text-center text-sm font-black tabular-nums text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
+                          />
+                          <span className="text-xs font-bold text-slate-700">ngày, tính từ</span>
+                          <select
+                            aria-label="Mốc bắt đầu đếm hạn"
+                            value={anchorValue}
+                            onChange={(e) => {
+                              setAssignDueAnchor(e.target.value ? "completed" : "assigned");
+                              setAssignDueAnchorId(e.target.value);
+                            }}
+                            className="min-w-0 flex-1 basis-48 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
+                          >
+                            <option value="">lúc học viên nhận bài</option>
+                            {others.length > 0 && (
+                              <optgroup label="lúc học viên xong bài">
+                                {others.map((asg) => (
+                                  <option key={asg.id} value={asg.id}>xong “{asg.title}”</option>
+                                ))}
+                              </optgroup>
+                            )}
+                          </select>
+                        </div>
+                        <div className="flex gap-1" aria-label="Chọn nhanh số ngày">
+                          {[1, 3, 7, 14, 30].map((n) => (
+                            <button
+                              key={n}
+                              type="button"
+                              onClick={() => assignmentForm.setDurationDays(String(n))}
+                              className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold tabular-nums transition-colors ${String(n) === assignmentForm.durationDays ? "bg-sky-700 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-white/5 dark:text-slate-300"}`}
+                            >
+                              {n}
+                            </button>
+                          ))}
+                        </div>
+                        <p className="text-[11px] font-semibold text-slate-500">
+                          {anchorValue
+                            ? "Học viên chưa xong bài đó thì bài này chưa tính hạn."
+                            : "Nhận bài = lúc giao; ai vào lớp sau thì tính từ ngày vào lớp."}
+                        </p>
+                        {assignRequiresId && !anchorValue && (
+                          <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-semibold text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+                            Bài chỉ mở khi xong “{titleOf(assignRequiresId)}” nhưng hạn đếm từ lúc nhận bài, học viên làm chậm bài trước sẽ còn ít ngày.
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {assignmentForm.dueMode === "date" && (
+                      <div className="mt-3">
+                        <input
+                          type="date"
+                          aria-label="Ngày hết hạn"
+                          value={assignmentForm.dueDate}
+                          onChange={(e) => assignmentForm.setDueDate(e.target.value)}
+                          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 outline-none focus:border-sky-600 dark:border-white/10 dark:bg-[#132247] dark:text-white"
+                        />
+                        <p className="mt-1.5 text-[11px] font-semibold text-slate-500">
+                          {assignmentForm.dueDate ? "Cùng một hạn cho mọi học viên." : "Để trống thì hạn là 7 ngày sau hôm nay."}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  <ol className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-3 dark:bg-white/5" aria-label="Dòng thời gian của bài">
+                    {steps.map((step, index) => (
+                      <li key={step.label} className="relative min-w-0">
+                        <span className="flex items-center gap-1.5">
+                          <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${index === 2 ? (assignmentForm.dueMode === "none" ? "bg-slate-300" : "bg-rose-500") : index === 1 ? "bg-sky-600" : "bg-slate-400"}`} aria-hidden="true" />
+                          <span className="text-[11px] font-black uppercase tracking-wide text-slate-500">{step.label}</span>
+                          {index < 2 && <span className="h-px flex-1 bg-slate-300 dark:bg-white/15" aria-hidden="true" />}
+                        </span>
+                        <span className="mt-1 block text-xs font-bold leading-snug text-slate-900 dark:text-white">{step.text}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+                  );
+                })()}
+
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3 dark:border-white/10">
                   <p className="text-[11px] font-semibold text-slate-700">
-                    {assignmentForm.title.trim().length < 3
-                      ? "Nhập tiêu đề bài tập (ít nhất 3 ký tự)."
-                      : assignmentFormIsCreate && (!selectedAssignmentDeck || !isAssignableAssignmentDeck(selectedAssignmentDeck))
-                        ? "Chọn một bộ thẻ để giao."
+                    {assignmentFormIsCreate && (!selectedAssignmentDeck || !isAssignableAssignmentDeck(selectedAssignmentDeck))
+                      ? "Chọn một bộ thẻ để giao."
+                      : (assignmentForm.title.trim().length < 3 && !(assignmentFormIsCreate && !assignmentForm.title.trim()))
+                        ? "Tên bài cần ít nhất 3 ký tự."
                         : assignmentForm.recipients !== null && assignmentForm.recipients.length === 0
                           ? "Chọn ít nhất một học viên hoặc giao cho cả lớp."
                           : canManageClass && approvedMembers.filter((m) => m.role === "student").length === 0
@@ -2785,7 +2943,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                     disabled={
                       savingAssignmentEdit ||
                       (assignmentFormIsCreate && (!selectedAssignmentDeck || !isAssignableAssignmentDeck(selectedAssignmentDeck))) ||
-                      assignmentForm.title.trim().length < 3 ||
+                      (assignmentForm.title.trim().length < 3 && !(assignmentFormIsCreate && !assignmentForm.title.trim())) ||
                       (assignmentForm.recipients !== null && assignmentForm.recipients.length === 0) ||
                       (assignmentForm.dueMode === "duration" &&
                         (!Number.isInteger(Number(assignmentForm.durationDays)) ||
@@ -2800,7 +2958,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                         Đang lưu
                       </>
                     ) : (
-                      assignmentFormIsCreate ? "Giao Cho Lớp" : "Lưu thay đổi"
+                      assignmentFormIsCreate ? "Giao bài" : "Lưu thay đổi"
                     )}
                   </button>
                   </div>
@@ -3064,29 +3222,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
     );
   }
 
-  const approvedMemberTotal = myClasses.reduce(
-    (sum, cls) => sum + cls.members.filter((m) => m.status === "approved").length,
-    0
-  );
-  const openAssignmentCount = myClasses.filter((cls) => {
-    const record = cls.members.find((m) => m.id === currentUser?.id || m.email === currentUser?.email);
-    const teacher = record?.role === "owner" || record?.role === "admin" || record?.role === "staff";
-    return cls.assignments.some((asg) => (teacher ? (asg.progress || []).some((p) => !p.completed) : !asg.completed));
-  }).length;
-  // Tab "Tham gia lớp học" đếm theo danh mục lớp tìm được, không dùng số liệu lớp của mình.
   const statTitle = mainTab === "mine" ? "Lớp học của tôi" : "Khám phá lớp học";
-  const stats =
-    mainTab === "mine"
-      ? [
-          { value: myClasses.length, label: "lớp" },
-          { value: approvedMemberTotal, label: "thành viên" },
-          { value: openAssignmentCount, label: "bài tập đang mở" },
-        ]
-      : [
-          { value: discoverClasses.length, label: "lớp tìm thấy" },
-          { value: discoverClasses.filter((c) => c.myStatus === "approved").length, label: "đã tham gia" },
-          { value: discoverClasses.filter((c) => c.myStatus === "pending").length, label: "chờ duyệt" },
-        ];
 
   return (
     <div className="classroom-module cm-page rd">
@@ -3152,16 +3288,18 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
             </Link>
           </div>
         </div>
-        <div className="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-center dark:border-[#1e3466] dark:bg-[#0f1b38]">
-          <h1 className="text-sm font-black text-white sm:text-base">{statTitle}</h1>
-          <dl className="mt-3 grid grid-cols-3 divide-x divide-slate-200 dark:divide-white/10">
-            {stats.map((s) => (
-              <div key={s.label} className="px-2 text-center">
-                <dd className="text-lg font-black tabular-nums text-white">{s.value}</dd>
-                <dt className="text-[11px] font-bold leading-tight text-slate-700">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
+        <div className="flex items-center justify-between gap-3 px-1 pt-1">
+          <h1 className="text-xl font-black text-white">{statTitle}</h1>
+          {mainTab === "mine" && myClasses.length > 0 && (
+            <button
+              type="button"
+              onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-700 px-3.5 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600"
+            >
+              <Plus className="h-4 w-4" />
+              Tạo lớp
+            </button>
+          )}
         </div>
       </div>
 
@@ -3213,14 +3351,15 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-white/10 dark:border-[#1e3466] dark:bg-[#0f1b38]">
               {myClasses.map((cls) => {
                 const record = cls.members.find(
                   (m) => m.id === currentUser?.id || m.email === currentUser?.email
                 );
                 const teacher =
                   record?.role === "owner" || record?.role === "admin" || record?.role === "staff";
-                const approvedCount = cls.members.filter((m) => m.status === "approved").length;
+                const studentCount = cls.members.filter((m) => m.status === "approved" && m.role === "student").length;
+                const pendingCount = teacher ? cls.members.filter((m) => m.status === "pending").length : 0;
                 const openAsg = cls.assignments.find((asg) =>
                   teacher ? (asg.progress || []).some((p) => !p.completed) : !asg.completed
                 );
@@ -3241,18 +3380,11 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                       ? Math.round(((asg.reviewedCards || 0) / asg.totalCards) * 100)
                       : 0
                   : 0;
-                const reviewed = asg
-                  ? teacher
-                    ? Math.round(
-                        progressRows.reduce((sum, p) => sum + p.reviewedCards, 0) /
-                          Math.max(progressRows.length, 1)
-                      )
-                    : asg.reviewedCards || 0
-                  : 0;
                 const due = asg ? dueModeLabel(asg, teacher) : "";
+                const overdue = /quá hạn/i.test(due);
 
                 return (
-                  <article
+                  <div
                     key={cls.id}
                     role="button"
                     tabIndex={0}
@@ -3263,76 +3395,62 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                         setSelectedClassId(cls.id);
                       }
                     }}
-                    className="flex cursor-pointer flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-sky-600 dark:border-[#1e3466] dark:bg-[#0f1b38]"
+                    aria-label={`${teacher ? "Quản lý" : "Vào"} lớp ${cls.name}`}
+                    className="flex cursor-pointer flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 dark:hover:bg-white/5"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className={`rounded-full px-2.5 py-1 text-[10px] font-black ${
-                            teacher ? "bg-sky-100 text-sky-800" : "bg-emerald-100 text-emerald-800"
-                          }`}
-                        >
-                          {teacher ? "Bạn phụ trách" : "Học viên"}
-                        </span>
-                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-black text-slate-700">
-                          {visibilityLabel(cls.visibility)}
-                        </span>
-                      </div>
-                      <span className="flex items-center gap-1 text-[11px] font-bold text-slate-700">
-                        <Users className="h-3.5 w-3.5" /> {approvedCount} thành viên
-                      </span>
-                    </div>
-                    <div className="space-y-1">
-                      <h3 className="text-base font-black leading-snug text-white">{cls.name}</h3>
-                      <p className="line-clamp-2 text-xs leading-relaxed text-slate-700">
-                        {cls.description || "Chưa có mô tả."}
-                      </p>
-                    </div>
-                    {asg ? (
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                          <span className="truncate text-slate-700">
-                            {openAsg ? "Đang mở: " : ""}
-                            {asg.title}
+                    <div className="min-w-0 flex-1 basis-60">
+                      <div className="flex items-center gap-2">
+                        <h3 className="truncate text-[15px] font-black leading-snug text-white">{cls.name}</h3>
+                        {pendingCount > 0 && (
+                          <span className="badge-on-solid shrink-0 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-black text-white">
+                            {pendingCount} chờ duyệt
                           </span>
-                          <span className="shrink-0 text-slate-700">{due || `${percent}%`}</span>
-                        </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                          <span
-                            className="block h-full rounded-full bg-sky-600"
-                            style={{ width: `${percent}%` }}
-                          />
-                        </div>
-                        <p className="text-[11px] font-bold text-slate-700">
-                          <strong className="text-white">{reviewed}</strong>/{asg.totalCards || 0} từ
-                        </p>
-                      </div>
-                    ) : (
-                      <p className="text-[11px] font-bold text-slate-700">Chưa giao bộ thẻ.</p>
-                    )}
-                    <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e2e8f0] pt-3 dark:border-white/10">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          copyToClipboard(cls.code);
-                        }}
-                        aria-label={`Sao chép mã lớp ${cls.code}`}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide text-slate-700 transition-colors hover:bg-slate-200 hover:text-sky-700 dark:bg-white/10 dark:text-slate-200"
-                      >
-                        <span>{cls.code}</span>
-                        {copiedCode === cls.code ? (
-                          <CheckCircle2 className="h-3 w-3" />
-                        ) : (
-                          <Copy className="h-3 w-3" />
                         )}
-                      </button>
-                      <span className="flex items-center gap-1 text-[11px] font-black text-sky-700">
-                        {teacher ? "Quản lý lớp" : "Vào lớp"}
-                        <ChevronRight className="h-3.5 w-3.5" />
-                      </span>
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        {!teacher && <span className="font-bold text-emerald-700 dark:text-emerald-400">Học viên</span>}
+                        <span className="inline-flex items-center gap-1">
+                          <Users className="h-3.5 w-3.5" aria-hidden />
+                          {studentCount} học viên
+                        </span>
+                        <span>{visibilityLabel(cls.visibility)}</span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            copyToClipboard(cls.code);
+                          }}
+                          title="Sao chép mã lớp"
+                          aria-label={`Sao chép mã lớp ${cls.code}`}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1 py-0.5 font-mono font-bold tracking-wide text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-sky-700 dark:text-slate-300 dark:hover:bg-white/10"
+                        >
+                          {cls.code}
+                          {copiedCode === cls.code ? <CheckCircle2 className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                        </button>
+                      </div>
                     </div>
-                  </article>
+
+                    <div className="w-full min-w-0 sm:w-64">
+                      {asg ? (
+                        <>
+                          <div className="flex items-baseline justify-between gap-3 text-xs font-semibold">
+                            <span className="truncate text-slate-700 dark:text-slate-200">{asg.title}</span>
+                            <span className="shrink-0 font-bold tabular-nums text-slate-700 dark:text-slate-200">{percent}%</span>
+                          </div>
+                          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                            <span className="block h-full rounded-full bg-sky-600" style={{ width: `${percent}%` }} />
+                          </div>
+                          {due && (
+                            <p className={`mt-1 text-[11px] font-semibold ${overdue ? "text-rose-600 dark:text-rose-400" : "text-slate-500 dark:text-slate-400"}`}>{due}</p>
+                          )}
+                        </>
+                      ) : (
+                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Chưa giao bài tập</p>
+                      )}
+                    </div>
+
+                    <ChevronRight className="hidden h-5 w-5 shrink-0 text-slate-400 sm:block" aria-hidden />
+                  </div>
                 );
               })}
             </div>
@@ -3486,81 +3604,107 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       )}
 
       {showCreateModal && (
-        <div className="cd-modal fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="cd-modal-card card-duo p-6 bg-[#0f1b38] border-[#1e3466] max-w-md w-full space-y-4 shadow-2xl animate-scaleUp">
-            <h3 className="flex items-center gap-2 text-sm font-black text-white">
-              <Plus className="w-5 h-5 text-amber-600" />
-              <span>Tạo Lớp Học Mới</span>
-            </h3>
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4"
+          onClick={(event) => { if (event.target === event.currentTarget) setShowCreateModal(false); }}
+          onKeyDown={(event) => { if (event.key === "Escape") setShowCreateModal(false); }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create-class-title"
+            className="w-full max-w-md rounded-t-2xl bg-white p-5 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.45)] sm:rounded-2xl dark:bg-[#0f1b38]"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h3 id="create-class-title" className="text-lg font-black text-slate-900 dark:text-white">Tạo lớp</h3>
+              <button
+                type="button"
+                onClick={() => setShowCreateModal(false)}
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/5 dark:hover:text-white"
+                aria-label="Đóng"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
 
-            {msg?.type === "error" && <p className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs font-bold text-rose-300">{msg.text}</p>}
+            {msg?.type === "error" && <p className="mt-3 rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{msg.text}</p>}
 
-            <form onSubmit={handleCreateClass} className="space-y-4">
+            <form onSubmit={handleCreateClass} className="mt-4 space-y-4">
               <div>
-                <label className="mb-1 block text-[11px] font-bold text-slate-700">Tên Lớp Học *</label>
+                <label htmlFor="newClassName" className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">Tên lớp</label>
                 <input
+                  id="newClassName"
                   type="text"
                   required
-                  placeholder="Ví dụ: Lớp Hàn Ngữ AnkiVN K101"
+                  autoFocus
+                  minLength={2}
+                  maxLength={80}
+                  placeholder="Ví dụ: Tiếng Hàn Sơ cấp 1 · Tối T3-T5"
                   value={newClassName}
                   onChange={(e) => setNewClassName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#132247] border border-[#1e3a70] text-white text-xs font-bold focus:outline-none focus:border-sky-400"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15 dark:border-white/10 dark:bg-[#132247] dark:text-white"
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-[11px] font-bold text-slate-700">Chế độ hiển thị *</label>
-                <div className="space-y-2">
+              <fieldset>
+                <legend className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">Ai được vào lớp</legend>
+                <div className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-white/5">
                   {CLASS_VISIBILITY_OPTIONS.map((option) => {
                     const selected = newClassVisibility === option.value;
+                    const Icon = option.value === "public" ? Globe : option.value === "private" ? Lock : EyeOff;
                     return (
                       <button
                         type="button"
                         key={option.value}
+                        aria-pressed={selected}
                         onClick={() => setNewClassVisibility(option.value)}
-                        className={`w-full text-left rounded-xl border p-3 transition cursor-pointer ${
+                        className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-bold transition-colors ${
                           selected
-                            ? "border-sky-400 bg-sky-500/10"
-                            : "border-[#1e3a70] bg-[#132247] hover:border-sky-500/40"
+                            ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.12)] dark:bg-[#132247] dark:text-white"
+                            : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                         }`}
                       >
-                        <span className="flex items-center gap-2 text-xs font-black text-white">
-                          {option.value === "public" ? <Globe className="w-4 h-4 text-emerald-400" /> : option.value === "private" ? <Lock className="w-4 h-4 text-sky-400" /> : <EyeOff className="w-4 h-4 text-slate-400" />}
-                          <span>{option.label}</span>
-                        </span>
-                        <span className="block text-[11px] text-slate-400 mt-0.5 leading-relaxed">{option.description}</span>
+                        <Icon className="h-3.5 w-3.5" aria-hidden />
+                        {option.label}
                       </button>
                     );
                   })}
                 </div>
-              </div>
+                <p className="mt-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {CLASS_VISIBILITY_OPTIONS.find((option) => option.value === newClassVisibility)?.description}
+                </p>
+              </fieldset>
 
               <div>
-                <label className="mb-1 block text-[11px] font-bold text-slate-700">Mô tả Lớp Học</label>
+                <label htmlFor="newClassDesc" className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Mô tả <span className="font-semibold text-slate-400">(không bắt buộc)</span>
+                </label>
                 <textarea
-                  rows={3}
-                  placeholder="Mô tả mục tiêu học tập, lịch ôn luyện..."
+                  id="newClassDesc"
+                  rows={2}
+                  maxLength={500}
+                  placeholder="Mục tiêu, lịch học…"
                   value={newClassDesc}
                   onChange={(e) => setNewClassDesc(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#132247] border border-[#1e3a70] text-white text-xs font-bold focus:outline-none focus:border-sky-400"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 outline-none placeholder:text-slate-400 focus:border-sky-600 focus:ring-2 focus:ring-sky-600/15 dark:border-white/10 dark:bg-[#132247] dark:text-white"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-3 dark:border-white/10">
+              <div className="flex items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700 transition-colors"
+                  className="cursor-pointer rounded-xl px-4 py-2 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5"
                 >
-                  Hủy
+                  Huỷ
                 </button>
                 <button
                   type="submit"
-                  disabled={creating}
-                  className="cm-btn cm-btn--primary text-xs inline-flex items-center gap-2 disabled:opacity-50"
+                  disabled={creating || newClassName.trim().length < 2}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-sky-700 px-4 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  {creating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  {creating ? "Đang tạo…" : "Tạo Lớp & Sinh Mã"}
+                  {creating && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  {creating ? "Đang tạo…" : "Tạo lớp"}
                 </button>
               </div>
             </form>

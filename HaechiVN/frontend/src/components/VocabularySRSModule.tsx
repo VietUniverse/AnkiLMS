@@ -29,7 +29,7 @@ import { activateProps } from "../lib/a11y";
 import { ApiClient } from "../lib/apiClient";
 import { DailyLimitsPanel } from "./DailyLimitsPanel";
 import { GRADIENT_PRESETS, saveStudyBackground, STUDY_BACKGROUND_GALLERY, useStudyBackground } from "../lib/studyBackground";
-import { addExtraNew, DailyLimits, effectiveNewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveLimits, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
+import { addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveLimits, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
 import { parseJson, useLocalState } from "../lib/localStore";
 import { speakKorean } from "../lib/koreanSpeech";
 import { buildStudyQueue, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
@@ -64,6 +64,36 @@ const parseDictPanelWidth = (raw: string | null) => {
   return raw && Number.isFinite(saved) && saved >= DICT_PANEL_MIN_WIDTH && saved <= DICT_PANEL_MAX_WIDTH ? saved : DICT_PANEL_DEFAULT_WIDTH;
 };
 const serializeDictPanelWidth = (value: number) => String(Math.round(value));
+
+/** Một dòng trong hộp "học thêm": nhãn + số còn lại bên trái, −/ô số/+ và nút nhanh bên phải. */
+function MoreRow({ label, tone, hint, value, onChange, max, autoFocus }: { label: string; tone: string; hint: string; value: string; onChange: (v: string) => void; max: number; autoFocus?: boolean }) {
+  const step = (d: number) => onChange(String(Math.min(max, Math.max(0, (Number(value) || 0) + d))));
+  const btn = "flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-stone-300 text-lg font-black hover:bg-stone-100 dark:border-stone-600 dark:hover:bg-stone-800";
+  return (
+    <div className="space-y-2 p-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className={`text-sm font-black ${tone}`}>{label}</span>
+        <span className="text-[11px] text-stone-500 dark:text-stone-400">{hint}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <button type="button" onClick={() => step(-5)} aria-label={`Giảm 5 (${label})`} className={btn}>−</button>
+        <input
+          autoFocus={autoFocus} type="number" inputMode="numeric" min={0} max={max} value={value}
+          onChange={(e) => onChange(e.target.value)} aria-label={`Số ${label.toLowerCase()} muốn học thêm`}
+          className="h-10 min-w-0 flex-1 rounded-lg border border-stone-300 bg-transparent px-2 text-center text-lg font-black tabular-nums [appearance:textfield] focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-stone-600 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        />
+        <button type="button" onClick={() => step(5)} aria-label={`Tăng 5 (${label})`} className={btn}>+</button>
+      </div>
+      <div className="flex gap-1.5">
+        {[10, 20, 30].filter((n) => n < max).concat(max).map((n, i) => (
+          <button key={n} type="button" onClick={() => onChange(String(n))} className={`flex-1 cursor-pointer rounded-md py-1 text-xs font-bold ${value === String(n) ? "bg-sky-500 text-white" : "bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700"}`}>
+            {i > 0 && n === max ? "Hết" : n}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDecks = [], initialViewMode = "dashboard" }) => {
   const { currentUser, isAuthReady, setActiveStudySession, removedBuiltInDeckIds, userDecks: ownedDecks, setUserDecks, handleOpenAuth } = useApp();
@@ -226,8 +256,10 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
   const [goalPromptSeq, setGoalPromptSeq] = useState(0);
   const [goalPromptLeft, setGoalPromptLeft] = useState<{ words: number; cards: number } | null>(null);
   // Đã chạm giới hạn từ mới mà người học bấm vào một bộ: hỏi muốn học thêm bao nhiêu từ mới.
-  const [morePrompt, setMorePrompt] = useState<{ deckId: string; title: string; cards: VocabularyCard[]; available: number; availableCards: number } | null>(null);
+  // Hộp "học thêm": newAvailable/reviewAvailable = 0 nghĩa là ẩn dòng đó.
+  const [morePrompt, setMorePrompt] = useState<{ deckId: string; title: string; cards: VocabularyCard[]; reviewOnly?: boolean; newAvailable: number; newCards: number; reviewAvailable: number } | null>(null);
   const [moreAmount, setMoreAmount] = useState("10");
+  const [moreReview, setMoreReview] = useState("10");
   const [activeAssignmentMeta, setActiveAssignmentMeta] = useState<{ id: string; classId: string; title: string } | null>(null);
   const [assignedDecks, setAssignedDecks] = useState<AssignedDeckItem[]>([]);
   const [openingAssignedId, setOpeningAssignedId] = useState<string>("");
@@ -644,14 +676,18 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const now = new Date();
     const progress = loadProgress();
     const newLeft = remaining(effectiveNewLimit(dailyLimits, progress), progress.newDone);
-    const reviewLeft = remaining(dailyLimits.reviewPerDay, progress.reviewDone);
+    const reviewLeft = remaining(effectiveReviewLimit(dailyLimits, progress), progress.reviewDone);
     const { activeList, newWords, newWordCards, dueCount } = buildStudyQueue(cards, cardStateMap, {
       now, newLeft, reviewLeft, reviewOnly: options?.reviewOnly, countedToday: new Set(progress.newWordIds),
     });
     // Hết hạn mức từ mới: chỉ hỏi học thêm khi không còn thẻ ôn trong lượt này.
-    if (!options?.reviewOnly && newLeft === 0 && newWords > 0 && activeList.length === 0 && !options?.skipMorePrompt) {
-      setMoreAmount(String(Math.min(5, newWords)));
-      setMorePrompt({ deckId, title, cards, available: newWords, availableCards: newWordCards });
+    // Hết hạn mức (từ mới và/hoặc ôn) mà lượt này trống: hỏi học thêm cả hai trong một hộp.
+    const askNew = !options?.reviewOnly && newLeft === 0 && newWords > 0;
+    const askReview = reviewLeft === 0 && dueCount > 0;
+    if (activeList.length === 0 && !options?.skipMorePrompt && (askNew || askReview)) {
+      setMoreAmount(askNew ? String(Math.min(5, newWords)) : "0");
+      setMoreReview(askReview ? String(Math.min(10, dueCount)) : "0");
+      setMorePrompt({ deckId, title, cards, reviewOnly: options?.reviewOnly, newAvailable: askNew ? newWords : 0, newCards: newWordCards, reviewAvailable: askReview ? dueCount : 0 });
       return;
     }
     if (activeList.length === 0) {
@@ -821,7 +857,10 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
               const dueDate = a.dueDate || "";
               const days = dueDate ? Math.ceil((new Date(`${dueDate}T23:59:59`).getTime() - now) / 86_400_000) : null;
               const completed = Boolean(a.completed);
+              const required = a.requiresId ? cls.assignments?.find((x) => x.id === a.requiresId) : undefined;
+              const lockedBy = required && !required.completed ? required.title : undefined;
               return {
+                lockedBy,
                 id: a.id,
                 classId: cls.id,
                 className: cls.name || "Lớp học",
@@ -876,7 +915,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
   // Mới/Ôn/% của bộ thẻ lớp giao: chỉ tải thẻ của bài chưa có trong cache, rồi tính bằng getDeckStats giống bộ thẻ thường.
   useEffect(() => {
     if (!currentUser) return;
-    const missing = assignedDecks.filter((item) => !assignedPayloads[item.id]);
+    // Bài đang khoá: máy chủ không trả thẻ (423), đợi mở khoá rồi mới tải.
+    const missing = assignedDecks.filter((item) => !assignedPayloads[item.id] && !item.lockedBy);
     if (missing.length === 0) return;
     let active = true;
     void Promise.all(
@@ -1324,8 +1364,10 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     // Nút trong cây bài tập lớp: deck mẹ chỉ mở/đóng, deck được giao/deck con thì học dưới bài tập đó.
     const assignment = node.assignment;
     const isAssignmentRoot = Boolean(assignment) && node.id === `assignment-${assignment!.id}`;
+    const lockedBy = assignment?.lockedBy;
     const openNode = () => {
       if (node.groupOnly) toggleGroup(node.id);
+      else if (lockedBy) setLimitNotice(`Hoàn thành "${lockedBy}" trước để mở bài này.`);
       else if (assignment) void openAssignedDeck(assignment, node);
       else startStudy(node.id, node.title, node.cards);
     };
@@ -1350,7 +1392,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             }
           }}
           className={`group relative overflow-hidden flex items-center justify-between cursor-pointer hover:bg-stone-100/70 dark:hover:bg-stone-800/50 transition-colors ${indentClass}`}
-          title={isAssignmentRoot ? `Bài tập: ${assignment!.title}` : node.groupOnly ? undefined : stats.newCount + stats.reviewCount === 0 ? "Không có thẻ đến hạn hôm nay" : `Bấm để học ${node.cards.length} từ trong ${node.title}`}
+          aria-disabled={lockedBy ? true : undefined}
+          title={lockedBy ? `Mở sau khi xong "${lockedBy}"` : isAssignmentRoot ? `Bài tập: ${assignment!.title}` : node.groupOnly ? undefined : stats.newCount + stats.reviewCount === 0 ? "Không có thẻ đến hạn hôm nay" : `Bấm để học ${node.cards.length} từ trong ${node.title}`}
         >
           {/* Vạch pin tiến độ xanh ngọc */}
           <div
@@ -1397,7 +1440,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                     : "text-xs font-medium text-stone-600 dark:text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white"
                 }`}
               >
-                <span className="truncate">{node.title}</span>
+                {lockedBy && <LockKeyhole className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-label="Đang khoá" />}
+                <span className={`truncate ${lockedBy ? "opacity-60" : ""}`}>{node.title}</span>
                 {(isAssignmentRoot || (node.groupOnly && level === 0)) && (
                   <span className="shrink-0 rounded-full bg-sky-700 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">
                     Bài tập
@@ -1407,11 +1451,15 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
               </h3>
               {isAssignmentRoot && (
                 <p className="mt-0.5 truncate text-[11px] font-normal text-stone-500 dark:text-stone-400">
-                  Lớp {assignment!.className} · {assignment!.reviewedCards}/{assignment!.totalCards} thẻ · {assignment!.dueLabel}
+                  {lockedBy ? (
+                    <span className="font-semibold text-amber-700 dark:text-amber-400">Mở sau khi xong “{lockedBy}”</span>
+                  ) : (
+                    <>{/^lớp\b/i.test(assignment!.className) ? "" : "Lớp "}{assignment!.className} · {assignment!.reviewedCards}/{assignment!.totalCards} thẻ · {assignment!.dueLabel}</>
+                  )}
                 </p>
               )}
               <p className="sm:hidden mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
-                <span className="font-bold text-sky-600 dark:text-sky-400">{stats.newCount}</span> mới, <span className="font-bold text-rose-500 dark:text-rose-400">{stats.reviewCount}</span> ôn, <span className={stats.percent > 0 ? "font-bold text-emerald-600 dark:text-emerald-400" : ""}>{stats.percent}%</span>
+                <span className="font-bold text-srs-new dark:text-srs-new-soft">{stats.newCount}</span> mới, <span className="font-bold text-rose-500 dark:text-rose-400">{stats.reviewCount}</span> ôn, <span className={stats.percent > 0 ? "font-bold text-emerald-600 dark:text-emerald-400" : ""}>{stats.percent}%</span>
               </p>
             </div>
           </div>
@@ -1451,7 +1499,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                 {visibilityBusyDeckId === sourceUserDeck.id ? "Đang lưu…" : sourceUserDeck.visibility === "public" ? "Công khai" : "Riêng tư"}
               </button>
             )}
-            <div className="hidden sm:block w-10 text-center font-bold text-sky-600 dark:text-sky-400">
+            <div className="hidden sm:block w-10 text-center font-bold text-srs-new dark:text-srs-new-soft">
               {stats.newCount > 0 ? stats.newCount : <span className="text-stone-300 dark:text-stone-700 font-normal">0</span>}
             </div>
             <div className="hidden sm:block w-10 text-center font-bold text-rose-500 dark:text-rose-400">
@@ -1683,7 +1731,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       setLimitNotice("Thư viện của bạn chưa có thẻ nào. Hãy thêm bộ thẻ hoặc học bài mới trước.");
       return;
     }
-    startStudy("review-all", "Ôn tập thư viện", reviewAllCards, { reviewOnly: true, skipMorePrompt: true });
+    startStudy("review-all", "Ôn tập thư viện", reviewAllCards, { reviewOnly: true });
   }, [reviewAllCards, startStudy]);
 
   // Cùng nguồn với startReviewAll để số khớp phiên ôn.
@@ -1708,14 +1756,18 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
   const confirmMore = () => {
     if (!morePrompt) return;
-    const amount = Math.floor(Number(moreAmount));
-    if (!Number.isFinite(amount) || amount < 1) return;
-    addExtraNew(Math.min(amount, morePrompt.available));
-    const { deckId, title, cards } = morePrompt;
+    const addNew = morePrompt.newAvailable ? Math.min(Math.floor(Number(moreAmount)) || 0, morePrompt.newAvailable) : 0;
+    const addReview = morePrompt.reviewAvailable ? Math.min(Math.floor(Number(moreReview)) || 0, morePrompt.reviewAvailable) : 0;
+    if (addNew < 1 && addReview < 1) return;
+    if (addNew > 0) addExtraNew(addNew);
+    if (addReview > 0) addExtraReview(addReview);
+    const { deckId, title, cards, reviewOnly } = morePrompt;
     setMorePrompt(null);
-    startStudy(deckId, title, cards);
+    startStudy(deckId, title, cards, { reviewOnly });
   };
-  const moreValid = Number.isInteger(Number(moreAmount)) && Number(moreAmount) >= 1 && moreAmount !== "";
+  const isCount = (v: string) => v !== "" && Number.isInteger(Number(v)) && Number(v) >= 0;
+  const moreValid = !!morePrompt && isCount(moreAmount) && isCount(moreReview)
+    && ((morePrompt.newAvailable > 0 && Number(moreAmount) >= 1) || (morePrompt.reviewAvailable > 0 && Number(moreReview) >= 1));
 
   const reviewButton = (
     <button
@@ -1816,7 +1868,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
               <div className="hidden sm:flex items-center justify-between px-4 sm:px-5 py-3 border-b border-stone-200 dark:border-stone-800 bg-stone-100/70 dark:bg-stone-800/50 text-[11px] font-bold tracking-wider uppercase text-stone-500 dark:text-stone-400 select-none">
                 <span className="font-bold">Nội dung</span>
                 <div className="flex items-center gap-3 sm:gap-6 pr-1 sm:pr-2">
-                  <span className="w-8 sm:w-10 text-center text-sky-600 dark:text-sky-400 font-bold" title="Thẻ mới chưa học">
+                  <span className="w-8 sm:w-10 text-center text-srs-new dark:text-srs-new-soft font-bold" title="Thẻ mới chưa học">
                     Mới
                   </span>
                   <span className="w-8 sm:w-10 text-center text-rose-500 dark:text-rose-400 font-bold" title="Thẻ cần ôn lại">
@@ -2633,52 +2685,32 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             role="dialog"
             aria-modal="true"
             aria-labelledby="more-new-title"
-            className="w-full max-w-xs space-y-4 rounded-2xl border border-stone-200 bg-white p-5 text-stone-900 shadow-2xl dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+            className="w-full max-w-sm space-y-4 rounded-2xl border border-stone-200 bg-white p-5 text-stone-900 shadow-2xl dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
             onClick={(e) => e.stopPropagation()}
             onKeyDown={(e) => { if (e.key === "Escape") { setMorePrompt(null); if (viewMode === "study") exitStudy(); } }}
             onSubmit={(e) => { e.preventDefault(); confirmMore(); }}
           >
             <div>
-              <h2 id="more-new-title" className="text-base font-black">Nhập số từ mới</h2>
-              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Hôm nay bạn đã học đủ từ mới.<br />Số từ mới còn lại: {morePrompt.available} ({morePrompt.availableCards} thẻ)</p>
+              <h2 id="more-new-title" className="text-base font-black">Học thêm hôm nay</h2>
+              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                Bạn đã đạt {morePrompt.newAvailable && morePrompt.reviewAvailable ? "hạn mức từ mới và ôn lại" : morePrompt.newAvailable ? "hạn mức từ mới" : "hạn mức ôn lại"}. Nhập số muốn học thêm.
+              </p>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setMoreAmount(String(Math.max(1, (Number(moreAmount) || 0) - 5)))}
-                aria-label="Giảm 5 từ"
-                className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-stone-300 text-xl font-black hover:bg-stone-100 dark:border-stone-600 dark:hover:bg-stone-800"
-              >
-                −
-              </button>
-              <input
-                autoFocus
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={morePrompt.available}
-                value={moreAmount}
-                onChange={(e) => setMoreAmount(e.target.value)}
-                aria-label="Số từ mới muốn học thêm"
-                className="h-12 min-w-0 flex-1 rounded-xl border border-stone-300 bg-transparent px-2 text-center text-xl font-black tabular-nums [appearance:textfield] focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-stone-600 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-              />
-              <button
-                type="button"
-                onClick={() => setMoreAmount(String(Math.min(morePrompt.available, (Number(moreAmount) || 0) + 5)))}
-                aria-label="Tăng 5 từ"
-                className="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-stone-300 text-xl font-black hover:bg-stone-100 dark:border-stone-600 dark:hover:bg-stone-800"
-              >
-                +
-              </button>
+            <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">
+              {morePrompt.newAvailable > 0 && (
+                <MoreRow
+                  label="Từ mới" tone="text-srs-new dark:text-srs-new-soft" hint={`Còn ${morePrompt.newAvailable} từ (${morePrompt.newCards} thẻ)`}
+                  value={moreAmount} onChange={setMoreAmount} max={morePrompt.newAvailable} autoFocus
+                />
+              )}
+              {morePrompt.reviewAvailable > 0 && (
+                <MoreRow
+                  label="Ôn lại" tone="text-rose-600 dark:text-rose-400" hint={`Còn ${morePrompt.reviewAvailable} thẻ đến hạn`}
+                  value={moreReview} onChange={setMoreReview} max={morePrompt.reviewAvailable} autoFocus={!morePrompt.newAvailable}
+                />
+              )}
             </div>
-            <div className="flex gap-2">
-              {[10, 20, 30].filter((n) => n <= morePrompt.available).map((n) => (
-                <button key={n} type="button" onClick={() => setMoreAmount(String(n))} className="flex-1 cursor-pointer rounded-lg bg-stone-100 py-1.5 text-xs font-bold hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700">{n}</button>
-              ))}
-            </div>
-            <div className="space-y-2">
-              <button type="submit" disabled={!moreValid} style={{ color: "#fff" }} className="w-full cursor-pointer rounded-xl bg-sky-500 py-2.5 text-sm font-black transition hover:bg-sky-600 disabled:opacity-40">Thêm</button>
-            </div>
+            <button type="submit" disabled={!moreValid} style={{ color: "#fff" }} className="w-full cursor-pointer rounded-xl bg-sky-500 py-2.5 text-sm font-black transition hover:bg-sky-600 disabled:opacity-40">Học thêm</button>
           </form>
         </div>,
         document.body
