@@ -110,7 +110,8 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
   const [unit, setUnit] = useState<RangeUnit>("all");
   const [offset, setOffset] = useState(0);
 
-  const range = useMemo(() => rangeFor(unit, offset), [unit, offset]);
+  // BXH streak luôn lấy toàn bộ người chơi: streak là chuỗi đang giữ, không lọc theo mốc thời gian.
+  const range = useMemo(() => rangeFor(tab === "streak" ? "all" : unit, offset), [unit, offset, tab]);
 
   useEffect(() => {
     let active = true;
@@ -171,6 +172,10 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
           })}
         </div>
 
+        {tab === "streak" ? (
+          // Streak là chuỗi ngày đang duy trì nên không có mốc ngày/tháng/năm để chọn.
+          <p className="text-xs font-bold text-stone-600 dark:text-stone-400">Chuỗi ngày đang duy trì · tính tới hôm nay</p>
+        ) : (
         <div role="group" aria-label="Khoảng thời gian" className="flex w-full flex-col items-center gap-2 sm:w-auto sm:flex-row">
           <span aria-live="polite" className="sr-only">
             {rangeLabel}
@@ -201,6 +206,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
             </button>
           </div>
         </div>
+        )}
       </div>
 
       {/* Bục nhận giải: #2 trái, #1 giữa (cao hơn), #3 phải. */}
