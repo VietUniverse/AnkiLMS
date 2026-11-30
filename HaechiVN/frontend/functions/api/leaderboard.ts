@@ -1,7 +1,8 @@
-import { Env, jsonResponse, errorResponse, authenticateRequest, refreshUserStreaks } from "./_utils";
+import { Env, jsonResponse, errorResponse, authenticateRequest } from "./_utils";
 
-type PeriodKey = "day" | "week" | "month";
+type PeriodKey = "day" | "week" | "month" | "all";
 type Range = { from: string; to: string };
+type SortKey = "xp" | "streak" | "vocab";
 
 interface VocabRow {
   id: string;
@@ -14,11 +15,15 @@ interface VocabRow {
 
 const PERIOD_LABEL: Record<PeriodKey, string> = {
   day: "hôm nay",
-  week: "7 ngày qua",
-  month: "30 ngày qua",
+  week: "tuần này",
+  month: "tháng này",
+  all: "tất cả",
 };
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+// Mốc đầu của "Tất cả", trước ngày ra mắt app.
+const ALL_TIME_FROM = "2020-01-01";
+// Kết quả giống nhau với mọi người, nên cache chung 5 phút là đủ.
+const CACHE_TTL_SECONDS = 300;
 
 function vnToday(): string {
   return new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -31,19 +36,16 @@ function shiftDays(iso: string, days: number): string {
 }
 
 /**
- * Khoảng ngày người xem chọn. Ưu tiên from/to; không có thì suy ra từ period cũ
- * (day/week/month) để client bản cũ vẫn chạy.
+ * Chỉ 4 khoảng cố định để cache luôn trúng. Bỏ qua from/to của client cũ:
+ * khoảng tuỳ ý vừa khó cache vừa dễ làm hết lượt đọc D1.
  */
-function resolveRange(params: URLSearchParams): Range {
-  const from = params.get("from");
-  const to = params.get("to");
-  if (from && to && DATE_RE.test(from) && DATE_RE.test(to) && from <= to) return { from, to };
-
+function periodRange(period: PeriodKey): Range {
   const today = vnToday();
-  const period = params.get("period");
-  if (period === "week") return { from: shiftDays(today, -6), to: today };
-  if (period === "month") return { from: shiftDays(today, -29), to: today };
-  return { from: today, to: today };
+  if (period === "day") return { from: today, to: today };
+  if (period === "all") return { from: ALL_TIME_FROM, to: today };
+  if (period === "month") return { from: `${today.slice(0, 8)}01`, to: today };
+  const weekday = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
+  return { from: shiftDays(today, -weekday), to: today };
 }
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
@@ -52,84 +54,63 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     if (!await authenticateRequest(request, env)) return errorResponse("Đăng nhập để xem bảng xếp hạng.", 401);
 
     const params = new URL(request.url).searchParams;
-    const { from, to } = resolveRange(params);
-    const sort = params.get("sort") === "streak" ? "streak" : "xp";
+    const rawPeriod = params.get("period");
+    const period: PeriodKey = rawPeriod === "day" || rawPeriod === "week" || rawPeriod === "month" || rawPeriod === "all"
+      ? rawPeriod
+      : "week";
+    const sort: SortKey = params.get("sort") === "streak"
+      ? "streak"
+      : params.get("sort") === "vocab" ? "vocab" : "xp";
+    const { from, to } = periodRange(period);
     const today = vnToday();
     const yesterday = shiftDays(today, -1);
 
-    // Chuỗi chỉ còn sống khi có điểm danh hôm nay hoặc hôm qua. Người bỏ học
-    // lâu ngày bị đưa về 0 và biến mất khỏi bảng streak thay vì giữ streak cũ.
-    if (sort === "streak") {
-      await env.DB.prepare(
-        `UPDATE users SET streak = 0
-         WHERE streak > 0 AND NOT EXISTS (
-           SELECT 1 FROM checkins c WHERE c.user_id = users.id AND c.checkin_date >= ?
-         )`,
-      ).bind(yesterday).run();
+    // Cache theo period + sort + ngày, không kèm cookie: tối đa 12 key.
+    // Đăng nhập vẫn được kiểm tra trước khi đọc cache.
+    const cacheUrl = new URL(request.url);
+    cacheUrl.pathname = "/__leaderboard-cache";
+    cacheUrl.search = `?period=${period}&sort=${sort}&day=${today}`;
+    const cacheRequest = new Request(cacheUrl.toString());
+    const edgeCache = (caches as unknown as { default?: Cache }).default;
+    if (edgeCache) {
+      const hit = await edgeCache.match(cacheRequest);
+      if (hit) {
+        const cached = await hit.json().catch(() => null);
+        if (cached) return jsonResponse(cached, 200, { "x-lb-cache": "hit" });
+      }
     }
 
-    // XP kiếm trong kỳ = điểm danh + các phiên học (đã ghi nhận phía server).
-    // Streak không lấy từ khoảng ngày đã chọn: nó là chuỗi liên tiếp đang giữ.
-
-    const topUsers = await env.DB.prepare(
-      `SELECT * FROM (
-         SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role, u.is_vip AS is_vip,
-                COALESCE((SELECT SUM(c.xp_earned) FROM checkins c WHERE c.user_id = u.id AND c.checkin_date BETWEEN ? AND ?), 0)
-                + COALESCE((SELECT SUM(s.xp_earned) FROM study_sessions s WHERE s.user_id = u.id AND date(s.created_at, '+7 hours') BETWEEN ? AND ?), 0) AS xp,
-                u.streak AS streak
-         FROM users u
-       )
-       WHERE xp > 0
-       ORDER BY xp DESC, name ASC
-       LIMIT 20`,
-    ).bind(from, to, from, to).all();
-
-    // Xếp hạng Từ vựng: chỉ quét thẻ có last_review trong khoảng thời gian đã chọn để tiết kiệm row reads
-    const vocabulary = await env.DB.prepare(
-      `SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role, u.is_vip AS is_vip,
-              COUNT(*) AS vocab_total,
-              SUM(CASE WHEN cs.last_review = date('now', '+7 hours') THEN 1 ELSE 0 END) AS vocab_today
-       FROM card_states cs
-       JOIN users u ON u.id = cs.user_id
-       WHERE cs.last_review BETWEEN ? AND ? AND cs.reps > 0
-       GROUP BY u.id
-       ORDER BY vocab_total DESC, vocab_today DESC, u.name ASC
-       LIMIT 20`,
-    ).bind(from, to).all<VocabRow>();
-
-    const rows = topUsers.results || [];
-    const vocabRows = vocabulary.results || [];
-    let boardRows: any[] = rows;
+    let leaderboard: any[] = [];
+    let vocabulary: any[] = [];
 
     if (sort === "streak") {
+      // Chỉ đọc người còn chuỗi sống; người đã đứt bị lọc bởi last_checkin_date.
       const active = await env.DB.prepare(
-        `SELECT u.id, u.name, u.avatar_url, u.level, u.role, u.is_vip
+        `SELECT u.id, u.name, u.avatar_url, u.level, u.role, u.is_vip, u.streak
          FROM users u
-         WHERE EXISTS (
-           SELECT 1 FROM checkins c WHERE c.user_id = u.id AND c.checkin_date >= ?
-         )
+         WHERE u.last_checkin_date >= ?
          ORDER BY u.streak DESC, u.name ASC
-         LIMIT 100`,
+         LIMIT 20`,
       ).bind(yesterday).all();
-      const activeRows = active.results || [];
-      const current = await refreshUserStreaks(env, activeRows.map((row: any) => String(row.id)));
-      boardRows = activeRows
-        .map((row: any) => ({ ...row, streak: current.get(String(row.id)) ?? 0 }))
-        .filter((row: any) => row.streak > 0)
-        .sort((a: any, b: any) => b.streak - a.streak || String(a.name).localeCompare(String(b.name)))
-        .slice(0, 20);
-    }
-
-    return jsonResponse({
-      from,
-      to,
-      periodLabel: from === to && to === today ? PERIOD_LABEL.day : `${from} → ${to}`,
-      leaderboard: boardRows.map(({ role, is_vip, ...row }: any) => ({
+      leaderboard = (active.results || []).map(({ role, is_vip, ...row }: any) => ({
         ...row,
         vip: Number(is_vip) === 1 || role === "admin",
         streak: Number(row.streak) || 0,
-      })),
-      vocabulary: vocabRows.map((row) => ({
+      }));
+    } else if (sort === "vocab") {
+      // Chỉ quét thẻ có last_review trong khoảng đã chọn, dùng idx_card_states_last_review.
+      const vocabularyRows = await env.DB.prepare(
+        `SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role, u.is_vip AS is_vip,
+                COUNT(*) AS vocab_total,
+                SUM(CASE WHEN cs.last_review = date('now', '+7 hours') THEN 1 ELSE 0 END) AS vocab_today
+         FROM card_states cs
+         JOIN users u ON u.id = cs.user_id
+         WHERE cs.last_review BETWEEN ? AND ? AND cs.reps > 0
+         GROUP BY u.id
+         ORDER BY vocab_total DESC, vocab_today DESC, u.name ASC
+         LIMIT 20`,
+      ).bind(from, to).all<VocabRow>();
+      vocabulary = (vocabularyRows.results || []).map((row) => ({
         id: String(row.id),
         name: row.name,
         avatar_url: row.avatar_url ?? null,
@@ -137,8 +118,54 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         vip: Number((row as VocabRow & { is_vip?: number }).is_vip) === 1 || (row as VocabRow & { role?: string }).role === "admin",
         vocab_total: Number(row.vocab_total) || 0,
         vocab_today: Number(row.vocab_today) || 0,
-      })),
-    });
+      }));
+    } else {
+      // XP = điểm danh + phiên học, gộp một lần theo khoảng ngày thay vì
+      // subquery cho từng user.
+      const topUsers = await env.DB.prepare(
+        `SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role, u.is_vip AS is_vip,
+                u.streak AS streak,
+                COALESCE(c.xp, 0) + COALESCE(s.xp, 0) AS xp
+         FROM users u
+         LEFT JOIN (
+           SELECT user_id, SUM(xp_earned) AS xp FROM checkins
+           WHERE checkin_date BETWEEN ? AND ? GROUP BY user_id
+         ) c ON c.user_id = u.id
+         LEFT JOIN (
+           SELECT user_id, SUM(xp_earned) AS xp FROM study_sessions
+           WHERE date(created_at, '+7 hours') BETWEEN ? AND ? GROUP BY user_id
+         ) s ON s.user_id = u.id
+         WHERE COALESCE(c.xp, 0) + COALESCE(s.xp, 0) > 0
+         ORDER BY xp DESC, u.name ASC
+         LIMIT 20`,
+      ).bind(from, to, from, to).all();
+      leaderboard = (topUsers.results || []).map(({ role, is_vip, ...row }: any) => ({
+        ...row,
+        vip: Number(is_vip) === 1 || role === "admin",
+        streak: Number(row.streak) || 0,
+      }));
+    }
+
+    const payload = {
+      from,
+      to,
+      period,
+      periodLabel: PERIOD_LABEL[period],
+      leaderboard,
+      vocabulary,
+    };
+
+    if (edgeCache) {
+      const cachedResponse = new Response(JSON.stringify(payload), {
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}`,
+        },
+      });
+      context.waitUntil(edgeCache.put(cacheRequest, cachedResponse));
+    }
+
+    return jsonResponse(payload, 200, { "x-lb-cache": "miss" });
   } catch (e: any) {
     return errorResponse("Lỗi lấy bảng xếp hạng: " + e.message, 500);
   }

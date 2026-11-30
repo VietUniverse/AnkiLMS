@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { BookOpen, ChevronLeft, ChevronRight, Flame, Zap, Users } from "lucide-react";
+import { BookOpen, Flame, Zap, Users } from "lucide-react";
 import { ApiClient, UserProfile, VocabularyLeaderboardEntry } from "../lib/apiClient";
 import { getStudyRank } from "../lib/studyRanks";
 
@@ -11,7 +11,7 @@ interface LeaderboardModuleProps {
 }
 
 type TabKey = "xp" | "streak" | "vocab";
-type Range = { from: string; to: string };
+type PeriodKey = "day" | "week" | "month" | "all";
 
 type BoardRow = {
   id: string;
@@ -57,76 +57,25 @@ const METRIC_LABEL: Record<TabKey, string> = {
   vocab: "Từ vựng",
 };
 
-type RangeUnit = "day" | "week" | "month" | "all";
-
-const RANGE_UNITS: { key: RangeUnit; label: string }[] = [
-  { key: "day", label: "Ngày" },
-  { key: "week", label: "Tuần" },
-  { key: "month", label: "Tháng" },
-  { key: "all", label: "All time" },
+const PERIOD_UNITS: { key: PeriodKey; label: string }[] = [
+  { key: "day", label: "Hôm nay" },
+  { key: "week", label: "Tuần này" },
+  { key: "month", label: "Tháng này" },
+  { key: "all", label: "Tất cả" },
 ];
-
-// Tạm ẩn ‹ ›: mỗi khoảng lùi về là một lần quét D1 mới (xem docs/plans/2026-11-30-d1-het-luot-doc-bang-xep-hang.md).
-const SHOW_RANGE_ARROWS = false;
-
-// Mốc đầu cho All time: trước ngày ra mắt app, nên mọi dữ liệu đều nằm trong khoảng.
-const ALL_TIME_FROM = "2020-01-01";
-
-/** Hôm nay theo giờ Việt Nam (UTC+7), dạng YYYY-MM-DD. */
-function vnToday(): string {
-  return new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
-}
-
-function shiftDays(iso: string, days: number): string {
-  const date = new Date(`${iso}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
-}
-
-/** Khoảng của đơn vị đang chọn, lùi `offset` bước (0 = hiện tại, -1 = trước đó). */
-function rangeFor(unit: RangeUnit, offset: number): Range {
-  const today = vnToday();
-  const base = new Date(`${today}T00:00:00Z`);
-  if (unit === "all") return { from: ALL_TIME_FROM, to: today };
-  if (unit === "day") {
-    const day = shiftDays(today, offset);
-    return { from: day, to: day };
-  }
-  if (unit === "week") {
-    const monday = new Date(base.getTime() - ((base.getUTCDay() + 6) % 7) * 86_400_000 + offset * 7 * 86_400_000);
-    const sunday = new Date(monday.getTime() + 6 * 86_400_000);
-    // Tuần hiện tại chưa hết nên chặn ở hôm nay; tuần trước lấy trọn 7 ngày.
-    return { from: monday.toISOString().slice(0, 10), to: sunday.toISOString().slice(0, 10) > today ? today : sunday.toISOString().slice(0, 10) };
-  }
-  const year = base.getUTCFullYear();
-  const month = base.getUTCMonth();
-  const start = new Date(Date.UTC(year, month + offset, 1));
-  const end = new Date(Date.UTC(year, month + offset + 1, 1) - 86_400_000);
-  const endIso = end.toISOString().slice(0, 10);
-  return { from: start.toISOString().slice(0, 10), to: offset === 0 && endIso > today ? today : endIso };
-}
-
-function formatDay(iso: string): string {
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-}
 
 export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUser }) => {
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [vocabulary, setVocabulary] = useState<VocabularyLeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<TabKey>("vocab");
-  const [unit, setUnit] = useState<RangeUnit>("all");
-  const [offset, setOffset] = useState(0);
-
-  // BXH streak luôn lấy toàn bộ người chơi: streak là chuỗi đang giữ, không lọc theo mốc thời gian.
-  const range = useMemo(() => rangeFor(tab === "streak" ? "all" : unit, offset), [unit, offset, tab]);
-  const sort = tab === "streak" ? "streak" : "xp";
+  const [period, setPeriod] = useState<PeriodKey>("week");
+  const sort = tab === "vocab" ? "vocab" : tab === "streak" ? "streak" : "xp";
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    ApiClient.getLeaderboard(range, sort).then((data) => {
+    ApiClient.getLeaderboard(period, sort).then((data) => {
       if (!active) return;
       setUsers(data.users);
       setVocabulary(data.vocabulary);
@@ -134,7 +83,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [range, sort]);
+  }, [period, sort]);
 
   const fmt = (value: number | undefined) => (value || 0).toLocaleString("vi-VN");
   const value = (user: BoardRow) => {
@@ -164,9 +113,6 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
   const tableOffset = hasPodium ? 3 : 0;
   const tableList = sortedList.slice(tableOffset);
   const showTable = loading || sortedList.length === 0 || tableList.length > 0;
-  const rangeLabel = unit === "all" ? "Toàn thời gian" : range.from === range.to
-    ? formatDay(range.from)
-    : `${formatDay(range.from)} – ${formatDay(range.to)}`;
 
   return (
     <div className="mx-auto max-w-3xl pb-24 animate-fadeIn motion-reduce:animate-none">
@@ -191,38 +137,20 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
           // Streak là chuỗi ngày đang duy trì nên không có mốc ngày/tháng/năm để chọn.
           <p className="text-xs font-bold text-stone-600 dark:text-stone-400">Chuỗi ngày đang duy trì · tính tới hôm nay</p>
         ) : (
-        <div role="group" aria-label="Khoảng thời gian" className="flex w-full flex-col items-center gap-2 sm:w-auto sm:flex-row">
-          <span aria-live="polite" className="sr-only">
-            {rangeLabel}
-          </span>
-          {/* Mũi tên bao quanh cụm Ngày/Tuần/Tháng: ‹ [Ngày|Tuần|Tháng] › */}
-          <div className="flex w-full items-center gap-1 rounded-xl border border-stone-200 px-1 sm:w-auto dark:border-stone-800">
-            {SHOW_RANGE_ARROWS && (
-            <button type="button" onClick={() => setOffset((value) => value - 1)} disabled={unit === "all"} aria-label="Khoảng trước"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-30 disabled:hover:bg-transparent dark:text-stone-300 dark:hover:bg-white/5">
-              <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-            </button>
-            )}
-            <div className="flex flex-1 rounded-lg bg-stone-100 p-0.5 dark:bg-white/5">
-              {RANGE_UNITS.map(({ key, label }) => {
-                const active = unit === key;
-                return (
-                  <button key={key} type="button" aria-pressed={active}
-                    onClick={() => { setUnit(key); setOffset(0); }}
-                    className={`inline-flex min-h-8 flex-1 items-center justify-center whitespace-nowrap rounded-md px-2 text-xs sm:flex-none sm:px-3 font-bold transition-colors duration-200 ${
-                      active ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900" : "text-stone-700 hover:bg-white hover:text-stone-900 dark:text-stone-400 dark:hover:bg-transparent dark:hover:text-white"
-                    }`}>
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-            {SHOW_RANGE_ARROWS && (
-            <button type="button" onClick={() => setOffset((value) => value + 1)} disabled={offset >= 0 || unit === "all"} aria-label="Khoảng sau"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-30 disabled:hover:bg-transparent dark:text-stone-300 dark:hover:bg-white/5">
-              <ChevronRight aria-hidden="true" className="h-4 w-4" />
-            </button>
-            )}
+        <div role="group" aria-label="Khoảng thời gian" className="flex w-full rounded-xl border border-stone-200 px-1 sm:w-auto dark:border-stone-800">
+          <div className="flex flex-1 rounded-lg bg-stone-100 p-0.5 dark:bg-white/5">
+            {PERIOD_UNITS.map(({ key, label }) => {
+              const active = period === key;
+              return (
+                <button key={key} type="button" aria-pressed={active}
+                  onClick={() => setPeriod(key)}
+                  className={`inline-flex min-h-8 flex-1 items-center justify-center whitespace-nowrap rounded-md px-2 text-xs sm:flex-none sm:px-3 font-bold transition-colors duration-200 ${
+                    active ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900" : "text-stone-700 hover:bg-white hover:text-stone-900 dark:text-stone-400 dark:hover:bg-transparent dark:hover:text-white"
+                  }`}>
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
         )}
