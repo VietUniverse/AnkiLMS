@@ -32,9 +32,9 @@ const VipChip = () => (
 );
 
 const TABS: { key: TabKey; label: string; icon: typeof Zap }[] = [
+  { key: "vocab", label: "Từ vựng", icon: BookOpen },
   { key: "xp", label: "XP", icon: Zap },
   { key: "streak", label: "Streak", icon: Flame },
-  { key: "vocab", label: "Từ vựng", icon: BookOpen },
 ];
 
 // Dùng class .lb-tab-* trong globals.css thay vì bg-*/text-white: theme sáng có rule ép
@@ -112,7 +112,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [vocabulary, setVocabulary] = useState<VocabularyLeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<TabKey>("streak");
+  const [tab, setTab] = useState<TabKey>("vocab");
   const [unit, setUnit] = useState<RangeUnit>("all");
   const [offset, setOffset] = useState(0);
 
