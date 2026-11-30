@@ -1,5 +1,5 @@
 import { vocabGrowth } from "../../src/lib/vocabGrowth";
-import { Env, jsonResponse, errorResponse, authenticateRequest, isSameOriginRequest } from "./_utils";
+import { Env, jsonResponse, errorResponse, authenticateRequest, isSameOriginRequest, autoCheckinIfEligible } from "./_utils";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   try {
@@ -195,6 +195,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         reviewTime
       ).run().catch(() => {});
     }
+
+    await autoCheckinIfEligible(env, user);
 
     return jsonResponse({ success: true });
   } catch (e: any) {

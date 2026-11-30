@@ -90,6 +90,43 @@ export async function refreshUserStreak(env: Env, userId: string): Promise<{ str
   return { streak: saved?.streak ?? streak, longest_streak: saved?.longest_streak ?? longest };
 }
 
+/**
+ * Ghi điểm danh ngay trên server khi đã có đủ 10 thẻ khác nhau trong ngày,
+ * không phải chờ client mở app hay bấm nút. Gọi sau mỗi lần lưu thẻ.
+ */
+export async function autoCheckinIfEligible(env: Env, user: UserRow): Promise<void> {
+  const today = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (user.last_checkin_date === today) return;
+
+  const studied = await env.DB.prepare(
+    `SELECT COUNT(*) AS total FROM (
+       SELECT deck_id, card_id FROM review_logs
+       WHERE user_id = ? AND date(review_time, '+7 hours') = ?
+       GROUP BY deck_id, card_id
+     )`,
+  ).bind(user.id, today).first<{ total: number }>();
+  if ((studied?.total || 0) < 10) return;
+
+  const newXp = user.xp + 1;
+  const newGems = user.gems + 1;
+  const newLevel = Math.floor(newXp / 300) + 1;
+  try {
+    await env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO checkins (id, user_id, checkin_date, xp_earned, time_spent_minutes, cards_reviewed)
+         VALUES (?, ?, ?, 1, 0, 0)`,
+      ).bind("chk_" + crypto.randomUUID().substring(0, 8), user.id, today),
+      env.DB.prepare(
+        `UPDATE users SET xp = ?, gems = ?, level = ?, last_checkin_date = ? WHERE id = ?`,
+      ).bind(newXp, newGems, newLevel, today, user.id),
+    ]);
+  } catch {
+    // Request khác đã ghi điểm danh hôm nay trước (unique user/date).
+    return;
+  }
+  await refreshUserStreak(env, user.id);
+}
+
 /** Recalculate current streaks together for leaderboard rows without N+1 queries. */
 export async function refreshUserStreaks(env: Env, userIds: string[]): Promise<Map<string, number>> {
   const ids = [...new Set(userIds)].filter(Boolean).slice(0, 100);
