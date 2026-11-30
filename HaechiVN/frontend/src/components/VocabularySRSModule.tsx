@@ -1008,6 +1008,9 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     }
   }, [muteExampleAudio, hideExampleAudio]);
   const studyMode = currentCard?.sibling ? "typing" : "flip";
+  // Mốc giờ cố định cho mỗi thẻ: fuzz lấy hạt giống từ giờ chấm, dùng new Date() mỗi lần render thì nhãn nhảy số khi đang kéo.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- cố ý: tạo mốc mới khi đổi thẻ
+  const previewNow = useMemo(() => new Date(), [currentCardIndex, currentCard]);
   const nextReviewLabel = (rating: FSRSRating): string => {
     if (!currentCard) return "";
     try {
@@ -1016,7 +1019,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
         ? { ...curState, schedulerConfig: { ...curState.schedulerConfig, w: userFsrsConfig.weights } }
         : curState;
       const effectiveRetention = userFsrsConfig?.desiredRetention || FSRS45_DEFAULTS.desiredRetention;
-      return ` (${formatNextReview(calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention, { fsrs7: fsrs7Enabled }))})`;
+      return ` (${formatNextReview(calculateFSRS45(rating, effectiveState, previewNow, effectiveRetention, { fsrs7: fsrs7Enabled }))})`;
     } catch {
       return "";
     }
@@ -1642,6 +1645,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       if (Math.abs(dx) < 10) {
         // Chạm (không kéo): nửa phải là Thuộc, nửa trái là Quên.
         const rect = e.currentTarget.getBoundingClientRect();
+        swipeClickGuardRef.current = true;
         handleResponse(e.clientX - rect.left > rect.width / 2);
       }
     },
@@ -1705,7 +1709,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                       style={dragButtonStyle(-1)}
                       className="h-12 rounded-xl bg-rose-500 hover:bg-rose-600 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
                     >
-                      <span>Quên{isFlipped ? nextReviewLabel("again") : ""}</span>
+                      <span>Quên{isFlipped || dragX !== 0 ? nextReviewLabel("again") : ""}</span>
                     </button>
 
                     <button
@@ -1714,7 +1718,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                       style={dragButtonStyle(1)}
                       className="h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      <span>Thuộc{isFlipped ? nextReviewLabel("good") : ""}</span>
+                      <span>Thuộc{isFlipped || dragX !== 0 ? nextReviewLabel("good") : ""}</span>
                     </button>
                   </div>
                 </div>
