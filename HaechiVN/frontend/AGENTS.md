@@ -7,3 +7,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Cách viết code (theo karpathy-guidelines)
+
+Đầy đủ: skill `karpathy-guidelines` (`~/.claude/skills/karpathy-guidelines/SKILL.md`). Tóm tắt bắt buộc:
+
+1. **Nghĩ trước khi code**: nói rõ giả định; đề bài có nhiều cách hiểu thì nêu ra, không tự chọn im lặng; chưa rõ thì dừng và hỏi.
+2. **Đơn giản trước**: code tối thiểu giải quyết đúng đề bài. Không thêm tính năng, abstraction, tuỳ chọn không ai yêu cầu.
+3. **Sửa đúng chỗ**: chỉ đụng dòng cần đổi; không "tiện tay" sửa format, comment, refactor code bên cạnh; giữ style sẵn có.
+   Chỉ dọn import/biến do chính thay đổi của mình làm thừa; code chết có sẵn thì báo, không xoá.
+4. **Làm theo mục tiêu kiểm được**: đổi việc thành tiêu chí kiểm (sửa lỗi = có test/script tái hiện rồi cho qua),
+   chạy `npm run typecheck` và script kiểm liên quan trong `scripts/` trước khi báo xong.
