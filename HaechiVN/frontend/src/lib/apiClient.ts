@@ -280,9 +280,12 @@ export class ApiClient {
     return data;
   }
 
-  public static async getLeaderboard(range: { from: string; to: string }): Promise<{ users: UserProfile[]; vocabulary: VocabularyLeaderboardEntry[] }> {
+  public static async getLeaderboard(
+    range: { from: string; to: string },
+    sort: "xp" | "streak" = "xp",
+  ): Promise<{ users: UserProfile[]; vocabulary: VocabularyLeaderboardEntry[] }> {
     try {
-      const res = await fetch(`/api/leaderboard?from=${range.from}&to=${range.to}`);
+      const res = await fetch(`/api/leaderboard?from=${range.from}&to=${range.to}&sort=${sort}`);
       if (res.ok) {
         const data = await res.json();
         return { users: data.leaderboard || [], vocabulary: data.vocabulary || [] };

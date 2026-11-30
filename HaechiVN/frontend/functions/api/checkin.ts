@@ -29,6 +29,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           ...streakState,
           xp: user.xp,
           gems: user.gems,
+          last_checkin_date: todayStr,
         },
       });
     }
@@ -77,7 +78,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         return jsonResponse({
           alreadyCheckedIn: true,
           message: "Bạn đã điểm danh hôm nay rồi!",
-          user: { ...streakState, xp: latestUser?.xp ?? user.xp, gems: latestUser?.gems ?? user.gems },
+          user: { ...streakState, xp: latestUser?.xp ?? user.xp, gems: latestUser?.gems ?? user.gems, last_checkin_date: todayStr },
         });
       }
       throw new Error("checkin_transaction_failed");

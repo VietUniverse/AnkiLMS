@@ -7,7 +7,7 @@ import { BETA_FEATURE_KEYS, DEFAULT_FEATURE_FLAGS, FeatureFlags, FeatureKey, IS_
 import { curatedDeckToAnkiDeck, loadCuratedDecks } from "../data/curatedDeckRuntime";
 import { courseToExploreDeck, loadCourseVocabulary, loadSeoul1AExploreDeck } from "../lib/courseVocabulary";
 import { syncManagedDecks } from "../lib/deckSync";
-import { CARDS_FOR_CHECKIN, loadProgress, vietnamToday } from "../lib/dailyLimits";
+import { vietnamToday } from "../lib/dailyLimits";
 
 export interface StudySessionInfo {
   title: string;
@@ -95,7 +95,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const removingDeckTitles = useRef(new Set<string>());
   const readdedDeckTitles = useRef(new Set<string>());
   const nextSharedDeckBackupAt = useRef(0);
-  const autoCheckinRef = useRef<string | null>(null);
+  const autoCheckinRef = useRef<{ key: string; at: number } | null>(null);
   const [sharedDeckSyncTick, setSharedDeckSyncTick] = useState(0);
 
   useEffect(() => {
@@ -463,14 +463,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [currentUser, handleOpenAuth]);
 
-  // Điểm danh tự động khi máy chủ đã lưu đủ 10 thẻ khác nhau trong ngày.
+  // Điểm danh tự động: server đếm review_logs là nguồn chuẩn, không phụ thuộc
+  // tiến độ lưu trên trình duyệt. Cứ mở app / quay lại tab là thử gọi API; API
+  // trả 409 khi chưa đủ 10 thẻ và alreadyCheckedIn khi đã điểm danh.
   const autoCheckinFromStudy = useCallback(async () => {
     if (!currentUser) return;
     const today = vietnamToday();
     if (currentUser.last_checkin_date === today) return;
-    const guardKey = `${currentUser.id}:${today}`;
-    if (autoCheckinRef.current === guardKey) return;
-    autoCheckinRef.current = guardKey;
+    const key = `${currentUser.id}:${today}`;
+    const now = Date.now();
+    const last = autoCheckinRef.current;
+    // Focus/visibilitychange có thể bắn liên tiếp; 15 giây là đủ để không dội API.
+    if (last?.key === key && now - last.at < 15_000) return;
+    autoCheckinRef.current = { key, at: now };
     try {
       const result = await ApiClient.checkin();
       setCheckinMessage(result.message);
@@ -478,26 +483,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setHeatmapData(await ApiClient.getHeatmapData());
       setTimeout(() => setCheckinMessage(null), 4000);
     } catch {
-      // A card save may still be in flight. Retry on the next saved card or focus.
-      autoCheckinRef.current = null;
+      // 409: chưa đủ 10 thẻ hôm nay — lần lưu thẻ hoặc focus sau sẽ thử lại.
     }
   }, [currentUser]);
 
   useEffect(() => {
     if (!isAuthReady || !currentUser) return;
-    const maybeCheckin = () => {
-      if (typeof window === "undefined") return;
-      const progress = loadProgress();
-      // Include today's progress saved by older clients during this rollout;
-      // the API remains authoritative for the ten distinct card check.
-      if (Math.max(progress.reviewedCardIds?.length || 0, progress.newDone + progress.reviewDone) >= CARDS_FOR_CHECKIN) void autoCheckinFromStudy();
+    const maybeCheckin = () => { void autoCheckinFromStudy(); };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") maybeCheckin();
     };
     maybeCheckin();
     window.addEventListener("haechivn:card-state-saved", maybeCheckin);
     window.addEventListener("focus", maybeCheckin);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       window.removeEventListener("haechivn:card-state-saved", maybeCheckin);
       window.removeEventListener("focus", maybeCheckin);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, [isAuthReady, currentUser, autoCheckinFromStudy]);
 

@@ -1,4 +1,4 @@
-import { Env, jsonResponse, errorResponse, authenticateRequest } from "./_utils";
+import { Env, jsonResponse, errorResponse, authenticateRequest, refreshUserStreaks } from "./_utils";
 
 type PeriodKey = "day" | "week" | "month";
 type Range = { from: string; to: string };
@@ -51,11 +51,25 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const { env, request } = context;
     if (!await authenticateRequest(request, env)) return errorResponse("Đăng nhập để xem bảng xếp hạng.", 401);
 
-    const { from, to } = resolveRange(new URL(request.url).searchParams);
+    const params = new URL(request.url).searchParams;
+    const { from, to } = resolveRange(params);
+    const sort = params.get("sort") === "streak" ? "streak" : "xp";
+    const today = vnToday();
+    const yesterday = shiftDays(today, -1);
+
+    // Chuỗi chỉ còn sống khi có điểm danh hôm nay hoặc hôm qua. Người bỏ học
+    // lâu ngày bị đưa về 0 và biến mất khỏi bảng streak thay vì giữ streak cũ.
+    if (sort === "streak") {
+      await env.DB.prepare(
+        `UPDATE users SET streak = 0
+         WHERE streak > 0 AND NOT EXISTS (
+           SELECT 1 FROM checkins c WHERE c.user_id = users.id AND c.checkin_date >= ?
+         )`,
+      ).bind(yesterday).run();
+    }
 
     // XP kiếm trong kỳ = điểm danh + các phiên học (đã ghi nhận phía server).
-    // Streak is derived from qualified check-ins below, never from the total
-    // number of active days in the selected range.
+    // Streak không lấy từ khoảng ngày đã chọn: nó là chuỗi liên tiếp đang giữ.
 
     const topUsers = await env.DB.prepare(
       `SELECT * FROM (
@@ -85,37 +99,35 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     const rows = topUsers.results || [];
     const vocabRows = vocabulary.results || [];
-    const streaks = new Map<string, number>();
-    if (rows.length) {
-      const ids = rows.map((row: any) => String(row.id));
-      const placeholders = ids.map(() => "?").join(", ");
-      const checkins = await env.DB.prepare(
-        `SELECT user_id, checkin_date FROM checkins
-         WHERE user_id IN (${placeholders}) AND checkin_date BETWEEN ? AND ?
-         ORDER BY user_id, checkin_date`,
-      ).bind(...ids, from, to).all<{ user_id: string; checkin_date: string }>();
-      const previousDay = new Map<string, number>();
-      const runs = new Map<string, number>();
-      for (const { user_id: id, checkin_date: day } of checkins.results || []) {
-        if (!DATE_RE.test(day)) continue;
-        const ordinal = Date.parse(`${day}T00:00:00Z`);
-        if (ordinal === previousDay.get(id)) continue;
-        const run = ordinal - (previousDay.get(id) ?? -Infinity) === 86_400_000
-          ? (runs.get(id) || 0) + 1 : 1;
-        previousDay.set(id, ordinal);
-        runs.set(id, run);
-        streaks.set(id, Math.max(streaks.get(id) || 0, run));
-      }
+    let boardRows: any[] = rows;
+
+    if (sort === "streak") {
+      const active = await env.DB.prepare(
+        `SELECT u.id, u.name, u.avatar_url, u.level, u.role, u.is_vip
+         FROM users u
+         WHERE EXISTS (
+           SELECT 1 FROM checkins c WHERE c.user_id = u.id AND c.checkin_date >= ?
+         )
+         ORDER BY u.streak DESC, u.name ASC
+         LIMIT 100`,
+      ).bind(yesterday).all();
+      const activeRows = active.results || [];
+      const current = await refreshUserStreaks(env, activeRows.map((row: any) => String(row.id)));
+      boardRows = activeRows
+        .map((row: any) => ({ ...row, streak: current.get(String(row.id)) ?? 0 }))
+        .filter((row: any) => row.streak > 0)
+        .sort((a: any, b: any) => b.streak - a.streak || String(a.name).localeCompare(String(b.name)))
+        .slice(0, 20);
     }
 
     return jsonResponse({
       from,
       to,
-      periodLabel: from === to && to === vnToday() ? PERIOD_LABEL.day : `${from} → ${to}`,
-      leaderboard: rows.map(({ role, is_vip, ...row }: any) => ({
+      periodLabel: from === to && to === today ? PERIOD_LABEL.day : `${from} → ${to}`,
+      leaderboard: boardRows.map(({ role, is_vip, ...row }: any) => ({
         ...row,
         vip: Number(is_vip) === 1 || role === "admin",
-        streak: streaks.get(String(row.id)) ?? 0,
+        streak: Number(row.streak) || 0,
       })),
       vocabulary: vocabRows.map((row) => ({
         id: String(row.id),

@@ -118,11 +118,12 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
 
   // BXH streak luôn lấy toàn bộ người chơi: streak là chuỗi đang giữ, không lọc theo mốc thời gian.
   const range = useMemo(() => rangeFor(tab === "streak" ? "all" : unit, offset), [unit, offset, tab]);
+  const sort = tab === "streak" ? "streak" : "xp";
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    ApiClient.getLeaderboard(range).then((data) => {
+    ApiClient.getLeaderboard(range, sort).then((data) => {
       if (!active) return;
       setUsers(data.users);
       setVocabulary(data.vocabulary);
@@ -130,7 +131,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [range]);
+  }, [range, sort]);
 
   const fmt = (value: number | undefined) => (value || 0).toLocaleString("vi-VN");
   const value = (user: BoardRow) => {
@@ -141,7 +142,12 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
   const score = (user: BoardRow) =>
     tab === "vocab" ? `${fmt(user.vocab_total)} từ` : tab === "xp" ? `${fmt(user.xp)} XP` : `${fmt(user.streak)} ngày`;
 
-  const rows: BoardRow[] = tab === "vocab" ? vocabulary : users;
+  // Streak chỉ hiện người còn chuỗi sống (server đã lọc và trả chuỗi hiện tại).
+  const rows: BoardRow[] = tab === "vocab"
+    ? vocabulary
+    : tab === "streak"
+      ? users.filter((user) => (user.streak || 0) > 0)
+      : users;
   const sortedList = [...rows].sort((a, b) => value(b) - value(a));
 
   const isMe = (user: BoardRow) =>
@@ -267,11 +273,15 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
           {!loading && sortedList.length === 0 && (
             <div className="px-6 py-14 text-center">
               <Users aria-hidden="true" className="mx-auto h-8 w-8 text-stone-400" />
-              <p className="mt-3 font-bold text-stone-900 dark:text-white">Chưa có dữ liệu trong khoảng này</p>
+              <p className="mt-3 font-bold text-stone-900 dark:text-white">
+                {tab === "streak" ? "Chưa có ai giữ chuỗi" : "Chưa có dữ liệu trong khoảng này"}
+              </p>
               <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
                 {tab === "vocab"
                   ? "Chọn khoảng khác, hoặc học flashcard để ghi tên mình lên bảng từ vựng."
-                  : "Chọn khoảng khác, hoặc học bài để có điểm trong khoảng này."}
+                  : tab === "streak"
+                    ? "Điểm danh hôm nay để bắt đầu chuỗi và xuất hiện ở đây."
+                    : "Chọn khoảng khác, hoặc học bài để có điểm trong khoảng này."}
               </p>
             </div>
           )}
