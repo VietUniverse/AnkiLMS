@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { Check, ImagePlus, Settings, Trash2, X } from "lucide-react";
 import { EggThemeToggle } from "./EggThemeToggle";
 import { backgroundLayerStyle, DEFAULT_STUDY_BG, fileToDataUrl, GRADIENT_PRESETS, saveStudyBackground, STUDY_BACKGROUND_GALLERY, useStudyBackground } from "../lib/studyBackground";
-import { type AudioMode, setAudioMode, setDisableAutoPronounce, setHideChatGpt, setTinderMode, useTinderMode, usePosCardColor, setPosCardColor, setHideDictionary, setRandomStudyBgEvery10, setRequireExactTyping, setStudyCardOpacity, useStudyCardOpacity, useDisableAutoPronounce, useHideChatGpt, useHideDictionary, useHideExampleAudio, useHideWordAudio, useMuteExampleAudio, useMuteWordAudio, useRandomStudyBgEvery10, useRequireExactTyping } from "../lib/studyPreferences";
+import { type AudioMode, setAudioMode, setDisableAutoPronounce, setHideChatGpt, setTinderMode, useTinderMode, usePosCardColor, setPosCardColor, setHideDictionary, setRandomStudyBgEvery10, setRequireExactTyping, setSkipTyping, useSkipTyping, setStudyCardOpacity, useStudyCardOpacity, useDisableAutoPronounce, useHideChatGpt, useHideDictionary, useHideExampleAudio, useHideWordAudio, useMuteExampleAudio, useMuteWordAudio, useRandomStudyBgEvery10, useRequireExactTyping } from "../lib/studyPreferences";
 
 type SectionKey = "study" | "audio" | "look";
 const SHEET_HEIGHT_KEY = "haechivn_settings_sheet_height";
@@ -78,6 +78,7 @@ export function StudyBackgroundPanel() {
   const hideWordAudio = useHideWordAudio();
   const hideExampleAudio = useHideExampleAudio();
   const requireExactTyping = useRequireExactTyping();
+  const skipTyping = useSkipTyping();
   const wordMode: AudioMode = hideWordAudio ? "hide" : muteWordAudio ? "mute" : "on";
   const exampleMode: AudioMode = hideExampleAudio ? "hide" : muteExampleAudio ? "mute" : "on";
   const [section, setSection] = useState<SectionKey>("study");
@@ -262,6 +263,7 @@ export function StudyBackgroundPanel() {
                 <div className="divide-y divide-stone-100 dark:divide-stone-800">
                   <ToggleRow label="Vuốt thẻ để chấm" hint="Vuốt trái là Quên, vuốt phải là Thuộc. Thẻ thường thì chạm để lật." checked={tinderMode} onChange={setTinderMode} />
                   <ToggleRow label="Tô màu thẻ theo từ loại" hint="Danh từ xanh dương, động từ đỏ, tính từ xanh lá, phó từ tím." checked={posCardColor} onChange={setPosCardColor} />
+                  <ToggleRow label="Không cần gõ, chỉ lật thẻ" hint="Bật khi lười gõ: chỉ học thẻ nhìn từ đoán nghĩa, bỏ qua thẻ gõ chữ. Tiến độ thẻ gõ giữ nguyên, tắt đi là thẻ gõ quay lại." checked={skipTyping} onChange={setSkipTyping} />
                   <ToggleRow label="Thẻ gõ: phải gõ đúng mới qua" hint="Mặc định tắt: xem đáp án rồi vẫn chấm Thuộc được. Bật thì phải gõ đúng." checked={requireExactTyping} onChange={setRequireExactTyping} />
                   <ToggleRow label="Hiện nút Từ điển" checked={!hideDictionary} onChange={(on) => setHideDictionary(!on)} />
                   <ToggleRow label="Hiện nút ChatGPT" checked={!hideChatGpt} onChange={(on) => setHideChatGpt(!on)} />

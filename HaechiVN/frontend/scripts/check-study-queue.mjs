@@ -104,3 +104,6 @@ assert.equal(atree[0].children[0].id, "assignment-a1");
 assert.equal(atree[0].children[0].children[0].assignment.id, "a1");
 
 console.log("ok: study queue counts new words per word and orders Review before Typing");
+// Không cần gõ: chỉ còn thẻ Review, kể cả thẻ Typing đang đến hạn.
+assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1_typing: learned("2026-11-24") }, { ...opts, skipTyping: true })), "R1 R2");
+console.log("ok: skipTyping bỏ thẻ Typing");

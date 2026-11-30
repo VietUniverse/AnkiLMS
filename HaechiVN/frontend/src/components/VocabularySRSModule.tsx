@@ -33,7 +33,7 @@ import { addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveR
 import { parseJson, useLocalState } from "../lib/localStore";
 import { speakKorean } from "../lib/koreanSpeech";
 import { buildStudyQueue, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
-import { useStudyCardOpacity, usePosCardColor, useDisableAutoPronounce, useHideChatGpt, useHideDictionary, useHideExampleAudio, useHideWordAudio, useMuteExampleAudio, useRequireExactTyping, useMuteWordAudio, useRandomStudyBgEvery10, useTinderMode } from "../lib/studyPreferences";
+import { useStudyCardOpacity, usePosCardColor, useDisableAutoPronounce, useHideChatGpt, useHideDictionary, useHideExampleAudio, useHideWordAudio, useMuteExampleAudio, useRequireExactTyping, useSkipTyping, useMuteWordAudio, useRandomStudyBgEvery10, useTinderMode } from "../lib/studyPreferences";
 import { LockKeyhole, Globe2 } from "lucide-react";
 import { detectDictionarySearchLanguage, naverLookupUrl, searchLearningDictionary, type DictionaryEntry } from "../lib/dictionarySearch";
 
@@ -193,6 +193,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
   const hideWordAudio = useHideWordAudio();
   const hideExampleAudio = useHideExampleAudio();
   const requireExactTyping = useRequireExactTyping();
+  const skipTyping = useSkipTyping();
   const disableAutoPronounce = useDisableAutoPronounce();
   const randomBgEvery10 = useRandomStudyBgEvery10();
   const answeredCountRef = useRef(0);
@@ -630,7 +631,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
     const now = new Date();
     
 const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).flatMap((card) => {
-  if (isCardAWritingCard(card)) return [card];
+  if (skipTyping || isCardAWritingCard(card)) return [card];
   return [card, { ...card, sibling: "typing" as const }];
 });
     const total = playableCards.length;
@@ -650,13 +651,13 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       if (state.lastReview && String(state.lastReview).slice(0, 10) === todayKey) doneToday += 1;
     }
     // Số Ôn lấy từ chính hàng đợi (đã bury thẻ anh em) để khớp số thẻ khi bấm Ôn tập.
-    const reviewCount = buildStudyQueue(cards, cardStateMap, { now, newLeft: 0, reviewLeft: Infinity, reviewOnly: true }).dueCount;
+    const reviewCount = buildStudyQueue(cards, cardStateMap, { now, newLeft: 0, reviewLeft: Infinity, reviewOnly: true, skipTyping }).dueCount;
     // % = hôm nay đã xong / (đã xong + còn lại). Trước đây chia cho tổng cả bộ nên bộ 100 thẻ
     // còn 8 thẻ ôn đã hiện 92% dù chưa học gì; giờ đầu ngày là 0%, xong hết mới 100%.
     const pending = newCount + reviewCount;
     const percent = pending === 0 ? 100 : Math.min(99, Math.round((doneToday / (doneToday + pending)) * 100));
     return { total, mastered, percent, newCount, reviewCount };
-  }, [cardStateMap]);
+  }, [cardStateMap, skipTyping]);
 
   // Exit study session
   const exitStudy = useCallback(() => {
@@ -681,7 +682,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const newLeft = remaining(effectiveNewLimit(dailyLimits, progress), progress.newDone);
     const reviewLeft = remaining(effectiveReviewLimit(dailyLimits, progress), progress.reviewDone);
     const { activeList, newWords, newWordCards, dueCount } = buildStudyQueue(cards, cardStateMap, {
-      now, newLeft, reviewLeft, reviewOnly: options?.reviewOnly, countedToday: new Set(progress.newWordIds),
+      now, newLeft, reviewLeft, reviewOnly: options?.reviewOnly, countedToday: new Set(progress.newWordIds), skipTyping,
     });
     // Hết hạn mức từ mới: chỉ hỏi học thêm khi không còn thẻ ôn trong lượt này.
     // Hết hạn mức (từ mới và/hoặc ôn) mà lượt này trống: hỏi học thêm cả hai trong một hộp.
@@ -752,7 +753,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
         void ApiClient.saveLastLesson(deckId, title).catch(() => {});
       }
     }
-  }, [cardStateMap, currentUser, dailyLimits, exitStudy, setActiveStudySession, setLastStudiedDeckId, setLastStudiedTitle]);
+  }, [cardStateMap, currentUser, dailyLimits, exitStudy, setActiveStudySession, setLastStudiedDeckId, setLastStudiedTitle, skipTyping]);
 
 
   // Resume last lesson (fallback to first available subdeck/lesson)
@@ -1739,8 +1740,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
   // Cùng nguồn với startReviewAll để số khớp phiên ôn.
   const libraryDue = useMemo(
-    () => buildStudyQueue(reviewAllCards, cardStateMap, { now: new Date(), newLeft: 0, reviewLeft: Infinity, reviewOnly: true }).dueCount,
-    [reviewAllCards, cardStateMap],
+    () => buildStudyQueue(reviewAllCards, cardStateMap, { now: new Date(), newLeft: 0, reviewLeft: Infinity, reviewOnly: true, skipTyping }).dueCount,
+    [reviewAllCards, cardStateMap, skipTyping],
   );
 
   // Vào /flashcards?review=true (nút Ôn tập ở trang chủ): chờ thẻ đến hạn nạp xong rồi mở phiên ôn,

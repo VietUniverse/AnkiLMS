@@ -249,3 +249,24 @@ export function useRequireExactTyping(): boolean {
 export function setRequireExactTyping(required: boolean): void {
   writeMuted(REQUIRE_EXACT_TYPING_KEY, required);
 }
+
+// Không cần gõ: bỏ thẻ Typing khỏi lượt học (chỉ còn thẻ lật). Lịch thẻ Typing giữ nguyên, tắt là quay lại.
+const SKIP_TYPING_KEY = "haechivn_skip_typing";
+
+export function useSkipTyping(): boolean {
+  return useSyncExternalStore(
+    subscribePrefs,
+    () => {
+      try {
+        return localStorage.getItem(SKIP_TYPING_KEY) === "1";
+      } catch {
+        return false;
+      }
+    },
+    () => false,
+  );
+}
+
+export function setSkipTyping(skip: boolean): void {
+  writeMuted(SKIP_TYPING_KEY, skip);
+}
