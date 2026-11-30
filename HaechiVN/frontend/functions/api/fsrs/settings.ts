@@ -74,6 +74,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (Array.isArray(body.weights) && body.weights.length > 0) {
       const validWeights = body.weights.every((n) => typeof n === "number" && Number.isFinite(n));
       if (!validWeights) return errorResponse("Mảng trọng số w không hợp lệ.");
+      if (body.weights.length !== 21 && body.weights.length !== 34) {
+        return errorResponse("Mảng trọng số phải có 21 (FSRS-6) hoặc 34 (FSRS-7) phần tử.");
+      }
       weightsJson = JSON.stringify(body.weights);
     }
 

@@ -26,6 +26,7 @@ export const FEATURE_CATALOG = [
   { key: "pricing", label: "Nâng cấp PRO", description: "Trang thông tin gói PRO.", route: "/pricing" },
   { key: "profile", label: "Hồ sơ cá nhân", description: "Hồ sơ và tiến độ cá nhân.", route: "/profile" },
   { key: "ankiImport", label: "Nhập bộ Anki", description: "Nút nhập file .apkg trên thanh menu.", route: null },
+  { key: "fsrs7", label: "FSRS-7 (beta)", description: "Lịch ôn thẻ mới bằng mô hình FSRS-7 hai dấu vết.", route: null },
 ] as const;
 
 export type FeatureKey = (typeof FEATURE_CATALOG)[number]["key"];
@@ -55,6 +56,7 @@ export const BETA_FEATURE_KEYS: readonly FeatureKey[] = [
   "games",
   "ankiImport",
   "tools",
+  "fsrs7",
 ] as const;
 
 /**

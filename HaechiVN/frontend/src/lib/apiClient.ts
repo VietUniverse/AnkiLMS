@@ -305,13 +305,13 @@ export class ApiClient {
     }
   }
 
-  public static async getCardStates(): Promise<Record<string, { interval: number; easeFactor: number; reps: number; lapses: number; state: "new" | "learning" | "review"; dueDate: string; dueAt?: string; stability: number; difficulty: number; learningSteps?: number; lastReview: string | null; updatedAt?: string }>> {
+  public static async getCardStates(): Promise<Record<string, { interval: number; easeFactor: number; reps: number; lapses: number; state: "new" | "learning" | "review" | "relearning"; dueDate: string; dueAt?: string; stability: number; stabilityFast?: number; difficulty: number; learningSteps?: number; fsrsModel?: "fsrs-6" | "fsrs-7"; lastReview: string | null; updatedAt?: string }>> {
     const res = await fetch("/api/card-states", { credentials: "same-origin" });
     if (!res.ok) throw new Error("Không tải được tiến độ ôn tập.");
     const data = await res.json();
     return Object.fromEntries((data.cardStates || []).map((item: any) => [
       `${item.deck_id}_${Math.abs(item.card_id)}${item.card_id < 0 ? "_typing" : ""}`,
-      { interval: item.interval, easeFactor: item.ease_factor, reps: item.reps, lapses: item.lapses, state: item.state, dueDate: item.due_date, dueAt: item.due_at || undefined, stability: item.stability || 0, difficulty: item.difficulty || 5, learningSteps: item.learning_steps ?? 0, lastReview: item.last_review || null, updatedAt: item.updated_at ? `${item.updated_at.replace(" ", "T")}Z` : undefined },
+      { interval: item.interval, easeFactor: item.ease_factor, reps: item.reps, lapses: item.lapses, state: item.state, dueDate: item.due_date, dueAt: item.due_at || undefined, stability: item.stability || 0, stabilityFast: item.stability_fast ?? undefined, difficulty: item.difficulty || 5, learningSteps: item.learning_steps ?? 0, fsrsModel: item.fsrs_model === "fsrs-7" ? "fsrs-7" : undefined, lastReview: item.last_review || null, updatedAt: item.updated_at ? `${item.updated_at.replace(" ", "T")}Z` : undefined },
     ]));
   }
 
@@ -341,7 +341,7 @@ export class ApiClient {
     return Array.isArray(data.days) ? data.days : [];
   }
 
-  public static async saveCardState(deckId: string, cardId: number, state: { interval: number; easeFactor: number; reps: number; lapses: number; state: string; dueDate: string; dueAt?: string; stability: number; difficulty: number; learningSteps?: number; lastReview: string | null; lastReviewLog?: any }): Promise<void> {
+  public static async saveCardState(deckId: string, cardId: number, state: { interval: number; easeFactor: number; reps: number; lapses: number; state: string; dueDate: string; dueAt?: string; stability: number; stabilityFast?: number; difficulty: number; learningSteps?: number; fsrsModel?: "fsrs-6" | "fsrs-7"; lastReview: string | null; lastReviewLog?: any }): Promise<void> {
     const res = await fetch("/api/card-states", {
       method: "POST", credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
@@ -356,8 +356,10 @@ export class ApiClient {
         dueDate: state.dueDate,
         dueAt: state.dueAt,
         stability: state.stability,
+        stabilityFast: state.stabilityFast,
         difficulty: state.difficulty,
         learningSteps: state.learningSteps ?? 0,
+        fsrsModel: state.fsrsModel,
         lastReview: state.lastReview,
         lastReviewLog: state.lastReviewLog,
       }),

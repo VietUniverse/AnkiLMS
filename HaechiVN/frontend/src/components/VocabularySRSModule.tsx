@@ -24,7 +24,7 @@ import {
   CheckCircle2,
   ArrowRight,
 } from "lucide-react";
-import { ankiScheduleToFSRSState, calculateFSRS45, isFSRSCardDue, FSRSRating, FSRSState, FSRS45_DEFAULTS } from "../lib/fsrs45";
+import { ankiScheduleToFSRSState, calculateFSRS45, isFSRSCardDue, resolveFSRSModel, FSRSRating, FSRSState, FSRS45_DEFAULTS } from "../lib/fsrs45";
 import { activateProps } from "../lib/a11y";
 import { ApiClient } from "../lib/apiClient";
 import { DailyLimitsPanel } from "./DailyLimitsPanel";
@@ -96,8 +96,11 @@ function MoreRow({ label, tone, hint, value, onChange, max, autoFocus }: { label
 }
 
 export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDecks = [], initialViewMode = "dashboard" }) => {
-  const { currentUser, isAuthReady, setActiveStudySession, removedBuiltInDeckIds, userDecks: ownedDecks, setUserDecks, handleOpenAuth } = useApp();
+  const { currentUser, isAuthReady, setActiveStudySession, removedBuiltInDeckIds, userDecks: ownedDecks, setUserDecks, handleOpenAuth, featureFlags } = useApp();
   const isAdmin = currentUser?.role === "admin";
+  const fsrs7Enabled = featureFlags.fsrs7 === true;
+  const weightsMatchModel = (weights: number[], state: Partial<FSRSState>) =>
+    weights.length === (resolveFSRSModel(state, fsrs7Enabled) === "fsrs-7" ? 34 : 21);
   // Bộ thẻ admin tải từ R2 (THTH, TOPIK Writing): chỉ dùng name và cards.
   // Gắn userId để đổi tài khoản thì bỏ dữ liệu cũ ngay lúc render, không cần effect reset.
   const [adminDecks, setAdminDecks] = useState<{ userId: string; thth: AdminCurriculumDeck[]; writing: AdminCurriculumDeck[] } | null>(null);
@@ -1008,11 +1011,11 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     if (!currentCard) return "";
     try {
       const curState = cardStateFor(cardStateMap, stateKeyOf(currentCard), currentCard);
-      const effectiveState = userFsrsConfig?.weights && !curState.schedulerConfig?.w
+      const effectiveState = userFsrsConfig?.weights && !curState.schedulerConfig?.w && weightsMatchModel(userFsrsConfig.weights, curState)
         ? { ...curState, schedulerConfig: { ...curState.schedulerConfig, w: userFsrsConfig.weights } }
         : curState;
       const effectiveRetention = userFsrsConfig?.desiredRetention || FSRS45_DEFAULTS.desiredRetention;
-      return ` (${formatNextReview(calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention))})`;
+      return ` (${formatNextReview(calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention, { fsrs7: fsrs7Enabled }))})`;
     } catch {
       return "";
     }
@@ -1119,11 +1122,11 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     // Official ts-fsrs scheduler; calculateFSRS45 remains as a compatibility adapter name.
     const rating: FSRSRating = customRating || (isMastered ? "good" : "again");
     const curState = cardStateFor(cardStateMap, activeKey, currentCard);
-    const effectiveState = userFsrsConfig?.weights && !curState.schedulerConfig?.w
+    const effectiveState = userFsrsConfig?.weights && !curState.schedulerConfig?.w && weightsMatchModel(userFsrsConfig.weights, curState)
       ? { ...curState, schedulerConfig: { ...curState.schedulerConfig, w: userFsrsConfig.weights } }
       : curState;
     const effectiveRetention = userFsrsConfig?.desiredRetention || FSRS45_DEFAULTS.desiredRetention;
-    const newState = { ...calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention), updatedAt: new Date().toISOString() };
+    const newState = { ...calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention, { fsrs7: fsrs7Enabled }), updatedAt: new Date().toISOString() };
     // Hạn mức từ mới đếm theo từ: thẻ Review và Typing của cùng một từ chỉ tính 1 lần trong ngày.
     if (curState.reps === 0 || curState.state === "new") recordNewWord(stateKeyOf({ ...currentCard, sibling: undefined }));
     else recordCard(false, activeKey);

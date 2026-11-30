@@ -12,8 +12,9 @@ export type StudyQueue = {
 };
 
 // Thẻ đang học/học lại có giờ đến hạn trong giới hạn học trước: coi như đến hạn (giống learn ahead của Anki).
+const isShortTermState = (state: FSRSState) => state.state === "learning" || state.state === "relearning";
 const dueWithinLearnAhead = (state: FSRSState, now: Date) =>
-  state.state === "learning" && Boolean(state.dueAt) && new Date(state.dueAt!).getTime() <= now.getTime() + LEARN_AHEAD_MINUTES * 60_000;
+  isShortTermState(state) && Boolean(state.dueAt) && new Date(state.dueAt!).getTime() <= now.getTime() + LEARN_AHEAD_MINUTES * 60_000;
 
 export function buildStudyQueue(
   cards: VocabularyCard[],
@@ -48,8 +49,8 @@ export function buildStudyQueue(
     }
     // Bury thẻ anh em (như Anki): ôn thẻ Review thì thẻ Typing của cùng từ để mai, và ngược lại,
     // để thẻ này không lộ đáp án cho thẻ kia. Thẻ đang học/học lại (learning) thì không bury.
-    const learning = due.filter((d) => d.state.state === "learning");
-    const reviews = due.filter((d) => d.state.state !== "learning");
+    const learning = due.filter((d) => isShortTermState(d.state));
+    const reviews = due.filter((d) => !isShortTermState(d.state));
     const keepReview = learning.length || siblingReviewedToday ? [] : reviews.slice(0, 1);
     dueCards.push(...learning, ...keepReview);
     if (fresh.length) (opts.countedToday?.has(stateKeyOf(base)) ? continuing : newCards).push(fresh);

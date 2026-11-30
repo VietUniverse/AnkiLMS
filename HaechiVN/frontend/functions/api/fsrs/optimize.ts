@@ -84,6 +84,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (Array.isArray(body.weights) && body.weights.length > 0) {
       const valid = body.weights.every((n) => typeof n === "number" && Number.isFinite(n));
       if (!valid) return errorResponse("Trọng số w không hợp lệ.");
+      if (body.weights.length !== 21 && body.weights.length !== 34) {
+        return errorResponse("Mảng trọng số phải có 21 (FSRS-6) hoặc 34 (FSRS-7) phần tử.");
+      }
 
       const logCountRow = await env.DB.prepare(
         "SELECT COUNT(*) AS total FROM review_logs WHERE user_id = ?"

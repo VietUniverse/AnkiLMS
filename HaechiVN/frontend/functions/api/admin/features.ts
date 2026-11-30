@@ -3,7 +3,7 @@ import { Env, authenticateAdminRequest, errorResponse, isSameOriginRequest, json
 const FEATURE_KEYS = new Set([
   "classes", "hangul", "lessons", "flashcards", "dictionary", "topics", "dictation", "shadowing", "listen",
   "games", "aiSpeaking", "topik", "missions", "leaderboard", "achievements", "community", "chat",
-  "feedback", "rewards", "referrals", "pricing", "profile", "ankiImport",
+  "feedback", "rewards", "referrals", "pricing", "profile", "ankiImport", "fsrs7",
 ]);
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {

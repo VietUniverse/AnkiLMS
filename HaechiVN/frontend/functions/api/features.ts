@@ -3,7 +3,7 @@ import { Env, jsonResponse } from "./_utils";
 const FEATURE_KEYS = [
   "classes", "hangul", "lessons", "flashcards", "dictionary", "topics", "dictation", "shadowing", "listen",
   "games", "aiSpeaking", "topik", "missions", "leaderboard", "achievements", "community", "chat",
-  "feedback", "rewards", "referrals", "pricing", "profile", "ankiImport",
+  "feedback", "rewards", "referrals", "pricing", "profile", "ankiImport", "fsrs7",
 ] as const;
 
 export const onRequestGet: PagesFunction<Env> = async ({ env }) => {

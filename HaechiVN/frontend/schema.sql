@@ -60,9 +60,11 @@ CREATE TABLE IF NOT EXISTS card_states (
     learning_steps INTEGER DEFAULT 0, -- ts-fsrs learning step index
     reps INTEGER DEFAULT 0,
     lapses INTEGER DEFAULT 0,
-    state TEXT DEFAULT 'new', -- new, learning, review
+    state TEXT DEFAULT 'new', -- new, learning, review, relearning
     stability REAL,
     difficulty REAL,
+    stability_fast REAL, -- FSRS-7 dual-trace fast memory
+    fsrs_model TEXT, -- NULL/fsrs-6 = legacy, fsrs-7 = dual-trace
     last_review TEXT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,

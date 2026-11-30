@@ -64,7 +64,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       lapses: number;
       state: string;
       stability: number;
+      stabilityFast?: number;
       difficulty: number;
+      fsrsModel?: "fsrs-6" | "fsrs-7" | null;
       learningSteps?: number;
       lastReview: string | null;
       lastReviewLog?: {
@@ -100,17 +102,32 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (body.dueAt !== undefined && (typeof body.dueAt !== "string" || Number.isNaN(Date.parse(body.dueAt)))) return errorResponse("Thời điểm ôn tập không hợp lệ.");
     if (!Number.isInteger(body.reps) || body.reps < 0 || body.reps > 100_000) return errorResponse("Số lần ôn tập không hợp lệ.");
     if (!Number.isInteger(body.lapses) || body.lapses < 0 || body.lapses > 100_000) return errorResponse("Số lần quên không hợp lệ.");
-    if (!["new", "learning", "review"].includes(body.state)) return errorResponse("Trạng thái thẻ không hợp lệ.");
+    if (!["new", "learning", "review", "relearning"].includes(body.state)) return errorResponse("Trạng thái thẻ không hợp lệ.");
     if (typeof body.stability !== "number" || !Number.isFinite(body.stability) || body.stability < 0 || body.stability > 36_500) return errorResponse("Độ ổn định ghi nhớ không hợp lệ.");
+    if (body.stabilityFast !== undefined && body.stabilityFast !== null && (typeof body.stabilityFast !== "number" || !Number.isFinite(body.stabilityFast) || body.stabilityFast < 0 || body.stabilityFast > 36_500)) return errorResponse("Độ ổn định ghi nhớ nhanh không hợp lệ.");
+    if (body.fsrsModel !== undefined && body.fsrsModel !== null && body.fsrsModel !== "fsrs-6" && body.fsrsModel !== "fsrs-7") return errorResponse("Mô hình FSRS không hợp lệ.");
     if (typeof body.difficulty !== "number" || !Number.isFinite(body.difficulty) || body.difficulty < 1 || body.difficulty > 10) return errorResponse("Độ khó ghi nhớ không hợp lệ.");
     if (body.learningSteps !== undefined && (!Number.isInteger(body.learningSteps) || body.learningSteps < 0 || body.learningSteps > 50)) return errorResponse("Bước học không hợp lệ.");
     if (body.lastReview !== null && (typeof body.lastReview !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(body.lastReview))) return errorResponse("Ngày ôn gần nhất không hợp lệ.");
 
     const id = `cs_${user.id}_${body.deckId}_${body.cardId}`;
 
+    const existing = await env.DB.prepare(
+      "SELECT reps, state, stability_fast, fsrs_model FROM card_states WHERE user_id = ? AND deck_id = ? AND card_id = ?",
+    ).bind(user.id, body.deckId, body.cardId).first<{ reps: number; state: string; stability_fast: number | null; fsrs_model: string | null }>();
+    // Never let a stale or buggy client wipe real study history back to "new".
+    if (existing && Number(existing.reps) > 0 && (body.reps === 0 || body.state === "new")) {
+      return jsonResponse({ success: true, ignored: "regression" });
+    }
+    const incomingModel = body.fsrsModel === "fsrs-7" || body.fsrsModel === "fsrs-6" ? body.fsrsModel : null;
+    const fsrsModel = incomingModel ?? (existing?.fsrs_model === "fsrs-7" ? "fsrs-7" : null);
+    const stabilityFast = fsrsModel === "fsrs-7"
+      ? (body.stabilityFast ?? existing?.stability_fast ?? null)
+      : (body.stabilityFast ?? null);
+
     await env.DB.prepare(
-      `INSERT INTO card_states (id, user_id, deck_id, card_id, interval, ease_factor, due_date, due_at, reps, lapses, state, stability, difficulty, learning_steps, last_review, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+      `INSERT INTO card_states (id, user_id, deck_id, card_id, interval, ease_factor, due_date, due_at, reps, lapses, state, stability, difficulty, stability_fast, fsrs_model, learning_steps, last_review, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
        ON CONFLICT(user_id, deck_id, card_id) DO UPDATE SET
          interval = excluded.interval,
          ease_factor = excluded.ease_factor,
@@ -121,6 +138,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
          state = excluded.state,
          stability = excluded.stability,
          difficulty = excluded.difficulty,
+         stability_fast = excluded.stability_fast,
+         fsrs_model = COALESCE(excluded.fsrs_model, card_states.fsrs_model),
          learning_steps = excluded.learning_steps,
          last_review = excluded.last_review,
          updated_at = CURRENT_TIMESTAMP`
@@ -138,6 +157,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       body.state,
       body.stability,
       body.difficulty,
+      stabilityFast,
+      fsrsModel,
       body.learningSteps ?? 0,
       body.lastReview
     ).run();
