@@ -18,6 +18,7 @@ export interface UserProfile {
   active_background?: string | null;
   last_checkin_date?: string;
   role?: "student" | "teacher" | "admin";
+  is_vip?: number | boolean;
   translation_language?: "vi" | "en" | "ja";
   last_lesson_id?: string | null;
   last_lesson_title?: string | null;

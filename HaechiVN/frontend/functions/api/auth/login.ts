@@ -90,6 +90,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           active_frame: user.active_frame,
           active_background: user.active_background,
           role: user.role,
+          is_vip: user.is_vip ?? 0,
           last_checkin_date: user.last_checkin_date,
           created_at: user.created_at,
         },

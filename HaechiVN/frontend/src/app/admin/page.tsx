@@ -61,6 +61,7 @@ type UserRow = {
   email: string;
   name: string;
   role: "student" | "teacher" | "admin";
+  is_vip: number;
   xp: number;
   gems: number;
   streak: number;
@@ -411,6 +412,7 @@ export default function AdminPage() {
     xp: 0,
     gems: 0,
     streak: 0,
+    vip: false,
     grantThthBook: "" as "" | "0" | "1" | "2" | "3" | "4",
   });
 
@@ -699,6 +701,7 @@ export default function AdminPage() {
           xp: Number(editUserForm.xp) || 0,
           gems: Number(editUserForm.gems) || 0,
           streak: Number(editUserForm.streak) || 0,
+          vip: editUserForm.vip,
         }),
       });
       if (editUserForm.grantThthBook !== "") {
@@ -1622,7 +1625,12 @@ export default function AdminPage() {
                                   className="transition hover:bg-stone-50 dark:hover:bg-slate-900/40"
                                 >
                                   <td className="p-3.5 text-stone-900 dark:text-white">
-                                    <span className="font-bold">{user.name}</span>
+                                    <span className="flex items-center gap-1.5 font-bold">
+                                      {user.name}
+                                      {Boolean(user.is_vip) && (
+                                        <span className="vip-chip rounded-full px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wide">VIP</span>
+                                      )}
+                                    </span>
                                     <span className="block text-xs text-stone-500 dark:text-slate-400">
                                       {user.email}
                                     </span>
@@ -1673,6 +1681,23 @@ export default function AdminPage() {
                                     <div className="flex items-center gap-2">
                                       <button
                                         type="button"
+                                        disabled={busy === user.id}
+                                        onClick={() =>
+                                          void action(user.id, async () => {
+                                            await adminFetch("/api/admin/users", {
+                                              method: "PATCH",
+                                              body: JSON.stringify({ userId: user.id, vip: !user.is_vip }),
+                                            });
+                                            notifySuccess(`${user.is_vip ? "Đã gỡ" : "Đã gắn"} VIP cho ${user.name}.`);
+                                          })
+                                        }
+                                        className={`${ghostBtnCls} h-8 px-2 text-xs`}
+                                        title={user.is_vip ? "Gỡ VIP" : "Gắn VIP"}
+                                      >
+                                        <Sparkles className={`h-3.5 w-3.5 ${user.is_vip ? "text-fuchsia-500" : ""}`} />
+                                      </button>
+                                      <button
+                                        type="button"
                                         onClick={() => {
                                           setEditingUser(user);
                                           setEditUserForm({
@@ -1681,6 +1706,7 @@ export default function AdminPage() {
                                             xp: user.xp || 0,
                                             gems: user.gems || 0,
                                             streak: user.streak || 0,
+                                            vip: Boolean(user.is_vip),
                                             grantThthBook: "",
                                           });
                                         }}
@@ -1766,6 +1792,21 @@ export default function AdminPage() {
                                   </select>
                                 </label>
                               </div>
+
+                              <label className="flex items-start gap-2.5 rounded-xl border border-stone-200 p-3 dark:border-slate-800">
+                                <input
+                                  type="checkbox"
+                                  checked={editUserForm.vip}
+                                  onChange={(e) => setEditUserForm({ ...editUserForm, vip: e.target.checked })}
+                                  className="mt-0.5 h-4 w-4 accent-fuchsia-500"
+                                />
+                                <span className="text-xs font-bold text-stone-700 dark:text-slate-200">
+                                  Gắn cờ VIP
+                                  <span className="mt-0.5 block text-[11px] font-medium text-stone-500 dark:text-slate-400">
+                                    Chỉ đổi giao diện: tên và viền cầu vồng, chip VIP. Không cấp quyền quản trị.
+                                  </span>
+                                </span>
+                              </label>
 
                               <div className="grid gap-3 sm:grid-cols-3">
                                 <label className={labelCls}>

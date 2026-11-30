@@ -7,7 +7,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     const url = new URL(request.url);
     const q = (url.searchParams.get("q") || "").trim().slice(0, 120);
     const result = await env.DB.prepare(
-      `SELECT u.id, u.email, u.name, u.role, u.xp, u.gems, u.streak, u.created_at,
+      `SELECT u.id, u.email, u.name, u.role, u.is_vip, u.xp, u.gems, u.streak, u.created_at,
               (SELECT COUNT(DISTINCT s.deck_id) FROM card_states s WHERE s.user_id = u.id) AS decks,
               (SELECT COUNT(*) FROM study_sessions s WHERE s.user_id = u.id) AS studySessions,
               (SELECT MAX(s.created_at) FROM study_sessions s WHERE s.user_id = u.id) AS lastStudied
@@ -33,11 +33,12 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
       xp?: number;
       gems?: number;
       streak?: number;
+      vip?: boolean;
     };
     if (!body.userId) return errorResponse("Thiếu mã tài khoản.");
-    const target = await env.DB.prepare("SELECT id, role, name, xp, gems, streak FROM users WHERE id = ?")
+    const target = await env.DB.prepare("SELECT id, role, name, xp, gems, streak, is_vip FROM users WHERE id = ?")
       .bind(body.userId)
-      .first<{ id: string; role: string; name: string; xp: number; gems: number; streak: number }>();
+      .first<{ id: string; role: string; name: string; xp: number; gems: number; streak: number; is_vip: number }>();
     if (!target) return errorResponse("Không tìm thấy tài khoản.", 404);
 
     const nextRole = body.role !== undefined ? body.role : target.role;
@@ -48,9 +49,11 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
     const nextXp = typeof body.xp === "number" && Number.isFinite(body.xp) ? Math.max(0, Math.floor(body.xp)) : target.xp || 0;
     const nextGems = typeof body.gems === "number" && Number.isFinite(body.gems) ? Math.max(0, Math.floor(body.gems)) : target.gems || 0;
     const nextStreak = typeof body.streak === "number" && Number.isFinite(body.streak) ? Math.max(0, Math.floor(body.streak)) : target.streak || 0;
+    if (body.vip !== undefined && typeof body.vip !== "boolean") return errorResponse("Cờ VIP không hợp lệ.");
+    const nextVip = body.vip === undefined ? (target.is_vip ? 1 : 0) : body.vip ? 1 : 0;
 
-    await env.DB.prepare("UPDATE users SET role = ?, name = ?, xp = ?, gems = ?, streak = ? WHERE id = ?")
-      .bind(nextRole, nextName, nextXp, nextGems, nextStreak, body.userId)
+    await env.DB.prepare("UPDATE users SET role = ?, name = ?, xp = ?, gems = ?, streak = ?, is_vip = ? WHERE id = ?")
+      .bind(nextRole, nextName, nextXp, nextGems, nextStreak, nextVip, body.userId)
       .run();
     return jsonResponse({ success: true });
   } catch {

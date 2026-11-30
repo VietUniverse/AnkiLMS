@@ -35,6 +35,7 @@ export interface UserRow {
   active_frame?: string | null;
   active_background?: string | null;
   role: "student" | "teacher" | "admin";
+  is_vip?: number;
   last_checkin_date: string | null;
   created_at: string;
   email_verified?: number;

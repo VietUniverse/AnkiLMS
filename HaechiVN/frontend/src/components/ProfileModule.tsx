@@ -87,12 +87,13 @@ export const ProfileModule: React.FC<ProfileModuleProps> = ({ currentUser, onOpe
   const card = "rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/70";
   const rankLabel = getStudyRank(currentUser.level);
   const roleLabel = currentUser.role === "admin" ? "Quản trị viên" : currentUser.role === "teacher" ? "Giáo viên" : "Học viên";
+  const isVip = Boolean(currentUser.is_vip) || currentUser.role === "admin";
 
   return (
     <div className="mx-auto max-w-5xl space-y-5 pb-24 text-stone-900 dark:text-stone-100 animate-fadeIn">
       {/* Hồ sơ */}
       <section
-        className={`${card} relative overflow-hidden bg-cover bg-center p-5 sm:p-6 ${currentUser.role === "admin" ? "vip-ring border-2" : ""}`}
+        className={`${card} relative overflow-hidden bg-cover bg-center p-5 sm:p-6 ${isVip ? "vip-ring border-2" : ""}`}
         style={currentUser.active_background && backgroundVisuals[currentUser.active_background] ? { backgroundImage: backgroundVisuals[currentUser.active_background] } : undefined}
       >
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -111,8 +112,8 @@ export const ProfileModule: React.FC<ProfileModuleProps> = ({ currentUser, onOpe
 
           <div className="min-w-0 flex-1 text-center sm:text-left">
             <h1 className="flex min-w-0 items-center justify-center gap-2 sm:justify-start">
-              <span className={`truncate text-2xl font-black tracking-tight ${currentUser.role === "admin" ? "vip-name" : ""}`}>{currentUser.name}</span>
-              {currentUser.role === "admin" && <span className="vip-chip shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide">VIP</span>}
+              <span className={`truncate text-2xl font-black tracking-tight ${isVip ? "vip-name" : ""}`}>{currentUser.name}</span>
+              {isVip && <span className="vip-chip shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide">VIP</span>}
             </h1>
             <p className="mt-0.5 flex items-center justify-center gap-1.5 text-xs text-stone-500 dark:text-stone-400 sm:justify-start">
               <Mail className="h-3.5 w-3.5 shrink-0" />
