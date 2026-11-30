@@ -15,12 +15,17 @@ import { ApiClient } from "../lib/apiClient";
 import { getStudyRank } from "../lib/studyRanks";
 import { vietnamToday } from "../lib/dailyLimits";
 
+const noopSubscribe = () => () => {};
+
 export default function Home() {
   const { currentUser, heatmapData, handleOpenAuth, isAuthReady, isFeatureEnabled } = useApp();
   const [showWelcome, setShowWelcome] = React.useState(false);
   const [showPlacementPrompt, setShowPlacementPrompt] = React.useState(false);
   const [lastLessonTitle, setLastLessonTitle] = React.useState<string | null>(null);
   const [installDismissed, setInstallDismissed] = React.useState(true);
+  // Đoán trước bằng hồ sơ lưu trong máy: không có thì gần như chắc là khách, hiện landing ngay thay vì chờ isAuthReady
+  // (chờ cả /api/auth/me lẫn tải bộ thẻ, có thể vài giây) mà để khung app trống nháy lên.
+  const guessGuest = React.useSyncExternalStore(noopSubscribe, () => !ApiClient.getCurrentUser(), () => null);
   React.useEffect(() => {
     try { setInstallDismissed(localStorage.getItem("haechivn_install_dismissed") === "1"); } catch { setInstallDismissed(false); }
   }, []);
@@ -81,7 +86,9 @@ export default function Home() {
   const levelProgressPercent = userLevel > 0 ? Math.min(100, Math.max(0, Math.round((currentLevelProgressXP / 300) * 100))) : 50;
 
   // Khách chưa đăng nhập: cho xem trang giới thiệu thay vì đẩy thẳng sang /login.
-  if (isAuthReady && !currentUser) return <LandingPage />;
+  if (!currentUser && (isAuthReady || guessGuest)) return <LandingPage />;
+  // HTML tĩnh và lúc chưa đoán được: để trống, không vẽ khung app rồi lại đổi sang landing.
+  if (!isAuthReady && guessGuest === null) return null;
 
   return (
     <AppShell>
