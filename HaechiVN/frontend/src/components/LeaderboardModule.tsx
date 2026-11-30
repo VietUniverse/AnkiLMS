@@ -66,6 +66,9 @@ const RANGE_UNITS: { key: RangeUnit; label: string }[] = [
   { key: "all", label: "All time" },
 ];
 
+// Tạm ẩn ‹ ›: mỗi khoảng lùi về là một lần quét D1 mới (xem docs/plans/2026-11-30-d1-het-luot-doc-bang-xep-hang.md).
+const SHOW_RANGE_ARROWS = false;
+
 // Mốc đầu cho All time: trước ngày ra mắt app, nên mọi dữ liệu đều nằm trong khoảng.
 const ALL_TIME_FROM = "2020-01-01";
 
@@ -194,10 +197,12 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
           </span>
           {/* Mũi tên bao quanh cụm Ngày/Tuần/Tháng: ‹ [Ngày|Tuần|Tháng] › */}
           <div className="flex w-full items-center gap-1 rounded-xl border border-stone-200 px-1 sm:w-auto dark:border-stone-800">
+            {SHOW_RANGE_ARROWS && (
             <button type="button" onClick={() => setOffset((value) => value - 1)} disabled={unit === "all"} aria-label="Khoảng trước"
               className="flex h-8 w-8 items-center justify-center rounded-lg text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-30 disabled:hover:bg-transparent dark:text-stone-300 dark:hover:bg-white/5">
               <ChevronLeft aria-hidden="true" className="h-4 w-4" />
             </button>
+            )}
             <div className="flex flex-1 rounded-lg bg-stone-100 p-0.5 dark:bg-white/5">
               {RANGE_UNITS.map(({ key, label }) => {
                 const active = unit === key;
@@ -212,10 +217,12 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                 );
               })}
             </div>
+            {SHOW_RANGE_ARROWS && (
             <button type="button" onClick={() => setOffset((value) => value + 1)} disabled={offset >= 0 || unit === "all"} aria-label="Khoảng sau"
               className="flex h-8 w-8 items-center justify-center rounded-lg text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 disabled:opacity-30 disabled:hover:bg-transparent dark:text-stone-300 dark:hover:bg-white/5">
               <ChevronRight aria-hidden="true" className="h-4 w-4" />
             </button>
+            )}
           </div>
         </div>
         )}

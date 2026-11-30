@@ -36,7 +36,7 @@ Giảm khoảng 95%. Làm ngay.
 1. **Chỉ chạy truy vấn của tab đang xem.** Tab Từ vựng không chạy XP, và ngược lại.
 2. **Chỉ còn 4 khoảng cố định:** Hôm nay / Tuần này / Tháng này / Tất cả.
    - **Client:**
-     - bỏ mũi tên ‹ › và state `offset`;
+     - bỏ mũi tên ‹ › và state `offset`. **Đã làm tạm:** `SHOW_RANGE_ARROWS = false` trong `LeaderboardModule.tsx` ẩn 2 nút, `offset` luôn bằng 0. Khi làm bước 1 thì xoá hẳn hằng số, 2 nút và `offset`;
      - gọi `/api/leaderboard?period=day|week|month|all&sort=…`;
      - đổi mặc định từ "All time" sang **Tuần này**.
    - **Server:**
