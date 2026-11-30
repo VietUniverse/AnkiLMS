@@ -79,7 +79,7 @@ function MoreRow({ label, tone, hint, value, onChange, max, autoFocus }: { label
         <button type="button" onClick={() => step(-5)} aria-label={`Giảm 5 (${label})`} className={btn}>−</button>
         <input
           autoFocus={autoFocus} type="number" inputMode="numeric" min={0} max={max} value={value}
-          onChange={(e) => onChange(e.target.value)} aria-label={`Số ${label.toLowerCase()} muốn học thêm`}
+          onChange={(e) => onChange(e.target.value)} onFocus={(e) => e.target.select()} aria-label={`Số ${label.toLowerCase()} muốn học thêm`}
           className="h-10 min-w-0 flex-1 rounded-lg border border-stone-300 bg-transparent px-2 text-center text-lg font-black tabular-nums [appearance:textfield] focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-stone-600 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <button type="button" onClick={() => step(5)} aria-label={`Tăng 5 (${label})`} className={btn}>+</button>
@@ -685,8 +685,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const askNew = !options?.reviewOnly && newLeft === 0 && newWords > 0;
     const askReview = reviewLeft === 0 && dueCount > 0;
     if (activeList.length === 0 && !options?.skipMorePrompt && (askNew || askReview)) {
-      setMoreAmount(askNew ? String(Math.min(5, newWords)) : "0");
-      setMoreReview(askReview ? String(Math.min(10, dueCount)) : "0");
+      setMoreAmount("0");
+      setMoreReview("0");
       setMorePrompt({ deckId, title, cards, reviewOnly: options?.reviewOnly, newAvailable: askNew ? newWords : 0, newCards: newWordCards, reviewAvailable: askReview ? dueCount : 0 });
       return;
     }
