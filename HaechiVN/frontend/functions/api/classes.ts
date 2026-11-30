@@ -97,7 +97,9 @@ async function getClasses(env: Env, userId: string) {
 
   const classes = [];
   for (const cls of memberships.results || []) {
-    const [membersResult, assignmentsResult] = await Promise.all([
+    // Chờ duyệt: chỉ thấy tên lớp, chưa được xem thành viên (có email) hay bài tập.
+    const pending = cls.myStatus !== "approved";
+    const [membersResult, assignmentsResult] = pending ? [{ results: [] as any[] }, { results: [] as any[] }] : await Promise.all([
       env.DB.prepare(
         `SELECT u.id, u.name, u.email, cm.role, cm.status, cm.joined_at AS joinedAt,
                 u.xp, u.streak, GROUP_CONCAT(CASE WHEN ap.completed_at IS NOT NULL THEN ap.assignment_id END) AS completed
@@ -119,7 +121,7 @@ async function getClasses(env: Env, userId: string) {
          WHERE a.class_id = ? ORDER BY a.due_date ASC`,
       ).bind(userId, cls.id).all<any>(),
     ]);
-    const managerProgress = ["owner", "admin", "staff"].includes(cls.myRole)
+    const managerProgress = !pending && ["owner", "admin", "staff"].includes(cls.myRole)
       ? await env.DB.prepare(
           `SELECT p.assignment_id AS assignmentId, u.id AS studentId, u.name AS studentName,
                   p.reviewed_cards AS reviewedCards, p.total_cards AS totalCards,
