@@ -1,34 +1,28 @@
-# Local Wrangler state and generated website output
-/.wrangler/
-**/.wrangler/
-**/.next
-**/frontend/out/
+# Dependencies và output build
 **/node_modules/
+**/.next/
+**/out/
+**/frontend/out/
+**/graphify-out/
+
+# Local Wrangler state và file môi trường
+**/.wrangler/
 **/.env
 **/.env.local
 **/.dev.vars
 **/.admin-provision.cjs
 **/set_secrets.js
-**/graphify-out/
-.claude/
+
+# Cơ sở dữ liệu local, backup và gói Anki
 **/*.sqlite3
 **/*.sqlite3-*
 **/*.db
 **/*.db-wal
 **/*.db-shm
+*.apkg
 
-# Local transcription inputs, Anki packages, and scratch exports
-/Script/
-/*.apkg
-/*.srt
-/transcript_ko.txt
-/subtitles.json
-/Parroto*.html
-/Parroto*_files/
-/*Parroto*.html
-/*Parroto*_files/
-/anki/
-/Anki-Android/
-/anki-desktop/
-/anki-sync-server/
-/ankimobile-docs/
+# File tạm / hệ điều hành
+.DS_Store
+Thumbs.db
+*.log
+tmp/

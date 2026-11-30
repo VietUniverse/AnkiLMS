@@ -1,28 +1,41 @@
-# HaechiVN Korean LMS
+# HaechiVN — Korean LMS
 
-HaechiVN is a Korean-learning platform with guided lessons, TOPIK practice, dictation, shadowing, Anki-style spaced repetition, and classroom tools for teachers and students.
+Nền tảng học tiếng Hàn cho người Việt: lộ trình bài học, luyện thi TOPIK, chính tả, shadowing, ôn tập từ vựng theo FSRS kiểu Anki, cùng công cụ lớp học cho giáo viên và học viên.
 
-**Live site:** [lms.ankivn.com](https://lms.ankivn.com)
+**Website:** [haechivn.com](https://haechivn.com)
 
-## Repository layout
+## Cấu trúc repo
 
-- [`AnkiLMS/frontend`](AnkiLMS/frontend) — Next.js app, lesson content, static media, and Cloudflare Pages Functions.
-- [`AnkiLMS/frontend/migrations`](AnkiLMS/frontend/migrations) — D1 database migrations.
-- [`AnkiLMS/frontend/DEPLOYMENT.md`](AnkiLMS/frontend/DEPLOYMENT.md) — Cloudflare Pages setup and release notes.
+- [`HaechiVN/frontend`](HaechiVN/frontend) — ứng dụng Next.js (static export), nội dung bài học, media tĩnh và Cloudflare Pages Functions cho API.
+- [`HaechiVN/frontend/migrations`](HaechiVN/frontend/migrations) — migration cơ sở dữ liệu D1.
+- [`HaechiVN/frontend/scripts`](HaechiVN/frontend/scripts) — script build/kiểm tra nội dung và tiến độ ôn tập.
+- [`HaechiVN/frontend/workers`](HaechiVN/frontend/workers) — worker nhắc ôn tập.
+- [`HaechiVN/docs`](HaechiVN/docs) — tài liệu kỹ thuật và kế hoạch phát triển.
+- [`HaechiVN/frontend/DEPLOYMENT.md`](HaechiVN/frontend/DEPLOYMENT.md) — hướng dẫn Cloudflare Pages, D1, KV và quy trình phát hành.
 
-## Run locally
+## Yêu cầu
 
-Requires Node.js 20.9 or newer.
+- Node.js 20.9 trở lên
+- Tài khoản Cloudflare (chỉ cần khi deploy hoặc chạy API thật)
+
+## Chạy local
 
 ```powershell
-cd AnkiLMS/frontend
+cd HaechiVN/frontend
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Mở `http://localhost:3000`.
 
-Useful project commands:
+Muốn chạy cả Pages Functions (API, đăng nhập, D1 local):
+
+```powershell
+npm run build
+npm run dev:api
+```
+
+## Kiểm tra trước khi phát hành
 
 ```powershell
 npm run typecheck
@@ -30,28 +43,38 @@ npm run lint
 npm run build
 ```
 
-## Deployment
+`npm run build` tạo static export trong `HaechiVN/frontend/out` và chuẩn bị route cho Cloudflare Pages.
 
-The production app uses Cloudflare Pages with Pages Functions, D1, KV, and R2. Build and deployment configuration is in `AnkiLMS/frontend/wrangler.json`. Review the [deployment guide](AnkiLMS/frontend/DEPLOYMENT.md) before applying migrations or deploying.
+## Triển khai
 
-Keep API credentials in Cloudflare encrypted secrets or local ignored environment files. Never commit credentials, user databases, or Wrangler state.
-
-Korean pronunciation in the current interface uses the Korean voice available in the learner's browser/device; voice availability depends on that device's speech settings.
-
-## Working on the project
-
-The deployable application is in `AnkiLMS/frontend`; the repository root also contains local research and media inputs that are intentionally excluded from Git. Make application changes inside the frontend unless a task explicitly targets repository documentation.
-
-Before changing the production setup, read the [Cloudflare deployment guide](AnkiLMS/frontend/DEPLOYMENT.md). It documents the Pages project, D1 migrations, sign-in configuration, and release checks.
-
-For a typical local session:
+Production chạy trên **Cloudflare Pages** với Pages Functions, D1, KV và R2. Cấu hình binding nằm trong [`wrangler.json`](HaechiVN/frontend/wrangler.json).
 
 ```powershell
-cd AnkiLMS/frontend
-npm ci
-npm run dev
+cd HaechiVN/frontend
+npm run build
+npx wrangler pages deploy out --project-name haechivn-korean --branch main
 ```
 
-Available checks are `npm run typecheck`, `npm run lint`, and `npm run build`. Production credentials belong in Cloudflare secrets or ignored local environment files. Do not add secrets, learner data, downloaded media, or `.wrangler` state to commits.
+Áp migration D1:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for focused change and review guidance.
+```powershell
+npx wrangler d1 migrations apply haechivn-korean-db --remote
+```
+
+Trước khi migration production, nên xuất backup D1:
+
+```powershell
+npx wrangler d1 export haechivn-korean-db --remote --output backup.sql
+```
+
+Đọc [DEPLOYMENT.md](HaechiVN/frontend/DEPLOYMENT.md) trước khi thay đổi cấu hình production, binding hoặc migration.
+
+## Bảo mật và dữ liệu
+
+- Không commit credentials, dữ liệu học viên, file backup, media tải về hoặc state `.wrangler`.
+- Production secrets đặt trong Cloudflare encrypted secrets hoặc file env local đã được ignore.
+- Không commit thư mục build (`out/`, `.next/`), `node_modules/` hoặc file `.apkg`, `.sqlite`, `.db`.
+
+## Đóng góp
+
+Xem [CONTRIBUTING.md](CONTRIBUTING.md) để biết quy ước thay đổi, kiểm tra và ghi chú review.
