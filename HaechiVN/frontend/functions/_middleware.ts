@@ -79,6 +79,10 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const headers = new Headers(response.headers);
   headers.set("Content-Security-Policy", policy);
   headers.set("Permissions-Policy", "camera=(), geolocation=(), microphone=(self)");
+  headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  headers.set("Cross-Origin-Resource-Policy", "same-origin");
+  headers.set("X-XSS-Protection", "0");
+  headers.set("X-Permitted-Cross-Domain-Policies", "none");
   headers.set("Cache-Control", "private, no-store");
   headers.delete("Content-Length");
   const htmlResponse = new Response(response.body, { status: response.status, statusText: response.statusText, headers });

@@ -58,7 +58,9 @@ function start() {
   });
   window.matchMedia?.("(display-mode: standalone)").addEventListener?.("change", () => { if (isStandalone()) markInstalled(); emit({ installed: isStandalone() || readInstalledFlag() }); });
   if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
-    void navigator.serviceWorker.register("/sw.js").catch(() => { /* không đăng ký được thì chỉ mất khả năng cài trên vài trình duyệt cũ */ });
+    void navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
+      .then((registration) => registration.update())
+      .catch(() => { /* không đăng ký được thì chỉ mất khả năng cài trên vài trình duyệt cũ */ });
   }
 }
 

@@ -5,6 +5,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=(self)
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-origin
+  X-XSS-Protection: 0
+  X-Permitted-Cross-Domain-Policies: none
 
 /data/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
@@ -12,6 +16,6 @@
 /api/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 
-# Service worker phải được kiểm bản mới mỗi lần, không cache ở CDN.
+# Service worker must be revalidated on every load so fixes reach clients fast.
 /sw.js
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-store, must-revalidate
