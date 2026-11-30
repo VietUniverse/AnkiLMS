@@ -106,3 +106,14 @@ Tự sửa lệch (không bắt buộc): Worker cron `review-reminder` đã có 
 - Header phản hồi lần mở thứ hai có `cf-cache-status: HIT` hoặc header tự đặt `x-lb-cache: hit`.
 
 Thứ tự làm: bước 1, deploy ngay, sau đó bước 2 và 3 cùng một migration.
+
+## Bảo trì tạm thời (tối 30/11 → 7h sáng 01/12)
+- D1 chặn mọi truy vấn khi vượt hạn mức, nên không đăng nhập được và lưu thẻ lỗi. Client đang nuốt lỗi lưu thẻ (`.catch(() => {})` trong `VocabularySRSModule.tsx`), nên tiến độ mất mà người học không hề biết.
+- Cách xử lý tạm: banner `src/components/MaintenanceBanner.tsx` gắn ở `src/app/layout.tsx`, hiện cho cả người chưa đăng nhập, tự ẩn lúc 00:00 UTC ngày 01/12 (7h sáng giờ VN).
+- **Việc sau đó:**
+  1. Xoá banner, gồm file component và dòng import trong layout.
+  2. Làm bước 1 của plan ở trên **trước** 7h sáng hôm sau, nếu không D1 có thể lại hết lượt đọc.
+- Về lâu dài:
+  - Báo cho người dùng khi lưu thẻ lỗi, thay vì im lặng.
+  - Cân nhắc giữ thẻ lưu lỗi trong máy rồi gửi lại sau.
+  - Cân nhắc lên Workers Paid (5$/tháng) để không bị chặn cứng nữa.
