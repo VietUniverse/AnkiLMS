@@ -1087,7 +1087,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
   }, [viewMode, isFlipped, currentCardIndex, currentCard?.sibling, currentWordForAudio, currentAudioWordField, playAudioWithFallback, disableAutoPronounce]);
 
   // Handle Response (Quên: false | Thuộc: true)
-  const handleResponse = useCallback((isMastered: boolean, customRating?: FSRSRating) => {
+  const handleResponse = useCallback(async (isMastered: boolean, customRating?: FSRSRating) => {
     if (!currentCard) return;
     if (studyMode === "typing" && isMastered && requireExactTyping && !isFlipped && !isTypedCorrect(typedInput)) return;
     const wordKey = currentCard.word;
@@ -1137,13 +1137,14 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     recordReviewedCard(activeKey);
     setCardStateMap((prev) => ({ ...prev, [activeKey]: newState }));
 
+    let assignmentReview: Promise<unknown> | null = null;
     if (currentUser) {
       // Lưu theo bộ thật của thẻ (không theo tên lượt học, vd "Ôn tập thư viện") để khớp khóa stateKeyOf.
       void ApiClient.saveCardState(currentCard.deckName || activeDeckTitle, (currentCard.sibling ? -1 : 1) * (Number(currentCard.id) || 1), newState)
         .then(() => window.dispatchEvent(new Event("haechivn:card-state-saved")))
         .catch(() => {});
       if (activeAssignmentMeta && !currentCard.sibling && Number.isSafeInteger(Number(currentCard.id))) {
-        void ApiClient.recordClassAssignmentReview(
+        assignmentReview = ApiClient.recordClassAssignmentReview(
           activeAssignmentMeta.classId,
           activeAssignmentMeta.id,
           Number(currentCard.id),
@@ -1191,7 +1192,9 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       setCurrentCardIndex((i) => i + 1);
       return;
     }
-    // Finished deck
+    // Finished deck: chờ ghi tiến độ bài lớp xong rồi mới về danh sách, để bài
+    // kế tiếp mở khoá ngay thay vì phải tải lại trang.
+    if (assignmentReview) await assignmentReview;
     finishSrsActivity();
     setViewMode("dashboard");
   }, [activeCardsList, progressSegment, currentCard, cardStateMap, currentUser, activeDeckTitle, currentCardIndex, activeCardsList.length, finishSrsActivity, ownedDecks, setUserDecks, studyMode, typedInput, randomBgEvery10, rotateRandomBackground, setCardStateMap, setMasteredWords, setReviewList]);

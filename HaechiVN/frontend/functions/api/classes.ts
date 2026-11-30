@@ -171,17 +171,39 @@ async function getClasses(env: Env, userId: string) {
   return classes;
 }
 
-// Bài điều kiện phải cùng lớp và khác chính nó; sai thì bỏ (mở ngay).
-async function validRequiresId(env: Env, classId: string, assignmentId: string, requiresId: unknown) {
-  if (typeof requiresId !== "string" || !requiresId || requiresId === assignmentId) return null;
-  const row = await env.DB.prepare("SELECT id FROM class_assignments WHERE id = ? AND class_id = ?").bind(requiresId, classId).first<{ id: string }>();
+// Bài mốc phải cùng lớp và khác chính nó; sai thì bỏ.
+async function assignmentInClass(env: Env, classId: string, assignmentId: string, candidate: unknown) {
+  if (typeof candidate !== "string" || !candidate || candidate === assignmentId) return null;
+  const row = await env.DB.prepare("SELECT id FROM class_assignments WHERE id = ? AND class_id = ?").bind(candidate, classId).first<{ id: string }>();
   return row ? row.id : null;
+}
+
+// Đi ngược chuỗi điều kiện để chặn vòng A→B→A (cả hai sẽ kẹt khoá vĩnh viễn).
+async function requiresChainHas(env: Env, classId: string, startId: string, targetId: string) {
+  let current: string | null = startId;
+  const seen = new Set<string>();
+  while (current && !seen.has(current)) {
+    if (current === targetId) return true;
+    seen.add(current);
+    const row: { next: string | null } | null = await env.DB.prepare("SELECT requires_assignment_id AS next FROM class_assignments WHERE id = ? AND class_id = ?")
+      .bind(current, classId).first<{ next: string | null }>();
+    current = row?.next || null;
+  }
+  return false;
+}
+
+// Bài điều kiện phải cùng lớp, khác chính nó và không tạo vòng khoá.
+async function validRequiresId(env: Env, classId: string, assignmentId: string, requiresId: unknown) {
+  const id = await assignmentInClass(env, classId, assignmentId, requiresId);
+  if (!id) return { id: null as string | null, cycle: false };
+  if (await requiresChainHas(env, classId, id, assignmentId)) return { id: null as string | null, cycle: true };
+  return { id, cycle: false };
 }
 
 // Mốc đếm hạn: "completed" cần bài mốc cùng lớp, khác chính nó; sai thì về "assigned".
 async function validDueAnchor(env: Env, classId: string, assignmentId: string, anchor: unknown, anchorId: unknown) {
   if (anchor === "completed") {
-    const id = await validRequiresId(env, classId, assignmentId, anchorId);
+    const id = await assignmentInClass(env, classId, assignmentId, anchorId);
     if (id) return { anchor: "completed", anchorId: id };
   }
   return { anchor: "assigned", anchorId: null as string | null };
@@ -438,11 +460,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       if (!isManager && assignedUserIds && !assignedUserIds.includes(user.id)) {
         return errorResponse("Bài tập này không được giao cho bạn.", 403);
       }
-      const unlocked = row.requiresId
-        ? await env.DB.prepare("SELECT completed_at AS at FROM assignment_progress WHERE assignment_id = ? AND user_id = ? AND completed_at IS NOT NULL")
-            .bind(row.requiresId, user.id).first<{ at: string }>()
+      // Bài điều kiện đã bị xoá thì coi như không còn điều kiện, tránh bài kẹt khoá vĩnh viễn.
+      const requires = row.requiresId
+        ? await env.DB.prepare(
+            `SELECT a.id, p.completed_at AS at FROM class_assignments a
+             LEFT JOIN assignment_progress p ON p.assignment_id = a.id AND p.user_id = ?
+             WHERE a.id = ? AND a.class_id = ?`,
+          ).bind(user.id, row.requiresId, classId).first<{ id: string; at: string | null }>()
         : null;
-      if (!isManager && row.requiresId && !unlocked) return errorResponse("Bài này chưa mở khoá. Hãy hoàn thành bài trước.", 423);
+      if (!isManager && requires && !requires.at) return errorResponse("Bài này chưa mở khoá. Hãy hoàn thành bài trước.", 423);
       let deckCards = [];
       try { deckCards = JSON.parse(row.deckJson || "[]"); } catch { deckCards = []; }
       const assetRows = await env.DB.prepare("SELECT asset_id AS id, content_type AS contentType FROM class_assignment_media WHERE assignment_id = ?")
@@ -463,7 +489,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         id: row.id, classId, title: row.title, deckName: row.deckName,
         dueDate: await (async () => {
           const anchorId = dueAnchorOf(row).anchorId;
-          if (!anchorId || anchorId === row.requiresId) return resolveAssignmentDueDate(row, membership?.joinedAt, () => unlocked?.at);
+          if (!anchorId || anchorId === row.requiresId) return resolveAssignmentDueDate(row, membership?.joinedAt, () => requires?.at);
           const done = await env.DB.prepare("SELECT completed_at AS at FROM assignment_progress WHERE assignment_id = ? AND user_id = ?")
             .bind(anchorId, user.id).first<{ at: string | null }>();
           return resolveAssignmentDueDate(row, membership?.joinedAt, () => done?.at);
@@ -608,14 +634,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
           assignedUserIdsJson = JSON.stringify(validIds);
         }
       }
+      const nextRequires = body.requiresId !== undefined
+        ? await validRequiresId(env, classId, assignmentId, body.requiresId)
+        : null;
+      if (nextRequires?.cycle) return errorResponse("Không thể chọn bài này làm điều kiện vì sẽ tạo vòng khoá. Hãy chọn bài khác.");
       const updated = hasRecipientUpdate
         ? await env.DB.prepare("UPDATE class_assignments SET title = ?, due_date = ?, due_mode = ?, duration_days = ?, assigned_user_ids = ? WHERE id = ? AND class_id = ?")
             .bind(title, dueMode === "date" ? dueDate : "", dueMode, durationDays, assignedUserIdsJson, assignmentId, classId).run()
         : await env.DB.prepare("UPDATE class_assignments SET title = ?, due_date = ?, due_mode = ?, duration_days = ? WHERE id = ? AND class_id = ?")
             .bind(title, dueMode === "date" ? dueDate : "", dueMode, durationDays, assignmentId, classId).run();
-      if (body.requiresId !== undefined && updated.meta.changes) {
+      if (nextRequires && updated.meta.changes) {
         await env.DB.prepare("UPDATE class_assignments SET requires_assignment_id = ? WHERE id = ? AND class_id = ?")
-          .bind(await validRequiresId(env, classId, assignmentId, body.requiresId), assignmentId, classId).run();
+          .bind(nextRequires.id, assignmentId, classId).run();
       }
       if (body.dueAnchor !== undefined && updated.meta.changes) {
         const anchor = await validDueAnchor(env, classId, assignmentId, body.dueAnchor, body.dueAnchorId);
@@ -631,7 +661,17 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       const assets = await env.DB.prepare("SELECT asset_id AS id FROM class_assignment_media WHERE assignment_id = ? AND EXISTS (SELECT 1 FROM class_assignments WHERE id = ? AND class_id = ?)")
         .bind(body.assignmentId, body.assignmentId, classId).all<{ id: string }>();
       await Promise.all((assets.results || []).map((asset) => env.MEDIA.delete(`class-assignments/${body.assignmentId}/${asset.id}`)));
-      await env.DB.prepare("DELETE FROM class_assignments WHERE id = ? AND class_id = ?").bind(body.assignmentId, classId).run();
+      // Bài khác đang lấy bài này làm điều kiện/mốc hạn thì gỡ ra, nếu không chúng sẽ kẹt khoá vĩnh viễn.
+      await env.DB.batch([
+        env.DB.prepare(
+          `UPDATE class_assignments
+           SET requires_assignment_id = CASE WHEN requires_assignment_id = ? THEN NULL ELSE requires_assignment_id END,
+               due_anchor = CASE WHEN due_anchor_assignment_id = ? THEN NULL ELSE due_anchor END,
+               due_anchor_assignment_id = CASE WHEN due_anchor_assignment_id = ? THEN NULL ELSE due_anchor_assignment_id END
+           WHERE class_id = ? AND (requires_assignment_id = ? OR due_anchor_assignment_id = ?)`,
+        ).bind(body.assignmentId, body.assignmentId, body.assignmentId, classId, body.assignmentId, body.assignmentId),
+        env.DB.prepare("DELETE FROM class_assignments WHERE id = ? AND class_id = ?").bind(body.assignmentId, classId),
+      ]);
       return jsonResponse({ success: true, classes: await getClasses(env, user.id) });
     }
 
@@ -699,10 +739,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         }
         assignedUserIdsJson = JSON.stringify(validIds);
       }
-      const requiresId = await validRequiresId(env, classId, assignmentId, body.requiresId);
+      const nextRequires = await validRequiresId(env, classId, assignmentId, body.requiresId);
+      if (nextRequires.cycle) return errorResponse("Không thể chọn bài này làm điều kiện vì sẽ tạo vòng khoá. Hãy chọn bài khác.");
       const anchor = await validDueAnchor(env, classId, assignmentId, body.dueAnchor, body.dueAnchorId);
       await env.DB.prepare("INSERT INTO class_assignments (id, class_id, title, deck_name, due_date, due_mode, duration_days, created_by, deck_json, total_cards, assigned_user_ids, requires_assignment_id, due_anchor, due_anchor_assignment_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-        .bind(assignmentId, classId, title, deckName, dueMode === "duration" ? "" : dueDate, dueMode, durationDays, user.id, deckJson, deckCards.length, assignedUserIdsJson, requiresId, anchor.anchor, anchor.anchorId).run();
+        .bind(assignmentId, classId, title, deckName, dueMode === "duration" ? "" : dueDate, dueMode, durationDays, user.id, deckJson, deckCards.length, assignedUserIdsJson, nextRequires.id, anchor.anchor, anchor.anchorId).run();
       try {
         for (let index = 0; index < mediaAssets.length; index += 100) {
           const chunk = mediaAssets.slice(index, index + 100);
