@@ -29,7 +29,7 @@ import { activateProps } from "../lib/a11y";
 import { ApiClient } from "../lib/apiClient";
 import { DailyLimitsPanel } from "./DailyLimitsPanel";
 import { GRADIENT_PRESETS, saveStudyBackground, STUDY_BACKGROUND_GALLERY, useStudyBackground } from "../lib/studyBackground";
-import { addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveLimits, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
+import { addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveTodayLimits, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
 import { parseJson, useLocalState } from "../lib/localStore";
 import { speakKorean } from "../lib/koreanSpeech";
 import { buildStudyQueue, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
@@ -298,7 +298,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
   }
 
   const updateLimits = useCallback((next: DailyLimits) => {
-    saveLimits(next);
+    saveTodayLimits(next);
     setLimitNotice(null);
   }, []);
 
@@ -1133,7 +1133,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const newState = { ...calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention, { fsrs7: fsrs7Enabled }), updatedAt: new Date().toISOString() };
     // Hạn mức từ mới đếm theo từ: thẻ Review và Typing của cùng một từ chỉ tính 1 lần trong ngày.
     if (curState.reps === 0 || curState.state === "new") recordNewWord(stateKeyOf({ ...currentCard, sibling: undefined }));
-    else recordCard(false, activeKey);
+    // Chỉ thẻ ôn thật (state review) trừ suất Ôn; bước học lại của từ mới/thẻ quên không tính, giống Anki.
+    else if (curState.state === "review") recordCard(false, activeKey);
     recordReviewedCard(activeKey);
     setCardStateMap((prev) => ({ ...prev, [activeKey]: newState }));
 
@@ -1770,8 +1771,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const addNew = morePrompt.newAvailable ? Math.min(Math.floor(Number(moreAmount)) || 0, morePrompt.newAvailable) : 0;
     const addReview = morePrompt.reviewAvailable ? Math.min(Math.floor(Number(moreReview)) || 0, morePrompt.reviewAvailable) : 0;
     if (addNew < 1 && addReview < 1) return;
-    if (addNew > 0) addExtraNew(addNew);
-    if (addReview > 0) addExtraReview(addReview);
+    if (addNew > 0) addExtraNew(addNew, dailyLimits);
+    if (addReview > 0) addExtraReview(addReview, dailyLimits);
     const { deckId, title, cards, reviewOnly } = morePrompt;
     setMorePrompt(null);
     startStudy(deckId, title, cards, { reviewOnly });

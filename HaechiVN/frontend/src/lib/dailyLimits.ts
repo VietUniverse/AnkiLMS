@@ -103,19 +103,42 @@ export function recordReviewedCard(cardKey: string): DailyProgress {
   return next;
 }
 
+/**
+ * Suất thêm mới sau khi xin thêm `count`: tính từ số đã học, không từ hạn mức cũ. Trước đây đã học 5 mà hạn mức
+ * bị hạ còn 3 thì xin thêm 2 vẫn ra 3+2-5 = 0, bấm Thêm mà không có thẻ nào.
+ */
+export const topUpExtra = (extra: number, done: number, base: number, count: number) =>
+  Math.min(9999, Math.max(extra, done - base) + Math.max(0, Math.floor(count)));
+
 /** Cho phép học thêm `count` từ mới trong hôm nay. */
-export function addExtraNew(count: number): DailyProgress {
+export function addExtraNew(count: number, limits: DailyLimits): DailyProgress {
   const p = loadProgress();
-  const next = { ...p, extraNew: Math.min(9999, p.extraNew + Math.max(0, Math.floor(count))) };
+  const next = { ...p, extraNew: topUpExtra(p.extraNew, p.newDone, limits.newPerDay, count) };
   writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...next }));
   return next;
 }
 
-export function addExtraReview(count: number): DailyProgress {
+export function addExtraReview(count: number, limits: DailyLimits): DailyProgress {
   const p = loadProgress();
-  const next = { ...p, extraReview: Math.min(9999, (p.extraReview ?? 0) + Math.max(0, Math.floor(count))) };
+  const next = { ...p, extraReview: topUpExtra(p.extraReview ?? 0, p.reviewDone, limits.reviewPerDay, count) };
   writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...next }));
   return next;
+}
+
+/**
+ * Lưu hạn mức người dùng nhập trong hộp "Hạn mức mỗi ngày". Hộp hiện hạn mức hôm nay (gồm phần xin thêm),
+ * nên ô nào bị đổi thì số đó là hạn mức mới và bỏ phần xin thêm; ô giữ nguyên thì không đụng tới.
+ * Trước đây hộp hiện 5 trong khi ô ngoài ghi /8, nhập 10 thành /13.
+ */
+export function saveTodayLimits(draft: DailyLimits) {
+  const limits = loadLimits();
+  const p = loadProgress();
+  const next = { ...limits };
+  const progress = { ...p };
+  if (draft.newPerDay !== effectiveNewLimit(limits, p)) { next.newPerDay = draft.newPerDay; progress.extraNew = 0; }
+  if (draft.reviewPerDay !== effectiveReviewLimit(limits, p)) { next.reviewPerDay = draft.reviewPerDay; progress.extraReview = 0; }
+  saveLimits(next);
+  writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...progress }));
 }
 
 /** Giới hạn ôn thực tế hôm nay (0 = không giới hạn). */

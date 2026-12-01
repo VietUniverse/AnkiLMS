@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import type { DailyLimits, DailyProgress } from "../lib/dailyLimits";
+import { effectiveNewLimit, effectiveReviewLimit, type DailyLimits, type DailyProgress } from "../lib/dailyLimits";
 
 interface Props {
   limits: DailyLimits;
@@ -17,10 +17,9 @@ const LABEL = { newPerDay: "Từ mới", reviewPerDay: "Ôn lại" } as const;
 type Field = keyof typeof LABEL;
 
 function ConfigCard({ limits, progress, onOpen }: { limits: DailyLimits; progress: DailyProgress; onOpen: () => void }) {
-  const newLimit = limits.newPerDay === 0 ? 0 : limits.newPerDay + progress.extraNew;
   const rows: { field: Field; done: number; value: number; tone: string }[] = [
-    { field: "newPerDay", done: progress.newDone, value: newLimit, tone: "text-srs-new dark:text-srs-new-soft" },
-    { field: "reviewPerDay", done: progress.reviewDone, value: limits.reviewPerDay === 0 ? 0 : limits.reviewPerDay + (progress.extraReview ?? 0), tone: "text-rose-600 dark:text-rose-400" },
+    { field: "newPerDay", done: progress.newDone, value: effectiveNewLimit(limits, progress), tone: "text-srs-new dark:text-srs-new-soft" },
+    { field: "reviewPerDay", done: progress.reviewDone, value: effectiveReviewLimit(limits, progress), tone: "text-rose-600 dark:text-rose-400" },
   ];
   return (
     // Cả khối là một nút: bấm chỗ nào cũng mở hộp chỉnh hạn mức.
@@ -74,8 +73,11 @@ export const DailyLimitsPanel: React.FC<Props> = ({ limits, progress, onChange, 
   const open = (fromLimit = false) => {
     setEditing(true);
     setShowRemaining(fromLimit);
-    setDraftNew(limits.newPerDay > 0 ? String(limits.newPerDay) : "");
-    setDraftReview(limits.reviewPerDay > 0 ? String(limits.reviewPerDay) : "");
+    // Hiện đúng số ở ô ngoài (hạn mức hôm nay, gồm phần xin thêm).
+    const todayNew = effectiveNewLimit(limits, progress);
+    const todayReview = effectiveReviewLimit(limits, progress);
+    setDraftNew(todayNew > 0 ? String(todayNew) : "");
+    setDraftReview(todayReview > 0 ? String(todayReview) : "");
   };
 
   // Có yêu cầu mở mới từ bên ngoài: mở hộp ngay trong lúc render (không cần effect).

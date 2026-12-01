@@ -35,6 +35,9 @@ assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, 
 assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, reviewLeft: 1, reviewOnly: true })), "R1");
 assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, reviewLeft: 0, reviewOnly: true })), "");
 assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, reviewLeft: 1 })), "R1 R3 T3");
+// Hết suất ôn: thẻ đang học (từ mới vừa bấm Again) vẫn vào lượt, chỉ thẻ review bị chặn.
+const learningState = { ...learned("2026-11-25"), state: "learning", interval: 0, dueAt: "2026-11-25T06:59:00Z" };
+assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1: learningState, d_1_typing: learned("2026-12-30"), d_2: learned("2026-11-24") }, { ...opts, reviewLeft: 0, reviewOnly: true })), "R1");
 // Thẻ anh em đã ôn hôm nay → thẻ còn lại đến hạn cũng để mai.
 const today = (() => { const d = opts.now; return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
 assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-12-30"), lastReview: today }, d_1_typing: learned("2026-11-24") }, { ...opts, reviewOnly: true })), "");

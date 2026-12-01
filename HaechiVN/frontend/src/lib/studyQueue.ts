@@ -71,8 +71,11 @@ export function buildStudyQueue(
     seenWords.add(word);
   }
   const dueSession = [...firsts, ...seconds];
-  // Cả phiên Ôn tập riêng và lượt học thường đều dùng chung hạn mức ôn mỗi ngày.
-  const limitedDue = dueSession.slice(0, opts.reviewLeft);
+  // Cả phiên Ôn tập riêng và lượt học thường đều dùng chung hạn mức ôn mỗi ngày. Thẻ đang học/học lại không
+  // bị chặn (như Anki): trước đây hết suất ôn thì từ mới vừa bấm Again không quay lại được.
+  const stateOf = new Map(dueCards.map((d) => [d.card, d.state]));
+  let reviewBudget = opts.reviewLeft;
+  const limitedDue = dueSession.filter((c) => isShortTermState(stateOf.get(c)!) || reviewBudget-- > 0);
   const activeList = opts.reviewOnly ? limitedDue : [...limitedDue, ...newSession];
   return { activeList, newWords: newCards.length, newWordCards: newCards.flat().length, dueCount: dueCards.length };
 }
