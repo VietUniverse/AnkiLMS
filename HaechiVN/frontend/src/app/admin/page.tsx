@@ -5,6 +5,7 @@ import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
 import {
   AlertCircle,
+  Bell,
   BookMarked,
   BookOpen,
   Check,
@@ -23,6 +24,7 @@ import {
   RefreshCw,
   Save,
   Search,
+  Send,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -220,6 +222,24 @@ type BuiltinLesson = {
   count: number;
 };
 
+type BroadcastRow = {
+  id: string;
+  title: string;
+  body: string | null;
+  link: string | null;
+  audience: string;
+  recipient_count: number;
+  push_sent: number;
+  push_total: number;
+  created_by: string | null;
+  created_at: string;
+};
+
+type BroadcastInfo = {
+  broadcasts: BroadcastRow[];
+  stats: { users: number; students: number; subscriptions: number };
+};
+
 type Panel =
   | "overview"
   | "thth"
@@ -233,6 +253,7 @@ type Panel =
   | "community"
   | "chat"
   | "feedback"
+  | "notifications"
   | "features";
 
 async function adminFetch<T>(path: string, init?: RequestInit): Promise<T> {
@@ -264,6 +285,12 @@ const NAV_GROUPS: Array<{
         label: "Tính năng Website",
         subtitle: "Bật / tắt menu & trang",
         icon: <SlidersHorizontal className="h-4 w-4" />,
+      },
+      {
+        id: "notifications",
+        label: "Gửi thông báo",
+        subtitle: "Thông báo & nhắc học",
+        icon: <Bell className="h-4 w-4" />,
       },
     ],
   },
@@ -464,6 +491,15 @@ export default function AdminPage() {
   const [placementStats, setPlacementStats] = useState<PlacementTestStats | null>(null);
   const [placementStatsLoading, setPlacementStatsLoading] = useState(false);
 
+  const [broadcastInfo, setBroadcastInfo] = useState<BroadcastInfo | null>(null);
+  const [broadcastLoading, setBroadcastLoading] = useState(false);
+  const [broadcastForm, setBroadcastForm] = useState({
+    title: "",
+    body: "",
+    link: "",
+    audience: "all" as "all" | "students",
+  });
+
   const notifySuccess = useCallback((msg: string) => {
     setSuccessMsg(msg);
     window.setTimeout(() => {
@@ -517,6 +553,24 @@ export default function AdminPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const loadBroadcasts = useCallback(async () => {
+    if (currentUser?.role !== "admin") return;
+    setBroadcastLoading(true);
+    try {
+      const data = await adminFetch<BroadcastInfo>("/api/admin/notifications");
+      setBroadcastInfo(data);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Không tải được lịch sử thông báo.");
+    } finally {
+      setBroadcastLoading(false);
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    if (panel !== "notifications") return;
+    void loadBroadcasts();
+  }, [panel, loadBroadcasts]);
 
   useEffect(() => {
     if (currentUser?.role !== "admin") return;
@@ -673,6 +727,23 @@ export default function AdminPage() {
     } finally {
       setBusy("");
     }
+  }
+
+  async function sendBroadcast(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!broadcastForm.title.trim()) {
+      setError("Nhập tiêu đề thông báo.");
+      return;
+    }
+    const result = await action("send-broadcast", async () =>
+      adminFetch<{ recipients: number; pushSent: number; pushFailed: number; pushSkipped: number }>(
+        "/api/admin/notifications",
+        { method: "POST", body: JSON.stringify(broadcastForm) },
+      ));
+    if (!result) return;
+    setBroadcastForm({ title: "", body: "", link: "", audience: "all" });
+    notifySuccess(`Đã gửi tới ${result.recipients} người · ${result.pushSent} thiết bị nhận push.`);
+    await loadBroadcasts();
   }
 
   function toggleFeature(key: FeatureKey) {
@@ -1534,6 +1605,150 @@ export default function AdminPage() {
                               </article>
                             );
                           })}
+                        </div>
+                      </section>
+                    )}
+
+                    {/* PANEL: NOTIFICATIONS */}
+                    {panel === "notifications" && (
+                      <section className="space-y-4">
+                        <div className="card-duo rounded-2xl border-blue-500/20 p-5 sm:p-6">
+                          <div className="flex flex-wrap items-start justify-between gap-4">
+                            <div>
+                              <h2 className="text-base font-black text-stone-900 dark:text-white">
+                                Gửi thông báo cho người dùng
+                              </h2>
+                              <p className="mt-1.5 max-w-2xl text-xs sm:text-sm leading-6 text-stone-500 dark:text-slate-400">
+                                Thông báo hiện trong mục <span className="font-bold">Thông báo</span> của người học và gửi push tới trình duyệt đã bật nhắc học.
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap gap-2 text-right">
+                              <span className="rounded-xl bg-blue-500/10 px-3 py-2 text-[11px] font-black text-blue-600 dark:text-sky-300">
+                                {broadcastInfo?.stats.users ?? "—"} người dùng
+                              </span>
+                              <span className="rounded-xl bg-emerald-500/10 px-3 py-2 text-[11px] font-black text-emerald-600 dark:text-emerald-300">
+                                {broadcastInfo?.stats.students ?? "—"} học viên
+                              </span>
+                              <span className="rounded-xl bg-amber-500/10 px-3 py-2 text-[11px] font-black text-amber-600 dark:text-amber-300">
+                                {broadcastInfo?.stats.subscriptions ?? "—"} thiết bị push
+                              </span>
+                            </div>
+                          </div>
+
+                          <form onSubmit={(event) => void sendBroadcast(event)} className="mt-5 grid gap-4 md:grid-cols-2">
+                            <div className="space-y-1.5 md:col-span-2">
+                              <label className={labelCls} htmlFor="broadcast-title">Tiêu đề</label>
+                              <input
+                                id="broadcast-title"
+                                className={fieldCls}
+                                value={broadcastForm.title}
+                                maxLength={120}
+                                placeholder="Ví dụ: Lịch học tuần này đã cập nhật"
+                                onChange={(event) => setBroadcastForm((form) => ({ ...form, title: event.target.value }))}
+                              />
+                            </div>
+                            <div className="space-y-1.5 md:col-span-2">
+                              <label className={labelCls} htmlFor="broadcast-body">Nội dung</label>
+                              <textarea
+                                id="broadcast-body"
+                                className={`${fieldCls} min-h-24 resize-y`}
+                                value={broadcastForm.body}
+                                maxLength={500}
+                                placeholder="Nội dung ngắn gọn, dưới 500 ký tự."
+                                onChange={(event) => setBroadcastForm((form) => ({ ...form, body: event.target.value }))}
+                              />
+                            </div>
+                            <div className="space-y-1.5">
+                              <label className={labelCls} htmlFor="broadcast-link">Liên kết (không bắt buộc)</label>
+                              <input
+                                id="broadcast-link"
+                                className={fieldCls}
+                                value={broadcastForm.link}
+                                placeholder="/flashcards hoặc /classes"
+                                onChange={(event) => setBroadcastForm((form) => ({ ...form, link: event.target.value }))}
+                              />
+                            </div>
+                            <div className="space-y-1.5">
+                              <label className={labelCls} htmlFor="broadcast-audience">Người nhận</label>
+                              <select
+                                id="broadcast-audience"
+                                className={`${selectCls} w-full`}
+                                value={broadcastForm.audience}
+                                onChange={(event) => setBroadcastForm((form) => ({ ...form, audience: event.target.value as "all" | "students" }))}
+                              >
+                                <option value="all">Tất cả tài khoản</option>
+                                <option value="students">Chỉ học viên</option>
+                              </select>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-3 md:col-span-2">
+                              <button
+                                type="submit"
+                                disabled={busy === "send-broadcast" || !broadcastForm.title.trim()}
+                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                              >
+                                {busy === "send-broadcast" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                                Gửi thông báo
+                              </button>
+                              <span className="text-[11px] font-semibold text-stone-500 dark:text-slate-400">
+                                Push gửi tối đa 45 thiết bị mỗi lần; thông báo trong ứng dụng gửi tới tất cả người nhận.
+                              </span>
+                            </div>
+                          </form>
+                        </div>
+
+                        <div className="card-duo rounded-2xl overflow-hidden">
+                          <div className="flex items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 p-4 sm:p-5">
+                            <div>
+                              <h2 className="font-bold text-stone-900 dark:text-white">Đã gửi gần đây</h2>
+                              <p className="mt-0.5 text-xs text-stone-500 dark:text-slate-400">40 thông báo mới nhất.</p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => void loadBroadcasts()}
+                              disabled={broadcastLoading}
+                              className={ghostBtnCls}
+                            >
+                              <RefreshCw className={`h-3.5 w-3.5 ${broadcastLoading ? "animate-spin" : ""}`} />
+                              Tải lại
+                            </button>
+                          </div>
+                          <div className="divide-y divide-stone-200 dark:divide-slate-800">
+                            {(broadcastInfo?.broadcasts || []).map((item) => (
+                              <article key={item.id} className="space-y-1.5 p-4">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <strong className="text-sm text-stone-900 dark:text-white">{item.title}</strong>
+                                  <span className="text-[11px] font-semibold text-stone-500 dark:text-slate-400">
+                                    {String(item.created_at).slice(0, 16)}
+                                  </span>
+                                </div>
+                                {item.body && (
+                                  <p className="whitespace-pre-wrap text-xs leading-5 text-stone-600 dark:text-slate-300">{item.body}</p>
+                                )}
+                                <div className="flex flex-wrap items-center gap-2 text-[10px] font-black">
+                                  <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-600 dark:bg-slate-800 dark:text-slate-300">
+                                    {item.audience === "students" ? "Học viên" : "Tất cả"}
+                                  </span>
+                                  <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-blue-600 dark:text-sky-300">
+                                    {item.recipient_count} người nhận
+                                  </span>
+                                  <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-600 dark:text-emerald-300">
+                                    {item.push_sent}/{item.push_total} push
+                                  </span>
+                                  {item.link && (
+                                    <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500 dark:bg-slate-800 dark:text-slate-400">
+                                      {item.link}
+                                    </span>
+                                  )}
+                                </div>
+                              </article>
+                            ))}
+                            {!broadcastLoading && (broadcastInfo?.broadcasts || []).length === 0 && (
+                              <div className="p-8 text-center">
+                                <Bell className="mx-auto h-6 w-6 text-stone-400" />
+                                <p className="mt-2 text-xs font-semibold text-stone-500 dark:text-slate-400">Chưa gửi thông báo nào.</p>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </section>
                     )}

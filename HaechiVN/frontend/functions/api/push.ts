@@ -18,6 +18,22 @@ export const onRequestGet: PagesFunction<PushRouteEnv> = async ({ request, env }
     const sub = endpoint
       ? await env.DB.prepare("SELECT user_id AS userId FROM push_subscriptions WHERE endpoint = ?").bind(endpoint).first<{ userId: string }>()
       : null;
+    // Thông báo quản trị gửi trong 24 giờ qua được ưu tiên hiện thay cho lời nhắc ôn tập.
+    const adminNotification = sub
+      ? await env.DB.prepare(
+        `SELECT title, body, link FROM notifications
+         WHERE user_id = ? AND kind = 'admin' AND read_at IS NULL AND created_at >= datetime('now', '-24 hours')
+         ORDER BY created_at DESC LIMIT 1`,
+      ).bind(sub.userId).first<{ title: string; body: string | null; link: string | null }>()
+      : null;
+    if (adminNotification) {
+      return jsonResponse({
+        count: 0,
+        title: adminNotification.title,
+        body: adminNotification.body || "Bạn có thông báo mới từ HaechiVN.",
+        url: adminNotification.link || "/notifications",
+      });
+    }
     const count = sub ? await dueTodayCount(env, sub.userId) : 0;
     return jsonResponse({
       count,
