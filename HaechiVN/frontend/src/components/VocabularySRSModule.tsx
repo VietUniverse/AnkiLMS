@@ -29,7 +29,7 @@ import { activateProps } from "../lib/a11y";
 import { ApiClient } from "../lib/apiClient";
 import { DailyLimitsPanel } from "./DailyLimitsPanel";
 import { GRADIENT_PRESETS, saveStudyBackground, STUDY_BACKGROUND_GALLERY, useStudyBackground } from "../lib/studyBackground";
-import { addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveTodayLimits, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
+import { addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveTodayLimits, startDailySync, flushDailySync, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
 import { parseJson, useLocalState } from "../lib/localStore";
 import { speakKorean } from "../lib/koreanSpeech";
 import { buildStudyQueue, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
@@ -296,6 +296,15 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
     setWritingChoice(null);
     setWritingCloze("");
   }
+
+  // Hạn mức + tiến độ hôm nay theo tài khoản: tải khi vào trang, đẩy nốt khi ẩn tab/rời trang.
+  const syncUserId = isAuthReady && currentUser && !currentUser.id.startsWith("guest_") && !currentUser.id.startsWith("local_") ? currentUser.id : null;
+  useEffect(() => {
+    void startDailySync(syncUserId);
+    const onHide = () => { if (document.visibilityState === "hidden") flushDailySync(); };
+    document.addEventListener("visibilitychange", onHide);
+    return () => { document.removeEventListener("visibilitychange", onHide); flushDailySync(); };
+  }, [syncUserId]);
 
   const updateLimits = useCallback((next: DailyLimits) => {
     saveTodayLimits(next);

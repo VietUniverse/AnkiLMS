@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { readLocal, useLocalRaw, writeLocal } from "./localStore";
+import { readLocal, useLocalRaw, writeLocal } from "./localStore.ts";
 
 // Giới hạn số thẻ học mỗi ngày (lưu cục bộ trên thiết bị). 0 = không giới hạn.
 export type DailyLimits = { newPerDay: number; reviewPerDay: number };
@@ -56,6 +56,7 @@ export const loadProgress = (): DailyProgress => parseProgress(readLocal(PROGRES
 
 export function saveLimits(limits: DailyLimits) {
   writeLocal(LIMITS_KEY, JSON.stringify(limits));
+  schedulePush();
 }
 
 /** Mục tiêu và tiến độ hôm nay, tự cập nhật khi được ghi (server/hydrate: mặc định). */
@@ -76,6 +77,7 @@ export function recordNewWord(wordId: string): DailyProgress {
   if (ids.includes(wordId)) return p;
   const next = { ...p, newDone: p.newDone + 1, newWordIds: [...ids, wordId] };
   writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...next }));
+  schedulePush();
   if (typeof window !== "undefined") window.dispatchEvent(new Event("haechivn:daily-progress-updated"));
   return next;
 }
@@ -89,6 +91,7 @@ export function recordCard(isNew: boolean, cardKey?: string): DailyProgress {
     reviewedDueCardIds: cardKey ? [...(p.reviewedDueCardIds || []), cardKey] : p.reviewedDueCardIds,
   };
   writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...next }));
+  schedulePush();
   if (typeof window !== "undefined") window.dispatchEvent(new Event("haechivn:daily-progress-updated"));
   return next;
 }
@@ -115,6 +118,7 @@ export function addExtraNew(count: number, limits: DailyLimits): DailyProgress {
   const p = loadProgress();
   const next = { ...p, extraNew: topUpExtra(p.extraNew, p.newDone, limits.newPerDay, count) };
   writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...next }));
+  schedulePush();
   return next;
 }
 
@@ -122,6 +126,7 @@ export function addExtraReview(count: number, limits: DailyLimits): DailyProgres
   const p = loadProgress();
   const next = { ...p, extraReview: topUpExtra(p.extraReview ?? 0, p.reviewDone, limits.reviewPerDay, count) };
   writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...next }));
+  schedulePush();
   return next;
 }
 
@@ -137,8 +142,8 @@ export function saveTodayLimits(draft: DailyLimits) {
   const progress = { ...p };
   if (draft.newPerDay !== effectiveNewLimit(limits, p)) { next.newPerDay = draft.newPerDay; progress.extraNew = 0; }
   if (draft.reviewPerDay !== effectiveReviewLimit(limits, p)) { next.reviewPerDay = draft.reviewPerDay; progress.extraReview = 0; }
-  saveLimits(next);
   writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...progress }));
+  saveLimits(next);
 }
 
 /** Giới hạn ôn thực tế hôm nay (0 = không giới hạn). */
@@ -149,3 +154,89 @@ export const effectiveNewLimit = (limits: DailyLimits, progress: DailyProgress) 
 
 /** Số thẻ còn được học hôm nay (Infinity nếu không giới hạn). */
 export const remaining = (limit: number, done: number) => (limit === 0 ? Infinity : Math.max(0, limit - done));
+
+// ---- Đồng bộ theo tài khoản (cột users.daily_state). localStorage vẫn là bản làm việc, server là bản theo tài khoản.
+const OWNER_KEY = "haechivn_daily_owner";
+let syncUserId: string | null = null;
+let pushTimer: ReturnType<typeof setTimeout> | null = null;
+
+type ServerDaily = { limits?: unknown; progress?: unknown } | null;
+
+/**
+ * Gộp tiến độ máy này với bản trên server (cùng ngày): id từ/thẻ đã học lấy hợp, số đếm lấy lớn nhất;
+ * suất xin thêm lấy theo server vì máy nào đổi cũng đã đẩy lên ngay.
+ * shortcut: hai máy học cùng lúc thì suất xin thêm của máy đẩy sau thắng, nếu cần chính xác thì gộp ở server.
+ */
+export function mergeProgress(local: DailyProgress, server: DailyProgress | null): DailyProgress {
+  if (!server) return local;
+  const union = (a?: string[], b?: string[]) => [...new Set([...(a || []), ...(b || [])])];
+  const newWordIds = union(local.newWordIds, server.newWordIds);
+  const reviewedDueCardIds = union(local.reviewedDueCardIds, server.reviewedDueCardIds);
+  return {
+    ...local,
+    newWordIds,
+    reviewedDueCardIds,
+    newDone: Math.max(local.newDone, server.newDone, newWordIds.length),
+    reviewDone: Math.max(local.reviewDone, server.reviewDone, reviewedDueCardIds.length),
+    extraNew: server.extraNew,
+    extraReview: server.extraReview ?? 0,
+  };
+}
+
+const parseServerProgress = (raw: unknown) => {
+  const p = parseProgress(JSON.stringify(raw ?? null));
+  // parseProgress trả mặc định khi khác ngày: không có date hôm nay thì coi như server chưa có gì.
+  return (raw as { date?: unknown } | null)?.date === today() ? p : null;
+};
+
+function pushNow() {
+  pushTimer = null;
+  if (!syncUserId) return;
+  const { reviewedCardIds: _skip, ...progress } = loadProgress(); // danh sách điểm danh không cần đồng bộ
+  void _skip;
+  void fetch("/api/preferences", {
+    method: "PATCH", credentials: "same-origin", keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ dailyState: { limits: loadLimits(), progress: { date: today(), ...progress } } }),
+  }).catch(() => {});
+}
+
+function schedulePush() {
+  if (!syncUserId || typeof window === "undefined") return;
+  if (pushTimer) clearTimeout(pushTimer);
+  // Gom các lần chấm thẻ liên tiếp thành một lần ghi D1.
+  pushTimer = setTimeout(pushNow, 3000);
+}
+
+/** Đẩy ngay phần còn chờ (gọi khi rời trang/ẩn tab). */
+export function flushDailySync() {
+  if (pushTimer) { clearTimeout(pushTimer); pushNow(); }
+}
+
+/** Bật đồng bộ cho tài khoản đã đăng nhập: tải bản server, gộp với máy này, rồi đẩy lại bản đã gộp. null = tắt. */
+let syncRun = 0;
+export async function startDailySync(userId: string | null) {
+  // Chưa gộp xong thì chưa đẩy, kẻo ghi đè bản server bằng số của riêng máy này.
+  syncUserId = null;
+  const run = ++syncRun;
+  if (!userId) return;
+  let server: ServerDaily = null;
+  try {
+    const res = await fetch("/api/preferences", { credentials: "same-origin" });
+    if (!res.ok) return;
+    server = (await res.json()).dailyState ?? null;
+  } catch { return; }
+  if (run !== syncRun) return; // đã đổi tài khoản trong lúc chờ
+  // Máy này đang giữ số của tài khoản khác: bỏ, chỉ lấy của tài khoản này.
+  // Chưa có chủ (lần đầu sau khi có đồng bộ): giữ số đang có trên máy cho tài khoản này.
+  const owner = readLocal(OWNER_KEY);
+  const sameOwner = owner === null || owner === userId;
+  writeLocal(OWNER_KEY, userId);
+  if (server?.limits) writeLocal(LIMITS_KEY, JSON.stringify(parseLimits(JSON.stringify(server.limits))));
+  else if (!sameOwner) writeLocal(LIMITS_KEY, JSON.stringify(DEFAULT_LIMITS));
+  const local = sameOwner ? loadProgress() : parseProgress(null);
+  writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...mergeProgress(local, parseServerProgress(server?.progress)) }));
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("haechivn:daily-progress-updated"));
+  syncUserId = userId;
+  pushNow();
+}
