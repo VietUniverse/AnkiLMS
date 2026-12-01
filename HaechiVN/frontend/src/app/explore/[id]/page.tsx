@@ -1,7 +1,23 @@
 import { CURATED_DECKS } from "../../../data/curatedDecks";
+import { pageMeta } from "../../../lib/seo";
+import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import DeckDetailClient from "./DeckDetailClient";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const deck = CURATED_DECKS.find((item) => item.id === id);
+  return pageMeta(
+    deck ? deck.title : "Bộ thẻ tiếng Hàn",
+    deck?.description || "Bộ thẻ từ vựng tiếng Hàn ôn tập bằng flashcard lặp lại ngắt quãng trên HaechiVN.",
+    `/explore/${id}`,
+  );
+}
 
 export async function generateStaticParams() {
   let courseIds: string[] = [];
