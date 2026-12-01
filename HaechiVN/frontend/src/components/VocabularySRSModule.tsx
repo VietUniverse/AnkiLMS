@@ -867,8 +867,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
         if (!active) return;
         const now = Date.now();
         setAssignedDecks(
-          // Lớp mình là chủ/nhân sự thì bài tập là của mình giao, không phải bài mình học.
-          classes.filter((cls) => cls.ownerId !== currentUser.id && !cls.members?.some((m) => m.id === currentUser.id && m.role !== "student")).flatMap((cls) =>
+          // Giáo viên/quản trị không nhận bài tập của lớp; chủ/nhân sự chỉ giao bài chứ không học.
+          (currentUser.role === "student" ? classes.filter((cls) => cls.ownerId !== currentUser.id && !cls.members?.some((m) => m.id === currentUser.id && m.role !== "student")) : []).flatMap((cls) =>
             (cls.assignments || []).map((a) => {
               const dueDate = a.dueDate || "";
               const days = dueDate ? Math.ceil((new Date(`${dueDate}T23:59:59`).getTime() - now) / 86_400_000) : null;

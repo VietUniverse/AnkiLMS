@@ -41,6 +41,7 @@ export interface ClassMember {
   name: string;
   email: string;
   role: "owner" | "admin" | "staff" | "student";
+  globalRole?: "student" | "teacher" | "admin";
   status: "approved" | "pending";
   joinedAt: string;
   xp: number;
@@ -1343,7 +1344,10 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
     onSelectedClassChange?.(selectedClass?.code ?? null);
   }, [selectedClassId, selectedClass, onSelectedClassChange]);
   const assignableStudents = (selectedClass?.members || []).filter(
-    (member) => member.role === "student" && member.status === "approved"
+    (member) =>
+      member.role === "student" &&
+      member.status === "approved" &&
+      (member.globalRole ?? "student") === "student"
   );
   const myMemberRecord = selectedClass?.members.find(
     (m) => m.id === currentUser?.id || m.email === currentUser?.email

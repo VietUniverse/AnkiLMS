@@ -1,5 +1,6 @@
 import { vocabGrowth } from "../../src/lib/vocabGrowth";
 import { Env, jsonResponse, errorResponse, authenticateRequest, isSameOriginRequest, autoCheckinIfEligible } from "./_utils";
+import { recordStudiedCardForAssignments } from "./_assignmentProgress";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   try {
@@ -195,6 +196,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         reviewTime
       ).run().catch(() => {});
     }
+
+    // Ôn ngoài phiên bài tập vẫn phải cộng vào tiến độ bài lớp (nếu bộ thẻ được giao).
+    const correct = log && Number.isFinite(Number(log.rating)) ? Number(log.rating) > 1 : true;
+    context.waitUntil(recordStudiedCardForAssignments(env, user.id, body.deckId, body.cardId, correct).catch(() => {}));
 
     await autoCheckinIfEligible(env, user);
 

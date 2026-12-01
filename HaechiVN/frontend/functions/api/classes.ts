@@ -1,5 +1,6 @@
 import { Env, authenticateRequest, errorResponse, isSameOriginRequest, jsonResponse } from "./_utils";
 import { dueAnchorOf, resolveAssignmentDueDate } from "./_dueDate";
+import { syncAssignmentProgress } from "./_assignmentProgress";
 
 type ClassRole = "owner" | "admin" | "staff" | "student";
 type ClassVisibility = "public" | "private" | "secret";
@@ -77,8 +78,10 @@ async function getValidRecipientIds(env: Env, classId: string, ids: string[]) {
   if (!ids.length) return [];
   const placeholders = ids.map(() => "?").join(",");
   const rows = await env.DB.prepare(
-    `SELECT user_id AS id FROM classroom_members
-     WHERE class_id = ? AND status = 'approved' AND role = 'student' AND user_id IN (${placeholders})`,
+    `SELECT cm.user_id AS id FROM classroom_members cm
+     JOIN users u ON u.id = cm.user_id
+     WHERE cm.class_id = ? AND cm.status = 'approved' AND cm.role = 'student'
+       AND u.role = 'student' AND cm.user_id IN (${placeholders})`,
   ).bind(classId, ...ids).all<{ id: string }>();
   return (rows.results || []).map((row) => row.id);
 }
@@ -88,10 +91,11 @@ async function getClasses(env: Env, userId: string) {
   const memberships = await env.DB.prepare(
     `SELECT c.id, c.code, c.name, c.description, c.visibility, c.owner_id AS ownerId, owner.name AS ownerName,
             c.created_at AS createdAt, mine.status AS myStatus, mine.role AS myRole,
-            mine.joined_at AS myJoinedAt
+            mine.joined_at AS myJoinedAt, me.role AS myGlobalRole
      FROM classroom_members mine
      JOIN classrooms c ON c.id = mine.class_id
      JOIN users owner ON owner.id = c.owner_id
+     JOIN users me ON me.id = mine.user_id
      WHERE mine.user_id = ? ORDER BY c.created_at DESC LIMIT 100`,
   ).bind(userId).all<any>();
 
@@ -101,7 +105,7 @@ async function getClasses(env: Env, userId: string) {
     const pending = cls.myStatus !== "approved";
     const [membersResult, assignmentsResult] = pending ? [{ results: [] as any[] }, { results: [] as any[] }] : await Promise.all([
       env.DB.prepare(
-        `SELECT u.id, u.name, u.email, cm.role, cm.status, cm.joined_at AS joinedAt,
+        `SELECT u.id, u.name, u.email, u.role AS globalRole, cm.role, cm.status, cm.joined_at AS joinedAt,
                 u.xp, u.streak, GROUP_CONCAT(CASE WHEN ap.completed_at IS NOT NULL THEN ap.assignment_id END) AS completed
          FROM classroom_members cm JOIN users u ON u.id = cm.user_id
          LEFT JOIN class_assignments ca ON ca.class_id = cm.class_id
@@ -131,16 +135,19 @@ async function getClasses(env: Env, userId: string) {
            JOIN class_assignments a ON a.id = p.assignment_id
            JOIN classroom_members cm ON cm.class_id = a.class_id AND cm.user_id = p.user_id
            JOIN users u ON u.id = p.user_id
-           WHERE a.class_id = ? AND cm.status = 'approved' AND cm.role = 'student'
+           WHERE a.class_id = ? AND cm.status = 'approved' AND cm.role = 'student' AND u.role = 'student'
            ORDER BY u.name COLLATE NOCASE`,
         ).bind(cls.id).all<any>()
       : { results: [] as any[] };
     const members = (membersResult.results || []).map((member: any) => ({
       id: member.id, name: member.name, email: member.email, role: member.role as ClassRole,
+      globalRole: member.globalRole as "student" | "teacher" | "admin",
       status: member.status, joinedAt: member.joinedAt, xp: member.xp || 0, streak: member.streak || 0,
       completedAssignments: member.completed ? member.completed.split(",") : [],
     }));
     const isManager = ["owner", "admin", "staff"].includes(cls.myRole);
+    // Giáo viên/quản trị không nhận bài tập của lớp, kể cả khi tài khoản đó tham gia với vai trò học viên.
+    const canReceiveAssignments = cls.myGlobalRole === "student";
     const completedAtById = new Map((assignmentsResult.results || []).map((a: any) => [a.id, a.completedAt || null]));
     classes.push({
       id: cls.id, code: cls.code, name: cls.name, description: cls.description,
@@ -165,7 +172,7 @@ async function getClasses(env: Env, userId: string) {
           correctCards: item.correctCards || 0, lastStudiedAt: item.lastStudiedAt,
           completed: Boolean(item.completedAt),
         })),
-      })).filter((a: any) => isManager || !a.assignedUserIds || a.assignedUserIds.includes(userId)),
+      })).filter((a: any) => isManager || (canReceiveAssignments && (!a.assignedUserIds || a.assignedUserIds.includes(userId)))),
     });
   }
   return classes;
@@ -457,6 +464,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       ).bind(user.id, body.assignmentId, classId).first<any>();
       if (!row) return errorResponse("Không tìm thấy bài tập.", 404);
       const assignedUserIds = parseAssignedUserIds(row.assignedUserIds);
+      if (!isManager && user.role !== "student") {
+        return errorResponse("Bài tập này không được giao cho bạn.", 403);
+      }
       if (!isManager && assignedUserIds && !assignedUserIds.includes(user.id)) {
         return errorResponse("Bài tập này không được giao cho bạn.", 403);
       }
@@ -508,7 +518,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       const startDay = period === "today" ? vnToday : period === "week" ? new Date(Date.parse(`${vnToday}T00:00:00Z`) - 6 * 86_400_000).toISOString().slice(0, 10) : "1970-01-01";
       const since = new Date(`${startDay}T00:00:00+07:00`).toISOString();
       const students = await env.DB.prepare(
-        "SELECT u.id, u.name FROM classroom_members cm JOIN users u ON u.id = cm.user_id WHERE cm.class_id = ? AND cm.status = 'approved' AND cm.role = 'student'",
+        "SELECT u.id, u.name FROM classroom_members cm JOIN users u ON u.id = cm.user_id WHERE cm.class_id = ? AND cm.status = 'approved' AND cm.role = 'student' AND u.role = 'student'",
       ).bind(classId).all<{ id: string; name: string }>();
       const decks = await env.DB.prepare("SELECT id, COALESCE(NULLIF(deck_name, ''), title) AS deckName FROM class_assignments WHERE class_id = ?")
         .bind(classId).all<{ id: string; deckName: string }>();
@@ -578,7 +588,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         subOf.set(Number(c.id), sub);
         subTotals.set(sub, (subTotals.get(sub) || 0) + 1);
       });
-      const students = await env.DB.prepare("SELECT user_id AS id FROM classroom_members WHERE class_id = ? AND status = 'approved' AND role = 'student'")
+      const students = await env.DB.prepare("SELECT cm.user_id AS id FROM classroom_members cm JOIN users u ON u.id = cm.user_id WHERE cm.class_id = ? AND cm.status = 'approved' AND cm.role = 'student' AND u.role = 'student'")
         .bind(classId).all<{ id: string }>();
       const ids = (students.results || []).map((r) => r.id);
       const vnToday = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
@@ -760,7 +770,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
           .bind(classId).first<{ code: string; name: string }>();
         const recipients = assignedUserIdsJson
           ? (JSON.parse(assignedUserIdsJson) as string[])
-          : ((await env.DB.prepare("SELECT user_id AS id FROM classroom_members WHERE class_id = ? AND status = 'approved' AND role = 'student'")
+          : ((await env.DB.prepare("SELECT cm.user_id AS id FROM classroom_members cm JOIN users u ON u.id = cm.user_id WHERE cm.class_id = ? AND cm.status = 'approved' AND cm.role = 'student' AND u.role = 'student'")
               .bind(classId).all<{ id: string }>()).results || []).map((row) => row.id);
         const targets = [...new Set(recipients)].filter((id) => id !== user.id).slice(0, 500);
         if (classroom && targets.length) {
@@ -780,6 +790,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       }
     } else if (body.action === "review_card") {
       if (!body.assignmentId || !Number.isSafeInteger(body.cardId) || typeof body.correct !== "boolean") return errorResponse("Tiến độ ôn thẻ không hợp lệ.");
+      if (!isManager && user.role !== "student") return errorResponse("Bài tập này không được giao cho bạn.", 403);
       const assignment = await env.DB.prepare("SELECT id, total_cards AS totalCards, deck_json AS deckJson, assigned_user_ids AS assignedUserIds FROM class_assignments WHERE id = ? AND class_id = ?").bind(body.assignmentId, classId).first<{ id: string; totalCards: number; deckJson: string; assignedUserIds: string | null }>();
       if (!assignment) return errorResponse("Không tìm thấy bài tập.", 404);
       const reviewRecipients = parseAssignedUserIds(assignment.assignedUserIds);
@@ -795,30 +806,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
          ON CONFLICT(assignment_id, user_id, card_id) DO UPDATE SET
            correct = MAX(class_assignment_card_progress.correct, excluded.correct), reviewed_at = CURRENT_TIMESTAMP`,
       ).bind(body.assignmentId, user.id, body.cardId, body.correct ? 1 : 0).run();
-      const counts = await env.DB.prepare(
-        `SELECT COUNT(*) AS reviewedCards, COALESCE(SUM(correct), 0) AS correctCards, MAX(reviewed_at) AS lastStudiedAt
-         FROM class_assignment_card_progress WHERE assignment_id = ? AND user_id = ?`,
-      ).bind(body.assignmentId, user.id).first<{ reviewedCards: number; correctCards: number; lastStudiedAt: string | null }>();
-      await env.DB.prepare(
-        `INSERT INTO assignment_progress (assignment_id, user_id, xp_earned, reviewed_cards, total_cards, correct_cards, last_studied_at, completed_at)
-         VALUES (?, ?, 0, ?, ?, ?, ?, CASE WHEN ? >= ? AND ? > 0 THEN CURRENT_TIMESTAMP ELSE NULL END)
-         ON CONFLICT(assignment_id, user_id) DO UPDATE SET
-           reviewed_cards = excluded.reviewed_cards, total_cards = excluded.total_cards,
-           correct_cards = excluded.correct_cards, last_studied_at = excluded.last_studied_at,
-           completed_at = CASE WHEN excluded.reviewed_cards >= excluded.total_cards AND excluded.total_cards > 0
-             THEN COALESCE(assignment_progress.completed_at, CURRENT_TIMESTAMP) ELSE NULL END`,
-      ).bind(body.assignmentId, user.id, counts?.reviewedCards || 0, assignment.totalCards || deckCards.length,
-        counts?.correctCards || 0, counts?.lastStudiedAt, counts?.reviewedCards || 0,
-        assignment.totalCards || deckCards.length, assignment.totalCards || deckCards.length).run();
-      const totalCards = assignment.totalCards || deckCards.length;
-      return jsonResponse({
-        success: true,
-        progress: {
-          reviewedCards: counts?.reviewedCards || 0, totalCards,
-          correctCards: counts?.correctCards || 0, lastStudiedAt: counts?.lastStudiedAt || null,
-          completed: totalCards > 0 && (counts?.reviewedCards || 0) >= totalCards,
-        },
-      });
+      const progress = await syncAssignmentProgress(env, body.assignmentId, user.id, assignment.totalCards || deckCards.length);
+      return jsonResponse({ success: true, progress });
     } else {
       return errorResponse("Thao tác không được hỗ trợ.");
     }
