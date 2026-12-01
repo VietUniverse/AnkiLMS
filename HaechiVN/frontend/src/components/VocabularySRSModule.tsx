@@ -29,7 +29,8 @@ import { activateProps } from "../lib/a11y";
 import { ApiClient } from "../lib/apiClient";
 import { DailyLimitsPanel } from "./DailyLimitsPanel";
 import { GRADIENT_PRESETS, saveStudyBackground, STUDY_BACKGROUND_GALLERY, useStudyBackground } from "../lib/studyBackground";
-import { addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveTodayLimits, startDailySync, flushDailySync, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
+import { SessionComplete, type SessionSummary } from "./SessionComplete";
+import { CARDS_FOR_CHECKIN, vietnamToday, addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveTodayLimits, startDailySync, flushDailySync, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
 import { parseJson, useLocalState } from "../lib/localStore";
 import { speakKorean } from "../lib/koreanSpeech";
 import { buildStudyQueue, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
@@ -96,7 +97,7 @@ function MoreRow({ label, tone, hint, value, onChange, max, autoFocus }: { label
 }
 
 export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDecks = [], initialViewMode = "dashboard" }) => {
-  const { currentUser, isAuthReady, setActiveStudySession, removedBuiltInDeckIds, userDecks: ownedDecks, setUserDecks, handleOpenAuth, featureFlags } = useApp();
+  const { currentUser, isAuthReady, heatmapData, setActiveStudySession, removedBuiltInDeckIds, userDecks: ownedDecks, setUserDecks, handleOpenAuth, featureFlags } = useApp();
   const isAdmin = currentUser?.role === "admin";
   const fsrs7Enabled = featureFlags.fsrs7 === true;
   const weightsMatchModel = (weights: number[], state: Partial<FSRSState>) =>
@@ -314,7 +315,8 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
   const inputRef = useRef<HTMLInputElement>(null);
   const answerShownAtRef = useRef(0);
   const lastRatedCardRef = useRef<string | null>(null);
-  const srsActivityRef = useRef({ reviewed: 0, correct: 0, activeSeconds: 0, lastTickAt: 0, lastInteractionAt: 0, submitted: false });
+  const srsActivityRef = useRef({ reviewed: 0, correct: 0, activeSeconds: 0, lastTickAt: 0, lastInteractionAt: 0, submitted: false, newWords: new Set<string>() });
+  const [sessionSummary, setSessionSummary] = useState<SessionSummary | null>(null);
 
   const tickSrsActivity = useCallback(() => {
     const activity = srsActivityRef.current;
@@ -746,6 +748,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       lastTickAt: activityStartedAt,
       lastInteractionAt: activityStartedAt,
       submitted: false,
+      newWords: new Set<string>(),
     };
 
     setActiveStudySession({
@@ -1141,7 +1144,11 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const effectiveRetention = userFsrsConfig?.desiredRetention || FSRS45_DEFAULTS.desiredRetention;
     const newState = { ...calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention, { fsrs7: fsrs7Enabled }), updatedAt: new Date().toISOString() };
     // Hạn mức từ mới đếm theo từ: thẻ Review và Typing của cùng một từ chỉ tính 1 lần trong ngày.
-    if (curState.reps === 0 || curState.state === "new") recordNewWord(stateKeyOf({ ...currentCard, sibling: undefined }));
+    if (curState.reps === 0 || curState.state === "new") {
+      const wordId = stateKeyOf({ ...currentCard, sibling: undefined });
+      recordNewWord(wordId);
+      srsActivityRef.current.newWords.add(wordId);
+    }
     // Chỉ thẻ ôn thật (state review) trừ suất Ôn; bước học lại của từ mới/thẻ quên không tính, giống Anki.
     else if (curState.state === "review") recordCard(false, activeKey);
     recordReviewedCard(activeKey);
@@ -1205,9 +1212,12 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     // Finished deck: chờ ghi tiến độ bài lớp xong rồi mới về danh sách, để bài
     // kế tiếp mở khoá ngay thay vì phải tải lại trang.
     if (assignmentReview) await assignmentReview;
+    tickSrsActivity();
+    const activity = srsActivityRef.current;
+    setSessionSummary({ title: activeDeckTitle, reviewed: activity.reviewed, correct: activity.correct, seconds: activity.activeSeconds, newWords: activity.newWords.size });
     finishSrsActivity();
     setViewMode("dashboard");
-  }, [activeCardsList, progressSegment, currentCard, cardStateMap, currentUser, activeDeckTitle, currentCardIndex, activeCardsList.length, finishSrsActivity, ownedDecks, setUserDecks, studyMode, typedInput, randomBgEvery10, rotateRandomBackground, setCardStateMap, setMasteredWords, setReviewList]);
+  }, [activeCardsList, progressSegment, currentCard, cardStateMap, currentUser, activeDeckTitle, currentCardIndex, activeCardsList.length, finishSrsActivity, tickSrsActivity, ownedDecks, setUserDecks, studyMode, typedInput, randomBgEvery10, rotateRandomBackground, setCardStateMap, setMasteredWords, setReviewList]);
 
   // Give typing hint
   const handleGiveHint = () => {
@@ -1774,6 +1784,26 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     url.searchParams.delete("review");
     window.history.replaceState(null, "", url.pathname + url.search);
   }, [isAuthReady, currentUser, libraryDue, startReviewAll]);
+
+  const closeSessionSummary = useCallback(() => {
+    setSessionSummary(null);
+    const returnTo = returnToRef.current;
+    returnToRef.current = null;
+    if (returnTo) router.push(returnTo);
+  }, [router]);
+
+  // Tuần này (T2..CN) cho màn hình xong lượt: ngày nào đã điểm danh.
+  const completionWeek = useMemo(() => {
+    const done = new Set(heatmapData.filter((d) => d.checked_in).map((d) => d.checkin_date.slice(0, 10)));
+    const today = vietnamToday();
+    const [y, m, d] = today.split("-").map(Number);
+    const base = new Date(Date.UTC(y, m - 1, d));
+    const monday = new Date(base.getTime() - ((base.getUTCDay() + 6) % 7) * 86_400_000);
+    return ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((label, i) => {
+      const key = new Date(monday.getTime() + i * 86_400_000).toISOString().slice(0, 10);
+      return { label, done: done.has(key), isToday: key === today, future: key > today };
+    });
+  }, [heatmapData]);
 
   const confirmMore = () => {
     if (!morePrompt) return;
@@ -2700,6 +2730,23 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
         )}
       </main>
 
+      {sessionSummary && hydrated && createPortal(
+        <SessionComplete
+          summary={sessionSummary}
+          todayCards={dailyProgress.reviewedCardIds?.length ?? sessionSummary.reviewed}
+          newDone={dailyProgress.newDone}
+          newLimit={effectiveNewLimit(dailyLimits, dailyProgress)}
+          showStreak={!!currentUser && !currentUser.id.startsWith("guest_") && !currentUser.id.startsWith("local_")}
+          streak={currentUser?.streak ?? 0}
+          checkedInToday={currentUser?.last_checkin_date === vietnamToday()}
+          cardsToCheckin={Math.max(0, CARDS_FOR_CHECKIN - (dailyProgress.reviewedCardIds?.length ?? 0))}
+          week={completionWeek}
+          dueLeft={libraryDue}
+          onClose={closeSessionSummary}
+          onReview={() => { setSessionSummary(null); startReviewAll(); }}
+        />,
+        document.body,
+      )}
       {morePrompt && hydrated && createPortal(
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4" onClick={() => { setMorePrompt(null); if (viewMode === "study") exitStudy(); }}>
           <form
