@@ -267,8 +267,8 @@ export class ApiClient {
     localStorage.removeItem(LOCAL_STORAGE_USER_KEY);
   }
 
-  public static async checkin(): Promise<{ alreadyCheckedIn: boolean; message: string; user?: UserProfile }> {
-    const res = await fetch("/api/checkin", {
+  public static async checkin(auto = false): Promise<{ alreadyCheckedIn: boolean; message: string; user?: UserProfile }> {
+    const res = await fetch(`/api/checkin${auto ? "?auto=1" : ""}`, {
       method: "POST",
       credentials: "same-origin",
     });

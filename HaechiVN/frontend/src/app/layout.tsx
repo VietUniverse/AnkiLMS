@@ -48,17 +48,17 @@ export default function RootLayout({
         {/* Ảnh thumbnail bài nghe (Shadowing, Chính tả) nằm trên img.youtube.com: mở sớm TLS. */}
         <link rel="preconnect" href="https://img.youtube.com" />
         <link rel="dns-prefetch" href="https://img.youtube.com" />
-        <Script
+        {/* Inline trực tiếp trong HTML để được nonce từ middleware; next/script
+            beforeInteractive sẽ được runtime chèn lại bằng thẻ script không nonce. */}
+        <script
           id="theme-init"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `try{var p=new URLSearchParams(window.location.search);var t=p.get('theme')||localStorage.getItem('haechivn_theme')||'light';document.documentElement.dataset.theme=t;if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}`,
           }}
         />
-        <Script
+        <script
           id="ld-json"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "HaechiVN", url: "https://haechivn.com", inLanguage: "vi", description: "Nền tảng học tiếng Hàn với flashcard SRS, từ điển, dictation và shadowing." }) }}
         />
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-EMV6CCJTG1" strategy="afterInteractive" />
@@ -71,12 +71,6 @@ export default function RootLayout({
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 if(/(^|\\.)haechivn\\.com$/.test(location.hostname)){gtag('js',new Date());gtag('config','G-EMV6CCJTG1');}`,
           }}
-        />
-        <Script
-          id="cf-beacon"
-          strategy="afterInteractive"
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "f1d955afc7004b55a5774b8325214afd"}'
         />
       </head>
       <body

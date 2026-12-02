@@ -477,11 +477,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (last?.key === key && now - last.at < 15_000) return;
     autoCheckinRef.current = { key, at: now };
     try {
-      const result = await ApiClient.checkin();
-      setCheckinMessage(result.message);
+      const result = await ApiClient.checkin(true);
+      if (result.message) {
+        setCheckinMessage(result.message);
+        setTimeout(() => setCheckinMessage(null), 4000);
+      }
       if (result.user) setCurrentUser((prev) => ({ ...prev, ...result.user } as UserProfile));
-      setHeatmapData(await ApiClient.getHeatmapData());
-      setTimeout(() => setCheckinMessage(null), 4000);
+      if (result.user) setHeatmapData(await ApiClient.getHeatmapData());
     } catch {
       // 409: chưa đủ 10 thẻ hôm nay — lần lưu thẻ hoặc focus sau sẽ thử lại.
     }

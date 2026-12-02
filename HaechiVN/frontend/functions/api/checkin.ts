@@ -44,6 +44,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
        )`,
     ).bind(user.id, todayStr).first<{ total: number }>();
     if ((studied?.total || 0) < 10) {
+      // Gọi tự động (focus/visibilitychange) không phải lỗi: trả 200 im lặng
+      // để trình duyệt không ghi 409 đỏ vào console mỗi lần đổi tab.
+      if (new URL(request.url).searchParams.get("auto") === "1") {
+        return jsonResponse({ alreadyCheckedIn: false, eligible: false, message: "", studied: studied?.total || 0 });
+      }
       return errorResponse(`Cần học đủ 10 thẻ khác nhau hôm nay để điểm danh (${studied?.total || 0}/10).`, 409);
     }
 

@@ -1,7 +1,10 @@
 import { errorResponse } from "../api/_utils";
 
-// Old deployments and edge caches may still contain files that used to live
-// under public/data. Deny them at the routing layer as well as omitting them
-// from the current static asset bundle.
-export const onRequest: PagesFunction = async () =>
-  errorResponse("Không tìm thấy học liệu công khai.", 404);
+// Chặn các file dữ liệu cũ từng nằm dưới public/data. Riêng bộ thẻ curated
+// được AppProvider tải lúc chạy (để không nhét 8 MB JSON vào bundle).
+const ALLOWED = new Set(["/data/curated-decks.json"]);
+
+export const onRequest: PagesFunction = async (context) => {
+  if (ALLOWED.has(new URL(context.request.url).pathname)) return context.next();
+  return errorResponse("Không tìm thấy học liệu công khai.", 404);
+};
