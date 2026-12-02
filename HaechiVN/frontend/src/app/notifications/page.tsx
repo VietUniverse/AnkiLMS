@@ -4,8 +4,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
-import { ApiClient, AppNotification } from "../../lib/apiClient";
-import { Bell, CheckCheck, LoaderCircle, RefreshCw } from "lucide-react";
+import { ApiClient, AppNotification, NotificationSettings } from "../../lib/apiClient";
+import { Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw } from "lucide-react";
+import { disableReminder, enableReminder, getReminderState, type ReminderState } from "../../lib/pushReminder";
 
 function formatTime(value: string) {
   const date = new Date(value.endsWith("Z") || value.includes("+") ? value : `${value.replace(" ", "T")}Z`);
@@ -19,6 +20,11 @@ export default function NotificationsPage() {
   const [unread, setUnread] = useState(0);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [settings, setSettings] = useState<NotificationSettings | null>(null);
+  const [emailBusy, setEmailBusy] = useState(false);
+  const [pushState, setPushState] = useState<ReminderState>("unsupported");
+  const [pushBusy, setPushBusy] = useState(false);
+  const [pushError, setPushError] = useState("");
 
   const load = useCallback(() => {
     setLoading(true);
@@ -26,10 +32,12 @@ export default function NotificationsPage() {
       .then((data) => {
         setItems(data.notifications);
         setUnread(data.unread);
+        if (data.settings) setSettings(data.settings);
         window.dispatchEvent(new Event("haechivn:notifications-updated"));
       })
       .catch(() => undefined)
       .finally(() => setLoading(false));
+    getReminderState().then(setPushState).catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -61,6 +69,44 @@ export default function NotificationsPage() {
       })
       .catch(() => undefined);
   };
+
+  const toggleEmail = async () => {
+    if (!settings || emailBusy) return;
+    setEmailBusy(true);
+    try {
+      const next = await ApiClient.updateNotificationSettings({ emailNotifications: !settings.emailNotifications });
+      setSettings(next);
+    } catch {
+      /* bỏ qua lỗi mạng, người dùng bấm lại được */
+    } finally {
+      setEmailBusy(false);
+    }
+  };
+
+  const togglePush = async () => {
+    if (pushBusy) return;
+    setPushBusy(true);
+    setPushError("");
+    try {
+      setPushState(pushState === "on" ? await disableReminder() : await enableReminder());
+      const data = await ApiClient.getNotifications();
+      if (data.settings) setSettings(data.settings);
+    } catch (error) {
+      setPushError(error instanceof Error ? error.message : "Không đổi được cài đặt thông báo.");
+    } finally {
+      setPushBusy(false);
+    }
+  };
+
+  const pushStatus = pushState === "on"
+    ? "Đang bật trên trình duyệt này"
+    : pushState === "denied"
+      ? "Trình duyệt đang chặn thông báo. Mở cài đặt trình duyệt để bật lại."
+      : pushState === "ios-install"
+        ? "Thêm HaechiVN vào màn hình chính để nhận thông báo trên iPhone."
+        : pushState === "unsupported"
+          ? "Trình duyệt này không hỗ trợ thông báo đẩy."
+          : "Chưa bật thông báo trên trình duyệt này";
 
   return (
     <AppShell>
@@ -96,6 +142,64 @@ export default function NotificationsPage() {
             </button>
           </div>
         </div>
+
+        {currentUser && (
+          <div className="divide-y divide-white/10 rounded-2xl border border-[#1e3466] bg-[#0f1b38]">
+            <div className="flex flex-wrap items-center gap-3 p-4">
+              <BellRing className="h-5 w-5 shrink-0 text-sky-400" />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-black text-white">Thông báo đẩy trên trình duyệt</p>
+                <p className="mt-0.5 text-[11px] font-semibold text-slate-300">{pushStatus}</p>
+                {pushError && <p className="mt-0.5 text-[11px] font-bold text-rose-300">{pushError}</p>}
+              </div>
+              {(pushState === "on" || pushState === "off") && (
+                <button
+                  type="button"
+                  onClick={() => void togglePush()}
+                  disabled={pushBusy}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-[11px] font-black transition-colors disabled:opacity-60 ${
+                    pushState === "on"
+                      ? "border border-[#1e3466] bg-[#0f1b38] text-slate-200 hover:bg-white/5"
+                      : "bg-sky-700 text-white hover:bg-sky-600"
+                  }`}
+                >
+                  {pushBusy && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
+                  {pushState === "on" ? "Tắt" : "Bật thông báo"}
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-3 p-4">
+              <Mail className="h-5 w-5 shrink-0 text-sky-400" />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-black text-white">Thông báo qua email</p>
+                <p className="mt-0.5 text-[11px] font-semibold text-slate-300">
+                  Nhận tin quan trọng, nhắc học và cập nhật lớp qua email đã xác minh.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={settings?.emailNotifications !== false}
+                aria-label="Bật hoặc tắt thông báo email"
+                onClick={() => void toggleEmail()}
+                disabled={emailBusy || !settings}
+                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition disabled:opacity-60 ${
+                  settings?.emailNotifications !== false
+                    ? "border-emerald-500 bg-emerald-500/25"
+                    : "border-slate-600 bg-slate-800"
+                }`}
+              >
+                <span
+                  className={`flex h-5 w-5 items-center justify-center rounded-full bg-white transition ${
+                    settings?.emailNotifications !== false ? "translate-x-6" : "translate-x-1"
+                  }`}
+                >
+                  {emailBusy && <LoaderCircle className="h-3 w-3 animate-spin text-slate-700" />}
+                </span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {!currentUser ? (
           <div className="rounded-2xl border border-[#1e3466] bg-[#0f1b38] p-6 text-center">

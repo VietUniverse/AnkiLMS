@@ -14,6 +14,7 @@ import { featureForPath } from "../lib/featureFlags";
 import { BrandLoadingMascot } from "./BrandLoadingMascot";
 import { installModalFocusTrap } from "../lib/modalFocusTrap";
 import { PWAInstallPrompt } from "./PWAInstallPrompt";
+import { NotificationPermissionPrompt } from "./NotificationPermissionPrompt";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -128,6 +129,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       {/* Đang học thẻ thì ẩn thanh điều hướng dưới để dành chỗ cho nút Quên/Thuộc */}
       {!activeStudySession && <BottomNav onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />}
       {!activeStudySession && !isMobileMenuOpen && <PWAInstallPrompt />}
+      {!activeStudySession && !isMobileMenuOpen && <NotificationPermissionPrompt />}
 
       {isFeatureEnabled("ankiImport") && <AnkiImporter
         isOpen={isImporterOpen}

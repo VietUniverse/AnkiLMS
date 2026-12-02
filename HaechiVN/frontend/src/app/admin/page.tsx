@@ -229,15 +229,28 @@ type BroadcastRow = {
   link: string | null;
   audience: string;
   recipient_count: number;
+  channels: string | null;
   push_sent: number;
   push_total: number;
+  email_total: number;
+  email_sent: number;
+  email_failed: number;
   created_by: string | null;
   created_at: string;
 };
 
 type BroadcastInfo = {
   broadcasts: BroadcastRow[];
-  stats: { users: number; students: number; subscriptions: number };
+  stats: { users: number; students: number; subscriptions: number; emailEligible: number };
+};
+
+const parseBroadcastChannels = (raw: string | null) => {
+  try {
+    const value = JSON.parse(raw || "{}");
+    return { inApp: value.inApp !== false, push: value.push !== false, email: value.email === true };
+  } catch {
+    return { inApp: true, push: true, email: false };
+  }
 };
 
 type Panel =
@@ -498,6 +511,7 @@ export default function AdminPage() {
     body: "",
     link: "",
     audience: "all" as "all" | "students",
+    channels: { inApp: true, push: true, email: false },
   });
 
   const notifySuccess = useCallback((msg: string) => {
@@ -735,14 +749,30 @@ export default function AdminPage() {
       setError("Nhập tiêu đề thông báo.");
       return;
     }
+    const { inApp, push, email } = broadcastForm.channels;
+    if (!inApp && !push && !email) {
+      setError("Chọn ít nhất một kênh gửi.");
+      return;
+    }
     const result = await action("send-broadcast", async () =>
-      adminFetch<{ recipients: number; pushSent: number; pushFailed: number; pushSkipped: number }>(
+      adminFetch<{
+        recipients: number;
+        pushSent: number;
+        pushFailed: number;
+        pushSkipped: number;
+        emailSent: number;
+        emailFailed: number;
+        emailSkipped: number;
+        emailTotal: number;
+      }>(
         "/api/admin/notifications",
         { method: "POST", body: JSON.stringify(broadcastForm) },
       ));
     if (!result) return;
-    setBroadcastForm({ title: "", body: "", link: "", audience: "all" });
-    notifySuccess(`Đã gửi tới ${result.recipients} người · ${result.pushSent} thiết bị nhận push.`);
+    setBroadcastForm({ title: "", body: "", link: "", audience: "all", channels: { inApp: true, push: true, email: false } });
+    notifySuccess(
+      `Đã gửi tới ${result.recipients} người · ${result.pushSent} push · ${result.emailSent} email.`,
+    );
     await loadBroadcasts();
   }
 
@@ -1619,7 +1649,7 @@ export default function AdminPage() {
                                 Gửi thông báo cho người dùng
                               </h2>
                               <p className="mt-1.5 max-w-2xl text-xs sm:text-sm leading-6 text-stone-500 dark:text-slate-400">
-                                Thông báo hiện trong mục <span className="font-bold">Thông báo</span> của người học và gửi push tới trình duyệt đã bật nhắc học.
+                                Gửi thông báo trong app, push tới trình duyệt và email cho tài khoản đã xác minh.
                               </p>
                             </div>
                             <div className="flex flex-wrap gap-2 text-right">
@@ -1631,6 +1661,9 @@ export default function AdminPage() {
                               </span>
                               <span className="rounded-xl bg-amber-500/10 px-3 py-2 text-[11px] font-black text-amber-600 dark:text-amber-300">
                                 {broadcastInfo?.stats.subscriptions ?? "—"} thiết bị push
+                              </span>
+                              <span className="rounded-xl bg-violet-500/10 px-3 py-2 text-[11px] font-black text-violet-600 dark:text-violet-300">
+                                {broadcastInfo?.stats.emailEligible ?? "—"} email hợp lệ
                               </span>
                             </div>
                           </div>
@@ -1653,8 +1686,8 @@ export default function AdminPage() {
                                 id="broadcast-body"
                                 className={`${fieldCls} min-h-24 resize-y`}
                                 value={broadcastForm.body}
-                                maxLength={500}
-                                placeholder="Nội dung ngắn gọn, dưới 500 ký tự."
+                                maxLength={2000}
+                                placeholder="Nội dung ngắn gọn, dưới 2000 ký tự."
                                 onChange={(event) => setBroadcastForm((form) => ({ ...form, body: event.target.value }))}
                               />
                             </div>
@@ -1680,6 +1713,37 @@ export default function AdminPage() {
                                 <option value="students">Chỉ học viên</option>
                               </select>
                             </div>
+                            <div className="space-y-2 md:col-span-2">
+                              <span className={labelCls}>Kênh gửi</span>
+                              <div className="flex flex-wrap gap-2">
+                                {([
+                                  { key: "inApp" as const, label: "Trong ứng dụng", hint: "Hiện ở mục Thông báo" },
+                                  { key: "push" as const, label: "Web push", hint: "Thiết bị đã bật thông báo" },
+                                  { key: "email" as const, label: "Email", hint: "Tài khoản đã xác minh" },
+                                ]).map((channel) => {
+                                  const active = broadcastForm.channels[channel.key];
+                                  return (
+                                    <button
+                                      key={channel.key}
+                                      type="button"
+                                      aria-pressed={active}
+                                      onClick={() => setBroadcastForm((form) => ({
+                                        ...form,
+                                        channels: { ...form.channels, [channel.key]: !form.channels[channel.key] },
+                                      }))}
+                                      className={`rounded-xl border px-3 py-2 text-left transition-colors ${
+                                        active
+                                          ? "border-blue-500 bg-blue-500/10 text-blue-700 dark:text-sky-300"
+                                          : "border-stone-200 bg-stone-50 text-stone-500 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-400"
+                                      }`}
+                                    >
+                                      <span className="block text-[11px] font-black">{channel.label}</span>
+                                      <span className="block text-[10px] font-semibold opacity-80">{channel.hint}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
                             <div className="flex flex-wrap items-center gap-3 md:col-span-2">
                               <button
                                 type="submit"
@@ -1690,7 +1754,7 @@ export default function AdminPage() {
                                 Gửi thông báo
                               </button>
                               <span className="text-[11px] font-semibold text-stone-500 dark:text-slate-400">
-                                Push gửi tối đa 45 thiết bị mỗi lần; thông báo trong ứng dụng gửi tới tất cả người nhận.
+                                Push gửi tối đa 45 thiết bị mỗi lần; email gửi theo lô tới tài khoản đã xác minh và có thể hủy nhận.
                               </span>
                             </div>
                           </form>
@@ -1713,7 +1777,9 @@ export default function AdminPage() {
                             </button>
                           </div>
                           <div className="divide-y divide-stone-200 dark:divide-slate-800">
-                            {(broadcastInfo?.broadcasts || []).map((item) => (
+                            {(broadcastInfo?.broadcasts || []).map((item) => {
+                              const channels = parseBroadcastChannels(item.channels);
+                              return (
                               <article key={item.id} className="space-y-1.5 p-4">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <strong className="text-sm text-stone-900 dark:text-white">{item.title}</strong>
@@ -1731,9 +1797,20 @@ export default function AdminPage() {
                                   <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-blue-600 dark:text-sky-300">
                                     {item.recipient_count} người nhận
                                   </span>
-                                  <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-600 dark:text-emerald-300">
-                                    {item.push_sent}/{item.push_total} push
-                                  </span>
+                                  {channels.inApp && (
+                                    <span className="rounded-full bg-sky-500/10 px-2 py-0.5 text-sky-600 dark:text-sky-300">Trong app</span>
+                                  )}
+                                  {channels.push && (
+                                    <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-600 dark:text-emerald-300">
+                                      {item.push_sent}/{item.push_total} push
+                                    </span>
+                                  )}
+                                  {channels.email && (
+                                    <span className="rounded-full bg-violet-500/10 px-2 py-0.5 text-violet-600 dark:text-violet-300">
+                                      {item.email_sent}/{item.email_total} email
+                                      {item.email_failed > 0 ? ` · ${item.email_failed} lỗi` : ""}
+                                    </span>
+                                  )}
                                   {item.link && (
                                     <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-500 dark:bg-slate-800 dark:text-slate-400">
                                       {item.link}
@@ -1741,7 +1818,8 @@ export default function AdminPage() {
                                   )}
                                 </div>
                               </article>
-                            ))}
+                              );
+                            })}
                             {!broadcastLoading && (broadcastInfo?.broadcasts || []).length === 0 && (
                               <div className="p-8 text-center">
                                 <Bell className="mx-auto h-6 w-6 text-stone-400" />

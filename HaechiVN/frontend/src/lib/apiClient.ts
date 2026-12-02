@@ -100,7 +100,9 @@ export type AppNotification = {
   createdAt: string;
 };
 
-type NotificationPayload = { notifications: AppNotification[]; unread: number };
+export type NotificationSettings = { emailNotifications: boolean; pushEnabled: boolean };
+
+type NotificationPayload = { notifications: AppNotification[]; unread: number; settings?: NotificationSettings };
 
 export class ApiClient {
   public static setSession(user: UserProfile) {
@@ -451,7 +453,7 @@ export class ApiClient {
     const res = await fetch("/api/notifications", { credentials: "same-origin", cache: "no-store" });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "Không tải được thông báo.");
-    return { notifications: data.notifications || [], unread: data.unread || 0 };
+    return { notifications: data.notifications || [], unread: data.unread || 0, settings: data.settings };
   }
 
   public static async markNotificationsRead(payload: { id?: string; all?: boolean } = {}): Promise<NotificationPayload> {
@@ -462,7 +464,18 @@ export class ApiClient {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "Không cập nhật được thông báo.");
-    return { notifications: data.notifications || [], unread: data.unread || 0 };
+    return { notifications: data.notifications || [], unread: data.unread || 0, settings: data.settings };
+  }
+
+  public static async updateNotificationSettings(payload: { emailNotifications: boolean }): Promise<NotificationSettings> {
+    const res = await fetch("/api/notifications", {
+      method: "PATCH", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Không lưu được tuỳ chọn thông báo.");
+    return data.settings;
   }
 
   public static async classAction(payload: Record<string, unknown>): Promise<any[]> {
