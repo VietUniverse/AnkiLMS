@@ -1,0 +1,12 @@
+/* Bảng trong trang quản trị: điện thoại xếp mỗi dòng thành một khối, nhãn cột lấy từ data-label. */
+@media (max-width: 767px) {
+  .admin-table { min-width: 0 !important; }
+  .admin-table thead { display: none; }
+  .admin-table, .admin-table tbody, .admin-table tr { display: block; width: 100%; }
+  .admin-table tr { padding: 0.75rem 1rem; }
+  .admin-table td { display: block; padding: 0.2rem 0 !important; }
+  .admin-table td[data-label] { display: flex; align-items: baseline; gap: 0.5rem; text-align: right; }
+  .admin-table td[data-label]::before { content: attr(data-label); flex-shrink: 0; margin-right: auto; padding-right: 0.5rem; text-align: left; font-size: 0.75rem; font-weight: 400; color: #78716c; }
+  html.dark .admin-table td[data-label]::before { color: #94a3b8; }
+  .admin-table td[data-actions] { padding-top: 0.6rem !important; }
+}

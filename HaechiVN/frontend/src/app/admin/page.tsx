@@ -2,6 +2,7 @@
 
 import React, { FormEvent, useCallback, useEffect, useState } from "react";
 import { AppShell } from "../../components/AppShell";
+import "./admin.css";
 import { useApp } from "../../contexts/AppProvider";
 import {
   AlertCircle,
@@ -23,7 +24,6 @@ import {
   MessagesSquare,
   Pencil,
   Plus,
-  Power,
   RefreshCw,
   Save,
   Search,
@@ -39,6 +39,7 @@ import { ExploreDeckManager } from "../../components/admin/ExploreDeckManager";
 import { ThthCurriculumManager } from "../../components/admin/ThthCurriculumManager";
 import { AdminClassManager, AdminClassRow } from "../../components/admin/AdminClassManager";
 import { AdminMobileNav, AdminNavBadge, AdminSidebar } from "../../components/admin/AdminNav";
+import { StatStrip } from "../../components/admin/AdminUi";
 import { KOREAN_COURSE } from "../../data/koreanCourse";
 import {
   browseLearningDictionary,
@@ -1224,8 +1225,13 @@ export default function AdminPage() {
             </button>
           </div>
         ) : currentUser.role !== "admin" ? (
-          <div className="card-duo rounded-2xl p-8 text-center text-rose-600 dark:text-rose-300">
-            Tài khoản này không có quyền quản trị.
+          <div className="card-duo rounded-2xl p-8 text-center">
+            <p className="text-stone-700 dark:text-slate-200">Tài khoản này chưa được xác nhận quyền quản trị.</p>
+            <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">Nếu đây là tài khoản admin, có thể mạng đang chậm nên chưa kiểm tra được.</p>
+            <button type="button" onClick={() => window.location.reload()} className={`${ghostBtnCls} mt-4`}>
+              <RefreshCw className="h-4 w-4" />
+              Tải lại trang
+            </button>
           </div>
         ) : (
           <>
@@ -1293,26 +1299,15 @@ export default function AdminPage() {
 
                         <section aria-labelledby="admin-stats">
                           <h2 id="admin-stats" className="sr-only">Số liệu</h2>
-                          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border-[1.5px] border-stone-200 bg-stone-200 sm:grid-cols-5 dark:border-[#1d2e54] dark:bg-[#1d2e54]">
-                            {[
-                              { label: "Tài khoản", count: overview.users, target: "students" as Panel },
-                              { label: "Học viên", count: overview.students, target: "students" as Panel },
-                              { label: "Giáo viên", count: overview.teachers, target: "students" as Panel },
-                              { label: "Lớp học", count: overview.classes, target: "classes" as Panel },
-                              { label: "Bài cộng đồng", count: overview.posts, target: "community" as Panel },
-                            ].map((stat) => (
-                              <div key={stat.label} className="bg-white first:col-span-2 sm:first:col-span-1 dark:bg-[#111d38]">
-                                <button
-                                  type="button"
-                                  onClick={() => setPanel(stat.target)}
-                                  className="flex h-full w-full cursor-pointer flex-col-reverse px-4 py-3 text-left transition-colors hover:bg-stone-50 dark:hover:bg-white/5"
-                                >
-                                  <span className="block text-xs text-stone-500 dark:text-slate-400">{stat.label}</span>
-                                  <span className="block text-2xl font-black tabular-nums text-stone-900 dark:text-white">{stat.count.toLocaleString("vi-VN")}</span>
-                                </button>
-                              </div>
-                            ))}
-                          </div>
+                          <StatStrip
+                            stats={[
+                              { label: "Tài khoản", value: overview.users.toLocaleString("vi-VN"), onClick: () => setPanel("students") },
+                              { label: "Học viên", value: overview.students.toLocaleString("vi-VN"), onClick: () => setPanel("students") },
+                              { label: "Giáo viên", value: overview.teachers.toLocaleString("vi-VN"), onClick: () => setPanel("students") },
+                              { label: "Lớp học", value: overview.classes.toLocaleString("vi-VN"), onClick: () => setPanel("classes") },
+                              { label: "Bài cộng đồng", value: overview.posts.toLocaleString("vi-VN"), onClick: () => setPanel("community") },
+                            ]}
+                          />
                         </section>
                         </>}
 
@@ -1393,78 +1388,51 @@ export default function AdminPage() {
 
                     {/* PANEL: FEATURES */}
                     {panel === "features" && (
-                      <section className="space-y-4">
-                        <div className="card-duo rounded-2xl border-blue-500/20 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-                          <div>
-                            <h2 className="text-base font-black text-stone-900 dark:text-white">
-                              Ẩn hoặc hiện tính năng trên toàn hệ thống
-                            </h2>
-                            <p className="mt-1.5 max-w-3xl text-xs sm:text-sm leading-6 text-stone-500 dark:text-slate-400">
-                              Tắt tính năng sẽ gỡ mục đó khỏi menu trên máy tính và điện thoại, đồng thời chặn trang đó khi người học truy cập trực tiếp. Dữ liệu vẫn được giữ nguyên.
+                      <section className="card-duo overflow-hidden rounded-2xl">
+                        <div className="border-b border-stone-200 p-4 sm:p-5 dark:border-slate-800">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                            <h2 className="text-base font-black text-stone-900 dark:text-white">Ẩn hoặc hiện tính năng</h2>
+                            <p className="text-sm font-semibold tabular-nums text-stone-500 dark:text-slate-400">
+                              {Object.values(featureFlags).filter(Boolean).length}/{FEATURE_CATALOG.length} đang bật
                             </p>
                           </div>
-                          <div className="rounded-2xl bg-blue-500/10 px-4 py-3 text-right">
-                            <p className="text-xs font-black text-blue-600 dark:text-sky-300">
-                              {Object.values(featureFlags).filter(Boolean).length} / {FEATURE_CATALOG.length} đang bật
-                            </p>
-                          </div>
+                          <p className="mt-1 max-w-3xl text-sm text-stone-500 dark:text-slate-400">
+                            Tắt một tính năng sẽ gỡ nó khỏi menu và chặn trang đó với người học. Dữ liệu vẫn giữ nguyên.
+                          </p>
                         </div>
 
-                        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                        <ul className="grid divide-y divide-stone-200 lg:grid-cols-2 lg:divide-y-0 dark:divide-slate-800 lg:[&>li]:border-b lg:[&>li]:border-stone-200 lg:dark:[&>li]:border-slate-800 lg:[&>li:nth-child(odd)]:border-r">
                           {FEATURE_CATALOG.map((feature) => {
                             const enabled = featureFlags[feature.key];
                             const busyKey = `feature:${feature.key}`;
                             return (
-                              <article
-                                key={feature.key}
-                                className={`card-duo rounded-2xl flex items-center justify-between gap-4 p-4 transition ${
-                                  enabled ? "border-emerald-500/30" : "border-amber-500/30 opacity-80"
-                                }`}
-                              >
-                                <div className="min-w-0">
-                                  <h3 className="text-sm font-bold text-stone-900 dark:text-white">
-                                    {feature.label}
-                                  </h3>
-                                  <p className="mt-1 text-xs leading-5 text-stone-500 dark:text-slate-400">
-                                    {feature.description}
-                                  </p>
-                                  <span
-                                    className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-black ${
-                                      enabled
-                                        ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300"
-                                        : "bg-amber-500/10 text-amber-600 dark:text-amber-300"
+                              <li key={feature.key}>
+                                <label className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-stone-50 sm:px-5 dark:hover:bg-white/5 ${busy === busyKey ? "cursor-wait" : ""}`}>
+                                  <span className="min-w-0">
+                                    <span className={`block text-sm font-semibold ${enabled ? "text-stone-900 dark:text-white" : "text-stone-500 dark:text-slate-400"}`}>
+                                      {feature.label}
+                                      {!enabled && <span className="ml-2 text-xs font-semibold text-amber-600 dark:text-amber-300">Đang ẩn</span>}
+                                    </span>
+                                    <span className="mt-0.5 block text-xs leading-5 text-stone-500 dark:text-slate-400">{feature.description}</span>
+                                  </span>
+                                  <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={enabled}
+                                    aria-label={`${enabled ? "Ẩn" : "Hiện lại"} ${feature.label}`}
+                                    disabled={busy === busyKey}
+                                    onClick={() => toggleFeature(feature.key)}
+                                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors disabled:cursor-wait disabled:opacity-50 ${
+                                      enabled ? "bg-emerald-500" : "bg-stone-300 dark:bg-slate-700"
                                     }`}
                                   >
-                                    {enabled ? "Đang hiện trên web" : "Đang ẩn"}
-                                  </span>
-                                </div>
-                                <button
-                                  type="button"
-                                  role="switch"
-                                  aria-checked={enabled}
-                                  aria-label={`${enabled ? "Ẩn" : "Hiện lại"} ${feature.label}`}
-                                  disabled={busy === busyKey}
-                                  onClick={() => toggleFeature(feature.key)}
-                                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition cursor-pointer disabled:cursor-wait disabled:opacity-50 ${
-                                    enabled
-                                      ? "border-emerald-500 bg-emerald-500/20"
-                                      : "border-stone-300 dark:border-slate-600 bg-stone-200 dark:bg-slate-800"
-                                  }`}
-                                >
-                                  <span
-                                    className={`flex h-5 w-5 items-center justify-center rounded-full transition ${
-                                      enabled
-                                        ? "translate-x-6 bg-emerald-500 text-white"
-                                        : "translate-x-1 bg-stone-400 text-stone-900 dark:bg-slate-400 dark:text-slate-900"
-                                    }`}
-                                  >
-                                    <Power className="h-3 w-3" />
-                                  </span>
-                                </button>
-                              </article>
+                                    <span className={`h-5 w-5 rounded-full bg-white shadow transition-transform ${enabled ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+                                  </button>
+                                </label>
+                              </li>
                             );
                           })}
-                        </div>
+                        </ul>
                       </section>
                     )}
 
@@ -1481,20 +1449,11 @@ export default function AdminPage() {
                                 Gửi thông báo trong app, push tới trình duyệt và email cho tài khoản đã xác minh.
                               </p>
                             </div>
-                            <div className="flex flex-wrap gap-2 text-right">
-                              <span className="rounded-xl bg-blue-500/10 px-3 py-2 text-[11px] font-black text-blue-600 dark:text-sky-300">
-                                {broadcastInfo?.stats.users ?? "—"} người dùng
-                              </span>
-                              <span className="rounded-xl bg-emerald-500/10 px-3 py-2 text-[11px] font-black text-emerald-600 dark:text-emerald-300">
-                                {broadcastInfo?.stats.students ?? "—"} học viên
-                              </span>
-                              <span className="rounded-xl bg-amber-500/10 px-3 py-2 text-[11px] font-black text-amber-600 dark:text-amber-300">
-                                {broadcastInfo?.stats.subscriptions ?? "—"} thiết bị push
-                              </span>
-                              <span className="rounded-xl bg-violet-500/10 px-3 py-2 text-[11px] font-black text-violet-600 dark:text-violet-300">
-                                {broadcastInfo?.stats.emailEligible ?? "—"} email hợp lệ
-                              </span>
-                            </div>
+                            {broadcastInfo && (
+                              <p className="text-sm tabular-nums text-stone-500 dark:text-slate-400">
+                                {broadcastInfo.stats.users} người dùng · {broadcastInfo.stats.students} học viên · {broadcastInfo.stats.subscriptions} thiết bị push · {broadcastInfo.stats.emailEligible} email hợp lệ
+                              </p>
+                            )}
                           </div>
 
                           <form onSubmit={(event) => void sendBroadcast(event)} className="mt-5 grid gap-4 md:grid-cols-2">
@@ -1560,14 +1519,14 @@ export default function AdminPage() {
                                         ...form,
                                         channels: { ...form.channels, [channel.key]: !form.channels[channel.key] },
                                       }))}
-                                      className={`rounded-xl border px-3 py-2 text-left transition-colors ${
+                                      className={`min-h-11 w-full cursor-pointer rounded-xl border px-3 py-2 text-left transition-colors sm:w-auto ${
                                         active
                                           ? "border-blue-500 bg-blue-500/10 text-blue-700 dark:text-sky-300"
                                           : "border-stone-200 bg-stone-50 text-stone-500 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-400"
                                       }`}
                                     >
-                                      <span className="block text-[11px] font-black">{channel.label}</span>
-                                      <span className="block text-[10px] font-semibold opacity-80">{channel.hint}</span>
+                                      <span className="block text-sm font-bold">{channel.label}</span>
+                                      <span className="block text-xs opacity-80">{channel.hint}</span>
                                     </button>
                                   );
                                 })}
@@ -1577,12 +1536,12 @@ export default function AdminPage() {
                               <button
                                 type="submit"
                                 disabled={busy === "send-broadcast" || !broadcastForm.title.trim()}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-black text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                               >
                                 {busy === "send-broadcast" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                                 Gửi thông báo
                               </button>
-                              <span className="text-[11px] font-semibold text-stone-500 dark:text-slate-400">
+                              <span className="text-xs text-stone-500 dark:text-slate-400">
                                 Push gửi tối đa 45 thiết bị mỗi lần; email gửi theo lô tới tài khoản đã xác minh và có thể hủy nhận.
                               </span>
                             </div>
@@ -1612,14 +1571,14 @@ export default function AdminPage() {
                               <article key={item.id} className="space-y-1.5 p-4">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <strong className="text-sm text-stone-900 dark:text-white">{item.title}</strong>
-                                  <span className="text-[11px] font-semibold text-stone-500 dark:text-slate-400">
+                                  <span className="text-xs font-semibold text-stone-500 dark:text-slate-400">
                                     {String(item.created_at).slice(0, 16)}
                                   </span>
                                 </div>
                                 {item.body && (
                                   <p className="whitespace-pre-wrap text-xs leading-5 text-stone-600 dark:text-slate-300">{item.body}</p>
                                 )}
-                                <div className="flex flex-wrap items-center gap-2 text-[10px] font-black">
+                                <div className="flex flex-wrap items-center gap-2 text-xs font-black">
                                   <span className="rounded-full bg-stone-100 px-2 py-0.5 text-stone-600 dark:bg-slate-800 dark:text-slate-300">
                                     {item.audience === "students" ? "Học viên" : "Tất cả"}
                                   </span>
@@ -1719,7 +1678,7 @@ export default function AdminPage() {
                               )}
                               <button
                                 type="submit"
-                                className="shrink-0 border-l border-stone-200 pl-2.5 text-[11px] font-extrabold text-blue-600 transition hover:text-blue-700 dark:border-slate-700 dark:text-sky-400 dark:hover:text-sky-300"
+                                className="shrink-0 border-l border-stone-200 pl-2.5 text-xs font-extrabold text-blue-600 transition hover:text-blue-700 dark:border-slate-700 dark:text-sky-400 dark:hover:text-sky-300"
                               >
                                 Tìm
                               </button>
@@ -1728,8 +1687,8 @@ export default function AdminPage() {
                         </div>
 
                         <div className="overflow-x-auto max-w-full">
-                          <table className="w-full min-w-[920px] text-left text-xs">
-                            <thead className="border-b border-stone-200 dark:border-slate-800 bg-stone-50 dark:bg-slate-900/40 text-[11px] font-extrabold uppercase tracking-widest text-stone-500 dark:text-slate-400">
+                          <table className="admin-table w-full min-w-[920px] text-left text-xs">
+                            <thead className="border-b border-stone-200 dark:border-slate-800 bg-stone-50 dark:bg-slate-900/40 text-xs font-semibold text-stone-500 dark:text-slate-400">
                               <tr>
                                 <th className="p-3.5">Tài khoản</th>
                                 <th className="p-3.5">XP / Gems</th>
@@ -1757,26 +1716,26 @@ export default function AdminPage() {
                                       {user.email}
                                     </span>
                                   </td>
-                                  <td className="p-3.5">
+                                  <td data-label="XP / Gems" className="p-3.5">
                                     <span className="text-amber-600 dark:text-amber-300 font-bold">
                                       {user.xp} XP
                                     </span>
-                                    <span className="block text-[11px] text-sky-500">
+                                    <span className="block text-xs text-sky-500">
                                       {user.gems || 0} Gems
                                     </span>
                                   </td>
-                                  <td className="p-3.5 text-blue-600 dark:text-sky-300 font-bold">
+                                  <td data-label="Chuỗi" className="p-3.5 text-blue-600 dark:text-sky-300 font-bold">
                                     {user.streak || 0} ngày
                                   </td>
-                                  <td className="p-3.5 text-stone-700 dark:text-slate-300">
+                                  <td data-label="Bộ thẻ / phiên" className="p-3.5 text-stone-700 dark:text-slate-300">
                                     {user.decks || 0} bộ · {user.studySessions || 0} phiên
                                   </td>
-                                  <td className="p-3.5 text-stone-500 dark:text-slate-400">
+                                  <td data-label="Học gần nhất" className="p-3.5 text-stone-500 dark:text-slate-400">
                                     {user.lastStudied
                                       ? String(user.lastStudied).slice(0, 16)
                                       : "Chưa học"}
                                   </td>
-                                  <td className="p-3.5">
+                                  <td data-label="Vai trò" className="p-3.5">
                                     <select
                                       disabled={busy === user.id || user.id === currentUser.id}
                                       value={user.role}
@@ -1799,7 +1758,7 @@ export default function AdminPage() {
                                       <option value="admin">Admin</option>
                                     </select>
                                   </td>
-                                  <td className="p-3.5">
+                                  <td data-actions className="p-3.5">
                                     <div className="flex items-center gap-2">
                                       <button
                                         type="button"
@@ -1833,9 +1792,10 @@ export default function AdminPage() {
                                           });
                                         }}
                                         className={`${ghostBtnCls} h-8 px-3 text-xs`}
+                                        title="Sửa tài khoản hoặc cấp quyền Tiếng Hàn Tổng Hợp"
                                       >
                                         <Pencil className="h-3.5 w-3.5" />
-                                        Sửa / Cấp THTH
+                                        Sửa
                                       </button>
                                       {user.role !== "admin" && user.id !== currentUser.id && (
                                         <button
@@ -1924,7 +1884,7 @@ export default function AdminPage() {
                                 />
                                 <span className="text-xs font-bold text-stone-700 dark:text-slate-200">
                                   Gắn cờ VIP
-                                  <span className="mt-0.5 block text-[11px] font-medium text-stone-500 dark:text-slate-400">
+                                  <span className="mt-0.5 block text-xs font-medium text-stone-500 dark:text-slate-400">
                                     Chỉ đổi giao diện: tên và viền cầu vồng, chip VIP. Không cấp quyền quản trị.
                                   </span>
                                 </span>
@@ -2036,24 +1996,15 @@ export default function AdminPage() {
                         )}
                         {!placementStatsLoading && placementStats && (
                           <>
-                            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-                              {[
-                                ["Người đã làm", placementStats.summary.participants],
-                                ["Tổng lượt làm", placementStats.summary.attempts],
-                                ["Lượt pass", placementStats.summary.passed],
-                                ["Câu trả lời đúng", placementStats.summary.correctAnswers],
-                                ["Điểm trung bình", `${placementStats.summary.averageScore}%`],
-                              ].map(([label, value]) => (
-                                <article key={label} className="card-duo rounded-2xl p-4">
-                                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-slate-400">
-                                    {label}
-                                  </p>
-                                  <p className="mt-2 text-2xl font-black text-stone-900 dark:text-white">
-                                    {value}
-                                  </p>
-                                </article>
-                              ))}
-                            </div>
+                            <StatStrip
+                              stats={[
+                                { label: "Người đã làm", value: placementStats.summary.participants },
+                                { label: "Tổng lượt làm", value: placementStats.summary.attempts },
+                                { label: "Lượt pass", value: placementStats.summary.passed },
+                                { label: "Câu trả lời đúng", value: placementStats.summary.correctAnswers },
+                                { label: "Điểm trung bình", value: `${placementStats.summary.averageScore}%` },
+                              ]}
+                            />
                             <div className="grid gap-3 lg:grid-cols-3">
                               {[
                                 {
@@ -2123,8 +2074,8 @@ export default function AdminPage() {
                                 </p>
                               </div>
                               <div className="max-w-full overflow-x-auto">
-                                <table className="w-full min-w-[1050px] text-left text-xs">
-                                  <thead className="bg-stone-50 text-[10px] font-extrabold uppercase tracking-wider text-stone-500 dark:bg-slate-900/40 dark:text-slate-400">
+                                <table className="admin-table w-full min-w-[1050px] text-left text-xs">
+                                  <thead className="bg-stone-50 text-xs font-semibold text-stone-500 dark:bg-slate-900/40 dark:text-slate-400">
                                     <tr>
                                       <th className="p-3">Tài khoản</th>
                                       <th className="p-3">Tổng lượt</th>
@@ -2147,23 +2098,23 @@ export default function AdminPage() {
                                             {account.email}
                                           </span>
                                         </td>
-                                        <td className="p-3">{account.attempts}</td>
-                                        <td className="p-3">
+                                        <td data-label="Tổng lượt" className="p-3">{account.attempts}</td>
+                                        <td data-label="Đúng / câu" className="p-3">
                                           {account.correctAnswers} / {account.answeredQuestions}
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Pass" className="p-3">
                                           {account.passed} / {account.attempts} (
                                           {account.attempts
                                             ? Math.round((account.passed / account.attempts) * 100)
                                             : 0}
                                           %)
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Điểm TB / cao nhất" className="p-3">
                                           {account.averageScore}% / {account.bestScore}%
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Seoul 1A" className="p-3">
                                           {account.seoulAttempts ? (
-                                            <>
+                                            <span>
                                               {account.seoulCorrect}/{account.seoulQuestions} đúng · pass{" "}
                                               {account.seoulPassed}/{account.seoulAttempts} (
                                               {Math.round(
@@ -2174,14 +2125,14 @@ export default function AdminPage() {
                                                 TB {account.seoulAverage}% · cao nhất{" "}
                                                 {account.seoulBest}%
                                               </span>
-                                            </>
+                                            </span>
                                           ) : (
                                             "Chưa làm"
                                           )}
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Tổng Hợp 1" className="p-3">
                                           {account.ththAttempts ? (
-                                            <>
+                                            <span>
                                               {account.ththCorrect}/{account.ththQuestions} đúng · pass{" "}
                                               {account.ththPassed}/{account.ththAttempts} (
                                               {Math.round(
@@ -2192,12 +2143,12 @@ export default function AdminPage() {
                                                 TB {account.ththAverage}% · cao nhất{" "}
                                                 {account.ththBest}%
                                               </span>
-                                            </>
+                                            </span>
                                           ) : (
                                             "Chưa làm"
                                           )}
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Làm gần nhất" className="p-3">
                                           {String(account.lastAttemptAt || "").slice(0, 16) || "—"}
                                         </td>
                                       </tr>
@@ -2226,8 +2177,8 @@ export default function AdminPage() {
                                 </p>
                               </div>
                               <div className="max-w-full overflow-x-auto">
-                                <table className="w-full min-w-[900px] text-left text-xs">
-                                  <thead className="bg-stone-50 text-[10px] font-extrabold uppercase tracking-wider text-stone-500 dark:bg-slate-900/40 dark:text-slate-400">
+                                <table className="admin-table w-full min-w-[900px] text-left text-xs">
+                                  <thead className="bg-stone-50 text-xs font-semibold text-stone-500 dark:bg-slate-900/40 dark:text-slate-400">
                                     <tr>
                                       <th className="p-3">Tài khoản</th>
                                       <th className="p-3">Bài test</th>
@@ -2249,30 +2200,30 @@ export default function AdminPage() {
                                             {attempt.email}
                                           </span>
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Bài test" className="p-3">
                                           {attempt.testSlug === "seoul-1a"
                                             ? "Seoul 1A"
                                             : attempt.testSlug === "thth-1-5"
                                             ? "Tiếng Hàn Tổng Hợp 1 (Bài 1–5)"
                                             : "Tiếng Hàn Tổng Hợp 1"}
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Đúng / sai / bỏ qua" className="p-3">
                                           {attempt.correct} / {attempt.wrong} / {attempt.skipped} ·{" "}
                                           {attempt.total} câu
                                         </td>
-                                        <td className="p-3 font-bold">{attempt.scorePercent}%</td>
-                                        <td className="p-3">
+                                        <td data-label="Điểm" className="p-3 font-bold">{attempt.scorePercent}%</td>
+                                        <td data-label="Kết quả" className="p-3">
                                           {attempt.verdict === "pass"
                                             ? "Pass"
                                             : attempt.verdict === "almost"
                                             ? "Gần đạt"
                                             : "Chưa đạt"}
                                         </td>
-                                        <td className="p-3">
+                                        <td data-label="Thời lượng" className="p-3">
                                           {Math.floor(attempt.durationSeconds / 60)}:
                                           {String(attempt.durationSeconds % 60).padStart(2, "0")}
                                         </td>
-                                        <td className="p-3">{String(attempt.createdAt).slice(0, 16)}</td>
+                                        <td data-label="Thời gian" className="p-3">{String(attempt.createdAt).slice(0, 16)}</td>
                                       </tr>
                                     ))}
                                     {!placementStats.attempts.length && (
@@ -2305,22 +2256,14 @@ export default function AdminPage() {
                             Mỗi học viên hướng tới mục tiêu ghi nhớ mặc định 90%. Số thẻ là các trạng thái SRS đã đồng bộ.
                           </p>
 
-                          <div className="mt-4 grid grid-cols-3 gap-2">
-                            <div className="rounded-xl border border-stone-200/80 dark:border-slate-800 bg-stone-50/60 dark:bg-[#101d3d] px-3 py-2.5">
-                              <p className="text-base font-black leading-none text-stone-900 dark:text-white">{deckUsers.length}</p>
-                              <p className="mt-1 truncate text-[10px] font-bold uppercase tracking-wide text-stone-400 dark:text-slate-500">Học viên</p>
-                            </div>
-                            <div className="rounded-xl border border-stone-200/80 dark:border-slate-800 bg-stone-50/60 dark:bg-[#101d3d] px-3 py-2.5">
-                              <p className="text-base font-black leading-none text-stone-900 dark:text-white">{totalTrackedCards.toLocaleString("vi-VN")}</p>
-                              <p className="mt-1 truncate text-[10px] font-bold uppercase tracking-wide text-stone-400 dark:text-slate-500">Tổng thẻ</p>
-                            </div>
-                            <div className="rounded-xl border border-stone-200/80 dark:border-slate-800 bg-stone-50/60 dark:bg-[#101d3d] px-3 py-2.5">
-                              <p className="text-base font-black leading-none text-stone-900 dark:text-white">
-                                {overallRetention === null ? "—" : `${overallRetention}%`}
-                              </p>
-                              <p className="mt-1 truncate text-[10px] font-bold uppercase tracking-wide text-stone-400 dark:text-slate-500">Ghi nhớ TB</p>
-                            </div>
-                          </div>
+                          <StatStrip
+                            className="mt-4"
+                            stats={[
+                              { label: "Học viên", value: deckUsers.length },
+                              { label: "Tổng thẻ", value: totalTrackedCards.toLocaleString("vi-VN") },
+                              { label: "Ghi nhớ trung bình", value: overallRetention === null ? "—" : `${overallRetention}%` },
+                            ]}
+                          />
                         </div>
 
                         <div className="divide-y divide-stone-200 dark:divide-slate-800">
@@ -2359,7 +2302,7 @@ export default function AdminPage() {
                                   onClick={() => setExpandedDeckUser(isOpen ? "" : user.userId)}
                                   className="flex w-full flex-col gap-3 p-4 text-left transition hover:bg-stone-50 dark:hover:bg-slate-900/40 sm:flex-row sm:items-center"
                                 >
-                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-[11px] font-black text-stone-600 dark:bg-slate-800 dark:text-slate-200">
+                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xs font-black text-stone-600 dark:bg-slate-800 dark:text-slate-200">
                                     {initials}
                                   </span>
 
@@ -2367,16 +2310,16 @@ export default function AdminPage() {
                                     <p className="truncate text-xs font-black text-stone-900 dark:text-white sm:text-sm">
                                       {user.name}
                                     </p>
-                                    <p className="truncate text-[11px] text-stone-500 dark:text-slate-400">
+                                    <p className="truncate text-xs text-stone-500 dark:text-slate-400">
                                       {user.email}
                                     </p>
-                                    <p className="mt-1 text-[11px] text-stone-400 dark:text-slate-500">
+                                    <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
                                       {user.cards.toLocaleString("vi-VN")} thẻ · {user.decks} bộ · cập nhật {String(user.updatedAt).slice(0, 16)}
                                     </p>
                                   </div>
 
                                   <div className="w-full shrink-0 sm:w-56">
-                                    <div className="flex items-center justify-between text-[11px]">
+                                    <div className="flex items-center justify-between text-xs">
                                       <span className="font-bold text-stone-500 dark:text-slate-400">Tỷ lệ ghi nhớ</span>
                                       <span className={`font-black ${retentionTone}`}>
                                         {retention === null ? "—" : `${retention}%`}
@@ -2392,7 +2335,7 @@ export default function AdminPage() {
                                         className="absolute -top-0.5 bottom-[-2px] left-[90%] w-px bg-stone-400 dark:bg-slate-500"
                                       />
                                     </div>
-                                    <p className="mt-1 text-[10px] text-stone-400 dark:text-slate-500">
+                                    <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
                                       Mục tiêu 90% · {user.reviewed.toLocaleString("vi-VN")} lượt ôn
                                     </p>
                                   </div>
@@ -2410,7 +2353,7 @@ export default function AdminPage() {
                                           <Sparkles className="h-4 w-4 text-amber-500" />
                                           <h4 className="text-xs font-bold text-stone-900 dark:text-white">Tối ưu hóa FSRS cá nhân</h4>
                                         </div>
-                                        <p className="mt-0.5 text-[11px] text-stone-500 dark:text-slate-400">
+                                        <p className="mt-0.5 text-xs text-stone-500 dark:text-slate-400">
                                           Huấn luyện vector trọng số w riêng dựa trên {user.reviewed.toLocaleString("vi-VN")} lượt ôn (tỷ lệ nhớ {user.retention === null ? "—" : `${user.retention}%`}).
                                         </p>
                                       </div>
@@ -2451,17 +2394,17 @@ export default function AdminPage() {
                                             className="flex flex-wrap items-center justify-between gap-2 py-2"
                                           >
                                             <div className="min-w-0">
-                                              <p className="truncate font-mono text-[11px] font-bold text-stone-700 dark:text-slate-200">
+                                              <p className="truncate font-mono text-xs font-bold text-stone-700 dark:text-slate-200">
                                                 {deck.deckId}
                                               </p>
-                                              <p className="text-[10px] text-stone-400 dark:text-slate-500">
+                                              <p className="text-xs text-stone-400 dark:text-slate-500">
                                                 {deck.cardCount.toLocaleString("vi-VN")} thẻ · cập nhật {String(deck.updatedAt).slice(0, 16)}
                                               </p>
                                             </div>
                                             <button
                                               disabled={busy === `${deck.userId}:${deck.deckId}`}
                                               onClick={() => deleteDeck(deck)}
-                                              className={`${dangerBtnCls} h-7 px-2.5 text-[11px] shrink-0`}
+                                              className={`${dangerBtnCls} h-7 px-2.5 text-xs shrink-0`}
                                             >
                                               <Trash2 className="h-3 w-3" />
                                               Xóa tiến độ
@@ -2544,7 +2487,7 @@ export default function AdminPage() {
                               )}
                             </label>
                           </div>
-                          <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-slate-800 px-4 py-2 text-[11px] text-stone-500 dark:text-slate-400">
+                          <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-slate-800 px-4 py-2 text-xs text-stone-500 dark:text-slate-400">
                             <span>
                               {dictionaryManagerQuery.trim()
                                 ? `Kết quả tìm kiếm: ${dictionaryManagerResults.length}${
@@ -2584,14 +2527,14 @@ export default function AdminPage() {
                                     <span className="font-noto text-sm font-bold text-stone-900 dark:text-white">
                                       {entry.hangul}
                                     </span>
-                                    <span className="ml-2 text-[10px] font-bold text-blue-600 dark:text-sky-300">
+                                    <span className="ml-2 text-xs font-bold text-blue-600 dark:text-sky-300">
                                       {entry.topik || entry.level || "Chưa gán TOPIK"}
                                     </span>
                                     <p className="mt-1 text-xs text-stone-600 dark:text-slate-300">
                                       {entry.vietnamese || "Chưa có nghĩa tiếng Việt"}
                                     </p>
                                     {(entry.english || entry.japanese || entry.topic) && (
-                                      <p className="mt-1 truncate text-[11px] text-stone-500 dark:text-slate-400">
+                                      <p className="mt-1 truncate text-xs text-stone-500 dark:text-slate-400">
                                         {[entry.english, entry.japanese, entry.topic]
                                           .filter(Boolean)
                                           .join(" · ")}
@@ -2628,7 +2571,7 @@ export default function AdminPage() {
                           </div>
                           {!dictionaryManagerQuery.trim() && (
                             <div className="flex items-center justify-between border-t border-stone-200 dark:border-slate-800 p-3">
-                              <span className="text-[11px] text-stone-500">
+                              <span className="text-xs text-stone-500">
                                 Trang {dictionaryManagerPage + 1} · mỗi trang 30 mục
                               </span>
                               <div className="flex gap-2">
@@ -2678,7 +2621,7 @@ export default function AdminPage() {
                               </button>
                             )}
                           </div>
-                          <p className="text-[11px] leading-5 text-stone-500 dark:text-slate-400">
+                          <p className="text-xs leading-5 text-stone-500 dark:text-slate-400">
                             Dữ liệu lưu trên máy chủ và áp dụng vào kết quả từ điển chung.
                           </p>
                           {(
@@ -2823,7 +2766,7 @@ export default function AdminPage() {
                                     <div className="min-w-0">
                                       <p className="truncate font-noto text-sm font-bold text-stone-900 dark:text-white">
                                         {entry.hangul}
-                                        <span className="ml-2 font-sans text-[10px] font-bold text-blue-600 dark:text-sky-300">
+                                        <span className="ml-2 font-sans text-xs font-bold text-blue-600 dark:text-sky-300">
                                           {entry.topik || entry.level || "Chưa gán cấp"}
                                         </span>
                                       </p>
@@ -2834,7 +2777,7 @@ export default function AdminPage() {
                                           "Chưa có nghĩa"}
                                       </p>
                                       {entry.topic && (
-                                        <p className="mt-1 truncate text-[10px] text-stone-400 dark:text-slate-500">
+                                        <p className="mt-1 truncate text-xs text-stone-400 dark:text-slate-500">
                                           {entry.topic}
                                         </p>
                                       )}
@@ -2954,7 +2897,7 @@ export default function AdminPage() {
                                   <div className="min-w-0">
                                     <p className="font-noto text-sm font-bold text-stone-900 dark:text-white">
                                       {word.hangul}
-                                      <span className="ml-2 font-sans text-[10px] text-stone-400 dark:text-slate-500">
+                                      <span className="ml-2 font-sans text-xs text-stone-400 dark:text-slate-500">
                                         {word.topik || word.level || ""}
                                       </span>
                                     </p>
@@ -2974,7 +2917,7 @@ export default function AdminPage() {
                                       className={`mt-1 ${fieldCls}`}
                                     />
                                     {word.topic && (
-                                      <p className="mt-1 truncate text-[10px] text-stone-400 dark:text-slate-500">
+                                      <p className="mt-1 truncate text-xs text-stone-400 dark:text-slate-500">
                                         {word.topic}
                                       </p>
                                     )}
@@ -3028,7 +2971,7 @@ export default function AdminPage() {
                                     <p className="mt-1 line-clamp-2 text-xs text-stone-500 dark:text-slate-400">
                                       {deck.description || "Chưa có mô tả"}
                                     </p>
-                                    <p className="mt-1 text-[11px] text-stone-400 dark:text-slate-500">
+                                    <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
                                       {deck.cardCount} thẻ ·{" "}
                                       {deck.visibility === "public" ? (
                                         <span className="font-bold text-emerald-600 dark:text-emerald-300">
@@ -3247,10 +3190,10 @@ export default function AdminPage() {
                                 >
                                   <div className="min-w-0">
                                     <div className="flex flex-wrap gap-2">
-                                      <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold text-blue-600 dark:text-sky-300">
+                                      <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-xs font-bold text-blue-600 dark:text-sky-300">
                                         {lesson.lessonType}
                                       </span>
-                                      <span className="rounded-full bg-violet-500/10 px-2 py-0.5 text-[10px] font-bold text-violet-600 dark:text-violet-300">
+                                      <span className="rounded-full bg-violet-500/10 px-2 py-0.5 text-xs font-bold text-violet-600 dark:text-violet-300">
                                         {lesson.level}
                                       </span>
                                     </div>
@@ -3265,7 +3208,7 @@ export default function AdminPage() {
                                     <p className="mt-2 line-clamp-2 whitespace-pre-line font-noto text-xs text-stone-600 dark:text-slate-300">
                                       {lesson.koreanText}
                                     </p>
-                                    <p className="mt-1 text-[10px] text-stone-400 dark:text-slate-500">
+                                    <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
                                       {lesson.koreanText.split(/\r?\n/).filter(Boolean).length} câu ·{" "}
                                       {String(lesson.createdAt).slice(0, 10)}
                                     </p>
@@ -3316,10 +3259,10 @@ export default function AdminPage() {
                                 <h2 className="text-base font-bold text-stone-900 dark:text-white">
                                   Kho bài học có sẵn
                                 </h2>
-                                <span className="rounded-full bg-stone-100 dark:bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-stone-600 dark:text-slate-300">
+                                <span className="rounded-full bg-stone-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-bold text-stone-600 dark:text-slate-300">
                                   {builtinLessons.length} bài
                                 </span>
-                                <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-300">
+                                <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-300">
                                   {builtinLessons.length - hiddenLessonIds.length} đang hiện
                                 </span>
                               </div>
@@ -3417,7 +3360,7 @@ export default function AdminPage() {
                                             >
                                               {lesson.title}
                                             </h3>
-                                            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10px] text-stone-500 dark:text-slate-400">
+                                            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-slate-400">
                                               <span className="rounded-md bg-stone-100 dark:bg-slate-800 px-2 py-0.5 font-medium">
                                                 {lesson.level}
                                               </span>
@@ -3503,7 +3446,7 @@ export default function AdminPage() {
                                     {post.title}
                                   </h3>
                                   <span
-                                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                    className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                       post.status === "published"
                                         ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300"
                                         : "bg-amber-500/10 text-amber-600 dark:text-amber-300"

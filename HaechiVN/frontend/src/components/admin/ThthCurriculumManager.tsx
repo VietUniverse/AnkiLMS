@@ -15,8 +15,6 @@ import {
   RefreshCw,
   Save,
   Search,
-  ShieldCheck,
-  Sparkles,
   Trash2,
   Upload,
   UserPlus,
@@ -503,34 +501,26 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top Hero Summary Banner */}
-      <div className="card-duo rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-blue-950/90 via-slate-900 to-indigo-950/90 border border-blue-500/30 text-white">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/40 px-3 py-1 text-[11px] font-extrabold text-amber-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>BỘ GIÁO TRÌNH ĐỘC QUYỀN ADMIN · ÂM THANH GỐC (.APKG)</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-              Tiếng Hàn Tổng Hợp (Quyển 1 – 4)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
-              Tổng cộng <b>{totalCardsAllBooks.toLocaleString("vi-VN")} từ vựng</b> thuộc <b>{decks.length} chủ đề</b> với toàn bộ âm thanh từ vựng bản xứ, âm thanh câu ví dụ và hình ảnh minh họa gốc từ file <code>Tiếng Hàn Tổng Hợp.apkg</code>. Chỉ Admin mới có quyền quản lý, chỉnh sửa và cấp quyền theo Lớp học hoặc Học viên.
+      <div className="card-duo rounded-2xl p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-base font-black text-stone-900 sm:text-lg dark:text-white">Tiếng Hàn Tổng Hợp, quyển 1–4</h2>
+            <p className="mt-1 max-w-2xl text-sm text-stone-500 dark:text-slate-400">
+              {totalCardsAllBooks.toLocaleString("vi-VN")} từ vựng trong {decks.length} chủ đề, kèm âm thanh và hình gốc. Chỉ admin quản lý và cấp quyền theo lớp hoặc học viên.
             </p>
           </div>
           <button
             type="button"
             onClick={() => void loadAll(true)}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/20 hover:bg-sky-500/30 px-4 py-2.5 text-xs font-bold text-sky-200 transition cursor-pointer"
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-stone-200 bg-stone-100 px-3.5 py-2 text-sm font-bold text-stone-700 transition-colors hover:bg-stone-200 disabled:opacity-60 dark:border-slate-700 dark:bg-[#132247] dark:text-slate-200 dark:hover:bg-[#1a2f60]"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            <span>Đồng bộ lại dữ liệu</span>
+            Đồng bộ lại
           </button>
         </div>
 
-        {/* 4 Books Overview Cards */}
-        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((bookNum) => {
             const st = bookStats.get(bookNum);
             const active = selectedBook === bookNum && subTab === "cards";
@@ -538,6 +528,7 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
               <button
                 key={bookNum}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
                   setSelectedBook(bookNum);
                   setSelectedLesson("all");
@@ -545,26 +536,22 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                   setCardPage(0);
                   setSubTab("cards");
                 }}
-                className={`rounded-2xl border p-4 text-left transition cursor-pointer ${
+                className={`min-w-0 cursor-pointer rounded-xl border px-3 py-3 text-left transition-colors sm:px-4 ${
                   active
-                    ? "border-amber-400 bg-amber-500/20 shadow-lg"
-                    : "border-slate-700/80 bg-slate-900/70 hover:border-sky-400/50"
+                    ? "border-blue-500 bg-blue-50 dark:border-sky-400/60 dark:bg-blue-500/15"
+                    : "border-stone-200 hover:border-stone-300 hover:bg-stone-50 dark:border-[#1d2e54] dark:hover:bg-white/5"
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
-                    Quyển 0{bookNum}
-                  </span>
-                  <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
-                    {bookNum <= 2 ? `Sơ cấp ${bookNum}` : `Trung cấp ${bookNum}`}
-                  </span>
-                </div>
-                <p className="mt-2 text-2xl font-black text-white">
-                  {(st?.cards || 0).toLocaleString("vi-VN")} <span className="text-xs font-semibold text-slate-400">từ</span>
-                </p>
-                <p className="mt-1 text-[11px] text-slate-400">
-                  {st?.lessons.size || 0} bài học · {st?.decks || 0} chủ đề nhỏ
-                </p>
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="text-sm font-bold text-stone-900 dark:text-white">Quyển {bookNum}</span>
+                  <span className="truncate text-xs text-stone-500 dark:text-slate-400">{bookNum <= 2 ? `Sơ cấp ${bookNum}` : `Trung cấp ${bookNum}`}</span>
+                </span>
+                <span className="mt-1 block text-xl font-black tabular-nums text-stone-900 dark:text-white">
+                  {(st?.cards || 0).toLocaleString("vi-VN")} <span className="text-xs font-semibold text-stone-500 dark:text-slate-400">từ</span>
+                </span>
+                <span className="block text-xs text-stone-500 dark:text-slate-400">
+                  {st?.lessons.size || 0} bài · {st?.decks || 0} chủ đề
+                </span>
               </button>
             );
           })}
@@ -572,22 +559,22 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
       </div>
 
       {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 dark:border-slate-800 pb-3">
+      <div role="tablist" aria-label="Phần quản lý Tiếng Hàn Tổng Hợp" className="-mx-1 flex gap-1 overflow-x-auto border-b border-stone-200 px-1 [scrollbar-width:none] dark:border-slate-800">
         {[
           {
             id: "classAccess" as const,
-            label: "1. Quản lý Lớp & Phân quyền Học viên",
+            label: "Lớp & phân quyền",
             icon: <Users className="h-4 w-4" />,
             badge: grants.length,
           },
           {
             id: "assign" as const,
-            label: "2. Giao bài Tiếng Hàn Tổng Hợp vào Lớp",
+            label: "Giao bài vào lớp",
             icon: <FolderPlus className="h-4 w-4" />,
           },
           {
             id: "cards" as const,
-            label: "3. Kho Thẻ, Âm thanh Gốc & Chỉnh sửa",
+            label: "Kho thẻ & âm thanh",
             icon: <BookOpen className="h-4 w-4" />,
             badge: totalCardsAllBooks,
           },
@@ -595,17 +582,19 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
           <button
             key={tab.id}
             type="button"
+            role="tab"
+            aria-selected={subTab === tab.id}
             onClick={() => setSubTab(tab.id)}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition cursor-pointer ${
+            className={`-mb-px inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 border-b-2 px-3 text-sm font-semibold transition-colors ${
               subTab === tab.id
-                ? "bg-blue-600 text-white shadow-md"
-                : "bg-stone-100 dark:bg-[#132247] text-stone-700 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-[#1a2f60]"
+                ? "border-blue-600 text-blue-700 dark:border-sky-400 dark:text-sky-200"
+                : "border-transparent text-stone-500 hover:text-stone-800 dark:text-slate-400 dark:hover:text-slate-200"
             }`}
           >
             {tab.icon}
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
-              <span className="rounded-full bg-black/20 px-2 py-0.5 text-[10px]">
+              <span className="text-xs tabular-nums text-stone-400 dark:text-slate-500">
                 {tab.badge.toLocaleString("vi-VN")}
               </span>
             )}
@@ -623,9 +612,6 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
             <form onSubmit={handleCreateThthClass} className="card-duo rounded-2xl p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-600 dark:text-amber-300">
-                    <Sparkles className="h-3 w-3" /> Khuyên dùng
-                  </span>
                   <h3 className="mt-1 text-base font-bold text-stone-900 dark:text-white">
                     Tạo Lớp Học Tiếng Hàn Tổng Hợp (1-Click)
                   </h3>
@@ -694,9 +680,6 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
             {/* Card 2: Cấp quyền Học trực tiếp cho Lớp hoặc Học viên */}
             <form onSubmit={handleGrantAccess} className="card-duo rounded-2xl p-5 sm:p-6 space-y-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-600 dark:text-emerald-300">
-                  <ShieldCheck className="h-3 w-3" /> Phân quyền truy cập
-                </span>
                 <h3 className="mt-1 text-base font-bold text-stone-900 dark:text-white">
                   Mở khóa Tiếng Hàn Tổng Hợp cho Lớp học hoặc Học viên
                 </h3>
@@ -847,11 +830,11 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                             : g.userName || g.userEmail || g.targetId}
                         </span>
                         {g.targetType === "class" && g.classCode && (
-                          <span className="rounded-md bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-blue-600 dark:text-sky-300">
+                          <span className="rounded-md bg-blue-500/10 px-2 py-0.5 font-mono text-xs font-bold text-blue-600 dark:text-sky-300">
                             Mã lớp: {g.classCode}
                           </span>
                         )}
-                        <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                        <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
                           {g.bookNumber === 0 ? "Tất cả Quyển 1–4" : `Quyển ${g.bookNumber}`}
                           {g.lessonPrefix ? ` · ${g.lessonPrefix}` : " · Trọn quyển"}
                         </span>
@@ -1157,7 +1140,7 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                         }}
                       />
                     ) : (
-                      <div className="h-14 w-14 rounded-xl border border-dashed border-stone-300 dark:border-slate-700 flex items-center justify-center text-stone-400 shrink-0 text-[10px]">
+                      <div className="h-14 w-14 rounded-xl border border-dashed border-stone-300 dark:border-slate-700 flex items-center justify-center text-stone-400 shrink-0 text-xs">
                         No Img
                       </div>
                     )}
@@ -1168,7 +1151,7 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                           {cleanText(card.word)}
                         </span>
                         {card.pos && (
-                          <span className="rounded-md bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold text-blue-600 dark:text-sky-300">
+                          <span className="rounded-md bg-blue-500/10 px-2 py-0.5 text-xs font-bold text-blue-600 dark:text-sky-300">
                             {card.pos}
                           </span>
                         )}
@@ -1194,7 +1177,7 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                         </p>
                       )}
 
-                      <p className="text-[10px] text-stone-400 dark:text-slate-500 font-mono truncate">
+                      <p className="text-xs text-stone-400 dark:text-slate-500 font-mono truncate">
                         {deck.name.replaceAll("::", " › ")} {card.code ? `· #${card.code}` : ""}
                       </p>
                     </div>
@@ -1300,7 +1283,7 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                 <h3 className="text-base font-extrabold text-stone-900 dark:text-white">
                   {editingCard.isNew ? "Thêm thẻ mới vào Tiếng Hàn Tổng Hợp" : `Chỉnh sửa thẻ: ${cleanText(editingCard.card.word)}`}
                 </h3>
-                <p className="text-[11px] text-stone-500 dark:text-slate-400">
+                <p className="text-xs text-stone-500 dark:text-slate-400">
                   {editingCard.card.deckName}
                 </p>
               </div>
@@ -1461,10 +1444,10 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                       )
                     }
                     placeholder="[sound:file.mp3]"
-                    className="w-full rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#132247] px-2.5 py-1.5 text-[11px] font-mono text-stone-900 dark:text-white"
+                    className="w-full rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#132247] px-2.5 py-1.5 text-xs font-mono text-stone-900 dark:text-white"
                   />
                   <div className="flex items-center gap-2">
-                    <label className="inline-flex items-center gap-1 rounded-lg bg-sky-500/15 px-2.5 py-1 text-[11px] font-bold text-sky-400 cursor-pointer hover:bg-sky-500/25">
+                    <label className="inline-flex items-center gap-1 rounded-lg bg-sky-500/15 px-2.5 py-1 text-xs font-bold text-sky-400 cursor-pointer hover:bg-sky-500/25">
                       <Upload className="h-3 w-3" />
                       <span>{uploadingMediaField === "audio_word" ? "Đang tải…" : "Tải MP3"}</span>
                       <input
@@ -1477,7 +1460,7 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => playCardAudio(editingCard.card.audio_word, editingCard.card.word)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-stone-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-stone-700 dark:text-slate-300"
+                      className="inline-flex items-center gap-1 rounded-lg bg-stone-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-bold text-stone-700 dark:text-slate-300"
                     >
                       <Volume2 className="h-3 w-3" /> Nghe thử
                     </button>
@@ -1496,10 +1479,10 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                       )
                     }
                     placeholder="[sound:example.mp3]"
-                    className="w-full rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#132247] px-2.5 py-1.5 text-[11px] font-mono text-stone-900 dark:text-white"
+                    className="w-full rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#132247] px-2.5 py-1.5 text-xs font-mono text-stone-900 dark:text-white"
                   />
                   <div className="flex items-center gap-2">
-                    <label className="inline-flex items-center gap-1 rounded-lg bg-purple-500/15 px-2.5 py-1 text-[11px] font-bold text-purple-400 cursor-pointer hover:bg-purple-500/25">
+                    <label className="inline-flex items-center gap-1 rounded-lg bg-purple-500/15 px-2.5 py-1 text-xs font-bold text-purple-400 cursor-pointer hover:bg-purple-500/25">
                       <Upload className="h-3 w-3" />
                       <span>{uploadingMediaField === "audio_example" ? "Đang tải…" : "Tải MP3"}</span>
                       <input
@@ -1512,7 +1495,7 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => playCardAudio(editingCard.card.audio_example, editingCard.card.example)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-stone-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-stone-700 dark:text-slate-300"
+                      className="inline-flex items-center gap-1 rounded-lg bg-stone-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-bold text-stone-700 dark:text-slate-300"
                     >
                       <Volume2 className="h-3 w-3" /> Nghe thử
                     </button>
@@ -1531,9 +1514,9 @@ export const ThthCurriculumManager: React.FC<ThthCurriculumManagerProps> = ({
                       )
                     }
                     placeholder='<img src="...">'
-                    className="w-full rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#132247] px-2.5 py-1.5 text-[11px] font-mono text-stone-900 dark:text-white"
+                    className="w-full rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-[#132247] px-2.5 py-1.5 text-xs font-mono text-stone-900 dark:text-white"
                   />
-                  <label className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-400 cursor-pointer hover:bg-emerald-500/25">
+                  <label className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-400 cursor-pointer hover:bg-emerald-500/25">
                     <ImageIcon className="h-3 w-3" />
                     <span>{uploadingMediaField === "image" ? "Đang tải…" : "Tải Ảnh mới"}</span>
                     <input

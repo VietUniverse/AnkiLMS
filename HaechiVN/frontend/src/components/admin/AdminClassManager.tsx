@@ -1,5 +1,6 @@
 "use client";
 
+import { StatStrip } from "./AdminUi";
 import React, { FormEvent, useState } from "react";
 import {
   BookOpen,
@@ -314,9 +315,9 @@ export function AdminClassManager({
   const totalMembers = classes.reduce((sum, item) => sum + (item.members || 0), 0);
   const totalAssignments = classes.reduce((sum, item) => sum + (item.assignments || 0), 0);
   const stats = [
-    { label: "Lớp học", value: classes.length, icon: <GraduationCap className="h-4 w-4" />, tone: "text-blue-600 dark:text-sky-300 bg-blue-500/10" },
-    { label: "Thành viên", value: totalMembers, icon: <Users className="h-4 w-4" />, tone: "text-emerald-600 dark:text-emerald-300 bg-emerald-500/10" },
-    { label: "Bài tập", value: totalAssignments, icon: <BookOpen className="h-4 w-4" />, tone: "text-violet-600 dark:text-violet-300 bg-violet-500/10" },
+    { label: "Lớp học", value: classes.length },
+    { label: "Thành viên", value: totalMembers },
+    { label: "Bài tập", value: totalAssignments },
   ];
 
   return (
@@ -351,22 +352,7 @@ export function AdminClassManager({
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex items-center gap-2.5 rounded-xl border border-stone-200/80 dark:border-slate-800 bg-stone-50/60 dark:bg-[#101d3d] px-3 py-2.5"
-            >
-              <span className={`shrink-0 rounded-lg p-1.5 ${stat.tone}`}>{stat.icon}</span>
-              <div className="min-w-0">
-                <p className="text-base font-black leading-none text-stone-900 dark:text-white">{stat.value}</p>
-                <p className="mt-1 truncate text-[10px] font-bold uppercase tracking-wide text-stone-400 dark:text-slate-500">
-                  {stat.label}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <StatStrip className="mt-4" stats={stats} />
       </div>
 
       {/* Search */}
@@ -389,7 +375,7 @@ export function AdminClassManager({
             </button>
           )}
         </label>
-        <span className="hidden shrink-0 text-[11px] font-bold text-stone-400 dark:text-slate-500 sm:inline">
+        <span className="hidden shrink-0 text-xs font-bold text-stone-400 dark:text-slate-500 sm:inline">
           {filteredClasses.length}/{classes.length} lớp
         </span>
       </div>
@@ -419,7 +405,7 @@ export function AdminClassManager({
                         type="button"
                         onClick={() => copyClassCode(item.code)}
                         title="Sao chép mã lớp"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500/10 px-2 py-0.5 font-mono text-[11px] font-extrabold text-blue-600 transition hover:bg-blue-500/20 dark:text-sky-300 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500/10 px-2 py-0.5 font-mono text-xs font-extrabold text-blue-600 transition hover:bg-blue-500/20 dark:text-sky-300 cursor-pointer"
                       >
                         {item.code}
                         {copiedCode === item.code ? (
@@ -429,7 +415,7 @@ export function AdminClassManager({
                         )}
                       </button>
                     </div>
-                    <p className="mt-1 truncate text-[11px] text-stone-500 dark:text-slate-400">
+                    <p className="mt-1 truncate text-xs text-stone-500 dark:text-slate-400">
                       Chủ lớp:{" "}
                       <strong className="font-bold text-stone-700 dark:text-slate-200">{item.ownerName}</strong>
                       {item.ownerEmail ? ` · ${item.ownerEmail}` : ""} · Tạo {String(item.createdAt).slice(0, 10)}
@@ -473,11 +459,11 @@ export function AdminClassManager({
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-[11px] font-bold text-stone-600 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-bold text-stone-600 dark:bg-slate-800 dark:text-slate-300">
                       <Users className="h-3 w-3" />
                       {item.members} thành viên
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-300">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-600 dark:text-emerald-300">
                       <BookOpen className="h-3 w-3" />
                       {item.assignments} bài tập
                     </span>
@@ -514,14 +500,14 @@ export function AdminClassManager({
                           <h4 className="flex items-center gap-2 text-sm font-black text-stone-900 dark:text-white">
                             <Users className="h-4 w-4 text-blue-500" />
                             Thành viên
-                            <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-black text-stone-500 dark:bg-slate-800 dark:text-slate-300">
+                            <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-black text-stone-500 dark:bg-slate-800 dark:text-slate-300">
                               {detail.members.length}
                             </span>
                           </h4>
                           <button
                             type="button"
                             onClick={() => void loadClassDetail(item.id)}
-                            className="text-[11px] font-bold text-blue-600 hover:underline dark:text-sky-400 cursor-pointer"
+                            className="text-xs font-bold text-blue-600 hover:underline dark:text-sky-400 cursor-pointer"
                           >
                             Làm mới
                           </button>
@@ -573,25 +559,25 @@ export function AdminClassManager({
                               .toUpperCase();
                             return (
                               <div key={m.userId} className="flex items-center gap-2.5 p-2.5 text-xs">
-                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-[11px] font-black text-stone-600 dark:bg-slate-800 dark:text-slate-200">
+                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xs font-black text-stone-600 dark:bg-slate-800 dark:text-slate-200">
                                   {initials}
                                 </span>
                                 <div className="min-w-0 flex-1">
                                   <div className="flex flex-wrap items-center gap-1.5">
                                     <span className="truncate font-bold text-stone-900 dark:text-white">{m.name}</span>
                                     {isOwner && (
-                                      <span className="inline-flex items-center gap-0.5 rounded-md bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-violet-600 dark:text-violet-300">
+                                      <span className="inline-flex items-center gap-0.5 rounded-md bg-violet-500/15 px-1.5 py-0.5 text-xs font-extrabold text-violet-600 dark:text-violet-300">
                                         <ShieldCheck className="h-2.5 w-2.5" />
                                         Chủ lớp
                                       </span>
                                     )}
                                     {isPending && (
-                                      <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-600 dark:text-amber-300">
+                                      <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 text-xs font-extrabold text-amber-600 dark:text-amber-300">
                                         Chờ duyệt
                                       </span>
                                     )}
                                   </div>
-                                  <p className="truncate text-[11px] text-stone-500 dark:text-slate-400">
+                                  <p className="truncate text-xs text-stone-500 dark:text-slate-400">
                                     {m.email} · {m.xp} XP · chuỗi {m.streak || 0} ngày
                                   </p>
                                 </div>
@@ -601,7 +587,7 @@ export function AdminClassManager({
                                       type="button"
                                       disabled={busy === `approve_member:${m.userId}`}
                                       onClick={() => void handleMemberAction(item.id, m.userId, "approve_member")}
-                                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-500 cursor-pointer"
+                                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500 cursor-pointer"
                                     >
                                       <UserCheck className="h-3 w-3" />
                                       Duyệt
@@ -613,7 +599,7 @@ export function AdminClassManager({
                                       onChange={(e) =>
                                         void handleMemberAction(item.id, m.userId, "change_role", e.target.value)
                                       }
-                                      className="rounded-lg border border-stone-200 bg-white px-1.5 py-1 text-[11px] font-bold text-stone-700 outline-none dark:border-slate-700 dark:bg-[#132247] dark:text-slate-200"
+                                      className="rounded-lg border border-stone-200 bg-white px-1.5 py-1 text-xs font-bold text-stone-700 outline-none dark:border-slate-700 dark:bg-[#132247] dark:text-slate-200"
                                     >
                                       <option value="student">Học viên</option>
                                       <option value="teacher">Giáo viên</option>
@@ -653,7 +639,7 @@ export function AdminClassManager({
                           <h4 className="flex items-center gap-2 text-sm font-black text-stone-900 dark:text-white">
                             <BookOpen className="h-4 w-4 text-emerald-500" />
                             Bài tập
-                            <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-black text-stone-500 dark:bg-slate-800 dark:text-slate-300">
+                            <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-black text-stone-500 dark:bg-slate-800 dark:text-slate-300">
                               {detail.assignments.length}
                             </span>
                           </h4>
@@ -661,7 +647,7 @@ export function AdminClassManager({
                             <button
                               type="button"
                               onClick={onOpenThthPanel}
-                              className="text-[11px] font-bold text-blue-600 hover:underline dark:text-sky-400 cursor-pointer"
+                              className="text-xs font-bold text-blue-600 hover:underline dark:text-sky-400 cursor-pointer"
                             >
                               + Giao bài
                             </button>
@@ -674,11 +660,11 @@ export function AdminClassManager({
                               <div className="min-w-0">
                                 <p className="truncate font-bold text-stone-900 dark:text-white">{a.title}</p>
                                 {a.description && (
-                                  <p className="mt-0.5 line-clamp-1 text-[11px] text-stone-500 dark:text-slate-400">
+                                  <p className="mt-0.5 line-clamp-1 text-xs text-stone-500 dark:text-slate-400">
                                     {a.description}
                                   </p>
                                 )}
-                                <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px]">
+                                <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
                                   <span className="rounded bg-blue-500/10 px-1.5 py-0.5 font-bold text-blue-600 dark:text-sky-300">
                                     {a.cardCount} thẻ
                                   </span>
