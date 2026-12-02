@@ -6,7 +6,7 @@ import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
 import { ApiClient, AppNotification, NotificationSettings } from "../../lib/apiClient";
 import { Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw } from "lucide-react";
-import { disableReminder, enableReminder, getReminderState, type ReminderState } from "../../lib/pushReminder";
+import { disableReminder, enableReminder, getReminderState, sendTestReminder, type ReminderState } from "../../lib/pushReminder";
 
 function formatTime(value: string) {
   const date = new Date(value.endsWith("Z") || value.includes("+") ? value : `${value.replace(" ", "T")}Z`);
@@ -25,6 +25,8 @@ export default function NotificationsPage() {
   const [pushState, setPushState] = useState<ReminderState>("unsupported");
   const [pushBusy, setPushBusy] = useState(false);
   const [pushError, setPushError] = useState("");
+  const [testBusy, setTestBusy] = useState(false);
+  const [testMsg, setTestMsg] = useState("");
 
   const load = useCallback(() => {
     setLoading(true);
@@ -87,6 +89,7 @@ export default function NotificationsPage() {
     if (pushBusy) return;
     setPushBusy(true);
     setPushError("");
+    setTestMsg("");
     try {
       setPushState(pushState === "on" ? await disableReminder() : await enableReminder());
       const data = await ApiClient.getNotifications();
@@ -95,6 +98,21 @@ export default function NotificationsPage() {
       setPushError(error instanceof Error ? error.message : "Không đổi được cài đặt thông báo.");
     } finally {
       setPushBusy(false);
+    }
+  };
+
+  const sendTest = async () => {
+    if (testBusy) return;
+    setTestBusy(true);
+    setPushError("");
+    setTestMsg("");
+    try {
+      await sendTestReminder();
+      setTestMsg("Đã gửi thông báo thử — kiểm tra thanh thông báo trên điện thoại.");
+    } catch (error) {
+      setPushError(error instanceof Error ? error.message : "Không gửi được thông báo thử.");
+    } finally {
+      setTestBusy(false);
     }
   };
 
@@ -150,8 +168,20 @@ export default function NotificationsPage() {
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-black text-white">Thông báo đẩy trên trình duyệt</p>
                 <p className="mt-0.5 text-[11px] font-semibold text-slate-300">{pushStatus}</p>
+                {testMsg && <p className="mt-0.5 text-[11px] font-bold text-emerald-300">{testMsg}</p>}
                 {pushError && <p className="mt-0.5 text-[11px] font-bold text-rose-300">{pushError}</p>}
               </div>
+              {pushState === "on" && (
+                <button
+                  type="button"
+                  onClick={() => void sendTest()}
+                  disabled={testBusy || pushBusy}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#1e3466] bg-[#0f1b38] px-3 py-2 text-[11px] font-black text-slate-200 transition-colors hover:bg-white/5 disabled:opacity-60"
+                >
+                  {testBusy && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
+                  Gửi thử
+                </button>
+              )}
               {(pushState === "on" || pushState === "off") && (
                 <button
                   type="button"

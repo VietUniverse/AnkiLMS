@@ -46,6 +46,20 @@ export async function enableReminder(): Promise<ReminderState> {
   return "on";
 }
 
+export async function sendTestReminder(): Promise<void> {
+  const reg = await registration();
+  await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription();
+  if (!sub) throw new Error("Chưa bật thông báo trên thiết bị này.");
+  const res = await fetch("/api/push", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subscription: sub.toJSON(), test: true }),
+  });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Không gửi được thông báo thử.");
+}
+
 export async function disableReminder(): Promise<ReminderState> {
   const reg = await navigator.serviceWorker.getRegistration("/");
   const sub = await reg?.pushManager.getSubscription();
