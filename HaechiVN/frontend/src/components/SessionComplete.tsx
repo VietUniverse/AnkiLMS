@@ -148,7 +148,7 @@ export function SessionComplete({ summary, todayCards, newDone, newLimit, showSt
           {dueLeft > 0 ? (
             <>
               <button ref={primaryRef} type="button" onClick={onReview} className="w-full cursor-pointer rounded-xl bg-sky-500 py-3 text-sm font-black text-white transition hover:bg-sky-600 active:scale-[0.98]">
-                Ôn tiếp {dueLeft} thẻ đến hạn
+                Ôn tiếp {dueLeft} thẻ đến hạn (mọi bộ)
               </button>
               <button type="button" onClick={onClose} className="w-full cursor-pointer rounded-xl py-2.5 text-sm font-bold text-stone-500 transition hover:bg-stone-100 dark:hover:bg-stone-800">
                 Để sau

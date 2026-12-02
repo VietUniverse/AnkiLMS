@@ -1771,6 +1771,13 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     [reviewAllCards, cardStateMap, skipTyping],
   );
 
+  // Màn xong lượt: số thẻ bấm "Ôn tiếp" sẽ thật sự ôn, tức đã trừ hạn mức ôn còn lại hôm nay.
+  const libraryReviewable = useMemo(() => {
+    if (!sessionSummary) return 0;
+    const reviewLeft = remaining(effectiveReviewLimit(dailyLimits, dailyProgress), dailyProgress.reviewDone);
+    return buildStudyQueue(reviewAllCards, cardStateMap, { now: new Date(), newLeft: 0, reviewLeft, reviewOnly: true, skipTyping }).activeList.length;
+  }, [sessionSummary, reviewAllCards, cardStateMap, skipTyping, dailyLimits, dailyProgress]);
+
   // Vào /flashcards?review=true (nút Ôn tập ở trang chủ): chờ thẻ đến hạn nạp xong rồi mở phiên ôn,
   // sau đó xoá param để reload không mở lại.
   useEffect(() => {
@@ -2741,7 +2748,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
           checkedInToday={currentUser?.last_checkin_date === vietnamToday()}
           cardsToCheckin={Math.max(0, CARDS_FOR_CHECKIN - (dailyProgress.reviewedCardIds?.length ?? 0))}
           week={completionWeek}
-          dueLeft={libraryDue}
+          dueLeft={libraryReviewable}
           onClose={closeSessionSummary}
           onReview={() => { setSessionSummary(null); startReviewAll(); }}
         />,
