@@ -1354,6 +1354,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   );
   const canManageClass = myMemberRecord?.role === "owner" || myMemberRecord?.role === "admin" || myMemberRecord?.role === "staff";
   const isClassOwner = myMemberRecord?.role === "owner";
+  const isObserverAccount = !canManageClass && (myMemberRecord?.globalRole === "admin" || myMemberRecord?.globalRole === "teacher");
   const canDeleteClass = isClassOwner || isAdmin;
 
   // =========================================================================
@@ -1695,6 +1696,12 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                     </p>
                   )}
                 </div>
+
+                {isObserverAccount && (
+                  <p className="mt-3 rounded-xl border border-amber-300/40 bg-amber-50 px-3 py-2 text-[11px] font-semibold leading-5 text-amber-900 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-200">
+                    Tài khoản giáo viên/quản trị chỉ xem bài tập của lớp; tiến độ học không được tính cho tài khoản này.
+                  </p>
+                )}
 
                 {selectedClass.assignments.length === 0 ? (
                   <div className="mt-4 rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center dark:border-white/15">

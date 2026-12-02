@@ -148,6 +148,8 @@ async function getClasses(env: Env, userId: string) {
     const isManager = ["owner", "admin", "staff"].includes(cls.myRole);
     // Giáo viên/quản trị không nhận bài tập của lớp, kể cả khi tài khoản đó tham gia với vai trò học viên.
     const canReceiveAssignments = cls.myGlobalRole === "student";
+    // Nhưng tài khoản giáo viên/quản trị vẫn phải xem được bài tập để quản lý, không hiện trang trống.
+    const canViewAllAssignments = isManager || cls.myGlobalRole === "admin" || cls.myGlobalRole === "teacher";
     const completedAtById = new Map((assignmentsResult.results || []).map((a: any) => [a.id, a.completedAt || null]));
     classes.push({
       id: cls.id, code: cls.code, name: cls.name, description: cls.description,
@@ -172,7 +174,7 @@ async function getClasses(env: Env, userId: string) {
           correctCards: item.correctCards || 0, lastStudiedAt: item.lastStudiedAt,
           completed: Boolean(item.completedAt),
         })),
-      })).filter((a: any) => isManager || (canReceiveAssignments && (!a.assignedUserIds || a.assignedUserIds.includes(userId)))),
+      })).filter((a: any) => canViewAllAssignments || (canReceiveAssignments && (!a.assignedUserIds || a.assignedUserIds.includes(userId)))),
     });
   }
   return classes;
