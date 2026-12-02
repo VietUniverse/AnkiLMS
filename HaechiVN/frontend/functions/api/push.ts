@@ -32,6 +32,7 @@ export const onRequestGet: PagesFunction<PushRouteEnv> = async ({ request, env }
         title: adminNotification.title,
         body: adminNotification.body || "Bạn có thông báo mới từ HaechiVN.",
         url: adminNotification.link || "/notifications",
+        tag: "admin-notification",
       });
     }
     const count = sub ? await dueTodayCount(env, sub.userId) : 0;

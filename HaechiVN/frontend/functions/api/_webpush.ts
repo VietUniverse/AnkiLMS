@@ -39,7 +39,8 @@ async function vapidAuthorization(env: PushEnv, endpoint: string) {
 export async function sendEmptyPush(env: PushEnv, endpoint: string): Promise<boolean> {
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { Authorization: await vapidAuthorization(env, endpoint), TTL: "21600", Urgency: "normal", "Content-Length": "0" },
+    // Urgency high: Android (nhất là Samsung tiết kiệm pin) giữ lại push "normal" khi máy ngủ, có khi tới lúc hết TTL.
+    headers: { Authorization: await vapidAuthorization(env, endpoint), TTL: "21600", Urgency: "high", "Content-Length": "0" },
   });
   if (res.status === 404 || res.status === 410) return false;
   if (!res.ok) throw new Error(`Push lỗi ${res.status}`);
