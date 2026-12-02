@@ -11,13 +11,16 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   ClipboardCheck,
   ExternalLink,
   GraduationCap,
   Layers,
   LayoutDashboard,
   Loader2,
+  LifeBuoy,
   MessageSquare,
+  MessagesSquare,
   Pencil,
   Plus,
   Power,
@@ -25,18 +28,17 @@ import {
   Save,
   Search,
   Send,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Trash2,
   Users,
-  Volume2,
   X,
 } from "lucide-react";
 import { DEFAULT_FEATURE_FLAGS, FEATURE_CATALOG, FeatureFlags, FeatureKey } from "../../lib/featureFlags";
 import { ExploreDeckManager } from "../../components/admin/ExploreDeckManager";
 import { ThthCurriculumManager } from "../../components/admin/ThthCurriculumManager";
 import { AdminClassManager, AdminClassRow } from "../../components/admin/AdminClassManager";
+import { AdminMobileNav, AdminNavBadge, AdminSidebar } from "../../components/admin/AdminNav";
 import { KOREAN_COURSE } from "../../data/koreanCourse";
 import {
   browseLearningDictionary,
@@ -282,7 +284,7 @@ async function adminFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 const NAV_GROUPS: Array<{
   groupTitle: string;
-  items: Array<{ id: Panel; label: string; subtitle: string; icon: React.ReactNode; highlight?: boolean }>;
+  items: Array<{ id: Panel; label: string; subtitle: string; icon: React.ReactNode }>;
 }> = [
   {
     groupTitle: "Điều hành & Hệ thống",
@@ -315,7 +317,6 @@ const NAV_GROUPS: Array<{
         label: "Tiếng Hàn Tổng Hợp",
         subtitle: "Quyển 1–4 · Âm thanh gốc",
         icon: <BookMarked className="h-4 w-4" />,
-        highlight: true,
       },
       {
         id: "classes",
@@ -378,7 +379,7 @@ const NAV_GROUPS: Array<{
         id: "feedback",
         label: "Góp ý & Báo lỗi",
         subtitle: "Hỗ trợ người dùng",
-        icon: <Check className="h-4 w-4" />,
+        icon: <LifeBuoy className="h-4 w-4" />,
       },
       {
         id: "community",
@@ -390,32 +391,51 @@ const NAV_GROUPS: Array<{
         id: "chat",
         label: "Tin nhắn Phòng chat",
         subtitle: "Kiểm duyệt trò chuyện",
-        icon: <MessageSquare className="h-4 w-4" />,
+        icon: <MessagesSquare className="h-4 w-4" />,
       },
     ],
   },
 ];
 
+const NAV_ITEMS = NAV_GROUPS.flatMap((group) => group.items);
+
+function panelFromUrl(): Panel {
+  const requested = new URLSearchParams(window.location.search).get("panel");
+  return NAV_ITEMS.find((item) => item.id === requested)?.id ?? "overview";
+}
+
 const fieldCls =
-  "w-full rounded-xl border border-stone-200 dark:border-slate-700/80 bg-white dark:bg-[#132247] px-3.5 py-2.5 text-xs text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-inner";
+  "w-full rounded-xl border border-stone-200 dark:border-slate-700/80 bg-white dark:bg-[#132247] px-3.5 py-2.5 text-base sm:text-sm text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-inner";
 const selectCls =
-  "rounded-xl border border-stone-200 dark:border-slate-700/80 bg-white dark:bg-[#132247] px-3 py-2 text-xs font-bold text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition";
-const labelCls = "block text-xs font-bold text-stone-700 dark:text-slate-300";
+  "rounded-xl border border-stone-200 dark:border-slate-700/80 bg-white dark:bg-[#132247] px-3 py-2 text-base sm:text-sm font-bold text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition";
+const labelCls = "block text-sm font-bold text-stone-700 dark:text-slate-300";
 const ghostBtnCls =
   "inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 dark:border-slate-700 bg-stone-100 hover:bg-stone-200 dark:bg-[#132247] dark:hover:bg-[#1a2f60] px-3 py-2 text-xs font-bold text-stone-700 dark:text-slate-200 transition-colors cursor-pointer";
 const dangerBtnCls =
   "inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-300 dark:border-rose-700/50 bg-rose-50/50 hover:bg-rose-100 dark:bg-transparent dark:hover:bg-rose-950/40 px-3 py-2 text-xs font-bold text-rose-600 dark:text-rose-300 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50";
 
 export default function AdminPage() {
-  const { currentUser, handleOpenAuth } = useApp();
-  const [panel, setPanel] = useState<Panel>("overview");
-  const [openNavGroup, setOpenNavGroup] = useState<string>(NAV_GROUPS[0].groupTitle);
+  const { currentUser, handleOpenAuth, isAuthReady } = useApp();
+  const [panel, setPanelState] = useState<Panel>("overview");
 
+  // Mục đang mở nằm trên URL (?panel=…): F5 giữ nguyên chỗ, nút Back quay lại mục trước.
   useEffect(() => {
-    const group = NAV_GROUPS.find((item) => item.items.some((entry) => entry.id === panel));
-    if (group) setOpenNavGroup(group.groupTitle);
-  }, [panel]);
+    const sync = () => setPanelState(panelFromUrl());
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  const setPanel = useCallback((next: Panel) => {
+    setPanelState(next);
+    const url = new URL(window.location.href);
+    if (next === "overview") url.searchParams.delete("panel");
+    else url.searchParams.set("panel", next);
+    if (url.href !== window.location.href) window.history.pushState(null, "", url);
+    window.scrollTo({ top: 0 });
+  }, []);
   const [overview, setOverview] = useState<Overview | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [users, setUsers] = useState<UserRow[]>([]);
   const [decks, setDecks] = useState<DeckRow[]>([]);
   const [deckUsers, setDeckUsers] = useState<DeckUserRow[]>([]);
@@ -537,7 +557,7 @@ export default function AdminPage() {
         classData,
         chatData,
         featureData,
-      ] = await Promise.all([
+      ] = await Promise.allSettled([
         adminFetch<Overview>("/api/admin/overview"),
         adminFetch<{ users: UserRow[] }>(`/api/admin/users${params.size ? `?${params}` : ""}`),
         adminFetch<{ decks: DeckRow[]; users: DeckUserRow[] }>("/api/admin/decks"),
@@ -548,17 +568,25 @@ export default function AdminPage() {
         adminFetch<{ messages: ChatRow[] }>("/api/admin/chat"),
         adminFetch<{ features: Partial<FeatureFlags> }>("/api/admin/features"),
       ]);
-      setOverview(summary);
-      setUsers(userData.users);
-      setDecks(deckData.decks);
-      setDeckUsers(deckData.users || []);
-      setFeedback(feedbackData.feedback);
-      setPosts(postData.posts);
-      setLessons(lessonData.lessons);
-      setHiddenLessonIds(lessonData.hiddenLessonIds || []);
-      setClasses(classData.classes);
-      setMessages(chatData.messages);
-      setFeatureFlags({ ...DEFAULT_FEATURE_FLAGS, ...featureData.features });
+      // Một mục lỗi không được chặn cả trang: mục nào tải được thì hiện mục đó.
+      const ok = <T,>(result: PromiseSettledResult<T>) => (result.status === "fulfilled" ? result.value : null);
+      const u = ok(userData), d = ok(deckData), f = ok(feedbackData), po = ok(postData), le = ok(lessonData), c = ok(classData), ch = ok(chatData), fe = ok(featureData);
+      setOverview(ok(summary));
+      setLoaded(true);
+      if (u) setUsers(u.users);
+      if (d) { setDecks(d.decks); setDeckUsers(d.users || []); }
+      if (f) setFeedback(f.feedback);
+      if (po) setPosts(po.posts);
+      if (le) { setLessons(le.lessons); setHiddenLessonIds(le.hiddenLessonIds || []); }
+      if (c) setClasses(c.classes);
+      if (ch) setMessages(ch.messages);
+      if (fe) setFeatureFlags({ ...DEFAULT_FEATURE_FLAGS, ...fe.features });
+      const failed = [summary, userData, deckData, feedbackData, postData, lessonData, classData, chatData, featureData]
+        .filter((result): result is PromiseRejectedResult => result.status === "rejected");
+      if (failed.length) {
+        const first = failed[0].reason;
+        setError(`${failed.length} mục không tải được: ${first instanceof Error ? first.message : "lỗi không rõ"}`);
+      }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không tải được trang quản trị.");
     }
@@ -1119,28 +1147,27 @@ export default function AdminPage() {
     }
   }
 
-  const getBadgeCount = (id: Panel): number | string | null => {
+  const getBadgeCount = (id: Panel): AdminNavBadge => {
+    const count = (n: number | undefined) => (n ? { text: n.toLocaleString("vi-VN") } : null);
     switch (id) {
-      case "thth":
-        return "4 quyển";
       case "classes":
-        return classes.length;
+        return count(classes.length);
       case "students":
-        return overview?.users ?? users.length;
+        return count(overview?.users ?? users.length);
       case "vocabularyDecks":
-        return contentDecks.length || null;
+        return count(contentDecks.length);
       case "lessons":
-        return lessons.length + builtinLessons.length;
+        return count(lessons.length + builtinLessons.length);
       case "decks":
-        return deckUsers.length || null;
+        return count(deckUsers.length);
       case "community":
-        return posts.length;
+        return count(posts.length);
       case "chat":
-        return messages.length;
+        return count(messages.length);
       case "feedback":
-        return overview?.pendingFeedback ?? feedback.length;
+        return overview?.pendingFeedback ? { text: String(overview.pendingFeedback), alert: true } : null;
       case "features":
-        return `${Object.values(featureFlags).filter(Boolean).length}/${FEATURE_CATALOG.length}`;
+        return { text: `${Object.values(featureFlags).filter(Boolean).length}/${FEATURE_CATALOG.length}` };
       default:
         return null;
     }
@@ -1159,54 +1186,35 @@ export default function AdminPage() {
   const totalCorrect = deckUsers.reduce((sum, user) => sum + user.correct, 0);
   const overallRetention = totalReviewed > 0 ? Math.round((totalCorrect / totalReviewed) * 100) : null;
 
+  const currentItem = NAV_ITEMS.find((item) => item.id === panel) ?? NAV_ITEMS[0];
+  const enabledFeatures = Object.values(featureFlags).filter(Boolean).length;
+
   return (
     <AppShell>
-      <main className="mx-auto max-w-[1440px] space-y-5 pb-24">
-        {/* Top Admin Header */}
-        <header className="card-duo rounded-3xl flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
-          <div className="flex items-center gap-4 min-w-0">
-            <div className="rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 text-blue-600 dark:text-blue-400 p-3.5 shrink-0 border border-blue-500/20">
-              <ShieldCheck className="h-7 w-7" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-stone-900 dark:text-white">
-                  Trung tâm Quản trị <span className="text-blue-500 dark:text-blue-400">HaechiVN</span>
-                </h1>
-                <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
-                  No-Code Admin CMS
-                </span>
-              </div>
-              <p className="mt-1 text-xs sm:text-sm text-stone-500 dark:text-slate-400">
-                Quản lý giáo trình Tiếng Hàn Tổng Hợp (kèm âm thanh gốc), lớp học, học viên, từ điển và mọi tính năng của website.
-              </p>
-            </div>
+      <main className="mx-auto max-w-[1440px] space-y-4 pb-24">
+        {/* Điện thoại: tên mục đã nằm ở nút "Đổi mục" ngay dưới nên tiêu đề chỉ ghi khu quản trị. */}
+        <header className="flex items-center justify-between gap-4 pt-1 lg:items-end">
+          <div className="min-w-0">
+            <p className="hidden text-sm text-stone-500 lg:block dark:text-slate-400">Quản trị HaechiVN</p>
+            <h1 className="truncate text-xl font-black tracking-tight text-stone-900 lg:text-2xl dark:text-white">
+              <span className="lg:hidden">Quản trị HaechiVN</span>
+              <span className="hidden lg:inline">{currentItem.label}</span>
+            </h1>
           </div>
-
           {currentUser?.role === "admin" && (
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setPanel("thth")}
-                className="inline-flex items-center gap-2 rounded-xl border border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 px-3.5 py-2.5 text-xs font-extrabold text-blue-600 dark:text-sky-300 transition cursor-pointer"
-              >
-                <Volume2 className="h-4 w-4" />
-                <span>Tiếng Hàn Tổng Hợp (1–4)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => void load()}
-                className={ghostBtnCls}
-                title="Làm mới dữ liệu"
-              >
-                <RefreshCw className="h-4 w-4 text-blue-500 dark:text-blue-400" />
-                <span className="hidden sm:inline">Làm mới</span>
-              </button>
-            </div>
+            <button type="button" onClick={() => void load()} aria-label="Làm mới dữ liệu" className={`${ghostBtnCls} min-h-10`}>
+              <RefreshCw className="h-4 w-4" />
+              <span className="hidden sm:inline">Làm mới</span>
+            </button>
           )}
         </header>
 
-        {!currentUser ? (
+        {!isAuthReady ? (
+          <div className="card-duo rounded-2xl p-8 text-center text-sm text-stone-500 dark:text-slate-400">
+            <Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin text-blue-500" />
+            Đang kiểm tra tài khoản…
+          </div>
+        ) : !currentUser ? (
           <div className="card-duo rounded-2xl p-8 text-center">
             <p className="mb-4 text-stone-600 dark:text-slate-300">
               Đăng nhập bằng tài khoản quản trị để tiếp tục.
@@ -1221,17 +1229,16 @@ export default function AdminPage() {
           </div>
         ) : (
           <>
-            {/* Notifications */}
             {error && (
               <div
                 role="alert"
-                className="flex items-center justify-between gap-3 rounded-2xl border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/40 p-4 text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-200"
+                className="flex items-start justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 dark:border-rose-500/40 dark:bg-rose-950/40 dark:text-rose-200"
               >
-                <div className="flex items-center gap-2.5">
-                  <AlertCircle className="h-4 w-4 shrink-0" />
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
-                <button type="button" onClick={() => setError("")} className="opacity-70 hover:opacity-100">
+                <button type="button" onClick={() => setError("")} aria-label="Ẩn thông báo lỗi" className="-m-1 p-1 opacity-70 hover:opacity-100">
                   <X className="h-4 w-4" />
                 </button>
               </div>
@@ -1240,286 +1247,108 @@ export default function AdminPage() {
             {successMsg && (
               <div
                 role="status"
-                className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-200"
+                className="flex items-start justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-200"
               >
-                <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{successMsg}</span>
                 </div>
-                <button type="button" onClick={() => setSuccessMsg("")} className="opacity-70 hover:opacity-100">
+                <button type="button" onClick={() => setSuccessMsg("")} aria-label="Ẩn thông báo" className="-m-1 p-1 opacity-70 hover:opacity-100">
                   <X className="h-4 w-4" />
                 </button>
               </div>
             )}
 
-            {/* Mobile navigation: nhóm chức năng + tính năng của nhóm đang mở */}
-            <div className="space-y-2 lg:hidden">
-              <div className="flex items-center gap-1.5 overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {NAV_GROUPS.map((group) => {
-                  const isOpen = openNavGroup === group.groupTitle;
-                  const hasActive = group.items.some((item) => item.id === panel);
-                  return (
-                    <button
-                      key={group.groupTitle}
-                      type="button"
-                      onClick={() => setOpenNavGroup(group.groupTitle)}
-                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-extrabold transition cursor-pointer ${
-                        isOpen
-                          ? "border-blue-500 bg-blue-600 text-white shadow-lg shadow-blue-900/30"
-                          : "border-stone-200 dark:border-slate-800 bg-stone-100 dark:bg-[#132247] text-stone-600 dark:text-slate-300"
-                      }`}
-                    >
-                      <span>{group.groupTitle}</span>
-                      {hasActive && !isOpen && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+            <AdminMobileNav groups={NAV_GROUPS} panel={panel} onSelect={setPanel} badgeOf={getBadgeCount} />
 
-              <nav
-                aria-label="Menu quản trị di động"
-                className="flex items-center gap-2 overflow-x-auto py-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {(NAV_GROUPS.find((group) => group.groupTitle === openNavGroup)?.items ?? []).map((item) => {
-                  const active = panel === item.id;
-                  const badge = getBadgeCount(item.id);
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setPanel(item.id)}
-                      className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
-                        active
-                          ? "border-blue-500 bg-blue-600 text-white shadow-lg shadow-blue-900/30"
-                          : "border-stone-200 dark:border-slate-800 bg-white dark:bg-[#132247] text-stone-600 dark:text-slate-300"
-                      }`}
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                      {badge !== null && (
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
-                            active
-                              ? "bg-blue-500/40 text-white"
-                              : "bg-stone-200 dark:bg-slate-800 text-stone-500 dark:text-slate-400"
-                          }`}
-                        >
-                          {badge}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
+            <div className="grid items-start gap-6 lg:grid-cols-[256px_minmax(0,1fr)]">
+              <AdminSidebar groups={NAV_GROUPS} panel={panel} onSelect={setPanel} badgeOf={getBadgeCount} />
 
-            {/* Main 2-column Layout: Categorized Sidebar + Workspace */}
-            <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] items-start">
-              {/* Desktop Categorized Sidebar (accordion theo nhóm) */}
-              <aside className="hidden lg:block card-duo rounded-3xl p-3">
-                <nav className="space-y-1">
-                  {NAV_GROUPS.map((group) => {
-                    const isOpen = openNavGroup === group.groupTitle;
-                    const hasActive = group.items.some((item) => item.id === panel);
-                    return (
-                      <div key={group.groupTitle}>
-                        <button
-                          type="button"
-                          onClick={() => setOpenNavGroup(isOpen ? "" : group.groupTitle)}
-                          className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer ${
-                            hasActive
-                              ? "bg-blue-500/10"
-                              : "hover:bg-stone-100 dark:hover:bg-[#132247]"
-                          }`}
-                        >
-                          <span
-                            className={`truncate text-[10px] font-black uppercase tracking-widest ${
-                              hasActive ? "text-blue-600 dark:text-sky-300" : "text-stone-400 dark:text-slate-500"
-                            }`}
-                          >
-                            {group.groupTitle}
-                          </span>
-                          <span className="flex shrink-0 items-center gap-1.5">
-                            {hasActive && !isOpen && <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />}
-                            <ChevronDown
-                              className={`h-3.5 w-3.5 text-stone-400 transition-transform ${isOpen ? "" : "-rotate-90"}`}
-                            />
-                          </span>
-                        </button>
-
-                        {isOpen && (
-                          <div className="ml-2 mt-1 space-y-1 border-l border-stone-200 pl-2 dark:border-slate-800">
-                            {group.items.map((item) => {
-                              const active = panel === item.id;
-                              const badge = getBadgeCount(item.id);
-                              return (
-                                <button
-                                  key={item.id}
-                                  type="button"
-                                  onClick={() => setPanel(item.id)}
-                                  title={item.subtitle}
-                                  className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition cursor-pointer ${
-                                    active
-                                      ? "bg-blue-600 text-white shadow-md shadow-blue-900/25"
-                                      : item.highlight
-                                      ? "border border-blue-500/30 bg-blue-500/5 hover:bg-blue-500/15 text-stone-800 dark:text-white"
-                                      : "hover:bg-stone-100 dark:hover:bg-[#132247] text-stone-700 dark:text-slate-200"
-                                  }`}
-                                >
-                                  <span
-                                    className={`shrink-0 rounded-lg p-1.5 ${
-                                      active
-                                        ? "bg-white/20 text-white"
-                                        : item.highlight
-                                        ? "bg-blue-500/15 text-blue-600 dark:text-sky-300"
-                                        : "bg-stone-100 dark:bg-[#132247] text-stone-500 dark:text-slate-400"
-                                    }`}
-                                  >
-                                    {item.icon}
-                                  </span>
-                                  <span className="min-w-0 flex-1 truncate text-xs font-extrabold">{item.label}</span>
-                                  {badge !== null && (
-                                    <span
-                                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black ${
-                                        active
-                                          ? "bg-white/20 text-white"
-                                          : "bg-stone-200/80 dark:bg-slate-800 text-stone-600 dark:text-slate-300"
-                                      }`}
-                                    >
-                                      {badge}
-                                    </span>
-                                  )}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </nav>
-              </aside>
-
-              {/* Right Content Area */}
               <div className="min-w-0 space-y-6">
-                {!overview ? (
-                  <div className="card-duo rounded-2xl p-8 text-center text-stone-500 dark:text-slate-400">
-                    <Loader2 className="mx-auto mb-2 h-6 w-6 animate-spin text-blue-500" />
+                {!loaded ? (
+                  <div className="card-duo rounded-2xl p-8 text-center text-sm text-stone-500 dark:text-slate-400">
+                    <Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin text-blue-500" />
                     Đang tải dữ liệu quản trị…
                   </div>
                 ) : (
                   <>
-                    {/* PANEL: OVERVIEW */}
                     {panel === "overview" && (
                       <div className="space-y-6">
-                        {/* Stat Cards */}
-                        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-                          {[
-                            { label: "Tổng Tài khoản", count: overview.users, target: "students" as Panel },
-                            { label: "Học viên", count: overview.students, target: "students" as Panel },
-                            { label: "Giáo viên", count: overview.teachers, target: "students" as Panel },
-                            { label: "Lớp học", count: overview.classes, target: "classes" as Panel },
-                            { label: "Bài cộng đồng", count: overview.posts, target: "community" as Panel },
-                            { label: "Góp ý chờ xử lý", count: overview.pendingFeedback, target: "feedback" as Panel },
-                          ].map((stat) => (
-                            <button
-                              key={stat.label}
-                              type="button"
-                              onClick={() => setPanel(stat.target)}
-                              className="card-duo rounded-2xl p-4 sm:p-5 text-left transition hover:border-blue-500/50 cursor-pointer"
-                            >
-                              <div className="text-[10px] font-extrabold uppercase tracking-widest text-stone-500 dark:text-slate-400">
-                                {stat.label}
-                              </div>
-                              <div className="mt-2 text-2xl sm:text-3xl font-black text-stone-900 dark:text-white">
-                                {stat.count}
-                              </div>
-                            </button>
-                          ))}
-                        </section>
-
-                        {/* Highlight Banner for THTH Curriculum */}
-                        <section className="card-duo rounded-3xl border-2 border-blue-500/30 bg-gradient-to-r from-blue-500/10 via-indigo-500/5 to-transparent p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                          <div className="space-y-1.5">
-                            <h2 className="text-lg sm:text-xl font-black text-stone-900 dark:text-white">
-                              Bộ Tiếng Hàn Tổng Hợp (Quyển 1, 2, 3, 4 · 6.019 thẻ + 17.480 file âm thanh/hình gốc)
-                            </h2>
-                            <p className="text-xs sm:text-sm text-stone-600 dark:text-slate-300 max-w-3xl">
-                              Toàn bộ âm thanh từ vựng, âm thanh câu ví dụ và hình minh họa gốc trong file <code className="font-mono font-bold">.apkg</code> đã được tích hợp. Chỉ Admin mới có quyền tạo lớp Tiếng Hàn Tổng Hợp, mở khóa từng quyển cho lớp/học viên, hoặc chỉnh sửa thẻ và tải file MP3 mới.
-                            </p>
-                          </div>
-                          <div className="flex flex-wrap gap-2 shrink-0">
+                        {overview && <>
+                        <section aria-labelledby="admin-todo" className="card-duo rounded-2xl p-4 sm:p-5">
+                          <h2 id="admin-todo" className="text-base font-bold text-stone-900 dark:text-white">Cần xử lý</h2>
+                          {overview.pendingFeedback > 0 ? (
                             <button
                               type="button"
-                              onClick={() => setPanel("thth")}
-                              className="btn-duo btn-duo-primary inline-flex items-center gap-2 px-5 py-3 text-xs font-bold"
+                              onClick={() => setPanel("feedback")}
+                              className="mt-3 flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl bg-rose-50 px-4 py-2.5 text-left text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-200 dark:hover:bg-rose-500/20"
                             >
-                              <BookMarked className="h-4 w-4" />
-                              Quản lý Tiếng Hàn Tổng Hợp →
+                              <span className="flex-1">{overview.pendingFeedback} góp ý / báo lỗi chưa xử lý</span>
+                              <ChevronRight className="h-4 w-4 shrink-0" />
                             </button>
-                          </div>
+                          ) : (
+                            <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">Không có góp ý nào đang chờ.</p>
+                          )}
                         </section>
 
-                        {/* Quick Action Cards Grid */}
-                        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                          {[
-                            {
-                              title: "Lớp học & Giao bài tập",
-                              desc: "Tạo lớp học mới, thêm học viên bằng email, duyệt thành viên và giao bộ thẻ Tiếng Hàn Tổng Hợp hoặc bộ từ bất kỳ.",
-                              btn: "Mở Quản lý Lớp học →",
-                              target: "classes" as Panel,
-                            },
-                            {
-                              title: "Học viên & Phân quyền",
-                              desc: "Tìm kiếm học viên, nâng cấp quyền Giáo viên/Admin, điều chỉnh điểm XP, Gems, chuỗi ngày học và cấp quyền giáo trình riêng.",
-                              btn: "Mở Quản lý Tài khoản →",
-                              target: "students" as Panel,
-                            },
-                            {
-                              title: "Bật / Tắt Tính năng Website",
-                              desc: `Đang bật ${Object.values(featureFlags).filter(Boolean).length}/${FEATURE_CATALOG.length} tính năng. Ẩn hoặc hiện bất kỳ mục nào trên thanh menu máy tính và điện thoại ngay lập tức.`,
-                              btn: "Cấu hình Tính năng →",
-                              target: "features" as Panel,
-                            },
-                            {
-                              title: "Bộ thẻ Explore & Kho Từ điển",
-                              desc: "Tạo bộ thẻ công khai trên trang Khám phá, tải lên file .apkg mới hoặc thêm/sửa trực tiếp từ điển Hàn - Việt - Anh - Nhật.",
-                              btn: "Quản lý Bộ từ Explore →",
-                              target: "vocabularyDecks" as Panel,
-                            },
-                            {
-                              title: "Bài học Dictation & Shadowing",
-                              desc: "Soạn bài luyện nghe chép chính tả và nói đuổi mới, hoặc ẩn/hiện các bài học có sẵn trong kho học liệu.",
-                              btn: "Quản lý Bài học →",
-                              target: "lessons" as Panel,
-                            },
-                            {
-                              title: "Lịch sử Bài Test đầu vào",
-                              desc: "Theo dõi chi tiết số lượt làm bài, tỷ lệ vượt qua và điểm số của từng học viên ở các bài kiểm tra xếp lớp.",
-                              btn: "Xem Thống kê Bài Test →",
-                              target: "placementTests" as Panel,
-                            },
-                          ].map((card) => (
-                            <div
-                              key={card.title}
-                              className="card-duo rounded-2xl p-5 flex flex-col justify-between"
-                            >
-                              <div>
-                                <h3 className="text-sm font-black text-stone-900 dark:text-white">
-                                  {card.title}
-                                </h3>
+                        <section aria-labelledby="admin-stats">
+                          <h2 id="admin-stats" className="sr-only">Số liệu</h2>
+                          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border-[1.5px] border-stone-200 bg-stone-200 sm:grid-cols-5 dark:border-[#1d2e54] dark:bg-[#1d2e54]">
+                            {[
+                              { label: "Tài khoản", count: overview.users, target: "students" as Panel },
+                              { label: "Học viên", count: overview.students, target: "students" as Panel },
+                              { label: "Giáo viên", count: overview.teachers, target: "students" as Panel },
+                              { label: "Lớp học", count: overview.classes, target: "classes" as Panel },
+                              { label: "Bài cộng đồng", count: overview.posts, target: "community" as Panel },
+                            ].map((stat) => (
+                              <div key={stat.label} className="bg-white first:col-span-2 sm:first:col-span-1 dark:bg-[#111d38]">
+                                <button
+                                  type="button"
+                                  onClick={() => setPanel(stat.target)}
+                                  className="flex h-full w-full cursor-pointer flex-col-reverse px-4 py-3 text-left transition-colors hover:bg-stone-50 dark:hover:bg-white/5"
+                                >
+                                  <span className="block text-xs text-stone-500 dark:text-slate-400">{stat.label}</span>
+                                  <span className="block text-2xl font-black tabular-nums text-stone-900 dark:text-white">{stat.count.toLocaleString("vi-VN")}</span>
+                                </button>
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => setPanel(card.target)}
-                                className="mt-4 inline-flex items-center text-xs font-extrabold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
-                              >
-                                {card.btn}
-                              </button>
-                            </div>
-                          ))}
+                            ))}
+                          </div>
+                        </section>
+                        </>}
+
+                        <section aria-labelledby="admin-directory" className="space-y-3 lg:hidden">
+                          <h2 id="admin-directory" className="text-base font-bold text-stone-900 dark:text-white">Tất cả mục</h2>
+                          <div className="grid items-start gap-4 md:grid-cols-2">
+                            {NAV_GROUPS.map((group) => (
+                              <div key={group.groupTitle} className="card-duo rounded-2xl p-2">
+                                <h3 className="px-3 pb-1 pt-2 text-xs font-semibold text-stone-500 dark:text-slate-400">{group.groupTitle}</h3>
+                                <ul>
+                                  {group.items.filter((item) => item.id !== "overview").map((item) => {
+                                    const badge = getBadgeCount(item.id);
+                                    return (
+                                      <li key={item.id}>
+                                        <button
+                                          type="button"
+                                          onClick={() => setPanel(item.id)}
+                                          className="flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-stone-100 dark:hover:bg-white/5"
+                                        >
+                                          <span className="shrink-0 text-stone-400 dark:text-slate-500">{item.icon}</span>
+                                          <span className="min-w-0 flex-1">
+                                            <span className="block truncate text-sm font-semibold text-stone-900 dark:text-white">{item.label}</span>
+                                            <span className="block truncate text-xs text-stone-500 dark:text-slate-400">{item.id === "features" ? `Đang bật ${enabledFeatures}/${FEATURE_CATALOG.length} tính năng` : item.subtitle}</span>
+                                          </span>
+                                          {badge?.alert && (
+                                            <span className="shrink-0 rounded-full bg-rose-500 px-1.5 py-px text-xs font-bold tabular-nums text-white">{badge.text}</span>
+                                          )}
+                                          <ChevronRight className="h-4 w-4 shrink-0 text-stone-300 dark:text-slate-600" />
+                                        </button>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
                         </section>
                       </div>
                     )}
