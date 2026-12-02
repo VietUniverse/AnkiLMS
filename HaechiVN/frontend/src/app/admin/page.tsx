@@ -1,6 +1,6 @@
 "use client";
 
-import React, { FormEvent, useCallback, useEffect, useState } from "react";
+import React, { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { AppShell } from "../../components/AppShell";
 import "./admin.css";
 import { useApp } from "../../contexts/AppProvider";
@@ -440,6 +440,9 @@ export default function AdminPage() {
   const [users, setUsers] = useState<UserRow[]>([]);
   const [decks, setDecks] = useState<DeckRow[]>([]);
   const [deckUsers, setDeckUsers] = useState<DeckUserRow[]>([]);
+  // null = chưa tải: /api/admin/decks quét cả bảng card_states (~50k dòng D1), nên chỉ tải khi mở mục này.
+  const [decksState, setDecksState] = useState<"done" | null>(null);
+  const decksInFlight = useRef(false);
   const [expandedDeckUser, setExpandedDeckUser] = useState("");
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [posts, setPosts] = useState<PostRow[]>([]);
@@ -551,7 +554,6 @@ export default function AdminPage() {
       const [
         summary,
         userData,
-        deckData,
         feedbackData,
         postData,
         lessonData,
@@ -561,7 +563,6 @@ export default function AdminPage() {
       ] = await Promise.allSettled([
         adminFetch<Overview>("/api/admin/overview"),
         adminFetch<{ users: UserRow[] }>(`/api/admin/users${params.size ? `?${params}` : ""}`),
-        adminFetch<{ decks: DeckRow[]; users: DeckUserRow[] }>("/api/admin/decks"),
         adminFetch<{ feedback: FeedbackRow[] }>("/api/admin/feedback"),
         adminFetch<{ posts: PostRow[] }>("/api/admin/community"),
         adminFetch<{ lessons: LessonRow[]; hiddenLessonIds: string[] }>("/api/admin/lessons"),
@@ -571,18 +572,17 @@ export default function AdminPage() {
       ]);
       // Một mục lỗi không được chặn cả trang: mục nào tải được thì hiện mục đó.
       const ok = <T,>(result: PromiseSettledResult<T>) => (result.status === "fulfilled" ? result.value : null);
-      const u = ok(userData), d = ok(deckData), f = ok(feedbackData), po = ok(postData), le = ok(lessonData), c = ok(classData), ch = ok(chatData), fe = ok(featureData);
+      const u = ok(userData), f = ok(feedbackData), po = ok(postData), le = ok(lessonData), c = ok(classData), ch = ok(chatData), fe = ok(featureData);
       setOverview(ok(summary));
       setLoaded(true);
       if (u) setUsers(u.users);
-      if (d) { setDecks(d.decks); setDeckUsers(d.users || []); }
       if (f) setFeedback(f.feedback);
       if (po) setPosts(po.posts);
       if (le) { setLessons(le.lessons); setHiddenLessonIds(le.hiddenLessonIds || []); }
       if (c) setClasses(c.classes);
       if (ch) setMessages(ch.messages);
       if (fe) setFeatureFlags({ ...DEFAULT_FEATURE_FLAGS, ...fe.features });
-      const failed = [summary, userData, deckData, feedbackData, postData, lessonData, classData, chatData, featureData]
+      const failed = [summary, userData, feedbackData, postData, lessonData, classData, chatData, featureData]
         .filter((result): result is PromiseRejectedResult => result.status === "rejected");
       if (failed.length) {
         const first = failed[0].reason;
@@ -596,6 +596,25 @@ export default function AdminPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const loadDecks = useCallback(async () => {
+    if (currentUser?.role !== "admin" || decksInFlight.current) return;
+    decksInFlight.current = true;
+    try {
+      const d = await adminFetch<{ decks: DeckRow[]; users: DeckUserRow[] }>("/api/admin/decks");
+      setDecks(d.decks);
+      setDeckUsers(d.users || []);
+      setDecksState("done");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Không tải được bộ thẻ học viên.");
+    } finally {
+      decksInFlight.current = false;
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    if (panel === "decks" && decksState === null) void loadDecks();
+  }, [panel, decksState, loadDecks]);
 
   const loadBroadcasts = useCallback(async () => {
     if (currentUser?.role !== "admin") return;
@@ -763,6 +782,8 @@ export default function AdminPage() {
     try {
       const result = await run();
       await load();
+      // Bộ thẻ tải riêng: đánh dấu cũ để tải lại khi đang/khi mở mục đó.
+      setDecksState((state) => (state === "done" ? null : state));
       return result;
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Thao tác không thành công.");
@@ -1160,7 +1181,7 @@ export default function AdminPage() {
       case "lessons":
         return count(lessons.length + builtinLessons.length);
       case "decks":
-        return count(deckUsers.length);
+        return decksState === "done" ? count(deckUsers.length) : null;
       case "community":
         return count(posts.length);
       case "chat":
@@ -1203,7 +1224,7 @@ export default function AdminPage() {
             </h1>
           </div>
           {currentUser?.role === "admin" && (
-            <button type="button" onClick={() => void load()} aria-label="Làm mới dữ liệu" className={`${ghostBtnCls} min-h-10`}>
+            <button type="button" onClick={() => { void load(); if (panel === "decks") void loadDecks(); }} aria-label="Làm mới dữ liệu" className={`${ghostBtnCls} min-h-10`}>
               <RefreshCw className="h-4 w-4" />
               <span className="hidden sm:inline">Làm mới</span>
             </button>
@@ -2419,7 +2440,14 @@ export default function AdminPage() {
                             );
                           })}
 
-                          {deckUsers.length === 0 && (
+                          {decksState !== "done" && deckUsers.length === 0 && (
+                            <div className="p-10 text-center text-sm text-stone-500 dark:text-slate-400">
+                              <Loader2 className="mx-auto mb-2 h-5 w-5 animate-spin text-blue-500" />
+                              Đang tải bộ thẻ học viên…
+                            </div>
+                          )}
+
+                          {decksState === "done" && deckUsers.length === 0 && (
                             <div className="p-10 text-center">
                               <p className="text-sm font-bold text-stone-600 dark:text-slate-300">
                                 Chưa có học viên nào đồng bộ tiến độ SRS
