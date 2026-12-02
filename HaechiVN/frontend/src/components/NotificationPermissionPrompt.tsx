@@ -6,12 +6,11 @@ import { Bell, LoaderCircle } from "lucide-react";
 import { useApp } from "../contexts/AppProvider";
 import { enableReminder, getReminderState, type ReminderState } from "../lib/pushReminder";
 
-const DISMISS_KEY = "haechivn_notification_prompt_at";
-const DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
+const ASKED_KEY = "haechivn_push_prompt_2026_12";
 
 /**
- * Hỏi quyền thông báo theo kiểu mạng xã hội: chỉ hiện sau khi đăng nhập,
- * và chỉ gọi hộp thoại của trình duyệt khi người dùng bấm "Bật thông báo".
+ * Hỏi quyền thông báo một lần duy nhất trên mỗi thiết bị, ngay lần mở đầu tiên
+ * sau khi đăng nhập. Chỉ gọi hộp thoại của trình duyệt khi người dùng bấm nút.
  */
 export function NotificationPermissionPrompt() {
   const { currentUser, isAuthReady, activeStudySession } = useApp();
@@ -24,8 +23,7 @@ export function NotificationPermissionPrompt() {
   useEffect(() => {
     if (!isAuthReady || !currentUser || activeStudySession) return;
     if (pathname === "/notifications" || pathname.startsWith("/login")) return;
-    const dismissedAt = Number(window.localStorage.getItem(DISMISS_KEY) || 0);
-    if (dismissedAt && Date.now() - dismissedAt < DISMISS_MS) return;
+    if (window.localStorage.getItem(ASKED_KEY)) return;
     const mobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
     let active = true;
     const timer = window.setTimeout(() => {
@@ -33,10 +31,13 @@ export function NotificationPermissionPrompt() {
         .then((next) => {
           if (!active) return;
           setState(next);
-          if (next === "off" || next === "ios-install" || (next === "unsupported" && mobile)) setVisible(true);
+          if (next === "off" || next === "ios-install" || (next === "unsupported" && mobile)) {
+            window.localStorage.setItem(ASKED_KEY, "1");
+            setVisible(true);
+          }
         })
         .catch(() => undefined);
-    }, 4500);
+    }, 2500);
     return () => {
       active = false;
       window.clearTimeout(timer);
@@ -44,7 +45,7 @@ export function NotificationPermissionPrompt() {
   }, [currentUser, isAuthReady, pathname, activeStudySession]);
 
   const dismiss = () => {
-    window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
+    window.localStorage.setItem(ASKED_KEY, "1");
     setVisible(false);
   };
 
@@ -55,7 +56,7 @@ export function NotificationPermissionPrompt() {
       const next = await enableReminder();
       setState(next);
       if (next === "on") {
-        window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
+        window.localStorage.setItem(ASKED_KEY, "1");
         setVisible(false);
         window.dispatchEvent(new Event("haechivn:notifications-updated"));
       } else if (next === "denied") {
@@ -94,7 +95,7 @@ export function NotificationPermissionPrompt() {
                 ? "Nhấn nút Chia sẻ của Safari, chọn “Thêm vào Màn hình chính”, rồi mở HaechiVN từ biểu tượng để bật thông báo."
                 : unsupportedMobile
                   ? "Mở HaechiVN bằng Chrome (Android) hoặc Safari (iPhone) để nhận thông báo ngay trên điện thoại."
-                  : "Nhận nhắc học, thông báo lớp và tin quan trọng ngay trên điện thoại. Bạn có thể tắt bất cứ lúc nào."}
+                  : "Nhận nhắc học, thông báo lớp và tin quan trọng ngay trên điện thoại. Chỉ hỏi một lần trên thiết bị này."}
             </p>
             {error && <p className="mt-1 text-[11px] font-bold text-rose-300">{error}</p>}
           </div>
@@ -106,7 +107,7 @@ export function NotificationPermissionPrompt() {
               onClick={dismiss}
               className="rounded-xl px-3 py-2 text-[11px] font-black text-slate-300 transition-colors hover:bg-white/5"
             >
-              Để sau
+              Bỏ qua
             </button>
           )}
           {needsInstall || unsupportedMobile ? (
