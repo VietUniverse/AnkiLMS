@@ -12,7 +12,7 @@ const formatDuration = (seconds: number) => {
 
 export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
   const [stats, setStats] = useState<StudyProfileSummary | null>(null);
-  // Vốn từ = non + chín, tức tổng số từ đã nạp (khớp tổng 2 dòng legend của biểu đồ).
+  // Vốn từ = số từ đã chín (khoảng ôn >= 21 ngày), khớp đường "chín" của biểu đồ; từ non chưa tính.
   const [vocabCount, setVocabCount] = useState<number | null>(null);
   const [todayKey, setTodayKey] = useState("");
   const [growth, setGrowth] = useState<{ day: string; young: number; mature: number }[]>([]);
@@ -23,7 +23,7 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
       if (!active) return;
       const lastDay = growthDays[growthDays.length - 1];
       setGrowth(growthDays);
-      setVocabCount(lastDay ? lastDay.young + lastDay.mature : null);
+      setVocabCount(lastDay ? lastDay.mature : null);
       setTodayKey(new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10));
       setStats(summary);
     });
@@ -36,8 +36,8 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
   const retention = srsReviewed > 0 ? Math.round(((summary?.srs_correct_count || 0) / srsReviewed) * 100) : null;
   const statsCards = [
     { label: "Tổng thời gian học", value: formatDuration(summary?.duration_seconds || 0), hint: `${summary?.session_count || 0} phiên học`, tint: "bg-sky-600 text-white dark:bg-sky-700 dark:text-white" },
-    { label: "Thẻ", value: (summary?.cards_reviewed || 0).toLocaleString("vi-VN"), hint: `${accuracy}% chính xác`, tint: "bg-emerald-600 text-white dark:bg-emerald-700 dark:text-white" },
-    { label: "Vốn từ", value: vocabCount === null ? "—" : vocabCount.toLocaleString("vi-VN"), hint: "từ non + chín", tint: "bg-amber-600 text-white dark:bg-amber-700 dark:text-white" },
+    { label: "Thẻ", value: (summary?.cards_learned || 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, tint: "bg-emerald-600 text-white dark:bg-emerald-700 dark:text-white" },
+    { label: "Vốn từ", value: vocabCount === null ? "—" : vocabCount.toLocaleString("vi-VN"), hint: "từ đã chín", tint: "bg-amber-600 text-white dark:bg-amber-700 dark:text-white" },
     { label: "Trí nhớ", value: retention === null ? "—" : `${retention}%`, hint: "Mục tiêu 90%", tint: "bg-rose-600 text-white dark:bg-rose-700 dark:text-white" },
   ];
 

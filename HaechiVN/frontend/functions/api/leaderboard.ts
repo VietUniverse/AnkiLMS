@@ -2,7 +2,7 @@ import { Env, jsonResponse, errorResponse, authenticateRequest } from "./_utils"
 
 type PeriodKey = "day" | "week" | "month" | "all";
 type Range = { from: string; to: string };
-type SortKey = "xp" | "streak" | "vocab";
+type SortKey = "xp" | "streak" | "vocab" | "cards";
 
 interface VocabRow {
   id: string;
@@ -24,6 +24,20 @@ const PERIOD_LABEL: Record<PeriodKey, string> = {
 const ALL_TIME_FROM = "2020-01-01";
 // Kết quả giống nhau với mọi người, nên cache chung 5 phút là đủ.
 const CACHE_TTL_SECONDS = 300;
+// Vốn từ không theo khoảng ngày và phải quét mọi thẻ chín (~25k dòng), nên cache 1 giờ.
+const VOCAB_CACHE_TTL_SECONDS = 3600;
+
+function toVocabEntry(row: VocabRow & { role?: string; is_vip?: number }) {
+  return {
+    id: String(row.id),
+    name: row.name,
+    avatar_url: row.avatar_url ?? null,
+    level: row.level ?? 1,
+    vip: Number(row.is_vip) === 1 || row.role === "admin",
+    vocab_total: Number(row.vocab_total) || 0,
+    vocab_today: Number(row.vocab_today) || 0,
+  };
+}
 
 function vnToday(): string {
   return new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -58,9 +72,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const period: PeriodKey = rawPeriod === "day" || rawPeriod === "week" || rawPeriod === "month" || rawPeriod === "all"
       ? rawPeriod
       : "week";
-    const sort: SortKey = params.get("sort") === "streak"
-      ? "streak"
-      : params.get("sort") === "vocab" ? "vocab" : "xp";
+    const rawSort = params.get("sort");
+    const sort: SortKey = rawSort === "streak" || rawSort === "vocab" || rawSort === "cards" ? rawSort : "xp";
     const { from, to } = periodRange(period);
     const today = vnToday();
     const yesterday = shiftDays(today, -1);
@@ -69,7 +82,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // Đăng nhập vẫn được kiểm tra trước khi đọc cache.
     const cacheUrl = new URL(request.url);
     cacheUrl.pathname = "/__leaderboard-cache";
-    cacheUrl.search = `?period=${period}&sort=${sort}&day=${today}`;
+    // Vốn từ không theo khoảng ngày: một key cho mọi period.
+    cacheUrl.search = `?period=${sort === "vocab" ? "all" : period}&sort=${sort}&day=${today}`;
     const cacheRequest = new Request(cacheUrl.toString());
     const edgeCache = (caches as unknown as { default?: Cache }).default;
     if (edgeCache) {
@@ -98,8 +112,24 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         streak: Number(row.streak) || 0,
       }));
     } else if (sort === "vocab") {
-      // Chỉ quét thẻ có last_review trong khoảng đã chọn, dùng idx_card_states_last_review.
+      // Vốn từ = số từ đã chín: thẻ Review (card_id dương, mỗi từ một thẻ) có khoảng ôn >= 21 ngày, như "mature" của Anki.
+      // Từ non hay học xong bỏ quên (học lại thì khoảng ôn tụt) không tính. Cùng định nghĩa với đường "chín" ở biểu đồ vốn từ.
       const vocabularyRows = await env.DB.prepare(
+        `SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role, u.is_vip AS is_vip, m.vocab_total
+         FROM (
+           SELECT user_id, COUNT(*) AS vocab_total FROM card_states
+           WHERE state != 'new' AND interval >= 21 AND CAST(card_id AS INTEGER) > 0
+           GROUP BY user_id
+         ) m
+         JOIN users u ON u.id = m.user_id
+         ORDER BY m.vocab_total DESC, u.name ASC
+         LIMIT 20`,
+      ).all<VocabRow>();
+      vocabulary = (vocabularyRows.results || []).map((row) => toVocabEntry(row));
+    } else if (sort === "cards") {
+      // Số thẻ (card, không phải từ): mỗi từ có thẻ Review và Typing tính riêng. Đếm thẻ có lần ôn gần nhất trong khoảng,
+      // chỉ quét thẻ có last_review trong khoảng nhờ idx_card_states_last_review.
+      const cardRows = await env.DB.prepare(
         `SELECT u.id, u.name, u.avatar_url, u.level, u.role AS role, u.is_vip AS is_vip,
                 COUNT(*) AS vocab_total,
                 SUM(CASE WHEN cs.last_review = date('now', '+7 hours') THEN 1 ELSE 0 END) AS vocab_today
@@ -110,15 +140,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
          ORDER BY vocab_total DESC, vocab_today DESC, u.name ASC
          LIMIT 20`,
       ).bind(from, to).all<VocabRow>();
-      vocabulary = (vocabularyRows.results || []).map((row) => ({
-        id: String(row.id),
-        name: row.name,
-        avatar_url: row.avatar_url ?? null,
-        level: row.level ?? 1,
-        vip: Number((row as VocabRow & { is_vip?: number }).is_vip) === 1 || (row as VocabRow & { role?: string }).role === "admin",
-        vocab_total: Number(row.vocab_total) || 0,
-        vocab_today: Number(row.vocab_today) || 0,
-      }));
+      vocabulary = (cardRows.results || []).map((row) => toVocabEntry(row));
     } else {
       // XP = điểm danh + phiên học, gộp một lần theo khoảng ngày thay vì
       // subquery cho từng user.
@@ -159,7 +181,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       const cachedResponse = new Response(JSON.stringify(payload), {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}`,
+          "Cache-Control": `public, max-age=${sort === "vocab" ? VOCAB_CACHE_TTL_SECONDS : CACHE_TTL_SECONDS}`,
         },
       });
       context.waitUntil(edgeCache.put(cacheRequest, cachedResponse));

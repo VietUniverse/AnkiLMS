@@ -18,9 +18,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
           COALESCE(SUM(correct_count), 0) AS correct_count,
           COALESCE(SUM(CASE WHEN module = 'srs' THEN cards_reviewed ELSE 0 END), 0) AS srs_cards_reviewed,
           COALESCE(SUM(CASE WHEN module = 'srs' THEN correct_count ELSE 0 END), 0) AS srs_correct_count,
-          COALESCE(SUM(CASE WHEN module = 'srs' AND duration_seconds >= 14400 THEN 0 ELSE duration_seconds END), 0) AS duration_seconds
+          COALESCE(SUM(CASE WHEN module = 'srs' AND duration_seconds >= 14400 THEN 0 ELSE duration_seconds END), 0) AS duration_seconds,
+          -- Số thẻ (card) đã học ít nhất một lần: Review và Typing của một từ là 2 thẻ.
+          (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND reps > 0) AS cards_learned
          FROM study_sessions WHERE user_id = ?`,
-      ).bind(user.id).first<{ session_count: number; cards_reviewed: number; correct_count: number; srs_cards_reviewed: number; srs_correct_count: number; duration_seconds: number }>(),
+      ).bind(user.id, user.id).first<{ session_count: number; cards_reviewed: number; correct_count: number; srs_cards_reviewed: number; srs_correct_count: number; duration_seconds: number; cards_learned: number }>(),
       env.DB.prepare(
         `SELECT checkin_date AS day, time_spent_minutes AS minutes, cards_reviewed AS cards
          FROM checkins WHERE user_id = ? AND checkin_date >= date('now', '-90 days') ORDER BY checkin_date ASC`,

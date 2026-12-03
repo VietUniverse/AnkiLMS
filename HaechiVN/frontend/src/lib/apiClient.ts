@@ -41,7 +41,7 @@ export interface RegistrationResult {
 }
 
 export interface StudyProfileSummary {
-  summary: { session_count: number; cards_reviewed: number; correct_count: number; srs_cards_reviewed: number; srs_correct_count: number; duration_seconds: number };
+  summary: { session_count: number; cards_reviewed: number; correct_count: number; srs_cards_reviewed: number; srs_correct_count: number; duration_seconds: number; cards_learned?: number };
   days: Array<{ day: string; minutes: number; cards: number }>;
   sessions: Array<{ module: string; cards_reviewed: number; correct_count: number; duration_seconds: number | null; created_at: string }>;
   /** Thẻ SRS đã chấm / nhớ được theo ngày giờ VN (70 ngày gần nhất). */
@@ -284,7 +284,7 @@ export class ApiClient {
 
   public static async getLeaderboard(
     period: "day" | "week" | "month" | "all",
-    sort: "xp" | "streak" | "vocab" = "xp",
+    sort: "xp" | "streak" | "vocab" | "cards" = "xp",
   ): Promise<{ users: UserProfile[]; vocabulary: VocabularyLeaderboardEntry[] }> {
     try {
       const res = await fetch(`/api/leaderboard?period=${period}&sort=${sort}`);

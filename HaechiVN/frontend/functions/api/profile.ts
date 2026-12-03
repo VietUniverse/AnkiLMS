@@ -20,9 +20,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
                 COALESCE(SUM(CASE WHEN module = 'srs' THEN cards_reviewed ELSE 0 END), 0) AS srs_cards_reviewed,
                 COALESCE(SUM(CASE WHEN module = 'srs' THEN correct_count ELSE 0 END), 0) AS srs_correct_count,
                 COALESCE(SUM(CASE WHEN module = 'srs' AND duration_seconds >= 14400 THEN 0 ELSE duration_seconds END), 0) AS duration_seconds,
-                (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND state = 'review') AS vocab_count
+                (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND reps > 0) AS cards_learned,
+                -- Vốn từ = từ đã chín: thẻ Review (card_id dương) có khoảng ôn >= 21 ngày, như bảng xếp hạng và biểu đồ vốn từ.
+                (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND state != 'new' AND interval >= 21 AND CAST(card_id AS INTEGER) > 0) AS vocab_count
          FROM study_sessions WHERE user_id = ?`,
-      ).bind(userId, userId).first(),
+      ).bind(userId, userId, userId).first(),
       env.DB.prepare(
         `WITH session_days AS (
            SELECT date(created_at, '+7 hours') AS day,

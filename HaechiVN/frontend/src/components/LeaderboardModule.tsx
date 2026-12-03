@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { BookOpen, Flame, Zap, Users } from "lucide-react";
+import { BookOpen, Flame, Layers, Zap, Users } from "lucide-react";
 import { ApiClient, UserProfile, VocabularyLeaderboardEntry } from "../lib/apiClient";
 import { getStudyRank } from "../lib/studyRanks";
 
@@ -10,7 +10,7 @@ interface LeaderboardModuleProps {
   currentUser: UserProfile | null;
 }
 
-type TabKey = "xp" | "streak" | "vocab";
+type TabKey = "xp" | "streak" | "vocab" | "cards";
 type PeriodKey = "day" | "week" | "month" | "all";
 
 type BoardRow = {
@@ -32,7 +32,8 @@ const VipChip = () => (
 );
 
 const TABS: { key: TabKey; label: string; icon: typeof Zap }[] = [
-  { key: "vocab", label: "Từ vựng", icon: BookOpen },
+  { key: "vocab", label: "Vốn từ", icon: BookOpen },
+  { key: "cards", label: "Thẻ", icon: Layers },
   { key: "xp", label: "XP", icon: Zap },
   { key: "streak", label: "Streak", icon: Flame },
 ];
@@ -43,18 +44,21 @@ const TAB_ACTIVE: Record<TabKey, string> = {
   xp: "lb-tab-active lb-tab-xp",
   streak: "lb-tab-active lb-tab-streak",
   vocab: "lb-tab-active lb-tab-vocab",
+  cards: "lb-tab-active lb-tab-cards",
 };
 
 const SCORE_COLOR: Record<TabKey, string> = {
   xp: "lb-score-xp",
   streak: "lb-score-amber",
   vocab: "lb-score-emerald",
+  cards: "lb-score-cards",
 };
 
 const METRIC_LABEL: Record<TabKey, string> = {
   xp: "XP",
   streak: "Streak",
-  vocab: "Từ vựng",
+  vocab: "Vốn từ",
+  cards: "Thẻ",
 };
 
 const PERIOD_UNITS: { key: PeriodKey; label: string }[] = [
@@ -70,7 +74,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<TabKey>("vocab");
   const [period, setPeriod] = useState<PeriodKey>("week");
-  const sort = tab === "vocab" ? "vocab" : tab === "streak" ? "streak" : "xp";
+  const sort = tab;
 
   useEffect(() => {
     let active = true;
@@ -87,15 +91,15 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
 
   const fmt = (value: number | undefined) => (value || 0).toLocaleString("vi-VN");
   const value = (user: BoardRow) => {
-    if (tab === "vocab") return user.vocab_total || 0;
+    if (tab === "vocab" || tab === "cards") return user.vocab_total || 0;
     if (tab === "streak") return user.streak || 0;
     return user.xp || 0;
   };
   const score = (user: BoardRow) =>
-    tab === "vocab" ? `${fmt(user.vocab_total)} từ` : tab === "xp" ? `${fmt(user.xp)} XP` : `${fmt(user.streak)} ngày`;
+    tab === "vocab" ? `${fmt(user.vocab_total)} từ` : tab === "cards" ? `${fmt(user.vocab_total)} thẻ` : tab === "xp" ? `${fmt(user.xp)} XP` : `${fmt(user.streak)} ngày`;
 
   // Streak chỉ hiện người còn chuỗi sống (server đã lọc và trả chuỗi hiện tại).
-  const rows: BoardRow[] = tab === "vocab"
+  const rows: BoardRow[] = tab === "vocab" || tab === "cards"
     ? vocabulary
     : tab === "streak"
       ? users.filter((user) => (user.streak || 0) > 0)
@@ -124,7 +128,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
             const active = tab === key;
             return (
               <button key={key} type="button" onClick={() => setTab(key)} aria-pressed={active}
-                className={`inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-sm sm:flex-none font-bold transition-colors duration-200 ${
+                className={`inline-flex min-h-9 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 text-sm sm:flex-none sm:gap-1.5 sm:px-3 font-bold transition-colors duration-200 ${
                   active ? TAB_ACTIVE[key] : "text-stone-700 hover:bg-white hover:text-stone-900 dark:text-stone-400 dark:hover:bg-transparent dark:hover:text-white"
                 }`}>
                 <Icon aria-hidden="true" className="h-4 w-4" />{label}
@@ -133,9 +137,11 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
           })}
         </div>
 
-        {tab === "streak" ? (
-          // Streak là chuỗi ngày đang duy trì nên không có mốc ngày/tháng/năm để chọn.
-          <p className="text-xs font-bold text-stone-600 dark:text-stone-400">Chuỗi ngày đang duy trì · tính tới hôm nay</p>
+        {tab === "streak" || tab === "vocab" ? (
+          // Streak và vốn từ là số đang có tới hôm nay nên không có mốc ngày/tháng/năm để chọn.
+          <p className="text-xs font-bold text-stone-600 dark:text-stone-400">
+            {tab === "streak" ? "Chuỗi ngày đang duy trì · tính tới hôm nay" : "Từ đã chín (khoảng ôn từ 21 ngày) · tính tới hôm nay"}
+          </p>
         ) : (
         <div role="group" aria-label="Khoảng thời gian" className="flex w-full rounded-xl border border-stone-200 px-1 sm:w-auto dark:border-stone-800">
           <div className="flex flex-1 rounded-lg bg-stone-100 p-0.5 dark:bg-white/5">
@@ -179,9 +185,9 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                 {user.vip && <VipChip />}
               </span>
               <p className={`text-base font-black tabular-nums ${medal[idx]}`}>{score(user)}</p>
-              {tab === "vocab" && (
+              {tab === "cards" && (
                 <p className="flex items-center gap-1 text-[11px] font-bold tabular-nums text-stone-500 dark:text-stone-400">
-                  <BookOpen aria-hidden="true" className="h-3 w-3" />{fmt(user.vocab_today)} từ hôm nay
+                  <Layers aria-hidden="true" className="h-3 w-3" />{fmt(user.vocab_today)} hôm nay
                 </p>
               )}
             </div>
@@ -213,7 +219,9 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
               </p>
               <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
                 {tab === "vocab"
-                  ? "Chọn khoảng khác, hoặc học flashcard để ghi tên mình lên bảng từ vựng."
+                  ? "Một từ chín khi khoảng ôn của thẻ đạt 21 ngày. Ôn đều mỗi ngày để có tên ở đây."
+                  : tab === "cards"
+                  ? "Chọn khoảng khác, hoặc học flashcard để ghi tên mình lên bảng số thẻ."
                   : tab === "streak"
                     ? "Điểm danh hôm nay để bắt đầu chuỗi và xuất hiện ở đây."
                     : "Chọn khoảng khác, hoặc học bài để có điểm trong khoảng này."}
@@ -258,7 +266,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                     <div className="w-24 shrink-0 text-right tabular-nums">
                       <p className={`text-base font-black ${SCORE_COLOR[tab]}`}>{score(user)}</p>
                       <p className="flex items-center justify-end gap-1 text-xs text-stone-500 dark:text-stone-400">
-                        {tab === "vocab" && <><BookOpen aria-hidden="true" className="h-3 w-3" />{fmt(user.vocab_today)} từ hôm nay</>}
+                        {tab === "cards" && <><Layers aria-hidden="true" className="h-3 w-3" />{fmt(user.vocab_today)} hôm nay</>}
                       </p>
                     </div>
                   </li>
