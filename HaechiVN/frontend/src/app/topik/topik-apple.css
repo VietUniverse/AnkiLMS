@@ -293,7 +293,8 @@ html[data-theme="dark"] .topik-apple,
   border: 0; border-radius: 16px; background: var(--ta-surface);
   transition: background 160ms ease;
 }
-.ta-hub-card:hover { background: var(--ta-border); }
+.ta-hub-card:hover:not(:disabled) { background: var(--ta-border); }
+.ta-hub-card:disabled { opacity: .5; cursor: not-allowed; }
 .ta-hub-card > svg { width: 22px; height: 22px; color: var(--ta-accent); margin-bottom: 14px; }
 .ta-hub-title { font-size: 18px; font-weight: 800; color: var(--ta-fg); }
 .ta-hub-sub { font-size: 13px; color: var(--ta-muted); }

@@ -16,6 +16,7 @@ import {
   EyeOff,
   FileText,
   Headphones,
+  Lock,
   ListChecks,
   Pencil,
   RotateCcw,
@@ -23,6 +24,9 @@ import {
   XCircle,
 } from "lucide-react";
 import { ApiClient } from "../lib/apiClient";
+
+// Luyện viết chưa ổn định (chưa chấm bài, câu 53 thiếu biểu đồ): khoá nút và trang /topik/viet tới khi xong.
+const WRITING_LOCKED = true;
 
 type ExamSet = {
   id: string;
@@ -128,7 +132,7 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
       const params = new URLSearchParams(window.location.search);
       setLevel(params.get("level") === "2" ? "II" : "I");
       const nextSkill = params.get("skill");
-      setSkill(nextSkill === "listening" || nextSkill === "reading" || nextSkill === "writing" ? nextSkill : null);
+      setSkill(nextSkill === "listening" || nextSkill === "reading" || (nextSkill === "writing" && !WRITING_LOCKED) ? nextSkill : null);
       const q = Number(params.get("q"));
       if ([51, 52, 53, 54].includes(q)) setWritingFilter(q);
     };
@@ -261,10 +265,10 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
     const levelKey = level === "I" ? "topik1" : "topik2";
     const writingCount = (questionNo: number) => WRITING_BANK.filter((item) => item.questionNo === questionNo).length;
     const roundCount = OFFICIAL_EXAM_SESSIONS.length;
-    const skills: { id: ReviewSkill; label: string; sub: string; icon: React.ElementType }[] = [
+    const skills: { id: ReviewSkill; label: string; sub: string; icon: React.ElementType; locked?: boolean }[] = [
       { id: "listening", label: "Nghe", sub: `Câu 1–${level === "I" ? 30 : 50}`, icon: Headphones },
       { id: "reading", label: "Đọc", sub: level === "I" ? "Câu 31–70 · từ vựng, ngữ pháp" : "Câu 1–50", icon: BookOpen },
-      ...(level === "II" ? [{ id: "writing" as const, label: "Viết", sub: "Câu 51–54", icon: Pencil }] : []),
+      ...(level === "II" ? [{ id: "writing" as const, label: "Viết", sub: WRITING_LOCKED ? "Đang hoàn thiện" : "Câu 51–54", icon: WRITING_LOCKED ? Lock : Pencil, locked: WRITING_LOCKED }] : []),
     ];
     const typeCard = (type: TopikQuestionType) => (
       <a key={type.id} className="ta-set-card" href={`/topik/archive?type=${type.id}`}>
@@ -325,8 +329,8 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
 
               {!skill && (
                 <div className="ta-hub-grid">
-                  {skills.map(({ id, label, sub, icon: Icon }) => (
-                    <button key={id} type="button" className="ta-hub-card" onClick={() => openReview(level, id)}>
+                  {skills.map(({ id, label, sub, icon: Icon, locked }) => (
+                    <button key={id} type="button" className="ta-hub-card" disabled={locked} onClick={() => openReview(level, id)}>
                       <Icon aria-hidden="true" />
                       <span className="ta-hub-title">{label}</span>
                       <span className="ta-hub-sub">{sub}</span>
@@ -371,11 +375,20 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
 
         {(view === "writing" || view === "papers") && (
           <div className="ta-container" style={{ paddingTop: 20 }}>
-            {view === "papers" ? backLink("/topik", "TOPIK") : !selectedWritingPrompt && backLink("/topik/on-tap?level=2&skill=writing", "Viết · TOPIK II")}
+            {view === "papers" ? backLink("/topik", "TOPIK") : !selectedWritingPrompt && backLink(WRITING_LOCKED ? "/topik/on-tap?level=2" : "/topik/on-tap?level=2&skill=writing", WRITING_LOCKED ? "Ôn TOPIK II" : "Viết · TOPIK II")}
           </div>
         )}
 
-        {view === "writing" && (
+        {view === "writing" && WRITING_LOCKED && (
+          <section className="ta-section">
+            <div className="ta-container">
+              <h1 className="ta-h2">Viết</h1>
+              <p className="ta-set-meta">Đang hoàn thiện, sẽ mở lại sớm.</p>
+            </div>
+          </section>
+        )}
+
+        {view === "writing" && !WRITING_LOCKED && (
           <section className="ta-section">
             <div className="ta-container">
               {selectedWritingPrompt ? (

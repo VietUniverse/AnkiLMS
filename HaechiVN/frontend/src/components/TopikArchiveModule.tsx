@@ -79,7 +79,7 @@ function imageUrl(round: number, path?: string) {
 }
 
 function formatTime(seconds: number) {
-  return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
+  return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
 }
 
 function sectionAudioUrl(exam: ArchiveExam, section: ArchiveSection) {
