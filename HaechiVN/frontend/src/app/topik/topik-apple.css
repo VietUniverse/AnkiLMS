@@ -3,7 +3,7 @@
 
 .topik-apple {
   --ta-bg: #ffffff;
-  --ta-surface: #f8fafc;
+  --ta-surface: #f1f5f9;
   --ta-fg: #0f172a;
   --ta-fg-2: #334155;
   --ta-muted: #64748b;
@@ -258,28 +258,52 @@ html[data-theme="dark"] .topik-apple,
 .ta-set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .ta-set-card {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 22px;
+  width: 100%; text-align: left; font: inherit; cursor: pointer;
+  grid-template-columns: auto minmax(0, 1fr) 22px;
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--ta-border);
+  border: 0;
   border-radius: 12px;
-  background: var(--ta-bg);
+  background: var(--ta-surface);
   text-align: left;
   transition: border-color 160ms ease, background 160ms ease;
 }
-.ta-set-card:hover { border-color: var(--ta-accent); background: var(--ta-surface); }
+.ta-set-card:hover { background: var(--ta-border); }
 .ta-set-icon {
   width: 28px;
   height: 28px;
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: var(--ta-surface);
-  border: 1px solid var(--ta-border);
+  background: var(--ta-bg);
   color: var(--ta-fg-2);
 }
 .ta-set-icon svg { width: 14px; height: 14px; }
+/* Số câu của dạng đề (vd 25–30) thay cho icon. */
+.ta-set-no { width: 44px; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ta-fg); }
+.ta-skill-title { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ta-skill-title svg { width: 16px; height: 16px; color: var(--ta-muted); }
+.ta-skill + .ta-skill { margin-top: 20px; }
+/* Trang chủ TOPIK và bước chọn kỹ năng: vài nút lớn, không gì khác. */
+.ta-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.ta-hub-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 20px; text-align: left;
+  border: 0; border-radius: 16px; background: var(--ta-surface);
+  transition: background 160ms ease;
+}
+.ta-hub-card:hover { background: var(--ta-border); }
+.ta-hub-card > svg { width: 22px; height: 22px; color: var(--ta-accent); margin-bottom: 14px; }
+.ta-hub-title { font-size: 18px; font-weight: 800; color: var(--ta-fg); }
+.ta-hub-sub { font-size: 13px; color: var(--ta-muted); }
+.ta-back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .ta-hub-grid { grid-template-columns: minmax(0, 1fr); }
+  .ta-hub-card { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; padding: 16px; }
+  .ta-hub-card > svg { margin-bottom: 0; }
+  .ta-hub-sub { flex-basis: 100%; padding-left: 34px; margin-top: -4px; }
+}
 .ta-set-title { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: 0; }
 .ta-set-sub { display: block; margin-top: 1px; font-size: 11px; line-height: 1.4; color: var(--ta-muted); }
 .ta-set-meta { display: block; margin-top: 3px; font-size: 10px; color: var(--ta-meta); }
@@ -289,12 +313,11 @@ html[data-theme="dark"] .topik-apple,
   border-radius: 999px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--ta-border);
   color: var(--ta-muted);
-  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background 160ms ease, color 160ms ease;
 }
 .ta-set-go svg { width: 11px; height: 11px; }
-.ta-set-card:hover .ta-set-go { background: var(--ta-accent); border-color: var(--ta-accent); color: var(--ta-accent-on); }
+.ta-set-card:hover .ta-set-go { color: var(--ta-fg); }
 
 /* ---------- Index rows ---------- */
 .ta-index { border-top: 1px solid var(--ta-border); }
@@ -460,6 +483,9 @@ html[data-theme="dark"] .topik-apple,
   .ta-set-grid, .ta-grid-2 { grid-template-columns: minmax(0, 1fr); }
   .ta-row { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 10px; padding: 8px 2px; }
   .ta-row-actions { grid-column: 1 / -1; justify-content: flex-start; margin-top: 6px; }
+  /* Hàng chỉ có một nút (Thi thử): giữ nút cùng hàng với tên kỳ. */
+  .ta-row:has(.ta-row-actions > :only-child) { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; }
+  .ta-row-actions:has(> :only-child) { grid-column: auto; margin-top: 0; }
   .ta-section { padding: 20px 0; }
   .ta-hero-stat { padding-right: 12px; margin-right: 12px; }
   .ta-set-card { padding: 10px; gap: 8px; }

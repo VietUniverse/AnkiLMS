@@ -5,6 +5,7 @@ import { TOPIK_QUESTION_BANK, TopikQuestion } from "../data/topikQuestionBank";
 import { TOPIK_I_FILL_BLANK_EXAMS } from "../data/topikFillBlankExams";
 import writingBankRaw from "../data/topikWritingBank.json";
 import officialPapersRaw from "../data/topikOfficialPapers.json";
+import { TOPIK_QUESTION_TYPES, type TopikQuestionType } from "../data/topikQuestionTypes";
 import {
   ArrowLeft,
   ArrowRight,
@@ -63,6 +64,13 @@ const QUESTION_GROUPS: Omit<ExamSet, "questions">[] = [
   { id: "grammar", title: "Từ vựng & ngữ pháp", subtitle: "220+ câu trắc nghiệm ngữ pháp & từ vựng", section: "grammar", icon: ListChecks, duration: 15 },
 ];
 
+const WRITING_LABELS: Record<number, string> = {
+  51: "Điền câu vào văn bản thực dụng",
+  52: "Điền câu vào đoạn văn",
+  53: "Mô tả biểu đồ, số liệu",
+  54: "Viết luận 600–700 chữ",
+};
+
 const OFFICIAL_EXAM_SESSIONS = [
   { round: 102, year: 2025 },
   { round: 96, year: 2024 },
@@ -83,10 +91,16 @@ type TopikExamModuleProps = {
   initialSetId?: string;
   /** Rời khỏi bài luyện thì điều hướng đi đâu (mặc định: ở lại trang). */
   onExit?: () => void;
+  /** Trang nào của cụm TOPIK: hub 3 nút (/topik), ôn tập (/topik/on-tap), luyện viết (/topik/viet), đề gốc (/topik/de-goc). */
+  view?: "hub" | "review" | "writing" | "papers";
 };
 
-export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, onExit }) => {
-  const [levelTab, setLevelTab] = useState<"I" | "II" | "writing" | "papers">("I");
+type ReviewSkill = "listening" | "reading" | "writing";
+
+export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, onExit, view = "hub" }) => {
+  // Trang Ôn TOPIK: cấp và kỹ năng nằm trên URL (?level=2&skill=reading) để nút Back quay lại đúng bước.
+  const [level, setLevel] = useState<"I" | "II">("I");
+  const [skill, setSkill] = useState<ReviewSkill | null>(null);
   const [activeSet, setActiveSet] = useState<ExamSet | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
@@ -107,7 +121,29 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
   const [showModelAnswer, setShowModelAnswer] = useState<boolean>(false);
 
   // State cho phần Tài liệu gốc
-  const [papersRoundFilter, setPapersRoundFilter] = useState<number | "all">("all");
+
+  // Đọc cấp/kỹ năng (trang Ôn TOPIK) hoặc câu viết (?q=51) từ URL; nghe popstate để nút Back của trình duyệt chạy đúng.
+  useEffect(() => {
+    const readUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      setLevel(params.get("level") === "2" ? "II" : "I");
+      const nextSkill = params.get("skill");
+      setSkill(nextSkill === "listening" || nextSkill === "reading" || nextSkill === "writing" ? nextSkill : null);
+      const q = Number(params.get("q"));
+      if ([51, 52, 53, 54].includes(q)) setWritingFilter(q);
+    };
+    const timer = window.setTimeout(readUrl, 0);
+    window.addEventListener("popstate", readUrl);
+    return () => { window.clearTimeout(timer); window.removeEventListener("popstate", readUrl); };
+  }, []);
+
+  const openReview = (nextLevel: "I" | "II", nextSkill: ReviewSkill | null, replace = false) => {
+    setLevel(nextLevel);
+    setSkill(nextSkill);
+    const url = `/topik/on-tap?level=${nextLevel === "II" ? 2 : 1}${nextSkill ? `&skill=${nextSkill}` : ""}`;
+    if (replace) window.history.replaceState(null, "", url);
+    else window.history.pushState(null, "", url);
+  };
 
   const sets = useMemo<ExamSet[]>(() => QUESTION_GROUPS.map((set) => ({
     ...set,
@@ -213,179 +249,141 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
   const groupedPapers = useMemo(() => {
     const map = new Map<number, OfficialPaper[]>();
     for (const p of OFFICIAL_PAPERS) {
-      if (papersRoundFilter !== "all" && p.round !== papersRoundFilter) continue;
       const list = map.get(p.round) || [];
       list.push(p);
       map.set(p.round, list);
     }
     return Array.from(map.entries()).sort((a, b) => b[0] - a[0]);
-  }, [papersRoundFilter]);
+  }, []);
 
   if (!activeSet) {
-    const practiceCount = TOPIK_QUESTION_BANK.length;
-    const listeningCount = TOPIK_QUESTION_BANK.filter((question) => question.section === "listening").length;
-    const readingCount = TOPIK_QUESTION_BANK.filter((question) => question.section === "reading").length;
     const grammarCount = TOPIK_QUESTION_BANK.filter((question) => question.section === "grammar").length;
-
-    const jumpToSet = (id: string) => {
-      const target = sets.find((set) => set.id === id);
-      if (target) startSet(target);
-    };
-    const isLevelTab = levelTab === "I" || levelTab === "II";
-    const level = levelTab === "II" ? "II" : "I";
+    const levelKey = level === "I" ? "topik1" : "topik2";
     const writingCount = (questionNo: number) => WRITING_BANK.filter((item) => item.questionNo === questionNo).length;
+    const roundCount = OFFICIAL_EXAM_SESSIONS.length;
+    const skills: { id: ReviewSkill; label: string; sub: string; icon: React.ElementType }[] = [
+      { id: "listening", label: "Nghe", sub: `Câu 1–${level === "I" ? 30 : 50}`, icon: Headphones },
+      { id: "reading", label: "Đọc", sub: level === "I" ? "Câu 31–70 · từ vựng, ngữ pháp" : "Câu 1–50", icon: BookOpen },
+      ...(level === "II" ? [{ id: "writing" as const, label: "Viết", sub: "Câu 51–54", icon: Pencil }] : []),
+    ];
+    const typeCard = (type: TopikQuestionType) => (
+      <a key={type.id} className="ta-set-card" href={`/topik/archive?type=${type.id}`}>
+        <span className="ta-set-icon ta-set-no">{type.from === type.to ? type.from : `${type.from}–${type.to}`}</span>
+        <span>
+          <span className="ta-set-title">{type.title}</span>
+          <span className="ta-set-meta">{(type.to - type.from + 1) * roundCount} câu từ {roundCount} kỳ thi</span>
+        </span>
+        <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
+      </a>
+    );
+    const backLink = (href: string, label: string) => (
+      <a className="ta-link ta-back" href={href}><ArrowLeft aria-hidden="true" /> {label}</a>
+    );
 
     return (
       <div className="topik-apple">
-        <section className="ta-hero">
-          <div className="ta-container ta-hero-grid">
-            <div>
-              <p className="ta-eyebrow">HaechiVN · Trung tâm luyện thi</p>
-              <h1 className="ta-hero-title">TOPIK I &amp; II</h1>
-              <p className="ta-hero-lede">Luyện đúng dạng đề. Viết đúng giấy thi.</p>
-              <p className="ta-hero-body">
-                {practiceCount} câu luyện theo dạng bài, 24 đề chính thức và {WRITING_BANK.length} đề viết có bài mẫu — trong một lộ trình, không cần rời trang.
-              </p>
-              <div className="ta-hero-actions">
-                <button type="button" className="ta-btn ta-btn-primary" onClick={() => setLevelTab("I")}>
-                  Bắt đầu luyện
-                  <ArrowRight aria-hidden="true" />
-                </button>
-                <button type="button" className="ta-btn ta-btn-ghost" onClick={() => setLevelTab("papers")}>
-                  Kho đề chính thức
-                </button>
-              </div>
-              <div className="ta-hero-stats">
-                <div className="ta-hero-stat"><b>{practiceCount}</b><span>câu luyện</span></div>
-                <div className="ta-hero-stat"><b>24</b><span>đề chính thức</span></div>
-                <div className="ta-hero-stat"><b>{WRITING_BANK.length}</b><span>đề viết</span></div>
-              </div>
-            </div>
-            <aside className="ta-hero-aside" aria-label="Bắt đầu nhanh">
-              <p className="ta-aside-label">Bắt đầu nhanh</p>
-              <button type="button" className="ta-jump" onClick={() => jumpToSet("listening")}>
-                <span className="num">01</span><span className="lbl">Luyện nghe</span><span className="time">{listeningCount} câu</span>
-              </button>
-              <button type="button" className="ta-jump" onClick={() => jumpToSet("reading")}>
-                <span className="num">02</span><span className="lbl">Luyện đọc</span><span className="time">{readingCount} câu</span>
-              </button>
-              <button type="button" className="ta-jump" onClick={() => jumpToSet("grammar")}>
-                <span className="num">03</span><span className="lbl">Từ vựng &amp; ngữ pháp</span><span className="time">{grammarCount} câu</span>
-              </button>
-              <button type="button" className="ta-jump" onClick={() => setLevelTab("writing")}>
-                <span className="num">04</span><span className="lbl">Viết 원고지</span><span className="time">Câu 51–54</span>
-              </button>
-            </aside>
-          </div>
-        </section>
-
-        <div className="ta-subnav">
-          <div className="ta-container">
-            <div className="ta-tabs" role="tablist" aria-label="Lộ trình TOPIK">
-              <button type="button" role="tab" aria-selected={levelTab === "I"} className="ta-tab" onClick={() => setLevelTab("I")}>TOPIK I</button>
-              <button type="button" role="tab" aria-selected={levelTab === "II"} className="ta-tab" onClick={() => setLevelTab("II")}>TOPIK II</button>
-              <button type="button" role="tab" aria-selected={levelTab === "writing"} className="ta-tab" onClick={() => setLevelTab("writing")}>Luyện viết</button>
-              <button type="button" role="tab" aria-selected={levelTab === "papers"} className="ta-tab" onClick={() => setLevelTab("papers")}>Đề thi gốc</button>
-            </div>
-          </div>
-        </div>
-
-        {isLevelTab && (
+        {view === "hub" && (
           <section className="ta-section">
             <div className="ta-container">
-              <div className="ta-section-head">
-                <div>
-                  <p className="ta-eyebrow">{levelTab === "I" ? "Sơ cấp · Cấp 1–2" : "Trung · Cao cấp 3–6"}</p>
-                  <h2 className="ta-h2" style={{ marginTop: 10 }}>Bộ luyện TOPIK {level}</h2>
-                  <p className="ta-lede">
-                    {levelTab === "I"
-                      ? "Chọn một dạng bài để bắt đầu. Mỗi lượt luyện ngắn, có chấm điểm và giải thích ngay."
-                      : "Nghe và đọc ở độ khó cao hơn, kèm luyện viết luận 600–700 chữ."}
-                  </p>
-                </div>
-                <span className="ta-meta">{levelTab === "I" ? `${practiceCount} câu · 4 dạng bài` : "100 câu · 180 phút"}</span>
-              </div>
-
-              <div className="ta-set-grid">
-                {sets.map((set) => {
-                  const Icon = set.icon;
-                  const content = (
-                    <>
-                      <span className="ta-set-icon"><Icon aria-hidden="true" /></span>
-                      <span>
-                        <span className="ta-set-title">{set.title}</span>
-                        <span className="ta-set-sub">{set.subtitle}</span>
-                        <span className="ta-set-meta">{set.questions.length} câu · {set.duration} phút</span>
-                      </span>
-                      <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
-                    </>
-                  );
-                  // Bộ luyện có trang riêng thì mở bằng link để có URL chia sẻ được.
-                  return set.id === "grammar" ? (
-                    <a key={set.id} className="ta-set-card" href="/topik/grammar">{content}</a>
-                  ) : (
-                    <button key={set.id} type="button" className="ta-set-card" onClick={() => startSet(set)}>
-                      {content}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="ta-section-head" style={{ marginTop: 48 }}>
-                <div>
-                  <h3 className="ta-h3">Các kỳ TOPIK {level}</h3>
-                  <p className="ta-lede">
-                    {levelTab === "I" ? "12 kỳ trong danh mục lưu trữ · 70 câu · 100 phút mỗi kỳ." : "Đề gốc NIIED 2014–2025, kèm audio và đáp án."}
-                  </p>
-                </div>
-                <a className="ta-link" href="/topik/archive">
-                  Mở kho 24 đề <ArrowRight aria-hidden="true" />
+              <h1 className="ta-h2">TOPIK</h1>
+              <div className="ta-hub-grid">
+                <a className="ta-hub-card" href="/topik/archive">
+                  <Clock3 aria-hidden="true" />
+                  <span className="ta-hub-title">Thi thử</span>
+                  <span className="ta-hub-sub">Đề thật, tính giờ như thi thật</span>
                 </a>
-              </div>
-
-              <div className="ta-index" aria-label={`Danh sách kỳ thi TOPIK ${level}`}>
-                {OFFICIAL_EXAM_SESSIONS.map(({ round, year }) => (
-                  <div className="ta-row" key={`${level}-${round}`}>
-                    <span className="ta-row-no">{round}</span>
-                    <div>
-                      <p className="ta-row-title">Kỳ {round} · {year}</p>
-                      <p className="ta-row-sub">TOPIK {level} · {level === "I" ? "70 câu · 100 phút" : "100 câu · 180 phút"}</p>
-                    </div>
-                    <div className="ta-row-actions">
-                      <a
-                        className="ta-btn ta-btn-quiet ta-btn-sm"
-                        href={`/topik/archive?id=${round}-topik${level === "I" ? "1" : "2"}&mode=practice`}
-                      >
-                        Luyện đề
-                      </a>
-                      <a
-                        className="ta-btn ta-btn-quiet ta-btn-sm"
-                        href={`/topik/archive?id=${round}-topik${level === "I" ? "1" : "2"}&mode=mock`}
-                      >
-                        Thi thử
-                      </a>
-                    </div>
-                  </div>
-                ))}
+                <a className="ta-hub-card" href="/topik/on-tap">
+                  <ListChecks aria-hidden="true" />
+                  <span className="ta-hub-title">Ôn TOPIK</span>
+                  <span className="ta-hub-sub">Nghe, đọc, viết theo từng dạng đề</span>
+                </a>
+                <a className="ta-hub-card" href="/topik/de-goc">
+                  <FileText aria-hidden="true" />
+                  <span className="ta-hub-title">Đề gốc</span>
+                  <span className="ta-hub-sub">File PDF, audio và đáp án</span>
+                </a>
               </div>
             </div>
           </section>
         )}
 
-        {levelTab === "writing" && (
+        {view === "review" && (
+          <section className="ta-section">
+            <div className="ta-container">
+              {skill
+                ? <button type="button" className="ta-link ta-back" onClick={() => openReview(level, null)}><ArrowLeft aria-hidden="true" /> Ôn TOPIK {level}</button>
+                : backLink("/topik", "TOPIK")}
+              <div className="ta-section-head">
+                <h1 className="ta-h2">{skill ? `${skills.find((item) => item.id === skill)?.label ?? ""} · TOPIK ${level}` : "Ôn TOPIK"}</h1>
+                {!skill && (
+                  <div className="ta-tabs" role="tablist" aria-label="Cấp TOPIK">
+                    <button type="button" role="tab" aria-selected={level === "I"} className="ta-tab" onClick={() => openReview("I", null, true)}>TOPIK I</button>
+                    <button type="button" role="tab" aria-selected={level === "II"} className="ta-tab" onClick={() => openReview("II", null, true)}>TOPIK II</button>
+                  </div>
+                )}
+              </div>
+
+              {!skill && (
+                <div className="ta-hub-grid">
+                  {skills.map(({ id, label, sub, icon: Icon }) => (
+                    <button key={id} type="button" className="ta-hub-card" onClick={() => openReview(level, id)}>
+                      <Icon aria-hidden="true" />
+                      <span className="ta-hub-title">{label}</span>
+                      <span className="ta-hub-sub">{sub}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {(skill === "listening" || skill === "reading") && (
+                <div className="ta-set-grid">
+                  {TOPIK_QUESTION_TYPES.filter((type) => type.level === levelKey && type.skill === skill).map(typeCard)}
+                  {skill === "reading" && level === "I" && (
+                    <a className="ta-set-card" href="/topik/grammar">
+                      <span className="ta-set-icon ta-set-no"><ListChecks aria-hidden="true" /></span>
+                      <span>
+                        <span className="ta-set-title">Từ vựng &amp; ngữ pháp</span>
+                        <span className="ta-set-meta">{grammarCount} câu trắc nghiệm kiểu đề TOPIK I</span>
+                      </span>
+                      <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
+                    </a>
+                  )}
+                </div>
+              )}
+
+              {skill === "writing" && (
+                <div className="ta-set-grid">
+                  {[51, 52, 53, 54].map((questionNo) => (
+                    <a key={questionNo} className="ta-set-card" href={`/topik/viet?q=${questionNo}`}>
+                      <span className="ta-set-icon ta-set-no">{questionNo}</span>
+                      <span>
+                        <span className="ta-set-title">{WRITING_LABELS[questionNo]}</span>
+                        <span className="ta-set-meta">{writingCount(questionNo)} đề có bài mẫu</span>
+                      </span>
+                      <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {(view === "writing" || view === "papers") && (
+          <div className="ta-container" style={{ paddingTop: 20 }}>
+            {view === "papers" ? backLink("/topik", "TOPIK") : !selectedWritingPrompt && backLink("/topik/on-tap?level=2&skill=writing", "Viết · TOPIK II")}
+          </div>
+        )}
+
+        {view === "writing" && (
           <section className="ta-section">
             <div className="ta-container">
               {selectedWritingPrompt ? (
                 <div className="ta-stack">
-                  <div className="ta-section-head" style={{ marginBottom: 0 }}>
-                    <div>
-                      <p className="ta-eyebrow">TOPIK II · Câu {selectedWritingPrompt.questionNo}</p>
-                      <h2 className="ta-h2" style={{ marginTop: 10 }}>{selectedWritingPrompt.topic}</h2>
-                      <p className="ta-lede">{selectedWritingPrompt.category}</p>
-                    </div>
+                  <div>
                     <button
                       type="button"
-                      className="ta-btn ta-btn-quiet"
+                      className="ta-link ta-back"
                       onClick={() => {
                         setSelectedWritingPrompt(null);
                         setWritingDraft("");
@@ -394,8 +392,9 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
                         setShowModelAnswer(false);
                       }}
                     >
-                      <ArrowLeft aria-hidden="true" /> Danh sách đề viết
+                      <ArrowLeft aria-hidden="true" /> Câu {selectedWritingPrompt.questionNo}
                     </button>
+                    <h1 className="ta-h2">{selectedWritingPrompt.topic}</h1>
                   </div>
 
                   <div className="ta-prompt" aria-label="Đề bài">{selectedWritingPrompt.promptText}</div>
@@ -466,121 +465,30 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
               ) : (
                 <>
                   <div className="ta-section-head">
-                    <div>
-                      <p className="ta-eyebrow">TOPIK II · Câu 51–54</p>
-                      <h2 className="ta-h2" style={{ marginTop: 10 }}>Luyện viết có bài mẫu</h2>
-                      <p className="ta-lede">{WRITING_BANK.length} đề viết, chấm theo từng ô trên giấy thi 20 cột. Đúng tô xanh, sai tô đỏ.</p>
-                    </div>
-                    <span className="ta-meta">{WRITING_BANK.length} đề · 4 dạng câu</span>
-                  </div>
-
-                  <div className="ta-set-grid">
-                    {[51, 52, 53, 54].map((questionNo) => (
-                      <button
-                        key={questionNo}
-                        type="button"
-                        className="ta-set-card"
-                        onClick={() => {
-                          setWritingFilter(questionNo);
-                          setSelectedWritingPrompt(null);
-                        }}
-                      >
-                        <span className="ta-set-icon" style={{ fontFamily: "var(--ta-mono)", fontSize: 14, fontWeight: 600 }}>{questionNo}</span>
-                        <span>
-                          <span className="ta-set-title">
-                            {questionNo === 51 && "Điền thông báo / thư từ"}
-                            {questionNo === 52 && "Giải thích"}
-                            {questionNo === 53 && "Phân tích biểu đồ"}
-                            {questionNo === 54 && "Nghị luận xã hội"}
-                          </span>
-                          <span className="ta-set-sub">
-                            {questionNo === 51 && "Điền hai vế ㉠ và ㉡ theo ngữ cảnh."}
-                            {questionNo === 52 && "Nối logic giải thích, khoa học."}
-                            {questionNo === 53 && "Viết đoạn 200–300 chữ từ số liệu."}
-                            {questionNo === 54 && "Bài luận 600–700 chữ, có dàn ý gợi ý."}
-                          </span>
-                          <span className="ta-set-meta">Câu {questionNo} · {writingCount(questionNo)} đề</span>
-                        </span>
-                        <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="ta-feature" style={{ marginTop: 40 }}>
-                    <div>
-                      <p className="ta-eyebrow">원고지 · Answer sheet</p>
-                      <h3 className="ta-h3" style={{ marginTop: 12 }}>Viết trên đúng tờ giấy thi.</h3>
-                      <p className="ta-lede">Mỗi ký tự vào một ô, 20 ô mỗi dòng. Hệ thống đối chiếu bài mẫu và tô từng ô đúng hoặc sai.</p>
-                      <ul className="ta-feature-list">
-                        <li><CheckCircle2 aria-hidden="true" /><span>Khung gõ tự động dàn chữ vào lưới 20 cột.</span></li>
-                        <li><CheckCircle2 aria-hidden="true" /><span>Ba cấp gợi ý: cấu trúc, từ khoá, đáp án mẫu.</span></li>
-                        <li><CheckCircle2 aria-hidden="true" /><span>Bản xem trước cập nhật theo từng ký tự đã gõ.</span></li>
-                      </ul>
-                      <a className="ta-btn ta-btn-primary" href="/topik/wongoji" style={{ marginTop: 24 }}>
-                        Mở phòng viết 원고지 <ArrowRight aria-hidden="true" />
-                      </a>
-                    </div>
-                    <div className="ta-mini-paper" aria-hidden="true">
-                      <div className="ta-mini-head">
-                        <span className="ta-mini-title">주관식 답란</span>
-                        <span className="ta-mini-sub">TOPIK II</span>
-                      </div>
-                      <div className="ta-mini-grid">
-                        {Array.from("스키 캠프 회원 모집").concat([" ", "한", "국", "대", "학", "교", "학", "생", " ", " ", " "]).slice(0, 32).map((char, index) => (
-                          <span key={index} className={`ta-mini-cell${index === 12 || index === 13 ? " is-blank" : ""}`}>
-                            {index === 12 || index === 13 ? "ㄱ" : char}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="ta-mini-foot"><span>20 ô / dòng</span><span>Câu 51</span></div>
-                    </div>
-                  </div>
-
-                  <div className="ta-section-head" style={{ marginTop: 48 }}>
-                    <div>
-                      <h3 className="ta-h3">Kho {WRITING_BANK.length} đề viết</h3>
-                      <p className="ta-lede">Chọn một đề để viết và đối chiếu bài mẫu NIIED.</p>
-                    </div>
-                    <div className="ta-chip-row">
-                      <button type="button" className="ta-chip" aria-pressed={writingFilter === "all"} onClick={() => setWritingFilter("all")}>Tất cả ({WRITING_BANK.length})</button>
-                      {[51, 52, 53, 54].map((questionNo) => (
-                        <button
-                          key={questionNo}
-                          type="button"
-                          className="ta-chip"
-                          aria-pressed={writingFilter === questionNo}
-                          onClick={() => setWritingFilter(questionNo)}
-                        >
-                          Câu {questionNo} ({writingCount(questionNo)})
-                        </button>
-                      ))}
-                    </div>
+                    <h1 className="ta-h2">{writingFilter === "all" ? "Viết · câu 51–54" : `Câu ${writingFilter} · ${WRITING_LABELS[writingFilter]}`}</h1>
                   </div>
 
                   <div className="ta-grid-2">
                     {filteredWritingPrompts.map((item) => (
-                      <article key={item.id} className="ta-set-card" style={{ gridTemplateColumns: "minmax(0, 1fr)", alignItems: "start" }}>
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="ta-set-card"
+                        style={{ gridTemplateColumns: "minmax(0, 1fr) 22px" }}
+                        onClick={() => {
+                          setSelectedWritingPrompt(item);
+                          setWritingDraft("");
+                          setWritingDraftA("");
+                          setWritingDraftB("");
+                          setShowModelAnswer(false);
+                        }}
+                      >
                         <span>
-                          <span className="ta-tag">Câu {item.questionNo}</span>
-                          <span className="ta-set-title" style={{ marginTop: 8 }}>{item.topic}</span>
-                          <span className="ta-set-sub" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{item.promptText}</span>
-                          <span className="ta-row-actions" style={{ justifyContent: "flex-start", marginTop: 12 }}>
-                            <button
-                              type="button"
-                              className="ta-btn ta-btn-quiet ta-btn-sm"
-                              onClick={() => {
-                                setSelectedWritingPrompt(item);
-                                setWritingDraft("");
-                                setWritingDraftA("");
-                                setWritingDraftB("");
-                                setShowModelAnswer(false);
-                              }}
-                            >
-                              <Pencil aria-hidden="true" /> Luyện đề này
-                            </button>
-                          </span>
+                          <span className="ta-set-title">{writingFilter === "all" ? `Câu ${item.questionNo} · ` : ""}{item.topic}</span>
+                          <span className="ta-set-meta" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{item.promptText}</span>
                         </span>
-                      </article>
+                        <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
+                      </button>
                     ))}
                   </div>
                 </>
@@ -589,25 +497,11 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
           </section>
         )}
 
-        {levelTab === "papers" && (
+        {view === "papers" && (
           <section className="ta-section">
             <div className="ta-container">
               <div className="ta-section-head">
-                <div>
-                  <p className="ta-eyebrow">Nguồn NIIED</p>
-                  <h2 className="ta-h2" style={{ marginTop: 10 }}>Đề thi gốc &amp; file nghe</h2>
-                  <p className="ta-lede">63 tài liệu kỳ 41–91: audio, transcript và đáp án. Chọn kỳ để xem chi tiết.</p>
-                </div>
-                <span className="ta-tag">PDF · MP3</span>
-              </div>
-
-              <div className="ta-chip-row" style={{ marginBottom: 20 }}>
-                <button type="button" className="ta-chip" aria-pressed={papersRoundFilter === "all"} onClick={() => setPapersRoundFilter("all")}>Tất cả kỳ</button>
-                {[91, 83, 64, 60, 52, 47, 41].map((round) => (
-                  <button key={round} type="button" className="ta-chip" aria-pressed={papersRoundFilter === round} onClick={() => setPapersRoundFilter(round)}>
-                    Kỳ {round}
-                  </button>
-                ))}
+                <h1 className="ta-h2">Đề gốc</h1>
               </div>
 
               <div className="ta-index">
@@ -615,9 +509,9 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
                   <div className="ta-row" key={round}>
                     <span className="ta-row-no">{round}</span>
                     <div>
-                      <p className="ta-row-title">Kỳ {round} · {papers.length} tệp</p>
+                      <p className="ta-row-title">Kỳ {round}</p>
                       <p className="ta-row-sub">
-                        {papers.filter((paper) => paper.format === "MP3").length} audio · {papers.filter((paper) => paper.format === "PDF").length} PDF · NIIED
+                        {papers.filter((paper) => paper.format === "MP3").length} audio · {papers.filter((paper) => paper.format === "PDF").length} PDF
                       </p>
                     </div>
                     <div className="ta-row-actions">
@@ -634,9 +528,7 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
                 )}
               </div>
 
-              <div className="ta-note">
-                <b>Nguồn và lưu ý.</b> Đề thi, hình ảnh và audio thuộc bản quyền của NIIED/TOPIK. HaechiVN lưu trữ nội bộ cho mục đích luyện tập, không thay thế cổng đăng ký hoặc kết quả chính thức.
-              </div>
+              <p className="ta-set-meta" style={{ marginTop: 16 }}>Đề, ảnh và audio © NIIED/TOPIK.</p>
             </div>
           </section>
         )}
