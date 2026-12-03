@@ -499,7 +499,8 @@ export default function DictionaryPage() {
         )}
 
         {/* Tiêu đề + bộ thẻ đang lưu vào */}
-        <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 pt-1">
+        {/* Không dùng <header>: globals.css tô nền trắng cho mọi header ở giao diện sáng. */}
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 pt-1">
           <div className="min-w-0">
             <h1 className="text-2xl font-black tracking-tight text-stone-900 dark:text-white">Từ điển</h1>
             <p className="mt-0.5 text-sm text-stone-500 dark:text-stone-400">Hàn · Việt · Anh. Gõ bằng tiếng nào cũng được.</p>
@@ -544,11 +545,11 @@ export default function DictionaryPage() {
               )}
             </button>
           </div>
-        </header>
+        </div>
 
         {/* Ô tra + lọc cấp */}
         <div className="space-y-2">
-          <label className="flex h-14 items-center gap-3 rounded-2xl border border-stone-300 bg-white px-4 shadow-[0_1px_2px_rgba(28,25,23,0.06)] transition focus-within:border-sky-600 focus-within:ring-4 focus-within:ring-sky-600/10 dark:border-stone-700 dark:bg-stone-900">
+          <label className="flex h-14 items-center gap-3 rounded-2xl border border-stone-300 bg-white px-4 transition-colors focus-within:border-sky-600 dark:border-stone-700 dark:bg-stone-900">
             <Search className="h-5 w-5 shrink-0 text-stone-400" />
             <input
               value={query}
@@ -573,7 +574,7 @@ export default function DictionaryPage() {
             )}
           </label>
 
-          <div className="-mx-1 flex gap-1 overflow-x-auto px-1" role="group" aria-label="Lọc theo cấp TOPIK">
+          <div className="flex gap-0.5 overflow-x-auto rounded-xl bg-stone-100 p-1 sm:inline-flex dark:bg-stone-900" role="group" aria-label="Lọc theo cấp TOPIK">
             {levelFilters.map((item) => {
               const on = level === item.value;
               return (
@@ -585,10 +586,10 @@ export default function DictionaryPage() {
                     setPage(0);
                   }}
                   aria-pressed={on}
-                  className={`shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`min-h-8 shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-3 text-xs font-bold transition-colors ${
                     on
-                      ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900"
-                      : "text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
+                      ? "bg-white text-stone-900 dark:bg-stone-700 dark:text-white"
+                      : "text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -599,23 +600,24 @@ export default function DictionaryPage() {
         </div>
 
         {browsing ? (
-          <section className="pt-2" aria-label="Gợi ý tra nhanh">
-            <p className="text-xs font-bold text-stone-500 dark:text-stone-400">Thử tra</p>
+          <section className="rounded-2xl bg-stone-100 p-5 dark:bg-stone-900" aria-label="Gợi ý tra nhanh">
+            <h2 className="text-sm font-bold text-stone-900 dark:text-white">Thử tra</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {["사랑", "은행", "합격하다", "인공지능", "ngân hàng", "hợp đồng", "du học", "khách sạn"].map((sample) => (
                 <button
                   key={sample}
                   type="button"
                   onClick={() => setQuery(sample)}
-                  className="cursor-pointer rounded-lg border border-stone-200 bg-white px-3 py-1.5 font-noto text-sm text-stone-700 transition-colors hover:border-stone-400 hover:text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-stone-500 dark:hover:text-white"
+                  className="cursor-pointer rounded-lg bg-white px-3 py-1.5 font-noto text-sm text-stone-700 transition-colors hover:text-stone-900 dark:bg-stone-800 dark:text-stone-300 dark:hover:text-white"
                 >
                   {sample}
                 </button>
               ))}
             </div>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-stone-500 dark:text-stone-400">
-              Bấm <Plus className="inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> cạnh một từ để lưu vào bộ thẻ của bạn rồi học ở mục Học tập.
-            </p>
+            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+              <li>Chọn <b className="font-semibold text-stone-800 dark:text-stone-200">TOPIK 1–6</b> ở trên để xem danh sách từ theo cấp.</li>
+              <li>Bấm <Plus className="inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> cạnh một từ để lưu vào bộ thẻ, rồi học ở mục Học tập.</li>
+            </ul>
           </section>
         ) : loading ? (
           <section className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900/70" aria-busy="true" aria-label="Đang tra từ điển">

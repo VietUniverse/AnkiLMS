@@ -43,7 +43,7 @@ export default function ExplorePage() {
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" } | null>(null);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [addedNotice, setAddedNotice] = useState<string | null>(null);
-  const [view, setView] = useState<"list" | "bento">("list");
+  const [view, setView] = useState<"list" | "bento">("bento");
   const [courseDecks, setCourseDecks] = useState<TopikDeck[]>([]);
   const [seoul1ADeck, setSeoul1ADeck] = useState<CuratedDeckItem | null>(null);
   const [sharedDecks, setSharedDecks] = useState<CuratedDeckItem[]>([]);
@@ -78,7 +78,8 @@ export default function ExplorePage() {
   // Ghi nhớ kiểu hiển thị người dùng đã chọn (danh sách hoặc bento).
   useEffect(() => {
     try {
-      if (window.localStorage.getItem("haechivn_explore_view") === "bento") setView("bento");
+      // Mặc định bento; chỉ đổi khi người dùng đã chọn danh sách.
+      if (window.localStorage.getItem("haechivn_explore_view") === "list") setView("list");
     } catch {}
   }, []);
 
