@@ -8,12 +8,21 @@ import { ApiClient, UserProfile } from "../../lib/apiClient";
 import { useApp } from "../../contexts/AppProvider";
 import { TranslationLanguage } from "../../lib/translationPreference";
 import { PolicyAcceptance } from "../../components/PolicyAcceptance";
+import { STUDY_BACKGROUND_GALLERY } from "../../lib/studyBackground";
+
+const LOGIN_BACKGROUNDS = ["/images/login-bg.webp", ...STUDY_BACKGROUND_GALLERY];
 
 export default function LoginPage() {
   const router = useRouter();
   const { currentUser, setCurrentUser, isAuthReady } = useApp();
 
   const [isRegister, setIsRegister] = useState(false);
+  // Chọn ảnh nền sau khi mount: random lúc render sẽ lệch với HTML dựng sẵn (static export).
+  const [background, setBackground] = useState<string | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => setBackground(LOGIN_BACKGROUNDS[Math.floor(Math.random() * LOGIN_BACKGROUNDS.length)]), 0);
+    return () => clearTimeout(timer);
+  }, []);
   const [account, setAccount] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -120,7 +129,7 @@ export default function LoginPage() {
       className="login-page-root min-h-screen w-full flex items-center justify-center p-4 sm:p-6 lg:p-10 relative font-sans overflow-y-auto"
       style={{
         backgroundColor: "#020617",
-        backgroundImage: "url('/images/login-bg.webp')",
+        backgroundImage: background ? `url('${background}')` : undefined,
         backgroundPosition: "center",
         backgroundSize: "cover",
         backgroundRepeat: "no-repeat",

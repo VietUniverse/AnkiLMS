@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DOMPurify from "dompurify";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Headphones, ListChecks, Loader2, Play, RotateCcw, XCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, Headphones, ListChecks, Loader2, Pause, Play, Repeat, RotateCcw, XCircle } from "lucide-react";
 import { ApiClient } from "../lib/apiClient";
 import { findTopikQuestionType } from "../data/topikQuestionTypes";
 
@@ -19,7 +19,7 @@ type ArchiveQuestion = {
   replay?: [number, number];
   explanation?: string;
 };
-type ArchiveGroup = { from: number; to: number; instruction?: string };
+type ArchiveGroup = { from: number; to: number; instruction?: string; passage?: string; example?: { html?: string; options?: string[]; answer?: number } };
 // round/year: phần lấy từ một kỳ khác (luyện theo dạng đề gộp câu của nhiều kỳ).
 type ArchiveSection = { id: string; title: string; minutes?: number; audio?: string; groups?: ArchiveGroup[]; questions: ArchiveQuestion[]; round?: number; year?: number };
 type ArchiveExam = { id: string; round: number; year: number; level: "TOPIK I" | "TOPIK II"; sections: ArchiveSection[]; title?: string };
@@ -78,6 +78,8 @@ function imageUrl(round: number, path?: string) {
   return `/topik-archive/data/images/${round}__images_${file}`;
 }
 
+const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5];
+
 function formatTime(seconds: number) {
   return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
 }
@@ -109,6 +111,11 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
   const audioRef = useRef<HTMLAudioElement>(null);
   const fullscreenRootRef = useRef<HTMLElement>(null);
   const stopAtRef = useRef<number | null>(null);
+  const windowStartRef = useRef(0);
+  const loopRef = useRef(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [loop, setLoop] = useState(false);
+  const [playbackRate, setPlaybackRate] = useState(1);
   const submittedRef = useRef(false);
   const startedRef = useRef(started);
   const submitRef = useRef<() => void>(() => undefined);
@@ -117,6 +124,8 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
 
   const section = sections[sectionIndex];
   const question = section?.questions[index];
+  // Bỏ nhãn điểm "(3점)" ở đầu đề: điểm đã hiện ở dòng số câu.
+  const promptHtml = question?.prompt?.html?.replace(/^\s*\(\d+점\)\s*(<br\s*\/?>\s*)*/, "").trim();
   const group = section?.groups?.find((item) => question && question.no >= item.from && question.no <= item.to);
   const questionKey = question ? `${sectionIndex}:${question.no}` : "";
   const selected = question ? answers[questionKey] : undefined;
@@ -193,10 +202,12 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     const segmentStart = start ?? 0;
     const segmentEnd = end ?? null;
     stopAtRef.current = end ?? null;
+    windowStartRef.current = segmentStart;
     setAudioWindow([segmentStart, segmentEnd]);
     const startPlayback = () => {
       if (requestId !== playRequestRef.current || !audioRef.current) return;
       audio.currentTime = segmentStart;
+      audio.playbackRate = mode === "practice" ? playbackRate : 1;
       setAudioTime(segmentStart);
       void audio.play().catch(() => undefined);
     };
@@ -305,6 +316,20 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [choose, nextQuestion, previousQuestion, question, submitted]);
 
+  const togglePracticeAudio = () => {
+    const audio = audioRef.current;
+    if (!audio || !question) return;
+    if (!audio.paused) { audio.pause(); return; }
+    // Đang dừng giữa đoạn thì phát tiếp, đã hết đoạn thì phát lại từ đầu câu.
+    if (stopAtRef.current != null && audio.currentTime < stopAtRef.current - 0.2) void audio.play().catch(() => undefined);
+    else play(question.audio?.[0] ?? question.replay?.[0], question.audio?.[1] ?? question.replay?.[1]);
+  };
+
+  const changePlaybackRate = (rate: number) => {
+    setPlaybackRate(rate);
+    if (audioRef.current) audioRef.current.playbackRate = rate;
+  };
+
   const seekPracticeAudio = (value: number) => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -338,7 +363,7 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
 
   return <main ref={fullscreenRootRef} className={`topik-archive ${mode === "mock" ? "h-screen max-h-screen min-h-screen w-full overflow-y-auto overflow-x-hidden bg-slate-950 p-3 sm:p-6 pb-36" : "mx-auto max-w-4xl space-y-4 pb-24 animate-fadeIn"}`}>
     <style>{ARCHIVE_CSS}</style>
-    <audio ref={audioRef} onLoadedMetadata={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onDurationChange={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onTimeUpdate={(event) => { const current = event.currentTarget.currentTime; setAudioTime(current); if (stopAtRef.current != null && current >= stopAtRef.current) { event.currentTarget.pause(); stopAtRef.current = null; } }} onPause={(event) => { const audio = event.currentTarget; if (mode === "mock" && startedRef.current && !submittedRef.current && audio.currentTime < audio.duration) void audio.play().catch(() => undefined); }} preload="auto" className="hidden" />
+    <audio ref={audioRef} onLoadedMetadata={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onDurationChange={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onTimeUpdate={(event) => { const current = event.currentTarget.currentTime; setAudioTime(current); if (stopAtRef.current != null && current >= stopAtRef.current) { if (loopRef.current) event.currentTarget.currentTime = windowStartRef.current; else { event.currentTarget.pause(); stopAtRef.current = null; } } }} onPlay={() => setIsPlaying(true)} onPause={(event) => { setIsPlaying(false); const audio = event.currentTarget; if (mode === "mock" && startedRef.current && !submittedRef.current && audio.currentTime < audio.duration) void audio.play().catch(() => undefined); }} preload="auto" className="hidden" />
     
     <div className={mode === "mock" ? "mx-auto max-w-5xl space-y-4 pb-12" : "space-y-4"}>
       <header className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4 ${mode === "mock" ? "sticky top-0 z-30" : ""}`}>
@@ -349,16 +374,6 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
           <button onClick={() => setShowMap((value) => !value)} className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-[11px] font-bold text-slate-300"><ListChecks className="h-4 w-4" />{Object.keys(answers).length}/{allQuestions.length}</button>
         </div>
       </header>
-
-      {section.id === "listening" && section.audio && <section className="rounded-2xl bg-slate-900 p-4" aria-label="Tiến trình audio bài nghe">
-        <div className="flex items-center justify-between gap-3 text-xs"><span className="font-bold text-slate-200">{mode === "mock" ? "Bài nghe · tự phát liên tục" : `Nghe câu ${question.no} · tự phát`}</span><span className="font-mono text-slate-300">{formatTime(mode === "mock" ? audioTime : Math.max(0, audioTime - audioWindow[0]))} / {formatTime(mode === "mock" ? audioDuration : Math.max(0, (audioWindow[1] ?? audioDuration) - audioWindow[0]))}</span></div>
-        <div className="mt-3 flex items-center gap-3">
-          <input aria-label="Tiến trình audio" type="range" min={mode === "mock" ? 0 : audioWindow[0]} max={Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1)} step="0.1" value={Math.min(audioTime, Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1))} disabled={mode === "mock" || !audioDuration} onChange={(event) => seekPracticeAudio(Number(event.target.value))} className={`h-2 min-w-0 flex-1 accent-sky-500 ${mode === "mock" ? "cursor-not-allowed opacity-70" : "cursor-pointer"}`} />
-          <span className="shrink-0 text-[10px] font-bold text-slate-400">Còn {formatTime(Math.max(0, (mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration) - audioTime))}</span>
-          {mode === "practice" && <button onClick={() => play(question.audio?.[0] ?? question.replay?.[0], question.audio?.[1] ?? question.replay?.[1])} aria-label="Phát lại câu hiện tại" className="rounded-lg border border-sky-400/25 bg-sky-400/10 p-2 text-sky-200"><Play className="h-4 w-4" /></button>}
-        </div>
-        {mode === "mock" && <p className="mt-2 text-[10px] text-slate-400">Không thể tua hoặc tạm dừng trong khi thi.</p>}
-      </section>}
 
       {sections.length > 1 && sections.length <= 2 && <div className="flex flex-wrap gap-2">
         {sections.map((item, itemIndex) => <button key={itemIndex} onClick={() => goTo(itemIndex, 0)} className={`rounded-xl border px-4 py-2 text-xs font-black transition ${itemIndex === sectionIndex ? "border-sky-400/60 bg-sky-400/10 text-sky-700 dark:text-sky-200" : "border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white"}`}>{item.id === "listening" ? <Headphones className="mr-1.5 inline h-3.5 w-3.5" /> : null}{item.round ? `Kỳ ${item.round}` : item.id === "listening" ? "Nghe" : "Đọc"} · {item.questions.length} câu</button>)}
@@ -375,8 +390,14 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
         </div>
 
         {group?.instruction && <div className="mt-4 rounded-xl bg-slate-950/60 px-4 py-3"><p className="whitespace-pre-line text-xs leading-6 text-slate-300" dangerouslySetInnerHTML={{ __html: safeHtml(group.instruction) }} /></div>}
+        {group?.example && <div className="mt-3 rounded-xl bg-slate-950/60 px-4 py-3 font-noto text-xs leading-6 text-slate-300">
+          <p className="font-bold text-slate-400">&lt;보기&gt;</p>
+          {group.example.html && <div className="[&_br+br]:hidden" dangerouslySetInnerHTML={{ __html: safeHtml(group.example.html) }} />}
+          {group.example.options && <p className="mt-1">{group.example.options.map((option, optionIndex) => <span key={optionIndex} className={`mr-4 inline-block ${optionIndex + 1 === group.example?.answer ? "font-bold text-slate-100" : ""}`}>{"①②③④"[optionIndex]} {option}</span>)}</p>}
+        </div>}
+        {group?.passage && <div className="mt-4 whitespace-pre-line rounded-xl bg-slate-950/60 p-4 font-noto text-sm leading-7 text-slate-100" dangerouslySetInnerHTML={{ __html: safeHtml(group.passage) }} />}
 
-        {question.prompt?.html && <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4 font-noto text-sm leading-7 text-slate-100 [&_.exam-box]:rounded-lg [&_.exam-box]:border [&_.exam-box]:border-slate-700 [&_.exam-box]:p-3 [&_b]:font-black" dangerouslySetInnerHTML={{ __html: safeHtml(question.prompt.html) }} />}
+        {promptHtml && <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4 font-noto text-sm leading-7 text-slate-100 [&_.exam-box]:rounded-lg [&_.exam-box]:border [&_.exam-box]:border-slate-700 [&_.exam-box]:p-3 [&_b]:font-black" dangerouslySetInnerHTML={{ __html: safeHtml(promptHtml) }} />}
         {question.prompt?.image && <figure className="mt-4 overflow-hidden rounded-xl border border-slate-800 bg-white p-2 text-center"><img src={imageUrl(round, question.prompt.image)} alt={question.prompt.alt || `Câu ${question.no}`} className="mx-auto max-h-[300px] sm:max-h-[340px] md:max-h-[360px] w-auto max-w-full object-contain" loading="lazy" /></figure>}
 
         <div className={`mt-4 grid gap-2 pb-2 ${question.layout === 4 ? "sm:grid-cols-2" : question.layout === 2 ? "sm:grid-cols-2" : ""}`}>
@@ -396,6 +417,18 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
             </button>;
           })}
         </div>
+
+        {section.id === "listening" && section.audio && <div className="mt-4 rounded-xl bg-slate-950/60 p-3" aria-label="Bài nghe">
+          <div className="flex items-center gap-3">
+            {mode === "practice" && <button onClick={togglePracticeAudio} aria-label={isPlaying ? "Tạm dừng" : "Phát"} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white hover:bg-sky-600">{isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</button>}
+            <input aria-label="Tiến trình audio" type="range" min={mode === "mock" ? 0 : audioWindow[0]} max={Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1)} step="0.1" value={Math.min(audioTime, Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1))} disabled={mode === "mock" || !audioDuration} onChange={(event) => seekPracticeAudio(Number(event.target.value))} className={`h-1.5 min-w-0 flex-1 accent-sky-500 ${mode === "mock" ? "cursor-not-allowed" : "cursor-pointer"}`} />
+            <span className="shrink-0 font-mono text-[11px] text-slate-400">{formatTime(mode === "mock" ? audioTime : Math.max(0, audioTime - audioWindow[0]))} / {formatTime(mode === "mock" ? audioDuration : Math.max(0, (audioWindow[1] ?? audioDuration) - audioWindow[0]))}</span>
+          </div>
+          {mode === "practice" ? <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {PLAYBACK_RATES.map((rate) => <button key={rate} onClick={() => changePlaybackRate(rate)} aria-pressed={playbackRate === rate} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${playbackRate === rate ? "bg-sky-500 text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>{rate}×</button>)}
+            <button onClick={() => { loopRef.current = !loop; setLoop(!loop); }} aria-pressed={loop} className={`ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold ${loop ? "bg-sky-500 text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}><Repeat className="h-3.5 w-3.5" /> Lặp lại</button>
+          </div> : <p className="mt-2 text-[10px] text-slate-400">Bài nghe phát liên tục, không thể tua hoặc tạm dừng.</p>}
+        </div>}
 
         {(submitted || (mode === "practice" && isChecked)) && <div className="mt-4 rounded-xl border border-indigo-400/20 bg-indigo-400/[0.05] p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-indigo-300">Đáp án {question.answer} · Giải thích</p>
