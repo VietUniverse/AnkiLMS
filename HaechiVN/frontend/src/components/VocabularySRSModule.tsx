@@ -1624,7 +1624,9 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
   // Smart ChatGPT prompt URL
   const chatGptUrl = useMemo(() => {
     if (!currentCard) return "#";
-    const promptText = `Giải thích chi tiết cho tôi về từ vựng tiếng Hàn ${cleanTextOnly(currentCard.word)} với nghĩa là ${cleanTextOnly(currentCard.meaning)}. Bao gồm: cách phát âm; phân tích âm Hán-Việt (nếu có); từ loại; 2-3 câu ví dụ tự nhiên kèm dịch nghĩa; collocation đi kèm và mẹo ghi nhớ cho người học.`;
+    const promptText = currentCard.sentenceData
+      ? `Giải thích ngữ pháp trong câu tiếng Hàn "${cleanTextOnly(currentCard.word)}" (nghĩa: ${cleanTextOnly(currentCard.meaning)}), tập trung vào mẫu ${currentCard.sentenceData.grammar}. Bao gồm: ý nghĩa và cách chia của mẫu ngữ pháp; phân tích từng thành phần trong câu; 3 câu ví dụ tự nhiên kèm dịch nghĩa; lỗi người học hay mắc.`
+      : `Giải thích chi tiết cho tôi về từ vựng tiếng Hàn ${cleanTextOnly(currentCard.word)} với nghĩa là ${cleanTextOnly(currentCard.meaning)}. Bao gồm: cách phát âm; phân tích âm Hán-Việt (nếu có); từ loại; 2-3 câu ví dụ tự nhiên kèm dịch nghĩa; collocation đi kèm và mẹo ghi nhớ cho người học.`;
     return `https://chatgpt.com/?prompt=${encodeURIComponent(promptText)}`;
   }, [currentCard]);
 
@@ -2003,6 +2005,13 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             
             {/* THẺ CÂU MẪU NGỮ PHÁP: cả mặt Đọc lẫn mặt Gõ */}
             {currentCard.sentenceData && (
+              // Vuốt kiểu Tinder như thẻ từ vựng (ô điền và nút bấm không bắt vuốt).
+              <div
+                {...tinderHandlers}
+                className={`relative w-full ${tinderActive ? "touch-pan-y" : ""}`}
+                style={tinderActive && dragX !== 0 ? { transform: `translateX(${dragX}px) rotate(${dragX / 25}deg)` } : undefined}
+              >
+              {swipeOverlay}
               <SentenceStudyCard
                 key={stateKeyOf(currentCard)}
                 data={currentCard.sentenceData}
@@ -2011,9 +2020,14 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                 onTyped={setTypedInput}
                 onSubmit={revealAnswer}
                 onPlay={playCurrentSound}
-                hasAudio={Boolean(currentCard.audio_word)}
+                hasAudio={Boolean(currentCard.audio_word) && !hideWordAudio}
                 cardStyle={cardStyle}
+                // Thẻ ngữ pháp không có nút Từ điển, chỉ ChatGPT (theo cài đặt ẩn ChatGPT).
+                actions={!hideChatGpt && (
+                  <a href={chatGptUrl} target="_blank" rel="noopener noreferrer" className="sc-action" title="Hỏi ChatGPT về ngữ pháp câu này (mở tab mới)">ChatGPT</a>
+                )}
               />
+              </div>
             )}
 
             {/* CHẾ ĐỘ THẺ LUYỆN VIẾT TOPIK II (CÂU 51~54) VỚI Ô GÕ TỰ ĐỘNG CHẤM */}

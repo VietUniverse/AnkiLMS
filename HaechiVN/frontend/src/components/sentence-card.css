@@ -39,7 +39,12 @@
 html[data-theme] body .sc-card input.sc-blank { background-color: var(--sc-blank) !important; color: var(--sc-accent) !important;
   border-color: transparent !important; border-bottom-color: color-mix(in srgb, var(--sc-accent) 45%, transparent) !important; }
 html[data-theme] body .sc-card input.sc-blank:focus { background-color: color-mix(in srgb, var(--sc-accent) 16%, transparent) !important; border-bottom-color: var(--sc-accent) !important; }
-.sc-hint { margin: 0; font-size: 13px; color: var(--sc-muted); }
+/* Nút ChatGPT: chữ nhỏ, không khung, như thanh dưới thẻ từ vựng. */
+.sc-actions { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+.sc-action { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  color: var(--sc-muted); background: transparent; border: 0; cursor: pointer; text-decoration: none; transition: background-color .15s, color .15s; }
+.sc-action:hover { background: var(--sc-fill); color: var(--sc-accent); }
+.sc-action:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
 /* Gợi ý _ _ _ dưới câu: mỗi ô điền một nhóm, các nhóm cách nhau rộng hơn. */
 .sc-hints { gap: 6px 26px; font-family: "Noto Sans KR", system-ui, sans-serif; }
 .sc-hint-group { display: inline-flex; gap: 6px; }

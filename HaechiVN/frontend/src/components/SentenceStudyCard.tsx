@@ -18,13 +18,15 @@ type Props = {
   hasAudio: boolean;
   /** Nền thẻ của màn học (độ trong suốt người dùng chọn), để thẻ câu đọc được trên ảnh nền. */
   cardStyle?: React.CSSProperties;
+  /** Nút ChatGPT theo cài đặt học; hiện ở chân thẻ. */
+  actions?: React.ReactNode;
 };
 
 const clean = (html: string) => DOMPurify.sanitize(html, { ADD_ATTR: ["class"] });
 
 // Thẻ câu mẫu ngữ pháp: một tấm thẻ như thẻ từ vựng, câu căn giữa; mặt sau mở bản dịch và hai khối giải thích
 // (desktop hai cột: phân tích | ngữ pháp trong sách, điện thoại xếp dọc).
-export function SentenceStudyCard({ data, typing, flipped, onTyped, onSubmit, onPlay, hasAudio, cardStyle }: Props) {
+export function SentenceStudyCard({ data, typing, flipped, onTyped, onSubmit, onPlay, hasAudio, cardStyle, actions }: Props) {
   const parts = useMemo(() => splitSentence(clean(data.html)), [data.html]);
   const answers = useMemo(() => parts.flatMap((p) => ("answer" in p ? [p.answer] : [])), [parts]);
   // Chỉ số ô điền của từng đoạn (-1 với đoạn chữ thường).
@@ -34,6 +36,8 @@ export function SentenceStudyCard({ data, typing, flipped, onTyped, onSubmit, on
   );
   const [values, setValues] = useState<string[]>(() => answers.map(() => ""));
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  const flipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (flipTimer.current) clearTimeout(flipTimer.current); }, []);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -44,6 +48,16 @@ export function SentenceStudyCard({ data, typing, flipped, onTyped, onSubmit, on
     const next = values.map((v, j) => (j === i ? value : v));
     setValues(next);
     onTyped(sentenceAnswerKey(next));
+    // Gõ đúng hết thì tự lật như thẻ Gõ từ vựng. Đợi một nhịp vì bộ gõ tiếng Hàn có thể tạm khớp
+    // giữa chừng (아 trước khi thành 안); gõ tiếp trong nhịp đó thì huỷ.
+    if (flipTimer.current) clearTimeout(flipTimer.current);
+    if (answers.every((answer, j) => isAnswerRight(next[j] || "", answer))) {
+      flipTimer.current = setTimeout(() => {
+        flipTimer.current = null;
+        (document.activeElement as HTMLElement | null)?.blur();
+        onSubmit();
+      }, 350);
+    }
   };
 
   const onKeyDown = (i: number) => (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -141,8 +155,9 @@ export function SentenceStudyCard({ data, typing, flipped, onTyped, onSubmit, on
             })}
           </div>
         )}
-        {typing && !flipped && <p className="sc-hint">Điền phần ngữ pháp rồi nhấn Enter.</p>}
       </div>
+
+      {actions && (!typing || flipped) && <div className="sc-actions">{actions}</div>}
 
       {flipped && (
         <div className="sc-panels">
