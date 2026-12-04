@@ -602,22 +602,61 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
              GROUP BY user_id, card_id`,
           ).bind(asg.deckName || asg.title, ...ids, dayStart).all<{ userId: string; cardId: number; firstState: number }>()
         : { results: [] as { userId: string; cardId: number; firstState: number }[] };
-      const byUser = new Map<string, { newCards: number; reviewCards: number; subdecks: Record<string, { newCards: number; reviewCards: number }> }>();
+      // Thẻ đã học có hạn ôn từ hôm nay trở về trước (chưa ôn). Đếm thẻ, gồm cả thẻ Typing.
+      const dueRows = ids.length
+        ? await env.DB.prepare(
+            `SELECT user_id AS userId, card_id AS cardId FROM card_states
+             WHERE deck_id = ? AND user_id IN (${ids.map(() => "?").join(",")}) AND state != 'new' AND reps > 0 AND due_date <= ?`,
+          ).bind(asg.deckName || asg.title, ...ids, vnToday).all<{ userId: string; cardId: number }>()
+        : { results: [] as { userId: string; cardId: number }[] };
+      type Bucket = { newCards: number; reviewCards: number; due: number };
+      const byUser = new Map<string, Bucket & { subdecks: Record<string, Bucket> }>();
+      const entryOf = (userId: string, sub: string) => {
+        const entry = byUser.get(userId) || { newCards: 0, reviewCards: 0, due: 0, subdecks: {} };
+        byUser.set(userId, entry);
+        return { entry, bucket: entry.subdecks[sub] || (entry.subdecks[sub] = { newCards: 0, reviewCards: 0, due: 0 }) };
+      };
       for (const row of rows.results || []) {
         // Thẻ Typing lưu id âm; cùng từ với thẻ Review.
         const sub = subOf.get(Math.abs(Number(row.cardId)));
         if (sub === undefined) continue;
-        const entry = byUser.get(row.userId) || { newCards: 0, reviewCards: 0, subdecks: {} };
-        const bucket = entry.subdecks[sub] || (entry.subdecks[sub] = { newCards: 0, reviewCards: 0 });
+        const { entry, bucket } = entryOf(row.userId, sub);
         if (Number(row.firstState) === 0) { entry.newCards += 1; bucket.newCards += 1; }
         else { entry.reviewCards += 1; bucket.reviewCards += 1; }
-        byUser.set(row.userId, entry);
+      }
+      for (const row of dueRows.results || []) {
+        const sub = subOf.get(Math.abs(Number(row.cardId)));
+        if (sub === undefined) continue;
+        const { entry, bucket } = entryOf(row.userId, sub);
+        entry.due += 1;
+        bucket.due += 1;
       }
       return jsonResponse({
         date: vnToday,
         subdecks: [...subTotals.entries()].filter(([name]) => name).map(([name, total]) => ({ name, total })),
-        students: ids.map((id) => ({ userId: id, ...(byUser.get(id) || { newCards: 0, reviewCards: 0, subdecks: {} }) })),
+        students: ids.map((id) => ({ userId: id, ...(byUser.get(id) || { newCards: 0, reviewCards: 0, due: 0, subdecks: {} }) })),
       });
+    }
+
+    if (body.action === "student_due") {
+      // Số thẻ đến hạn chưa ôn của một học viên trong từng bài tập của lớp (chỉ giáo viên).
+      if (!isManager || !body.memberId) return errorResponse("Chỉ giáo viên mới xem được tiến độ học viên.", 403);
+      const member = await env.DB.prepare("SELECT 1 AS ok FROM classroom_members WHERE class_id = ? AND user_id = ? AND status = 'approved'")
+        .bind(classId, body.memberId).first();
+      if (!member) return errorResponse("Học viên không thuộc lớp này.", 404);
+      const decks = await env.DB.prepare("SELECT id, COALESCE(NULLIF(deck_name, ''), title) AS deckId FROM class_assignments WHERE class_id = ?")
+        .bind(classId).all<{ id: string; deckId: string }>();
+      const deckIds = [...new Set((decks.results || []).map((d) => d.deckId))];
+      const vnToday = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
+      const counts = deckIds.length
+        ? await env.DB.prepare(
+            `SELECT deck_id AS deckId, COUNT(*) AS due FROM card_states
+             WHERE user_id = ? AND deck_id IN (${deckIds.map(() => "?").join(",")}) AND state != 'new' AND reps > 0 AND due_date <= ?
+             GROUP BY deck_id`,
+          ).bind(body.memberId, ...deckIds, vnToday).all<{ deckId: string; due: number }>()
+        : { results: [] as { deckId: string; due: number }[] };
+      const dueByDeck = new Map((counts.results || []).map((r) => [r.deckId, Number(r.due) || 0]));
+      return jsonResponse({ due: Object.fromEntries((decks.results || []).map((d) => [d.id, dueByDeck.get(d.deckId) || 0])) });
     }
 
     if (body.action === "update_assignment") {

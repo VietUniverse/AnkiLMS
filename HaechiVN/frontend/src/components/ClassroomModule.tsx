@@ -514,6 +514,10 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
 
   // Per-assignment student progress modal
   const [progressAssignmentId, setProgressAssignmentId] = useState<string | null>(null);
+  // Hộp tiến độ một học viên qua mọi bài tập (chỉ giáo viên).
+  const [studentProgressId, setStudentProgressId] = useState<string | null>(null);
+  const [studentDue, setStudentDue] = useState<Record<string, number> | null>(null);
+  const [studentDueError, setStudentDueError] = useState<string | null>(null);
   const [progressToday, setProgressToday] = useState<Awaited<ReturnType<typeof ApiClient.getClassAssignmentToday>> | null>(null);
   const [progressTodayError, setProgressTodayError] = useState<string | null>(null);
   const [progressSubdeck, setProgressSubdeck] = useState<string>("");
@@ -1285,6 +1289,19 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       setProgressSubdeck("");
     };
   }, [progressAssignmentId, selectedClassId, demo]);
+
+  useEffect(() => {
+    if (!studentProgressId || !selectedClassId || demo) return;
+    let cancelled = false;
+    ApiClient.getClassStudentDue(selectedClassId, studentProgressId)
+      .then((data) => { if (!cancelled) setStudentDue(data); })
+      .catch((error) => { if (!cancelled) setStudentDueError(error instanceof Error ? error.message : "Không tải được số thẻ đến hạn."); });
+    return () => {
+      cancelled = true;
+      setStudentDue(null);
+      setStudentDueError(null);
+    };
+  }, [studentProgressId, selectedClassId, demo]);
 
   // Deep link /classes/<mã lớp>: mở đúng lớp sau khi danh sách tải xong (một lần).
   const appliedInitialCodeRef = useRef(false);
@@ -2223,12 +2240,31 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                                 <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">Vào {shortDate(member.joinedAt)}</span>
                               </div>
                             </div>
-                            <div className="col-start-1 row-start-2 flex items-center gap-2 pl-11 sm:col-start-auto sm:row-start-auto sm:pl-0">
-                              <span className="w-9 shrink-0 text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">{memberDone}/{totalAssignments}</span>
-                              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
-                                <span className="block h-full rounded-full bg-sky-600" style={{ width: `${memberPercent}%` }} />
-                              </span>
-                            </div>
+                            {(() => {
+                              const bar = (
+                                <>
+                                  <span className="w-9 shrink-0 text-left text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">{memberDone}/{totalAssignments}</span>
+                                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                                    <span className="block h-full rounded-full bg-sky-600" style={{ width: `${memberPercent}%` }} />
+                                  </span>
+                                </>
+                              );
+                              const cell = "col-start-1 row-start-2 flex items-center gap-2 pl-11 sm:col-start-auto sm:row-start-auto sm:pl-0";
+                              return canManageClass ? (
+                                <button
+                                  type="button"
+                                  onClick={() => setStudentProgressId(member.id)}
+                                  title="Xem tiến độ từng bài"
+                                  aria-label={`Tiến độ từng bài của ${member.name}`}
+                                  className={`${cell} -my-1 cursor-pointer rounded-lg py-1 transition-colors hover:bg-slate-100 sm:-mx-1.5 sm:px-1.5 dark:hover:bg-white/5`}
+                                >
+                                  {bar}
+                                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                                </button>
+                              ) : (
+                                <div className={cell}>{bar}</div>
+                              );
+                            })()}
                             <span
                               className={`hidden text-right text-xs font-black tabular-nums sm:block ${
                                 memberMemory === null ? "text-slate-400" : memberMemory >= 85 ? "text-emerald-600 dark:text-emerald-400" : memberMemory < 60 ? "text-rose-600 dark:text-rose-400" : "text-slate-700 dark:text-slate-200"
@@ -2375,11 +2411,99 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
         </>
         )}
 
+        {studentProgressId && (() => {
+          const student = studentMembers.find((m) => m.id === studentProgressId);
+          if (!student) return null;
+          const close = () => setStudentProgressId(null);
+          const rows = selectedClass.assignments
+            .filter((asg) => !asg.assignedUserIds || asg.assignedUserIds.includes(student.id))
+            .map((asg) => {
+              const point = (asg.progress || []).find((p) => p.studentId === student.id);
+              const total = point?.totalCards || asg.totalCards || 0;
+              const reviewed = point?.reviewedCards || 0;
+              return { id: asg.id, title: asg.title, total, reviewed, left: Math.max(0, total - reviewed), percent: percentOf(reviewed, total), completed: Boolean(point?.completed) };
+            });
+          const dueOf = (id: string) => (studentDue ? studentDue[id] || 0 : null);
+          const totals = rows.reduce((sum, r) => ({ left: sum.left + r.left, due: sum.due + (dueOf(r.id) || 0) }), { left: 0, due: 0 });
+          return (
+          <div
+            className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Tiến độ của ${student.name}`}
+            onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+            onKeyDown={(event) => { if (event.key === "Escape") close(); }}
+          >
+            <div className="flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl bg-white sm:rounded-2xl dark:bg-[#0f1b38]">
+              <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-5">
+                <div className="min-w-0">
+                  <h3 className="truncate text-lg font-black text-slate-900 dark:text-white">{student.name}</h3>
+                  <p className="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    {rows.filter((r) => r.completed).length}/{rows.length} bài xong
+                    {" · "}<span className="text-srs-new-strong dark:text-srs-new-soft">còn {totals.left} mới</span>
+                    {" · "}<span className="text-amber-700 dark:text-amber-400">{studentDue ? `${totals.due} đến hạn` : studentDueError ? "lỗi tải thẻ đến hạn" : demo ? "đến hạn: không có ở bản mẫu" : "đang tải…"}</span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={close}
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/5 dark:hover:text-white"
+                  aria-label="Đóng"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
+                {rows.length === 0 ? (
+                  <p className="py-8 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">Chưa có bài tập nào giao cho học viên này.</p>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-[minmax(0,1fr)_3rem_3.5rem] items-center gap-x-3 border-b border-slate-200 pb-2 text-[11px] font-bold text-slate-500 dark:border-white/10 dark:text-slate-400">
+                      <span>Bài tập</span>
+                      <span className="text-right text-srs-new-strong dark:text-srs-new-soft" title="Số từ chưa học lần nào">Mới còn</span>
+                      <span className="text-right text-amber-700 dark:text-amber-400" title="Thẻ đã đến hạn mà chưa ôn">Đến hạn</span>
+                    </div>
+                    <div className="divide-y divide-slate-100 dark:divide-white/5">
+                      {rows.map((row) => {
+                        const due = dueOf(row.id);
+                        return (
+                          <div key={row.id} className="grid grid-cols-[minmax(0,1fr)_3rem_3.5rem] items-center gap-x-3 py-2.5">
+                            <div className="min-w-0">
+                              <p className="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
+                                {row.completed && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-label="Đã xong" />}
+                                <span className="truncate">{row.title}</span>
+                              </p>
+                              <div className="mt-1 flex items-center gap-2">
+                                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                                  <span className={`block h-full rounded-full ${row.completed ? "bg-emerald-500" : "bg-sky-600"}`} style={{ width: `${row.percent}%` }} />
+                                </span>
+                                <span className="shrink-0 text-[11px] font-bold tabular-nums text-slate-600 dark:text-slate-300">{row.reviewed}/{row.total} · {row.percent}%</span>
+                              </div>
+                            </div>
+                            <span className="text-right text-sm font-black tabular-nums text-srs-new-strong dark:text-srs-new-soft">
+                              {row.left || <span className="text-slate-300 dark:text-slate-600">0</span>}
+                            </span>
+                            <span className="text-right text-sm font-black tabular-nums text-amber-700 dark:text-amber-400">
+                              {due === null ? "—" : due || <span className="text-slate-300 dark:text-slate-600">0</span>}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+          );
+        })()}
+
         {progressAssignment && (() => {
           const todayOf = (userId: string) => {
             const row = progressToday?.students.find((st) => st.userId === userId);
             if (!row) return null;
-            return progressSubdeck ? row.subdecks[progressSubdeck] || { newCards: 0, reviewCards: 0 } : row;
+            return progressSubdeck ? row.subdecks[progressSubdeck] || { newCards: 0, reviewCards: 0, due: 0 } : row;
           };
           const todayTotals = progressRows.reduce(
             (sum, r) => {
@@ -2390,7 +2514,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
           );
           const studiedToday = progressRows.filter((r) => { const t = todayOf(r.id); return t && t.newCards + t.reviewCards > 0; }).length;
           const subdecks = progressToday?.subdecks || [];
-          const cols = "grid grid-cols-[minmax(0,1fr)_2.75rem_2.75rem_3.25rem] items-center gap-x-3 sm:grid-cols-[minmax(0,1fr)_10rem_3rem_3rem_3.5rem]";
+          const cols = "grid grid-cols-[minmax(0,1fr)_2.25rem_2.25rem_3rem_3rem] items-center gap-x-2.5 sm:grid-cols-[minmax(0,1fr)_10rem_3rem_3rem_3.5rem_3.5rem] sm:gap-x-3";
           const num = (v: number | undefined) => (progressToday ? (v ? v : <span className="text-slate-300 dark:text-slate-600">0</span>) : "—");
           return (
           <div
@@ -2478,6 +2602,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                       <span className="hidden sm:block" title="Số từ đã học trên tổng số từ của bài">Đã học</span>
                       <span className="text-right text-srs-new-strong dark:text-srs-new-soft" title="Thẻ mới học lần đầu hôm nay">Mới</span>
                       <span className="text-right text-rose-600 dark:text-rose-400" title="Thẻ ôn lại hôm nay">Ôn</span>
+                      <span className="text-right text-amber-700 dark:text-amber-400" title="Thẻ đã đến hạn mà học viên chưa ôn">Đến hạn</span>
                       <span className="text-right" title="Tỷ lệ thẻ trả lời đúng trên số thẻ đã học">Ghi nhớ</span>
                     </div>
                     <div className="divide-y divide-slate-100 dark:divide-white/5">
@@ -2493,6 +2618,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                               <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                                 {row.lastStudiedAt ? `Học gần nhất ${shortDate(row.lastStudiedAt)}` : "Chưa học"}
                                 <span className="sm:hidden"> · {row.reviewed}/{row.total}</span>
+                                {row.total > row.reviewed && <> · còn <span className="text-srs-new-strong dark:text-srs-new-soft">{row.total - row.reviewed} mới</span></>}
                               </p>
                             </div>
                             <div className="hidden items-center gap-2 sm:flex">
@@ -2503,6 +2629,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                             </div>
                             <span className="text-right text-sm font-black tabular-nums text-srs-new-strong dark:text-srs-new-soft">{num(t?.newCards)}</span>
                             <span className="text-right text-sm font-black tabular-nums text-rose-600 dark:text-rose-400">{num(t?.reviewCards)}</span>
+                            <span className="text-right text-sm font-black tabular-nums text-amber-700 dark:text-amber-400">{num(t?.due)}</span>
                             <span
                               className={`text-right text-sm font-black tabular-nums ${
                                 row.memory === null ? "text-slate-400" : row.memory >= 85 ? "text-emerald-600 dark:text-emerald-400" : row.memory < 60 ? "text-rose-600 dark:text-rose-400" : "text-slate-700 dark:text-slate-200"

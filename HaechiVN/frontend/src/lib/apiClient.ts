@@ -534,10 +534,22 @@ export class ApiClient {
     return data;
   }
 
+  /** Số thẻ đến hạn chưa ôn của một học viên, theo id bài tập (chỉ giáo viên). */
+  public static async getClassStudentDue(classId: string, memberId: string): Promise<Record<string, number>> {
+    const res = await fetch("/api/classes", {
+      method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "student_due", classId, memberId }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.due) throw new Error(data.error || "Không tải được số thẻ đến hạn.");
+    return data.due;
+  }
+
   public static async getClassAssignmentToday(classId: string, assignmentId: string): Promise<{
     date: string;
     subdecks: { name: string; total: number }[];
-    students: { userId: string; newCards: number; reviewCards: number; subdecks: Record<string, { newCards: number; reviewCards: number }> }[];
+    students: { userId: string; newCards: number; reviewCards: number; due: number; subdecks: Record<string, { newCards: number; reviewCards: number; due: number }> }[];
   }> {
     const res = await fetch("/api/classes", {
       method: "POST", credentials: "same-origin",
