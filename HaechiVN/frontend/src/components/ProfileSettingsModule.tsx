@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, ImagePlus, LoaderCircle, LockKeyhole, Palette, Save, UserRound, Users } from "lucide-react";
 import { useApp } from "../contexts/AppProvider";
+import { DeleteAccountSection } from "./DeleteAccountSection";
 import { TranslationLanguage, useTranslationLanguage } from "../lib/translationPreference";
 
 type Reward = { id: string; name: string; description: string; icon: string; kind: "badge" | "frame" | "background"; visual: string };
@@ -369,6 +370,8 @@ function SettingsForm() {
           Tìm thêm khung và ảnh nền
         </Link>
       </section>
+
+      <DeleteAccountSection email={currentUser?.email || ""} isAdmin={currentUser?.role === "admin"} />
 
       {message && !dirty && (
         <p

@@ -1,4 +1,5 @@
-import { Env, authenticateRequest, errorResponse, isSameOriginRequest, jsonResponse } from "./_utils";
+import { deleteUserData } from "./_deleteUser";
+import { Env, authenticateRequest, clearLegacySessionCookie, clearSessionCookie, errorResponse, getSessionToken, isSameOriginRequest, jsonResponse } from "./_utils";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const userId = new URL(request.url).searchParams.get("id")?.slice(0, 100);
@@ -115,5 +116,26 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
     return jsonResponse({ success: true, user: { avatar_url: avatarUrl } });
   } catch {
     return errorResponse("Không tải được ảnh đại diện lên.", 500);
+  }
+};
+
+// Người dùng tự xoá tài khoản: phải gõ lại đúng email đăng ký.
+export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
+  if (!isSameOriginRequest(request)) return errorResponse("Yêu cầu không hợp lệ.", 403);
+  const user = await authenticateRequest(request, env);
+  if (!user) return errorResponse("Đăng nhập để xoá tài khoản.", 401);
+  const body = (await request.json().catch(() => ({}))) as { email?: unknown };
+  const typed = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (!typed || typed !== String(user.email || "").trim().toLowerCase()) return errorResponse("Email không khớp với tài khoản.", 400);
+  if (user.role === "admin") return errorResponse("Tài khoản quản trị không thể tự xoá.", 409);
+  try {
+    await deleteUserData(env, String(user.id));
+    const token = getSessionToken(request);
+    if (token) await env.SESSIONS.delete(token).catch(() => undefined);
+    const response = jsonResponse({ success: true }, 200, { "Set-Cookie": clearSessionCookie() });
+    response.headers.append("Set-Cookie", clearLegacySessionCookie());
+    return response;
+  } catch {
+    return errorResponse("Không thể xoá tài khoản. Vui lòng thử lại.", 500);
   }
 };

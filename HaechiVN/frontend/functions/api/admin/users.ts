@@ -1,3 +1,4 @@
+import { deleteUserData } from "../_deleteUser";
 import { Env, authenticateAdminRequest, errorResponse, isSameOriginRequest, jsonResponse } from "../_utils";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
@@ -75,27 +76,7 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
     if (!target) return errorResponse("Không tìm thấy tài khoản.", 404);
     if (target.role === "admin") return errorResponse("Hãy chuyển tài khoản khỏi vai trò admin trước khi xóa.", 409);
 
-    const media = await env.DB.prepare(
-      `SELECT m.assignment_id AS assignmentId, m.asset_id AS assetId
-       FROM class_assignment_media m
-       JOIN class_assignments a ON a.id = m.assignment_id
-       LEFT JOIN classrooms c ON c.id = a.class_id
-       WHERE a.created_by = ? OR c.owner_id = ?`,
-    ).bind(userId, userId).all<{ assignmentId: string; assetId: string }>();
-
-    await env.DB.batch([
-      env.DB.prepare("DELETE FROM managed_lessons WHERE created_by = ?").bind(userId),
-      env.DB.prepare("DELETE FROM class_assignments WHERE created_by = ?").bind(userId),
-      env.DB.prepare("DELETE FROM classrooms WHERE owner_id = ?").bind(userId),
-      env.DB.prepare("UPDATE users SET referred_by = NULL WHERE referred_by = ?").bind(userId),
-      env.DB.prepare("DELETE FROM users WHERE id = ?").bind(userId),
-    ]);
-
-    const assets = media.results || [];
-    const cleanupResults = await Promise.allSettled(
-      assets.map((asset) => env.MEDIA.delete(`class-assignments/${asset.assignmentId}/${asset.assetId}`)),
-    );
-    const failedMediaCleanup = cleanupResults.filter((result) => result.status === "rejected").length;
+    const { failedMediaCleanup } = await deleteUserData(env, userId);
     return jsonResponse({ success: true, failedMediaCleanup });
   } catch {
     return errorResponse("Không thể xóa tài khoản và dữ liệu liên quan.", 500);
