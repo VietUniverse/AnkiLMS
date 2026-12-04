@@ -38,9 +38,13 @@ assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, 
 // Hết suất ôn: thẻ đang học (từ mới vừa bấm Again) vẫn vào lượt, chỉ thẻ review bị chặn.
 const learningState = { ...learned("2026-11-25"), state: "learning", interval: 0, dueAt: "2026-11-25T06:59:00Z" };
 assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1: learningState, d_1_typing: learned("2026-12-30"), d_2: learned("2026-11-24") }, { ...opts, reviewLeft: 0, reviewOnly: true })), "R1");
-// Thẻ anh em đã ôn hôm nay → thẻ còn lại đến hạn cũng để mai.
+// Thẻ anh em đã ôn hôm nay: chỉ bỏ đúng thẻ đó, thẻ còn lại đến hạn vẫn vào lượt (không để mai nữa —
+// trước đây bury cả cặp nên thẻ Gõ không bao giờ được ôn).
 const today = (() => { const d = opts.now; return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
-assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-12-30"), lastReview: today }, d_1_typing: learned("2026-11-24") }, { ...opts, reviewOnly: true })), "");
+assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-12-30"), lastReview: today }, d_1_typing: learned("2026-11-24") }, { ...opts, reviewOnly: true })), "T1");
+// Cả hai anh em cùng quá hạn: lấy thẻ nợ lâu hơn (dueDate cũ hơn), không mặc định thẻ Review.
+assert.equal(label(buildStudyQueue([card(1)], { d_1: learned("2026-11-24"), d_1_typing: learned("2026-11-20") }, { ...opts, reviewOnly: true })), "T1");
+assert.equal(label(buildStudyQueue([card(1)], { d_1: learned("2026-11-20"), d_1_typing: learned("2026-11-24") }, { ...opts, reviewOnly: true })), "R1");
 // Trộn bộ Writing với bộ thường (Ôn tập thư viện): bộ thường vẫn có thẻ Typing.
 assert.equal(label(buildStudyQueue([card(1), { ...card(2, { pos: "Viết" }), deckName: "W" }], {}, opts)), "R1 R2 T1");
 // Hai thẻ anh em đều đang học (không bury): thẻ thứ hai dời xuống cuối.

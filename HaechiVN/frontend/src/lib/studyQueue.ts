@@ -39,20 +39,24 @@ export function buildStudyQueue(
     if (base.ankiSchedule?.queue === -1) continue;
     const fresh: VocabularyCard[] = [];
     const due: { card: VocabularyCard; state: FSRSState }[] = [];
-    let siblingReviewedToday = false;
     for (const kind of kinds) {
       const c = kind ? { ...base, sibling: kind } : base;
       const state = cardStateMap[stateKeyOf(c)] || (!kind && c.ankiSchedule ? ankiScheduleToFSRSState(c.ankiSchedule) : undefined);
-      if (state?.lastReview?.slice(0, 10) === today) siblingReviewedToday = true;
+      // Đã chấm thẻ này hôm nay: bỏ riêng nó, không kéo thẻ anh em ra khỏi hàng đợi.
+      if (state?.lastReview?.slice(0, 10) === today) continue;
       if (state && state.state !== "new" && !isFSRSCardDue(state, opts.now) && !dueWithinLearnAhead(state, opts.now)) continue;
       if (state && state.state !== "new") due.push({ card: c, state });
       else fresh.push(c);
     }
-    // Bury thẻ anh em (như Anki): ôn thẻ Review thì thẻ Typing của cùng từ để mai, và ngược lại,
-    // để thẻ này không lộ đáp án cho thẻ kia. Thẻ đang học/học lại (learning) thì không bury.
+    // Bury thẻ anh em (như Anki): mỗi từ chỉ hiện 1 thẻ Review trong một lượt để thẻ này không lộ đáp án cho thẻ kia.
+    // Thẻ đang học/học lại (learning) thì không bury. Trong 2 thẻ cùng đến hạn, lấy thẻ nợ lâu hơn
+    // (dueDate cũ hơn, rồi tới lastReview cũ hơn) — trước đây luôn lấy thẻ Review nên thẻ Gõ không bao giờ được ôn.
+    const dueTime = (s: FSRSState) => new Date(s.dueAt || `${s.dueDate}T00:00:00Z`).getTime() || 0;
     const learning = due.filter((d) => isShortTermState(d.state));
-    const reviews = due.filter((d) => !isShortTermState(d.state));
-    const keepReview = learning.length || siblingReviewedToday ? [] : reviews.slice(0, 1);
+    const reviews = due
+      .filter((d) => !isShortTermState(d.state))
+      .sort((a, b) => dueTime(a.state) - dueTime(b.state) || String(a.state.lastReview || "").localeCompare(String(b.state.lastReview || "")));
+    const keepReview = learning.length ? [] : reviews.slice(0, 1);
     dueCards.push(...learning, ...keepReview);
     if (fresh.length) (opts.countedToday?.has(stateKeyOf(base)) ? continuing : newCards).push(fresh);
   }
