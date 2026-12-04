@@ -534,16 +534,30 @@ export class ApiClient {
     return data;
   }
 
-  /** Số thẻ đến hạn chưa ôn của một học viên, theo id bài tập (chỉ giáo viên). */
-  public static async getClassStudentDue(classId: string, memberId: string): Promise<Record<string, number>> {
+  /** Phân loại từ của một học viên theo id bài tập: đang học, đến hạn, đã thuộc (chỉ giáo viên). */
+  public static async getClassStudentProgress(classId: string, memberId: string): Promise<Record<string, { learning: number; due: number; known: number }>> {
+    const data = await this.classRequest({ action: "student_progress", classId, memberId }, "Không tải được tiến độ học viên.");
+    return data.assignments || {};
+  }
+
+  /** Lịch sử ôn 7 ngày và các từ hay quên của một học viên trong một bài (chỉ giáo viên). */
+  public static async getClassStudentDetail(classId: string, memberId: string, assignmentId: string): Promise<{
+    days: { day: string; total: number; again: number; hard: number; good: number; easy: number }[];
+    forgotten: { korean: string; meaning: string; again: number }[];
+  }> {
+    const data = await this.classRequest({ action: "student_detail", classId, memberId, assignmentId }, "Không tải được lịch sử ôn.");
+    return { days: data.days || [], forgotten: data.forgotten || [] };
+  }
+
+  private static async classRequest(body: Record<string, unknown>, fallbackError: string) {
     const res = await fetch("/api/classes", {
       method: "POST", credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "student_due", classId, memberId }),
+      body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.due) throw new Error(data.error || "Không tải được số thẻ đến hạn.");
-    return data.due;
+    if (!res.ok) throw new Error(data.error || fallbackError);
+    return data;
   }
 
   public static async getClassAssignmentToday(classId: string, assignmentId: string): Promise<{

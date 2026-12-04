@@ -516,8 +516,11 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   const [progressAssignmentId, setProgressAssignmentId] = useState<string | null>(null);
   // Hộp tiến độ một học viên qua mọi bài tập (chỉ giáo viên).
   const [studentProgressId, setStudentProgressId] = useState<string | null>(null);
-  const [studentDue, setStudentDue] = useState<Record<string, number> | null>(null);
-  const [studentDueError, setStudentDueError] = useState<string | null>(null);
+  const [studentStats, setStudentStats] = useState<Awaited<ReturnType<typeof ApiClient.getClassStudentProgress>> | null>(null);
+  const [studentStatsError, setStudentStatsError] = useState<string | null>(null);
+  const [studentAsgId, setStudentAsgId] = useState<string | null>(null);
+  const [studentDetail, setStudentDetail] = useState<Awaited<ReturnType<typeof ApiClient.getClassStudentDetail>> | null>(null);
+  const [studentDetailError, setStudentDetailError] = useState<string | null>(null);
   const [progressToday, setProgressToday] = useState<Awaited<ReturnType<typeof ApiClient.getClassAssignmentToday>> | null>(null);
   const [progressTodayError, setProgressTodayError] = useState<string | null>(null);
   const [progressSubdeck, setProgressSubdeck] = useState<string>("");
@@ -1293,15 +1296,30 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   useEffect(() => {
     if (!studentProgressId || !selectedClassId || demo) return;
     let cancelled = false;
-    ApiClient.getClassStudentDue(selectedClassId, studentProgressId)
-      .then((data) => { if (!cancelled) setStudentDue(data); })
-      .catch((error) => { if (!cancelled) setStudentDueError(error instanceof Error ? error.message : "Không tải được số thẻ đến hạn."); });
+    ApiClient.getClassStudentProgress(selectedClassId, studentProgressId)
+      .then((data) => { if (!cancelled) setStudentStats(data); })
+      .catch((error) => { if (!cancelled) setStudentStatsError(error instanceof Error ? error.message : "Không tải được tiến độ học viên."); });
     return () => {
       cancelled = true;
-      setStudentDue(null);
-      setStudentDueError(null);
+      setStudentStats(null);
+      setStudentStatsError(null);
+      setStudentAsgId(null);
     };
   }, [studentProgressId, selectedClassId, demo]);
+
+  // Mở một bài trong hộp học viên: tải lịch sử ôn 7 ngày và từ hay quên.
+  useEffect(() => {
+    if (!studentProgressId || !studentAsgId || !selectedClassId || demo) return;
+    let cancelled = false;
+    ApiClient.getClassStudentDetail(selectedClassId, studentProgressId, studentAsgId)
+      .then((data) => { if (!cancelled) setStudentDetail(data); })
+      .catch((error) => { if (!cancelled) setStudentDetailError(error instanceof Error ? error.message : "Không tải được lịch sử ôn."); });
+    return () => {
+      cancelled = true;
+      setStudentDetail(null);
+      setStudentDetailError(null);
+    };
+  }, [studentProgressId, studentAsgId, selectedClassId, demo]);
 
   // Deep link /classes/<mã lớp>: mở đúng lớp sau khi danh sách tải xong (một lần).
   const appliedInitialCodeRef = useRef(false);
@@ -2420,11 +2438,29 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
             .map((asg) => {
               const point = (asg.progress || []).find((p) => p.studentId === student.id);
               const total = point?.totalCards || asg.totalCards || 0;
-              const reviewed = point?.reviewedCards || 0;
-              return { id: asg.id, title: asg.title, total, reviewed, left: Math.max(0, total - reviewed), percent: percentOf(reviewed, total), completed: Boolean(point?.completed) };
+              const stat = studentStats?.[asg.id] || { learning: 0, due: 0, known: 0 };
+              const unseen = Math.max(0, total - stat.learning - stat.due - stat.known);
+              return { id: asg.id, title: asg.title, total, ...stat, unseen, completed: Boolean(point?.completed) };
             });
-          const dueOf = (id: string) => (studentDue ? studentDue[id] || 0 : null);
-          const totals = rows.reduce((sum, r) => ({ left: sum.left + r.left, due: sum.due + (dueOf(r.id) || 0) }), { left: 0, due: 0 });
+          const sum = rows.reduce((acc, r) => ({ unseen: acc.unseen + r.unseen, due: acc.due + r.due }), { unseen: 0, due: 0 });
+          // Bốn nhóm từ: màu phẳng, một nhóm một màu, dùng chung cho thanh và chú thích.
+          const groups = [
+            { key: "known", label: "Đã thuộc", bar: "bg-emerald-500", text: "text-emerald-700 dark:text-emerald-400" },
+            { key: "learning", label: "Đang học", bar: "bg-sky-500", text: "text-sky-700 dark:text-sky-400" },
+            { key: "due", label: "Đến hạn", bar: "bg-amber-500", text: "text-amber-700 dark:text-amber-400" },
+            { key: "unseen", label: "Chưa học", bar: "bg-slate-200 dark:bg-white/10", text: "text-slate-500 dark:text-slate-400" },
+          ] as const;
+          const days = (() => {
+            const list: string[] = [];
+            const today = new Date(Date.now() + 7 * 3_600_000);
+            for (let i = 6; i >= 0; i--) {
+              const d = new Date(today);
+              d.setUTCDate(d.getUTCDate() - i);
+              list.push(d.toISOString().slice(0, 10));
+            }
+            return list;
+          })();
+          const maxDay = Math.max(1, ...(studentDetail?.days || []).map((d) => d.total));
           return (
           <div
             className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4"
@@ -2440,8 +2476,9 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                   <h3 className="truncate text-lg font-black text-slate-900 dark:text-white">{student.name}</h3>
                   <p className="mt-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {rows.filter((r) => r.completed).length}/{rows.length} bài xong
-                    {" · "}<span className="text-srs-new-strong dark:text-srs-new-soft">còn {totals.left} mới</span>
-                    {" · "}<span className="text-amber-700 dark:text-amber-400">{studentDue ? `${totals.due} đến hạn` : studentDueError ? "lỗi tải thẻ đến hạn" : demo ? "đến hạn: không có ở bản mẫu" : "đang tải…"}</span>
+                    {studentStats ? <> · còn {sum.unseen} chưa học · <span className="text-amber-700 dark:text-amber-400">{sum.due} đến hạn</span></>
+                      : studentStatsError ? <span className="text-rose-600"> · {studentStatsError}</span>
+                        : demo ? " · không có ở bản mẫu" : " · đang tải…"}
                   </p>
                 </div>
                 <button
@@ -2458,40 +2495,89 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 {rows.length === 0 ? (
                   <p className="py-8 text-center text-xs font-semibold text-slate-500 dark:text-slate-400">Chưa có bài tập nào giao cho học viên này.</p>
                 ) : (
-                  <>
-                    <div className="grid grid-cols-[minmax(0,1fr)_3rem_3.5rem] items-center gap-x-3 border-b border-slate-200 pb-2 text-[11px] font-bold text-slate-500 dark:border-white/10 dark:text-slate-400">
-                      <span>Bài tập</span>
-                      <span className="text-right text-srs-new-strong dark:text-srs-new-soft" title="Số từ chưa học lần nào">Mới còn</span>
-                      <span className="text-right text-amber-700 dark:text-amber-400" title="Thẻ đã đến hạn mà chưa ôn">Đến hạn</span>
-                    </div>
-                    <div className="divide-y divide-slate-100 dark:divide-white/5">
-                      {rows.map((row) => {
-                        const due = dueOf(row.id);
-                        return (
-                          <div key={row.id} className="grid grid-cols-[minmax(0,1fr)_3rem_3.5rem] items-center gap-x-3 py-2.5">
-                            <div className="min-w-0">
-                              <p className="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
-                                {row.completed && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-label="Đã xong" />}
-                                <span className="truncate">{row.title}</span>
-                              </p>
-                              <div className="mt-1 flex items-center gap-2">
-                                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
-                                  <span className={`block h-full rounded-full ${row.completed ? "bg-emerald-500" : "bg-sky-600"}`} style={{ width: `${row.percent}%` }} />
-                                </span>
-                                <span className="shrink-0 text-[11px] font-bold tabular-nums text-slate-600 dark:text-slate-300">{row.reviewed}/{row.total} · {row.percent}%</span>
-                              </div>
+                  <div className="divide-y divide-slate-100 dark:divide-white/5">
+                    {rows.map((row) => {
+                      const open = studentAsgId === row.id;
+                      return (
+                        <div key={row.id}>
+                          <button
+                            type="button"
+                            onClick={() => setStudentAsgId(open ? null : row.id)}
+                            aria-expanded={open}
+                            className="block w-full cursor-pointer py-3 text-left"
+                          >
+                            <span className="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
+                              {row.completed && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-label="Đã xong" />}
+                              <span className="min-w-0 flex-1 truncate">{row.title}</span>
+                              <span className="shrink-0 text-[11px] font-bold tabular-nums text-slate-500 dark:text-slate-400">{row.total} từ</span>
+                              <ChevronRight className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${open ? "rotate-90" : ""}`} aria-hidden="true" />
+                            </span>
+                            <span className="mt-2 flex h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" aria-hidden="true">
+                              {groups.filter((g) => g.key !== "unseen").map((g) => (
+                                <span key={g.key} className={g.bar} style={{ width: `${row.total ? (row[g.key] / row.total) * 100 : 0}%` }} />
+                              ))}
+                            </span>
+                            <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] font-bold tabular-nums">
+                              {groups.map((g) => (
+                                <span key={g.key} className={row[g.key] ? g.text : "text-slate-300 dark:text-slate-600"}>{g.label} {studentStats ? row[g.key] : "—"}</span>
+                              ))}
+                            </span>
+                          </button>
+                          {open && (
+                            <div className="mb-3 space-y-4 rounded-xl bg-slate-50 p-3 dark:bg-white/5">
+                              {studentDetailError ? (
+                                <p className="text-xs font-bold text-rose-600">{studentDetailError}</p>
+                              ) : !studentDetail ? (
+                                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{demo ? "Không có ở bản mẫu" : "Đang tải…"}</p>
+                              ) : (
+                                <>
+                                  <div>
+                                    <h4 className="text-xs font-black text-slate-900 dark:text-white">Ôn 7 ngày qua</h4>
+                                    <div className="mt-2 grid grid-cols-7 gap-1.5 text-center">
+                                      {days.map((day) => {
+                                        const d = studentDetail.days.find((x) => x.day === day);
+                                        const right = d ? d.total - d.again : 0;
+                                        return (
+                                          <div key={day} title={d ? `Quên ${d.again} · Khó ${d.hard} · Được ${d.good} · Dễ ${d.easy}` : "Không ôn"}>
+                                            <div className="flex h-12 items-end justify-center">
+                                              <span
+                                                className={`w-full max-w-6 rounded-t ${d ? "bg-sky-600" : "bg-slate-200 dark:bg-white/10"}`}
+                                                style={{ height: d ? `${Math.max(8, (d.total / maxDay) * 100)}%` : "3px" }}
+                                              />
+                                            </div>
+                                            <p className="mt-1 text-[11px] font-black tabular-nums text-slate-900 dark:text-white">{d ? d.total : 0}</p>
+                                            <p className="text-[10px] font-bold tabular-nums text-slate-500 dark:text-slate-400">{d ? `${Math.round((right / d.total) * 100)}%` : "–"}</p>
+                                            <p className="text-[10px] font-semibold text-slate-400">{Number(day.slice(8))}/{Number(day.slice(5, 7))}</p>
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                    <p className="mt-1 text-[10px] font-semibold text-slate-400">Số lần ôn mỗi ngày và tỉ lệ không bấm Quên.</p>
+                                  </div>
+                                  <div>
+                                    <h4 className="text-xs font-black text-slate-900 dark:text-white">Hay quên</h4>
+                                    {studentDetail.forgotten.length === 0 ? (
+                                      <p className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Chưa quên từ nào.</p>
+                                    ) : (
+                                      <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                                        {studentDetail.forgotten.map((w) => (
+                                          <li key={w.korean + w.meaning} className="rounded-lg bg-white px-2 py-1 text-xs dark:bg-white/10">
+                                            <span className="font-noto font-bold text-slate-900 dark:text-white">{w.korean}</span>
+                                            <span className="text-slate-500 dark:text-slate-400"> {w.meaning}</span>
+                                            <span className="ml-1 font-black tabular-nums text-rose-600 dark:text-rose-400">×{w.again}</span>
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </div>
+                                </>
+                              )}
                             </div>
-                            <span className="text-right text-sm font-black tabular-nums text-srs-new-strong dark:text-srs-new-soft">
-                              {row.left || <span className="text-slate-300 dark:text-slate-600">0</span>}
-                            </span>
-                            <span className="text-right text-sm font-black tabular-nums text-amber-700 dark:text-amber-400">
-                              {due === null ? "—" : due || <span className="text-slate-300 dark:text-slate-600">0</span>}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
             </div>

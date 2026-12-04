@@ -638,25 +638,64 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       });
     }
 
-    if (body.action === "student_due") {
-      // Số thẻ đến hạn chưa ôn của một học viên trong từng bài tập của lớp (chỉ giáo viên).
+    if (body.action === "student_progress" || body.action === "student_detail") {
+      // Tiến độ một học viên trong các bài tập của lớp (chỉ giáo viên).
       if (!isManager || !body.memberId) return errorResponse("Chỉ giáo viên mới xem được tiến độ học viên.", 403);
       const member = await env.DB.prepare("SELECT 1 AS ok FROM classroom_members WHERE class_id = ? AND user_id = ? AND status = 'approved'")
         .bind(classId, body.memberId).first();
       if (!member) return errorResponse("Học viên không thuộc lớp này.", 404);
-      const decks = await env.DB.prepare("SELECT id, COALESCE(NULLIF(deck_name, ''), title) AS deckId FROM class_assignments WHERE class_id = ?")
-        .bind(classId).all<{ id: string; deckId: string }>();
-      const deckIds = [...new Set((decks.results || []).map((d) => d.deckId))];
       const vnToday = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
-      const counts = deckIds.length
-        ? await env.DB.prepare(
-            `SELECT deck_id AS deckId, COUNT(*) AS due FROM card_states
-             WHERE user_id = ? AND deck_id IN (${deckIds.map(() => "?").join(",")}) AND state != 'new' AND reps > 0 AND due_date <= ?
-             GROUP BY deck_id`,
-          ).bind(body.memberId, ...deckIds, vnToday).all<{ deckId: string; due: number }>()
-        : { results: [] as { deckId: string; due: number }[] };
-      const dueByDeck = new Map((counts.results || []).map((r) => [r.deckId, Number(r.due) || 0]));
-      return jsonResponse({ due: Object.fromEntries((decks.results || []).map((d) => [d.id, dueByDeck.get(d.deckId) || 0])) });
+
+      if (body.action === "student_progress") {
+        // Phân loại theo từ (thẻ Review, card_id dương): đến hạn > đang học > đã thuộc; còn lại là chưa học.
+        const decks = await env.DB.prepare("SELECT id, COALESCE(NULLIF(deck_name, ''), title) AS deckId FROM class_assignments WHERE class_id = ?")
+          .bind(classId).all<{ id: string; deckId: string }>();
+        const deckIds = [...new Set((decks.results || []).map((d) => d.deckId))];
+        type Counts = { learning: number; due: number; known: number };
+        const counts = deckIds.length
+          ? await env.DB.prepare(
+              `SELECT deck_id AS deckId,
+                      SUM(CASE WHEN due_date <= ?1 THEN 1 ELSE 0 END) AS due,
+                      SUM(CASE WHEN due_date > ?1 AND state IN ('learning', 'relearning') THEN 1 ELSE 0 END) AS learning,
+                      SUM(CASE WHEN due_date > ?1 AND state = 'review' THEN 1 ELSE 0 END) AS known
+               FROM card_states
+               WHERE user_id = ?2 AND deck_id IN (${deckIds.map((_, i) => `?${i + 3}`).join(",")})
+                 AND state != 'new' AND reps > 0 AND CAST(card_id AS INTEGER) > 0
+               GROUP BY deck_id`,
+            ).bind(vnToday, body.memberId, ...deckIds).all<Counts & { deckId: string }>()
+          : { results: [] as (Counts & { deckId: string })[] };
+        const byDeck = new Map((counts.results || []).map((r) => [r.deckId, { learning: Number(r.learning) || 0, due: Number(r.due) || 0, known: Number(r.known) || 0 }]));
+        return jsonResponse({ assignments: Object.fromEntries((decks.results || []).map((d) => [d.id, byDeck.get(d.deckId) || { learning: 0, due: 0, known: 0 }])) });
+      }
+
+      // student_detail: lịch sử ôn 7 ngày và các từ hay quên trong một bài.
+      if (!body.assignmentId) return errorResponse("Bài tập không hợp lệ.");
+      const asg = await env.DB.prepare("SELECT COALESCE(NULLIF(deck_name, ''), title) AS deckId, deck_json AS deckJson FROM class_assignments WHERE id = ? AND class_id = ?")
+        .bind(body.assignmentId, classId).first<{ deckId: string; deckJson: string | null }>();
+      if (!asg) return errorResponse("Không tìm thấy bài tập.", 404);
+      const since = new Date(`${vnToday}T00:00:00+07:00`);
+      since.setUTCDate(since.getUTCDate() - 6);
+      const days = await env.DB.prepare(
+        `SELECT date(review_time, '+7 hours') AS day, COUNT(*) AS total,
+                SUM(CASE WHEN rating = 1 THEN 1 ELSE 0 END) AS again, SUM(CASE WHEN rating = 2 THEN 1 ELSE 0 END) AS hard,
+                SUM(CASE WHEN rating = 3 THEN 1 ELSE 0 END) AS good, SUM(CASE WHEN rating = 4 THEN 1 ELSE 0 END) AS easy
+         FROM review_logs WHERE user_id = ? AND deck_id = ? AND datetime(review_time) >= datetime(?)
+         GROUP BY day ORDER BY day`,
+      ).bind(body.memberId, asg.deckId, since.toISOString()).all<{ day: string; total: number; again: number; hard: number; good: number; easy: number }>();
+      const lapses = await env.DB.prepare(
+        `SELECT ABS(card_id) AS cardId, COUNT(*) AS again FROM review_logs
+         WHERE user_id = ? AND deck_id = ? AND rating = 1 GROUP BY ABS(card_id) ORDER BY again DESC LIMIT 8`,
+      ).bind(body.memberId, asg.deckId).all<{ cardId: number; again: number }>();
+      let cards: { id: number; korean?: string; meaning?: string }[] = [];
+      try { cards = JSON.parse(asg.deckJson || "[]"); } catch { cards = []; }
+      const wordOf = new Map(cards.map((c) => [Number(c.id), c]));
+      return jsonResponse({
+        days: (days.results || []).map((d) => ({ day: d.day, total: Number(d.total) || 0, again: Number(d.again) || 0, hard: Number(d.hard) || 0, good: Number(d.good) || 0, easy: Number(d.easy) || 0 })),
+        forgotten: (lapses.results || [])
+          .map((r) => ({ word: wordOf.get(Number(r.cardId)), again: Number(r.again) || 0 }))
+          .filter((r) => r.word)
+          .map((r) => ({ korean: String(r.word?.korean || "").replace(/<[^>]*>/g, ""), meaning: String(r.word?.meaning || "").replace(/<[^>]*>/g, ""), again: r.again })),
+      });
     }
 
     if (body.action === "update_assignment") {
