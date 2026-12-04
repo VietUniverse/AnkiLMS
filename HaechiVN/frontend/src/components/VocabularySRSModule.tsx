@@ -2012,6 +2012,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                 onSubmit={revealAnswer}
                 onPlay={playCurrentSound}
                 hasAudio={Boolean(currentCard.audio_word)}
+                cardStyle={cardStyle}
               />
             )}
 
