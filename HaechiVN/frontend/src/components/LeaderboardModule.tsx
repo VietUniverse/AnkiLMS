@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { BookOpen, Flame, Layers, Zap, Users } from "lucide-react";
+import { BookOpen, Flame, Layers, MessageSquareText, Zap, Users } from "lucide-react";
 import { ApiClient, UserProfile, VocabularyLeaderboardEntry } from "../lib/apiClient";
 import { getStudyRank } from "../lib/studyRanks";
 
@@ -10,7 +10,7 @@ interface LeaderboardModuleProps {
   currentUser: UserProfile | null;
 }
 
-type TabKey = "xp" | "streak" | "vocab" | "cards";
+type TabKey = "xp" | "streak" | "vocab" | "sentences" | "cards";
 type PeriodKey = "day" | "week" | "month" | "all";
 
 type BoardRow = {
@@ -33,6 +33,7 @@ const VipChip = () => (
 
 const TABS: { key: TabKey; label: string; icon: typeof Zap }[] = [
   { key: "vocab", label: "Vốn từ", icon: BookOpen },
+  { key: "sentences", label: "Vốn câu", icon: MessageSquareText },
   { key: "cards", label: "Thẻ", icon: Layers },
   { key: "xp", label: "XP", icon: Zap },
   { key: "streak", label: "Streak", icon: Flame },
@@ -44,6 +45,7 @@ const TAB_ACTIVE: Record<TabKey, string> = {
   xp: "lb-tab-active lb-tab-xp",
   streak: "lb-tab-active lb-tab-streak",
   vocab: "lb-tab-active lb-tab-vocab",
+  sentences: "lb-tab-active lb-tab-sentences",
   cards: "lb-tab-active lb-tab-cards",
 };
 
@@ -51,6 +53,7 @@ const SCORE_COLOR: Record<TabKey, string> = {
   xp: "lb-score-xp",
   streak: "lb-score-amber",
   vocab: "lb-score-emerald",
+  sentences: "lb-score-sentences",
   cards: "lb-score-cards",
 };
 
@@ -58,6 +61,7 @@ const METRIC_LABEL: Record<TabKey, string> = {
   xp: "XP",
   streak: "Streak",
   vocab: "Vốn từ",
+  sentences: "Vốn câu",
   cards: "Thẻ",
 };
 
@@ -93,15 +97,15 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
 
   const fmt = (value: number | undefined) => (value || 0).toLocaleString("vi-VN");
   const value = (user: BoardRow) => {
-    if (tab === "vocab" || tab === "cards") return user.vocab_total || 0;
+    if (tab === "vocab" || tab === "sentences" || tab === "cards") return user.vocab_total || 0;
     if (tab === "streak") return user.streak || 0;
     return user.xp || 0;
   };
   const score = (user: BoardRow) =>
-    tab === "vocab" ? `${fmt(user.vocab_total)} từ` : tab === "cards" ? `${fmt(user.vocab_total)} thẻ` : tab === "xp" ? `${fmt(user.xp)} XP` : `${fmt(user.streak)} ngày`;
+    tab === "vocab" ? `${fmt(user.vocab_total)} từ` : tab === "sentences" ? `${fmt(user.vocab_total)} câu` : tab === "cards" ? `${fmt(user.vocab_total)} thẻ` : tab === "xp" ? `${fmt(user.xp)} XP` : `${fmt(user.streak)} ngày`;
 
   // Streak chỉ hiện người còn chuỗi sống (server đã lọc và trả chuỗi hiện tại).
-  const rows: BoardRow[] = tab === "vocab" || tab === "cards"
+  const rows: BoardRow[] = tab === "vocab" || tab === "sentences" || tab === "cards"
     ? vocabulary
     : tab === "streak"
       ? users.filter((user) => (user.streak || 0) > 0)
@@ -139,10 +143,10 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
           })}
         </div>
 
-        {tab === "streak" || tab === "vocab" ? (
+        {tab === "streak" || tab === "vocab" || tab === "sentences" ? (
           // Streak và vốn từ là số đang có tới hôm nay nên không có mốc ngày/tháng/năm để chọn.
           <p className="text-xs font-bold text-stone-600 dark:text-stone-400">
-            {tab === "streak" ? "Chuỗi ngày đang duy trì · tính tới hôm nay" : "Từ đã chín (khoảng ôn từ 21 ngày) · tính tới hôm nay"}
+            {tab === "streak" ? "Chuỗi ngày đang duy trì · tính tới hôm nay" : tab === "sentences" ? "Câu mẫu ngữ pháp đã chín (khoảng ôn từ 21 ngày) · tính tới hôm nay" : "Từ đã chín (khoảng ôn từ 21 ngày) · tính tới hôm nay"}
           </p>
         ) : (
         <div role="group" aria-label="Khoảng thời gian" className="flex w-full rounded-xl border border-stone-200 px-1 sm:w-auto dark:border-stone-800">
@@ -222,6 +226,8 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
               <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
                 {tab === "vocab"
                   ? "Một từ chín khi khoảng ôn của thẻ đạt 21 ngày. Ôn đều mỗi ngày để có tên ở đây."
+                  : tab === "sentences"
+                  ? "Học bộ câu mẫu ngữ pháp ở Khám phá. Một câu chín khi khoảng ôn đạt 21 ngày."
                   : tab === "cards"
                   ? "Chọn khoảng khác, hoặc học flashcard để ghi tên mình lên bảng số thẻ."
                   : tab === "streak"

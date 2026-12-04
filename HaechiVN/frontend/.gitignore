@@ -43,3 +43,6 @@ set_secrets.js
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# danh sách file tạm của script xuất dữ liệu
+scripts/out/

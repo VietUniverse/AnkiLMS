@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CURATED_DECKS, CuratedDeckItem } from "../../data/curatedDecks";
-import { courseToExploreDeck, loadCourseVocabulary, loadSeoul1AExploreDeck } from "../../lib/courseVocabulary";
+import { courseToExploreDeck, loadCourseVocabulary, loadSeoulExploreDecks } from "../../lib/courseVocabulary";
 import { AnkiCard } from "../../lib/ankiParser";
 import { Loader2, Pencil, Plus, Save, Search, Trash2, X } from "lucide-react";
 
@@ -52,11 +52,11 @@ export function ExploreDeckManager({ request, onError }: Props) {
     try {
       const [remote, courses, seoul, overrideResponse] = await Promise.all([
         request<{ decks: DeckRow[] }>("/api/admin/content-decks"),
-        loadCourseVocabulary(), loadSeoul1AExploreDeck(),
+        loadCourseVocabulary(), loadSeoulExploreDecks(),
         fetch("/api/explore/deck-overrides", { cache: "no-store" }).then((r) => r.json() as Promise<{ overrides?: DeckRow[] }>),
       ]);
       const generated = courses?.decks.flatMap((group) => group.courses.map(courseToExploreDeck)) || [];
-      setCatalog([...CURATED_DECKS, ...generated, ...(seoul ? [seoul] : [])]);
+      setCatalog([...CURATED_DECKS, ...generated, ...seoul]);
       setShared(remote.decks.filter((item) => !item.deckId.startsWith("catalog:")));
       setOverrides((overrideResponse.overrides || []).map((item) => ({ ...item, deckId: item.deckId.slice("catalog:".length) })));
     } catch (cause) { onError(cause instanceof Error ? cause.message : "Không tải được thư viện Explore."); }

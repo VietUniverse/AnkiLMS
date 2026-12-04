@@ -10,7 +10,7 @@ import { activateProps } from "../../../lib/a11y";
 import { deckTransitionName } from "../../../lib/viewTransition";
 import { DeckIcon } from "../../../components/DeckIcon";
 import { speakKorean } from "../../../lib/koreanSpeech";
-import { courseToExploreDeck, curriculumToExploreDeck, loadCourseVocabulary, loadSeoul1AExploreDeck } from "../../../lib/courseVocabulary";
+import { courseToExploreDeck, curriculumToExploreDeck, loadCourseVocabulary, loadSeoulExploreDecks, SEOUL_EXPLORE_DECK_IDS } from "../../../lib/courseVocabulary";
 import { ApiClient } from "../../../lib/apiClient";
 import type { CuratedDeckItem } from "../../../data/curatedDecks";
 import {
@@ -42,14 +42,14 @@ export default function DeckDetailClient({ id }: { id: string }) {
   const [courseDeck, setCourseDeck] = useState<CuratedDeckItem | null>(null);
   const [catalogOverride, setCatalogOverride] = useState<Partial<CuratedDeckItem> | null>(null);
   const [catalogHidden, setCatalogHidden] = useState(false);
-  const [courseLoaded, setCourseLoaded] = useState(!id.startsWith("course-") && !id.startsWith("curriculum-") && !id.startsWith("shared-") && id !== "seoul-1a");
+  const [courseLoaded, setCourseLoaded] = useState(!id.startsWith("course-") && !id.startsWith("curriculum-") && !id.startsWith("shared-") && !SEOUL_EXPLORE_DECK_IDS.includes(id));
 
   useEffect(() => {
-    if (id !== "seoul-1a") return;
+    if (!SEOUL_EXPLORE_DECK_IDS.includes(id)) return;
     let active = true;
-    void loadSeoul1AExploreDeck().then((loadedDeck) => {
+    void loadSeoulExploreDecks().then((decks) => {
       if (active) {
-        setCourseDeck(loadedDeck);
+        setCourseDeck(decks.find((deck) => deck.id === id) || null);
         setCourseLoaded(true);
       }
     });
@@ -313,7 +313,7 @@ export default function DeckDetailClient({ id }: { id: string }) {
               <div className="flex items-end justify-center gap-10 text-center">
                 <div>
                   <p className="text-3xl font-black tabular-nums text-stone-900 dark:text-white">{deck.cards.length.toLocaleString("vi-VN")}</p>
-                  <p className="text-xs text-stone-500 dark:text-stone-400">thẻ từ vựng</p>
+                  <p className="text-xs text-stone-500 dark:text-stone-400">{deck.cards.some((card) => card.sentence) ? "câu mẫu" : "thẻ từ vựng"}</p>
                 </div>
                 {curriculumSections.length > 0 && (
                   <div>

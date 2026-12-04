@@ -1716,14 +1716,17 @@ html[data-theme="light"] body:not(:has(.login-page-root)) .classes-back-btn:hove
 .lb-tab-streak, .lb-tab-streak * { color: #451a03 !important; }
 .lb-tab-vocab { background-color: #047857; }
 .lb-tab-cards { background-color: #7c3aed; }
+.lb-tab-sentences { background-color: #0e7490; }
 html[data-theme="dark"] .lb-tab-xp { background-color: #2563eb; }
 html[data-theme="dark"] .lb-tab-streak { background-color: #fbbf24; }
 html[data-theme="dark"] .lb-tab-vocab { background-color: #047857; }
 html[data-theme="dark"] .lb-tab-cards { background-color: #7c3aed; }
+html[data-theme="dark"] .lb-tab-sentences { background-color: #0e7490; }
 .lb-score-xp { color: #1d4ed8; }
 .lb-score-amber { color: #b45309; }
 .lb-score-emerald { color: #047857; }
 .lb-score-cards { color: #6d28d9; }
+.lb-score-sentences { color: #0e7490; }
 .lb-medal-1 { color: #b45309; }
 .lb-medal-2 { color: #475569; }
 .lb-medal-3 { color: #c2410c; }
@@ -1735,6 +1738,7 @@ html[data-theme="dark"] .lb-score-xp { color: #60a5fa; }
 html[data-theme="dark"] .lb-score-amber { color: #fbbf24; }
 html[data-theme="dark"] .lb-score-emerald { color: #34d399; }
 html[data-theme="dark"] .lb-score-cards { color: #a78bfa; }
+html[data-theme="dark"] .lb-score-sentences { color: #22d3ee; }
 html[data-theme="dark"] .lb-medal-1 { color: #fbbf24; }
 html[data-theme="dark"] .lb-medal-2 { color: #cbd5e1; }
 html[data-theme="dark"] .lb-medal-3 { color: #fb923c; }

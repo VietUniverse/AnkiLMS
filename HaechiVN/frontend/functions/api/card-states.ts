@@ -1,6 +1,7 @@
 import { vocabGrowth } from "../../src/lib/vocabGrowth";
 import { Env, jsonResponse, errorResponse, authenticateRequest, isSameOriginRequest, autoCheckinIfEligible } from "./_utils";
 import { recordStudiedCardForAssignments } from "./_assignmentProgress";
+import { isSentenceDeck } from "./_sentenceDecks";
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   try {
@@ -15,7 +16,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         env.DB.prepare("SELECT deck_id, card_id, interval, state, last_review FROM card_states WHERE user_id = ?").bind(user.id).all(),
         env.DB.prepare("SELECT deck_id, card_id, scheduled_days, review_time FROM review_logs WHERE user_id = ? ORDER BY review_time").bind(user.id).all().catch(() => ({ results: [] })),
       ]);
-      return jsonResponse({ days: vocabGrowth((states.results || []) as Parameters<typeof vocabGrowth>[0], (logs.results || []) as Parameters<typeof vocabGrowth>[1], null) });
+      type StateRows = Parameters<typeof vocabGrowth>[0];
+      type LogRows = Parameters<typeof vocabGrowth>[1];
+      const allStates = (states.results || []) as StateRows;
+      const allLogs = (logs.results || []) as LogRows;
+      // Thẻ câu mẫu không tính vào vốn từ; vốn câu = câu đã chín (thẻ Đọc có khoảng ôn >= 21 ngày).
+      const sentences = allStates.filter((s) => isSentenceDeck(s.deck_id) && s.state !== "new" && Number(s.interval) >= 21 && Number(s.card_id) > 0).length;
+      return jsonResponse({
+        days: vocabGrowth(allStates.filter((s) => !isSentenceDeck(s.deck_id)), allLogs.filter((l) => !isSentenceDeck(l.deck_id)), null),
+        sentences,
+      });
     }
     if (url.searchParams.get("forecast")) {
       // Số thẻ ôn đến hạn mỗi ngày trong 7 ngày tới (giờ Việt Nam); thẻ quá hạn dồn vào hôm nay.

@@ -52,6 +52,8 @@ interface VocabularySRSModuleProps {
 }
 
 import type { AssignedDeckClassJson, AssignedDeckItem, AssignmentPayload, DeckTreeNode, VocabularyCard } from "../lib/vocabCards";
+import { SentenceStudyCard } from "./SentenceStudyCard";
+import { sentenceAnswerKey, sentenceAnswers } from "../lib/sentenceCard";
 import { findNodeById, filterTree, assignmentCardsOf, buildAssignedTree, deckPathOf, stateKeyOf, checkWritingVariantMatch, isCardAWritingCard, cardStateFor, formatNextReview, extractImageSrc, extractAudioSrc, cleanHtmlText, TYPING_PUNCTUATION, stripTypingPunctuation, cleanTextOnly, toSlug, posTone, posOfCard } from "../lib/vocabCards";
 export type { VocabularyCard, DeckTreeNode } from "../lib/vocabCards";
 
@@ -467,6 +469,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
           tag_1: "Anki Custom",
           tag_2: c.deckName?.split("::").slice(1).join("::") || "",
           deckName: c.deckName || ud.name,
+          sentenceData: c.sentence,
           ankiSchedule: c.ankiSchedule,
           reviewHistory: c.reviewHistory,
         });
@@ -642,7 +645,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
     const now = new Date();
     
 const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).flatMap((card) => {
-  if (skipTyping || isCardAWritingCard(card)) return [card];
+  if (skipTyping || isCardAWritingCard(card) || card.sentenceData?.typing === false) return [card];
   return [card, { ...card, sibling: "typing" as const }];
 });
     const total = playableCards.length;
@@ -1076,8 +1079,11 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
   // to another card. Depend on its text/index so unrelated renders do not replay it.
   const currentWordForAudio = currentCard ? cleanTextOnly(currentCard.word) : "";
   // Chế độ gõ: dấu câu (. ? ! , …) hiện sẵn, người học chỉ gõ phần chữ.
-  const typingAnswer = currentCard ? stripTypingPunctuation(cleanTextOnly(currentCard.word)) : "";
-  const isTypedCorrect = (typed: string) => stripTypingPunctuation(typed) === typingAnswer;
+  // Thẻ câu: so cả các ô điền cùng lúc (SentenceStudyCard gửi lên chuỗi sentenceAnswerKey).
+  const typingAnswer = !currentCard ? "" : currentCard.sentenceData
+    ? sentenceAnswerKey(sentenceAnswers(currentCard.sentenceData.html))
+    : stripTypingPunctuation(cleanTextOnly(currentCard.word));
+  const isTypedCorrect = (typed: string) => (currentCard?.sentenceData ? typed === typingAnswer : stripTypingPunctuation(typed) === typingAnswer);
   const currentAudioWordField = currentCard?.audio_word || "";
   const currentAudioMeaningField = currentCard?.audio_meaning || "";
   useEffect(() => {
@@ -1995,8 +2001,22 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
             {/* CHẾ ĐỘ 1: THẺ NHẬN DIỆN PHẲNG REVEAL (2 CỘT DESKTOP) */}
             
+            {/* THẺ CÂU MẪU NGỮ PHÁP: cả mặt Đọc lẫn mặt Gõ */}
+            {currentCard.sentenceData && (
+              <SentenceStudyCard
+                key={stateKeyOf(currentCard)}
+                data={currentCard.sentenceData}
+                typing={studyMode === "typing"}
+                flipped={isFlipped}
+                onTyped={setTypedInput}
+                onSubmit={revealAnswer}
+                onPlay={playCurrentSound}
+                hasAudio={Boolean(currentCard.audio_word)}
+              />
+            )}
+
             {/* CHẾ ĐỘ THẺ LUYỆN VIẾT TOPIK II (CÂU 51~54) VỚI Ô GÕ TỰ ĐỘNG CHẤM */}
-            {studyMode === "flip" && isCardAWritingCard(currentCard) && (
+            {studyMode === "flip" && !currentCard.sentenceData && isCardAWritingCard(currentCard) && (
               <div className="mx-auto w-full max-w-3xl mb-5 select-text">
                 <div style={cardStyle} className={`relative w-full rounded-3xl study-card ${posTint ? "study-card-tinted" : ""} border border-stone-200/80 dark:border-stone-800/80 p-5 sm:p-8 shadow-sm`}>
                   {/* Top Meta Chips */}
@@ -2401,7 +2421,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
               </div>
             )}
 
-            {studyMode === "flip" && !isCardAWritingCard(currentCard) && (
+            {studyMode === "flip" && !currentCard.sentenceData && !isCardAWritingCard(currentCard) && (
               <div
                 {...tinderHandlers}
                 className={`relative mx-auto mb-5 flex w-full flex-col max-sm:mb-2 ${activeImageSrc ? "flex-1" : ""} ${tinderActive ? "select-none cursor-pointer touch-pan-y" : "select-text"} ${activeImageSrc ? "max-w-4xl" : "max-w-2xl"}`}
@@ -2579,7 +2599,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             )}
 
             {/* CHẾ ĐỘ 2: THẺ GÕ TỪ (TYPING - 2 CỘT DESKTOP) */}
-            {studyMode === "typing" && (
+            {studyMode === "typing" && !currentCard.sentenceData && (
               <div
                 {...tinderHandlers}
                 className={`relative mx-auto mb-5 flex w-full flex-col max-sm:mb-2 ${activeImageSrc ? "flex-1" : ""} ${tinderActive ? "touch-pan-y" : ""} ${activeImageSrc ? "max-w-4xl" : "max-w-2xl"}`}

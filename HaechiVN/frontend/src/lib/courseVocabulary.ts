@@ -206,6 +206,60 @@ export function loadSeoul1AExploreDeck(): Promise<CuratedDeckItem | null> {
   return request;
 }
 
+// Bộ câu mẫu ngữ pháp Seoul Korean Plus: thẻ câu (có card.sentence), tính vào vốn câu chứ không vào vốn từ.
+export const SEOUL_GRAMMAR_DECK_IDS = ["seoul-grammar-1a", "seoul-grammar-1b"] as const;
+const grammarDeckPromises = new Map<string, Promise<CuratedDeckItem | null>>();
+
+function loadSeoulGrammarDeck(id: string): Promise<CuratedDeckItem | null> {
+  const cached = grammarDeckPromises.get(id);
+  if (cached) return cached;
+  const book = id.slice(-2).toUpperCase();
+  const request = fetch(`/api/learning-data?name=${id}.json`, { credentials: "same-origin" })
+    .then(async (response) => {
+      if (!response.ok) return null;
+      const data = await response.json() as Seoul1AData;
+      return {
+        id,
+        title: data.title,
+        category: "topik",
+        categoryLabel: "Ngữ pháp",
+        level: "Sơ cấp",
+        description: data.description,
+        detailedDescription: `${data.cards.length.toLocaleString("vi-VN")} câu mẫu ngữ pháp Seoul Korean Plus ${book}, chia theo 8 bài. Mỗi câu có thẻ Đọc và thẻ Gõ điền phần ngữ pháp.`,
+        iconName: "BookOpen",
+        badgeColor: "bg-violet-500/10 text-violet-600 dark:text-violet-300 border-violet-500/30",
+        tags: ["TOPIK 1", "Seoul Korean Plus", book, "Ngữ pháp"],
+        cards: data.cards,
+        cardCount: data.cards.length,
+        author: {
+          name: "Seoul Korean Plus",
+          avatar: "/brand/haechivn-mark.webp",
+          role: `Giáo trình, quyển ${book}`,
+          bio: `Câu mẫu ngữ pháp Seoul Korean Plus ${book} theo từng bài học.`,
+          verified: false,
+        },
+        visibility: "public",
+        rating: 0,
+        downloads: 0,
+        estimatedMinutes: Math.max(1, Math.ceil(data.cards.length / 10)),
+      } satisfies CuratedDeckItem;
+    })
+    .catch(() => null);
+  grammarDeckPromises.set(id, request);
+  clearFailedLearningDataAfter(request, () => {
+    if (grammarDeckPromises.get(id) === request) grammarDeckPromises.delete(id);
+  });
+  return request;
+}
+
+/** Các bộ Seoul Korean Plus trên Khám phá: từ vựng 1A và câu mẫu ngữ pháp 1A, 1B. */
+export function loadSeoulExploreDecks(): Promise<CuratedDeckItem[]> {
+  return Promise.all([loadSeoul1AExploreDeck(), ...SEOUL_GRAMMAR_DECK_IDS.map(loadSeoulGrammarDeck)])
+    .then((decks) => decks.filter((deck): deck is CuratedDeckItem => deck !== null));
+}
+
+export const SEOUL_EXPLORE_DECK_IDS = ["seoul-1a", ...SEOUL_GRAMMAR_DECK_IDS] as string[];
+
 let dataPromise: Promise<CourseVocabularyData | null> | null = null;
 
 export function loadCourseVocabulary(): Promise<CourseVocabularyData | null> {

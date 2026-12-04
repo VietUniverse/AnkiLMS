@@ -6,7 +6,7 @@ import { useApp } from "../../contexts/AppProvider";
 import { CURATED_DECKS, curatedDeckToAnkiDeck, CuratedDeckItem, IS_DEMO_DECKS_ENABLED, sharedDeckToExploreDeck } from "../../data/curatedDecks";
 import { deckTransitionName } from "../../lib/viewTransition";
 import { DeckIcon } from "../../components/DeckIcon";
-import { courseVocabularyToExploreDecks, loadCourseVocabulary, loadSeoul1AExploreDeck } from "../../lib/courseVocabulary";
+import { courseVocabularyToExploreDecks, loadCourseVocabulary, loadSeoulExploreDecks, SEOUL_EXPLORE_DECK_IDS } from "../../lib/courseVocabulary";
 import type { TopikDeck } from "../../lib/courseVocabulary";
 import { ApiClient } from "../../lib/apiClient";
 import {
@@ -45,7 +45,7 @@ export default function ExplorePage() {
   const [addedNotice, setAddedNotice] = useState<string | null>(null);
   const [view, setView] = useState<"list" | "bento">("bento");
   const [courseDecks, setCourseDecks] = useState<TopikDeck[]>([]);
-  const [seoul1ADeck, setSeoul1ADeck] = useState<CuratedDeckItem | null>(null);
+  const [seoulDecks, setSeoulDecks] = useState<CuratedDeckItem[]>([]);
   const [sharedDecks, setSharedDecks] = useState<CuratedDeckItem[]>([]);
   const [deckOverrides, setDeckOverrides] = useState<Array<{ sharedId: string; deckId: string; title: string; description: string; visibility: "public" | "private"; cardCount: number }>>([]);
 
@@ -59,8 +59,8 @@ export default function ExplorePage() {
 
   useEffect(() => {
     let mounted = true;
-    void loadSeoul1AExploreDeck().then((deck) => {
-      if (mounted) setSeoul1ADeck(deck);
+    void loadSeoulExploreDecks().then((decks) => {
+      if (mounted) setSeoulDecks(decks);
     });
     return () => { mounted = false; };
   }, []);
@@ -91,9 +91,9 @@ export default function ExplorePage() {
   const baseDecks = useMemo(() => [
     ...CURATED_DECKS,
     ...courseVocabularyToExploreDecks({ version: 1, source: "", courseCount: 0, wordCount: 0, decks: courseDecks }),
-    ...(seoul1ADeck ? [seoul1ADeck] : []),
+    ...seoulDecks,
     ...sharedDecks,
-  ], [courseDecks, seoul1ADeck, sharedDecks]);
+  ], [courseDecks, seoulDecks, sharedDecks]);
   const exploreDecks = useMemo(() => {
     const overrideMap = new Map(deckOverrides.map((item) => [item.deckId.replace(/^catalog:/, ""), item]));
     return baseDecks.flatMap((deck) => {
@@ -175,7 +175,7 @@ export default function ExplorePage() {
 
   const groupedDecks = useMemo(() => {
     const isLevel = (d: CuratedDeckItem) => LEVEL_DECK_IDS.includes(d.id);
-    const isCourse = (d: CuratedDeckItem) => d.id.startsWith("curriculum-") || d.id === "seoul-1a" || COURSE_BOOK_IDS.includes(d.id);
+    const isCourse = (d: CuratedDeckItem) => d.id.startsWith("curriculum-") || SEOUL_EXPLORE_DECK_IDS.includes(d.id) || COURSE_BOOK_IDS.includes(d.id);
     const isTopik = (d: CuratedDeckItem) => !isLevel(d) && !isCourse(d) && d.category === "topik" && d.id !== "course-topic-vocabulary";
     const isCommunity = (d: CuratedDeckItem) => d.id.startsWith("shared-");
     // Mỗi bộ luôn nằm đúng mục; sắp xếp chỉ đổi thứ tự bên trong từng mục.

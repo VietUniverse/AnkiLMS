@@ -297,7 +297,7 @@ export class ApiClient {
 
   public static async getLeaderboard(
     period: "day" | "week" | "month" | "all",
-    sort: "xp" | "streak" | "vocab" | "cards" = "xp",
+    sort: "xp" | "streak" | "vocab" | "sentences" | "cards" = "xp",
   ): Promise<{ users: UserProfile[]; vocabulary: VocabularyLeaderboardEntry[]; me: ((UserProfile & VocabularyLeaderboardEntry) & { rank: number }) | null }> {
     try {
       const res = await fetch(`/api/leaderboard?period=${period}&sort=${sort}`);
@@ -347,9 +347,15 @@ export class ApiClient {
   }
 
   public static async getVocabGrowth(): Promise<{ day: string; young: number; mature: number }[]> {
+    return (await this.getVocabGrowthData()).days;
+  }
+
+  /** Biểu đồ vốn từ (không gồm thẻ câu) và vốn câu = số câu mẫu đã chín. */
+  public static async getVocabGrowthData(): Promise<{ days: { day: string; young: number; mature: number }[]; sentences: number }> {
     const res = await fetch("/api/card-states?growth=1", { credentials: "same-origin" });
     if (!res.ok) throw new Error("Không tải được biểu đồ từ vựng.");
-    return (await res.json()).days || [];
+    const data = await res.json();
+    return { days: data.days || [], sentences: Number(data.sentences) || 0 };
   }
 
   /** Số thẻ ôn đến hạn mỗi ngày trong 7 ngày tới (hôm nay gồm cả thẻ quá hạn). */

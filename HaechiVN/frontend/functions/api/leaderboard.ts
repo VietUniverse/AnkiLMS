@@ -1,8 +1,9 @@
 import { Env, jsonResponse, errorResponse, authenticateRequest } from "./_utils";
+import { SENTENCE_DECK_IDS, sentenceDeckPlaceholders } from "./_sentenceDecks";
 
 type PeriodKey = "day" | "week" | "month" | "all";
 type Range = { from: string; to: string };
-type SortKey = "xp" | "streak" | "vocab" | "cards";
+type SortKey = "xp" | "streak" | "vocab" | "cards" | "sentences";
 
 interface VocabRow {
   id: string;
@@ -92,7 +93,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       ? rawPeriod
       : "week";
     const rawSort = params.get("sort");
-    const sort: SortKey = rawSort === "streak" || rawSort === "vocab" || rawSort === "cards" ? rawSort : "xp";
+    const sort: SortKey = rawSort === "streak" || rawSort === "vocab" || rawSort === "cards" || rawSort === "sentences" ? rawSort : "xp";
+    const standing = sort === "vocab" || sort === "sentences";
     const { from, to } = periodRange(period);
     const today = vnToday();
     const yesterday = shiftDays(today, -1);
@@ -103,7 +105,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     cacheUrl.pathname = "/__leaderboard-cache";
     // Vốn từ không theo khoảng ngày: một key cho mọi period.
     // v=2: bản cache chứa cả danh sách, không chỉ 20 người.
-    cacheUrl.search = `?period=${sort === "vocab" ? "all" : period}&sort=${sort}&day=${today}&v=2`;
+    // v=3: vốn từ bỏ thẻ câu, thêm bảng vốn câu.
+    cacheUrl.search = `?period=${standing ? "all" : period}&sort=${sort}&day=${today}&v=3`;
     const cacheRequest = new Request(cacheUrl.toString());
     const edgeCache = (caches as unknown as { default?: Cache }).default;
     if (edgeCache) {
@@ -130,7 +133,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         vip: Number(is_vip) === 1 || role === "admin",
         streak: Number(row.streak) || 0,
       }));
-    } else if (sort === "vocab") {
+    } else if (sort === "vocab" || sort === "sentences") {
       // Vốn từ = số từ đã chín: thẻ Review (card_id dương, mỗi từ một thẻ) có khoảng ôn >= 21 ngày, như "mature" của Anki.
       // Từ non hay học xong bỏ quên (học lại thì khoảng ôn tụt) không tính. Cùng định nghĩa với đường "chín" ở biểu đồ vốn từ.
       const vocabularyRows = await env.DB.prepare(
@@ -138,11 +141,12 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
          FROM (
            SELECT user_id, COUNT(*) AS vocab_total FROM card_states
            WHERE state != 'new' AND interval >= 21 AND CAST(card_id AS INTEGER) > 0
+             AND deck_id ${sort === "sentences" ? "IN" : "NOT IN"} (${sentenceDeckPlaceholders()})
            GROUP BY user_id
          ) m
          JOIN users u ON u.id = m.user_id
          ORDER BY m.vocab_total DESC, u.name ASC`,
-      ).all<VocabRow>();
+      ).bind(...SENTENCE_DECK_IDS).all<VocabRow>();
       vocabulary = (vocabularyRows.results || []).map((row) => toVocabEntry(row));
     } else if (sort === "cards") {
       // Số thẻ (card, không phải từ): mỗi từ có thẻ Review và Typing tính riêng. Đếm thẻ có lần ôn gần nhất trong khoảng,
@@ -197,7 +201,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       const cachedResponse = new Response(JSON.stringify(payload), {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": `public, max-age=${sort === "vocab" ? VOCAB_CACHE_TTL_SECONDS : CACHE_TTL_SECONDS}`,
+          "Cache-Control": `public, max-age=${standing ? VOCAB_CACHE_TTL_SECONDS : CACHE_TTL_SECONDS}`,
         },
       });
       context.waitUntil(edgeCache.put(cacheRequest, cachedResponse));

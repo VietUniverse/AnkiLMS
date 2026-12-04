@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Award, BookOpen, Brain, CheckCircle2, Clock3, Flame, Library, LockKeyhole, Zap } from "lucide-react";
+import { ArrowLeft, Award, BookOpen, Brain, CheckCircle2, Clock3, Flame, Library, LockKeyhole, MessageSquareText, Zap } from "lucide-react";
 import { useApp } from "../contexts/AppProvider";
 import { getStudyRank } from "../lib/studyRanks";
 import { OnigiriHeatmap, type HeatmapItem } from "./OnigiriHeatmap";
@@ -19,7 +19,7 @@ type ProfileData = {
   profile: PublicProfile;
   summary: {
     session_count: number; cards_reviewed: number; correct_count: number; duration_seconds: number;
-    srs_cards_reviewed: number; srs_correct_count: number; vocab_count: number; cards_learned?: number;
+    srs_cards_reviewed: number; srs_correct_count: number; vocab_count: number; sentence_count?: number; cards_learned?: number;
   };
   days: { day: string; minutes: number; cards: number; xp: number; checked_in: number }[];
   sessions: { module: string; cards_reviewed: number; duration_seconds: number | null; created_at: string }[];
@@ -119,10 +119,11 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
     </section>
 
     {/* Cùng bộ số liệu với trang hồ sơ cá nhân để xem người khác không bị lệch cách hiểu. */}
-    <section className="grid grid-cols-2 divide-x divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900/70 sm:grid-cols-4 sm:divide-y-0">{[ 
+    <section className="grid grid-cols-2 divide-x divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900/70 sm:grid-cols-5 sm:divide-y-0">{[ 
       { label: "Tổng thời gian học", value: duration(summary.duration_seconds), hint: `${summary.session_count.toLocaleString("vi-VN")} phiên học`, icon: Clock3, color: "text-sky-500" },
       { label: "Thẻ", value: (summary.cards_learned ?? 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, icon: CheckCircle2, color: "text-emerald-500" },
       { label: "Vốn từ", value: summary.vocab_count.toLocaleString("vi-VN"), hint: "từ đã chín", icon: Library, color: "text-amber-500" },
+      { label: "Vốn câu", value: (summary.sentence_count ?? 0).toLocaleString("vi-VN"), hint: "câu mẫu đã chín", icon: MessageSquareText, color: "text-cyan-600" },
       { label: "Trí nhớ", value: retention === null ? "—" : `${retention}%`, hint: "Mục tiêu 90%", icon: Brain, color: "text-rose-500" },
     ].map(({ label, value, hint, icon: Icon, color }) => <div key={label} className="p-4 text-center"><p className="flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300"><Icon className={`h-3.5 w-3.5 ${color}`} />{label}</p><p className="mt-1.5 text-xl font-black tabular-nums text-stone-900 dark:text-stone-100">{value}</p><p className="text-[11px] text-stone-600 dark:text-stone-300">{hint}</p></div>)}</section>
 

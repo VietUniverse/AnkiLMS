@@ -1,6 +1,7 @@
 // Kiểu thẻ từ vựng và hàm thuần dùng chung cho trang /flashcards (không phụ thuộc React).
 import DOMPurify from "dompurify";
 import type { AnkiReviewEvent, AnkiScheduleMetadata } from "./ankiParser";
+import type { SentenceData } from "./sentenceCard";
 import { ankiScheduleToFSRSState, formatLocalDate, type FSRSState } from "./fsrs45.ts";
 
 export type AssignedDeckItem = {
@@ -140,6 +141,8 @@ export interface VocabularyCard {
     extraDe?: string;
   };
   id: number | string;
+  /** Thẻ câu mẫu ngữ pháp: tính vào vốn câu, hiện bằng SentenceStudyCard. */
+  sentenceData?: SentenceData;
   /** Thẻ anh em của cùng một note: "typing" = nhìn nghĩa gõ chữ, có lịch ôn riêng. Không có = thẻ Review (nhìn chữ đoán nghĩa). */
   sibling?: "typing";
   code?: string;

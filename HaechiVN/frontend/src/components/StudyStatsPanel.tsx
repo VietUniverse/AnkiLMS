@@ -14,13 +14,16 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
   const [stats, setStats] = useState<StudyProfileSummary | null>(null);
   // Vốn từ = số từ đã chín (khoảng ôn >= 21 ngày), khớp đường "chín" của biểu đồ; từ non chưa tính.
   const [vocabCount, setVocabCount] = useState<number | null>(null);
+  const [sentenceCount, setSentenceCount] = useState<number | null>(null);
   const [todayKey, setTodayKey] = useState("");
   const [growth, setGrowth] = useState<{ day: string; young: number; mature: number }[]>([]);
 
   useEffect(() => {
     let active = true;
-    void Promise.all([ApiClient.getStudyProfileSummary(), ApiClient.getVocabGrowth().catch(() => [])]).then(([summary, growthDays]) => {
+    void Promise.all([ApiClient.getStudyProfileSummary(), ApiClient.getVocabGrowthData().catch(() => null)]).then(([summary, growthData]) => {
       if (!active) return;
+      const growthDays = growthData?.days || [];
+      setSentenceCount(growthData ? growthData.sentences : null);
       const lastDay = growthDays[growthDays.length - 1];
       setGrowth(growthDays);
       setVocabCount(lastDay ? lastDay.mature : null);
@@ -38,6 +41,7 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
     { label: "Tổng thời gian học", value: formatDuration(summary?.duration_seconds || 0), hint: `${summary?.session_count || 0} phiên học`, tint: "bg-sky-600 text-white dark:bg-sky-700 dark:text-white" },
     { label: "Thẻ", value: (summary?.cards_learned || 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, tint: "bg-emerald-600 text-white dark:bg-emerald-700 dark:text-white" },
     { label: "Vốn từ", value: vocabCount === null ? "—" : vocabCount.toLocaleString("vi-VN"), hint: "từ đã chín", tint: "bg-amber-600 text-white dark:bg-amber-700 dark:text-white" },
+    { label: "Vốn câu", value: sentenceCount === null ? "—" : sentenceCount.toLocaleString("vi-VN"), hint: "câu mẫu đã chín", tint: "bg-cyan-700 text-white dark:bg-cyan-800 dark:text-white" },
     { label: "Trí nhớ", value: retention === null ? "—" : `${retention}%`, hint: "Mục tiêu 90%", tint: "bg-rose-600 text-white dark:bg-rose-700 dark:text-white" },
   ];
 
@@ -76,7 +80,7 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
   const card = "rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/70";
   return (
     <>
-      <section className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {statsCards.map(({ label, value, hint, tint }) => (
           <div key={label} className={`rounded-2xl p-4 text-center ${tint}`}>
             <p className="text-[11px] font-bold uppercase tracking-wider opacity-80">{label}</p>

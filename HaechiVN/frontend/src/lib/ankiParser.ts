@@ -1,3 +1,4 @@
+import type { SentenceData } from "./sentenceCard";
 import JSZip from "jszip";
 import initSqlJs, { Database } from "sql.js";
 
@@ -25,6 +26,8 @@ export interface AnkiCard {
   reps: number;
   lapses: number;
   state: "new" | "learning" | "review";
+  /** Thẻ câu mẫu ngữ pháp (bộ Seoul Plus ngữ pháp): có thì màn học hiện thẻ câu thay cho thẻ từ. */
+  sentence?: SentenceData;
   /** Original Anki scheduling fields, preserved verbatim for round-trip fidelity. */
   ankiSchedule?: AnkiScheduleMetadata;
   /** Full review log imported from Anki's revlog table. */

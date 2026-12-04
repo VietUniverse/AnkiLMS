@@ -1,4 +1,5 @@
 import { deleteUserData } from "./_deleteUser";
+import { SENTENCE_DECK_IDS, sentenceDeckPlaceholders } from "./_sentenceDecks";
 import { Env, authenticateRequest, clearLegacySessionCookie, clearSessionCookie, errorResponse, getSessionToken, isSameOriginRequest, jsonResponse } from "./_utils";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
@@ -23,9 +24,12 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
                 COALESCE(SUM(CASE WHEN module = 'srs' AND duration_seconds >= 14400 THEN 0 ELSE duration_seconds END), 0) AS duration_seconds,
                 (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND reps > 0) AS cards_learned,
                 -- Vốn từ = từ đã chín: thẻ Review (card_id dương) có khoảng ôn >= 21 ngày, như bảng xếp hạng và biểu đồ vốn từ.
-                (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND state != 'new' AND interval >= 21 AND CAST(card_id AS INTEGER) > 0) AS vocab_count
+                (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND state != 'new' AND interval >= 21 AND CAST(card_id AS INTEGER) > 0
+                   AND deck_id NOT IN (${sentenceDeckPlaceholders()})) AS vocab_count,
+                (SELECT COUNT(*) FROM card_states WHERE user_id = ? AND state != 'new' AND interval >= 21 AND CAST(card_id AS INTEGER) > 0
+                   AND deck_id IN (${sentenceDeckPlaceholders()})) AS sentence_count
          FROM study_sessions WHERE user_id = ?`,
-      ).bind(userId, userId, userId).first(),
+      ).bind(userId, userId, ...SENTENCE_DECK_IDS, userId, ...SENTENCE_DECK_IDS, userId).first(),
       env.DB.prepare(
         `WITH session_days AS (
            SELECT date(created_at, '+7 hours') AS day,

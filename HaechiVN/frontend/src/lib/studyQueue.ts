@@ -33,7 +33,8 @@ export function buildStudyQueue(
   // trước đây xét cả danh sách nên chỉ cần có một bộ Writing là mất hết thẻ Typing của các bộ khác.
   const writingDecks = new Set(cards.filter(isCardAWritingCard).map((c) => c.deckName));
   for (const base of cards) {
-    const kinds: (undefined | "typing")[] = opts.skipTyping || writingDecks.has(base.deckName) ? [undefined] : [undefined, "typing"];
+    // Câu mẫu không có chữ in đậm để điền thì cũng không có thẻ Gõ.
+    const kinds: (undefined | "typing")[] = opts.skipTyping || writingDecks.has(base.deckName) || base.sentenceData?.typing === false ? [undefined] : [undefined, "typing"];
     // Anki's suspended queue is intentional; keep it out of the review queue.
     if (base.ankiSchedule?.queue === -1) continue;
     const fresh: VocabularyCard[] = [];

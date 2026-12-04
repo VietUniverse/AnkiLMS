@@ -5,6 +5,8 @@ const PRIVATE_FILES = new Set([
   "dictionary-topic-vocab.json",
   "course-vocabulary.json",
   "seoul-1a.json",
+  "seoul-grammar-1a.json",
+  "seoul-grammar-1b.json",
   "thth-1.json",
   "thth-curriculum.json",
   "dictation-learning-content.json",
