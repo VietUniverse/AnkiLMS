@@ -267,6 +267,19 @@ export class ApiClient {
     localStorage.removeItem(LOCAL_STORAGE_USER_KEY);
   }
 
+  public static async deleteAccount(email: string): Promise<void> {
+    const res = await fetch("/api/profile", {
+      method: "DELETE",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Không thể xoá tài khoản. Vui lòng thử lại.");
+    localStorage.removeItem(LOCAL_STORAGE_TOKEN_KEY);
+    localStorage.removeItem(LOCAL_STORAGE_USER_KEY);
+  }
+
   public static async checkin(auto = false): Promise<{ alreadyCheckedIn: boolean; message: string; user?: UserProfile }> {
     const res = await fetch(`/api/checkin${auto ? "?auto=1" : ""}`, {
       method: "POST",
@@ -285,16 +298,17 @@ export class ApiClient {
   public static async getLeaderboard(
     period: "day" | "week" | "month" | "all",
     sort: "xp" | "streak" | "vocab" | "cards" = "xp",
-  ): Promise<{ users: UserProfile[]; vocabulary: VocabularyLeaderboardEntry[] }> {
+  ): Promise<{ users: UserProfile[]; vocabulary: VocabularyLeaderboardEntry[]; me: ((UserProfile & VocabularyLeaderboardEntry) & { rank: number }) | null }> {
     try {
       const res = await fetch(`/api/leaderboard?period=${period}&sort=${sort}`);
       if (res.ok) {
         const data = await res.json();
-        return { users: data.leaderboard || [], vocabulary: data.vocabulary || [] };
+        // me: hạng của người xem khi nằm ngoài top 50 (null nếu trong top hoặc chưa có điểm).
+        return { users: data.leaderboard || [], vocabulary: data.vocabulary || [], me: data.me || null };
       }
     } catch (e) {}
     // Trả mảng rỗng – không dùng dữ liệu giả
-    return { users: [], vocabulary: [] };
+    return { users: [], vocabulary: [], me: null };
   }
 
   public static async getHeatmapData(): Promise<{ checkin_date: string; time_spent_minutes: number; xp_earned: number; checked_in: number }[]> {

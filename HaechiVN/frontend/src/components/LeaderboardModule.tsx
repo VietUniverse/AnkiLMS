@@ -71,6 +71,7 @@ const PERIOD_UNITS: { key: PeriodKey; label: string }[] = [
 export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUser }) => {
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [vocabulary, setVocabulary] = useState<VocabularyLeaderboardEntry[]>([]);
+  const [me, setMe] = useState<(BoardRow & { rank: number }) | null>(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<TabKey>("vocab");
   const [period, setPeriod] = useState<PeriodKey>("week");
@@ -83,6 +84,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
       if (!active) return;
       setUsers(data.users);
       setVocabulary(data.vocabulary);
+      setMe(data.me);
     }).finally(() => {
       if (active) setLoading(false);
     });
@@ -273,6 +275,19 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                 );
               })}
             </ol>
+            {me && (
+              // Người xem ngoài top 50: thêm một dòng hạng của mình, cách bảng bằng một vạch.
+              <div aria-label="Hạng của bạn" className="flex items-center gap-3 border-t-4 border-stone-100 bg-blue-50 px-4 py-3 dark:border-stone-800 dark:bg-blue-500/10">
+                <span className="shrink-0 text-right text-base font-black tabular-nums text-stone-500 dark:text-stone-400">{me.rank}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold text-stone-900 dark:text-white">Hạng của bạn</p>
+                  <p className="truncate text-xs text-stone-500 dark:text-stone-400">{me.name}</p>
+                </div>
+                <div className="w-24 shrink-0 text-right tabular-nums">
+                  <p className={`text-base font-black ${SCORE_COLOR[tab]}`}>{score(me)}</p>
+                </div>
+              </div>
+            )}
             </>
           )}
         </div>

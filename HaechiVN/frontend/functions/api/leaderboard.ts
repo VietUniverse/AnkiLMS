@@ -26,6 +26,23 @@ const ALL_TIME_FROM = "2020-01-01";
 const CACHE_TTL_SECONDS = 300;
 // Vốn từ không theo khoảng ngày và phải quét mọi thẻ chín (~25k dòng), nên cache 1 giờ.
 const VOCAB_CACHE_TTL_SECONDS = 3600;
+// Số người hiện trên bảng. Truy vấn vẫn lấy đủ mọi người (GROUP BY/ORDER BY phải quét hết dù có LIMIT,
+// nên không tốn thêm lượt đọc D1) để tìm hạng của người xem từ cùng một bản cache.
+const TOP_SIZE = 50;
+
+type Board = { from: string; to: string; period: PeriodKey; periodLabel: string; leaderboard: Record<string, unknown>[]; vocabulary: Record<string, unknown>[] };
+
+// Cắt còn top 50 và kèm hạng của người xem nếu họ nằm ngoài top.
+function forViewer(board: Board, viewerId: string) {
+  const list = board.vocabulary.length ? board.vocabulary : board.leaderboard;
+  const index = list.findIndex((row) => String(row.id) === viewerId);
+  return {
+    ...board,
+    leaderboard: board.leaderboard.slice(0, TOP_SIZE),
+    vocabulary: board.vocabulary.slice(0, TOP_SIZE),
+    me: index >= TOP_SIZE ? { ...list[index], rank: index + 1 } : null,
+  };
+}
 
 function toVocabEntry(row: VocabRow & { role?: string; is_vip?: number }) {
   return {
@@ -65,7 +82,9 @@ function periodRange(period: PeriodKey): Range {
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   try {
     const { env, request } = context;
-    if (!await authenticateRequest(request, env)) return errorResponse("Đăng nhập để xem bảng xếp hạng.", 401);
+    const viewer = await authenticateRequest(request, env);
+    if (!viewer) return errorResponse("Đăng nhập để xem bảng xếp hạng.", 401);
+    const viewerId = String(viewer.id);
 
     const params = new URL(request.url).searchParams;
     const rawPeriod = params.get("period");
@@ -83,14 +102,15 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const cacheUrl = new URL(request.url);
     cacheUrl.pathname = "/__leaderboard-cache";
     // Vốn từ không theo khoảng ngày: một key cho mọi period.
-    cacheUrl.search = `?period=${sort === "vocab" ? "all" : period}&sort=${sort}&day=${today}`;
+    // v=2: bản cache chứa cả danh sách, không chỉ 20 người.
+    cacheUrl.search = `?period=${sort === "vocab" ? "all" : period}&sort=${sort}&day=${today}&v=2`;
     const cacheRequest = new Request(cacheUrl.toString());
     const edgeCache = (caches as unknown as { default?: Cache }).default;
     if (edgeCache) {
       const hit = await edgeCache.match(cacheRequest);
       if (hit) {
-        const cached = await hit.json().catch(() => null);
-        if (cached) return jsonResponse(cached, 200, { "x-lb-cache": "hit" });
+        const cached = await hit.json().catch(() => null) as Board | null;
+        if (cached) return jsonResponse(forViewer(cached, viewerId), 200, { "x-lb-cache": "hit" });
       }
     }
 
@@ -103,8 +123,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         `SELECT u.id, u.name, u.avatar_url, u.level, u.role, u.is_vip, u.streak
          FROM users u
          WHERE u.last_checkin_date >= ?
-         ORDER BY u.streak DESC, u.name ASC
-         LIMIT 20`,
+         ORDER BY u.streak DESC, u.name ASC`,
       ).bind(yesterday).all();
       leaderboard = (active.results || []).map(({ role, is_vip, ...row }: any) => ({
         ...row,
@@ -122,8 +141,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
            GROUP BY user_id
          ) m
          JOIN users u ON u.id = m.user_id
-         ORDER BY m.vocab_total DESC, u.name ASC
-         LIMIT 20`,
+         ORDER BY m.vocab_total DESC, u.name ASC`,
       ).all<VocabRow>();
       vocabulary = (vocabularyRows.results || []).map((row) => toVocabEntry(row));
     } else if (sort === "cards") {
@@ -137,8 +155,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
          JOIN users u ON u.id = cs.user_id
          WHERE cs.last_review BETWEEN ? AND ? AND cs.reps > 0
          GROUP BY u.id
-         ORDER BY vocab_total DESC, vocab_today DESC, u.name ASC
-         LIMIT 20`,
+         ORDER BY vocab_total DESC, vocab_today DESC, u.name ASC`,
       ).bind(from, to).all<VocabRow>();
       vocabulary = (cardRows.results || []).map((row) => toVocabEntry(row));
     } else {
@@ -158,8 +175,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
            WHERE date(created_at, '+7 hours') BETWEEN ? AND ? GROUP BY user_id
          ) s ON s.user_id = u.id
          WHERE COALESCE(c.xp, 0) + COALESCE(s.xp, 0) > 0
-         ORDER BY xp DESC, u.name ASC
-         LIMIT 20`,
+         ORDER BY xp DESC, u.name ASC`,
       ).bind(from, to, from, to).all();
       leaderboard = (topUsers.results || []).map(({ role, is_vip, ...row }: any) => ({
         ...row,
@@ -168,7 +184,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       }));
     }
 
-    const payload = {
+    const payload: Board = {
       from,
       to,
       period,
@@ -187,7 +203,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       context.waitUntil(edgeCache.put(cacheRequest, cachedResponse));
     }
 
-    return jsonResponse(payload, 200, { "x-lb-cache": "miss" });
+    return jsonResponse(forViewer(payload, viewerId), 200, { "x-lb-cache": "miss" });
   } catch (e: any) {
     return errorResponse("Lỗi lấy bảng xếp hạng: " + e.message, 500);
   }
