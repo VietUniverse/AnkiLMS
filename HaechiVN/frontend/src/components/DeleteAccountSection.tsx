@@ -10,7 +10,9 @@ export function DeleteAccountSection({ email, isAdmin }: { email: string; isAdmi
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const matches = typed.trim().toLowerCase() === email.trim().toLowerCase();
+  // Không có email thì không có gì để gõ xác nhận (máy chủ cũng từ chối), nên không cho bấm.
+  const hasEmail = Boolean(email.trim());
+  const matches = hasEmail && typed.trim().toLowerCase() === email.trim().toLowerCase();
 
   const close = () => {
     if (busy) return;
@@ -44,10 +46,10 @@ export function DeleteAccountSection({ email, isAdmin }: { email: string; isAdmi
       <div className="min-w-0 flex-1">
         <h2 className="text-sm font-black text-rose-700 dark:text-rose-300">Xoá tài khoản</h2>
         <p className="mt-1 text-[11px] font-semibold leading-5 text-rose-700/80 dark:text-rose-200/70">
-          {isAdmin ? "Tài khoản quản trị không thể tự xoá." : "Tài khoản và toàn bộ tiến độ học bị xoá vĩnh viễn sau 30 ngày. Đăng nhập lại trước hạn để giữ tài khoản."}
+          {isAdmin ? "Tài khoản quản trị không thể tự xoá." : !hasEmail ? "Tài khoản chưa có email nên không tự xoá được. Liên hệ quản trị để xoá." : "Tài khoản và toàn bộ tiến độ học bị xoá vĩnh viễn sau 30 ngày. Đăng nhập lại trước hạn để giữ tài khoản."}
         </p>
       </div>
-      {!isAdmin && (
+      {!isAdmin && hasEmail && (
         <button
           type="button"
           onClick={() => setOpen(true)}
