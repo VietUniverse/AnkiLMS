@@ -26,3 +26,6 @@
 Thumbs.db
 *.log
 tmp/
+
+# Tư liệu tham khảo cào từ trang khác (nặng, không đưa lên repo công khai)
+/reference/
