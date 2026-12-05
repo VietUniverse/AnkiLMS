@@ -1,7 +1,7 @@
 import { Env, authenticateRequest, errorResponse, isSameOriginRequest, jsonResponse } from "./_utils";
 import { dueAnchorOf, resolveAssignmentDueDate } from "./_dueDate";
 import { syncAssignmentProgress } from "./_assignmentProgress";
-import { classifyWords, type WordStateRow } from "./_wordStatus";
+import { classifyWords, wordStatuses, type WordStateRow } from "./_wordStatus";
 
 type ClassRole = "owner" | "admin" | "staff" | "student";
 type ClassVisibility = "public" | "private" | "secret";
@@ -603,13 +603,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
              GROUP BY user_id, card_id`,
           ).bind(asg.deckName || asg.title, ...ids, dayStart).all<{ userId: string; cardId: number; firstState: number }>()
         : { results: [] as { userId: string; cardId: number; firstState: number }[] };
-      // Thẻ đã học có hạn ôn từ hôm nay trở về trước (chưa ôn). Đếm thẻ, gồm cả thẻ Typing.
-      const dueRows = ids.length
+      // Từ đã đến hạn mà chưa ôn, đếm theo từ (Review + Gõ là một từ) như hộp tiến độ học viên.
+      const stateRows = ids.length
         ? await env.DB.prepare(
-            `SELECT user_id AS userId, card_id AS cardId FROM card_states
-             WHERE deck_id = ? AND user_id IN (${ids.map(() => "?").join(",")}) AND state != 'new' AND reps > 0 AND due_date <= ?`,
-          ).bind(asg.deckName || asg.title, ...ids, vnToday).all<{ userId: string; cardId: number }>()
-        : { results: [] as { userId: string; cardId: number }[] };
+            `SELECT user_id AS userId, card_id AS cardId, state, reps, due_date AS dueDate, due_at AS dueAt FROM card_states
+             WHERE deck_id = ? AND user_id IN (${ids.map(() => "?").join(",")}) AND state != 'new' AND reps > 0`,
+          ).bind(asg.deckName || asg.title, ...ids).all<WordStateRow & { userId: string }>()
+        : { results: [] as (WordStateRow & { userId: string })[] };
       type Bucket = { newCards: number; reviewCards: number; due: number };
       const byUser = new Map<string, Bucket & { subdecks: Record<string, Bucket> }>();
       const entryOf = (userId: string, sub: string) => {
@@ -625,12 +625,17 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         if (Number(row.firstState) === 0) { entry.newCards += 1; bucket.newCards += 1; }
         else { entry.reviewCards += 1; bucket.reviewCards += 1; }
       }
-      for (const row of dueRows.results || []) {
-        const sub = subOf.get(Math.abs(Number(row.cardId)));
-        if (sub === undefined) continue;
-        const { entry, bucket } = entryOf(row.userId, sub);
-        entry.due += 1;
-        bucket.due += 1;
+      const rowsByUser = new Map<string, WordStateRow[]>();
+      for (const row of stateRows.results || []) rowsByUser.set(row.userId, [...(rowsByUser.get(row.userId) || []), row]);
+      const wordIds = new Set(subOf.keys());
+      const now = new Date();
+      for (const [userId, userRows] of rowsByUser) {
+        for (const [wordId, status] of wordStatuses(userRows, wordIds, now, vnToday)) {
+          if (status !== "due") continue;
+          const { entry, bucket } = entryOf(userId, subOf.get(wordId) || "");
+          entry.due += 1;
+          bucket.due += 1;
+        }
       }
       return jsonResponse({
         date: vnToday,

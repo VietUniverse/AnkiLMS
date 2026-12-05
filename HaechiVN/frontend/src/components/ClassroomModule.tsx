@@ -2688,7 +2688,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                       <span className="hidden sm:block" title="Số từ đã học trên tổng số từ của bài">Đã học</span>
                       <span className="text-right text-srs-new-strong dark:text-srs-new-soft" title="Thẻ mới học lần đầu hôm nay">Mới</span>
                       <span className="text-right text-rose-600 dark:text-rose-400" title="Thẻ ôn lại hôm nay">Ôn</span>
-                      <span className="text-right text-amber-700 dark:text-amber-400" title="Thẻ đã đến hạn mà học viên chưa ôn">Đến hạn</span>
+                      <span className="text-right text-amber-700 dark:text-amber-400" title="Số từ đã đến hạn mà học viên chưa ôn (thẻ Đọc và Gõ của một từ tính là 1)">Đến hạn</span>
                       <span className="text-right" title="Tỷ lệ thẻ trả lời đúng trên số thẻ đã học">Ghi nhớ</span>
                     </div>
                     <div className="divide-y divide-slate-100 dark:divide-white/5">
