@@ -131,19 +131,12 @@ export function addExtraReview(count: number, limits: DailyLimits): DailyProgres
 }
 
 /**
- * Lưu hạn mức người dùng nhập trong hộp "Hạn mức mỗi ngày". Hộp hiện hạn mức hôm nay (gồm phần xin thêm),
- * nên ô nào bị đổi thì số đó là hạn mức mới và bỏ phần xin thêm; ô giữ nguyên thì không đụng tới.
- * Trước đây hộp hiện 5 trong khi ô ngoài ghi /8, nhập 10 thành /13.
+ * Lưu hộp "Hạn mức mỗi ngày": hạn mức mặc định (mọi ngày) và phần thêm riêng hôm nay (hết ngày thì mất), tách riêng
+ * để ô ngoài hiện "5 (+5)". Trước đây hộp gộp hai phần thành một số nên sửa một ô là mất phần học thêm.
  */
-export function saveTodayLimits(draft: DailyLimits) {
-  const limits = loadLimits();
-  const p = loadProgress();
-  const next = { ...limits };
-  const progress = { ...p };
-  if (draft.newPerDay !== effectiveNewLimit(limits, p)) { next.newPerDay = draft.newPerDay; progress.extraNew = 0; }
-  if (draft.reviewPerDay !== effectiveReviewLimit(limits, p)) { next.reviewPerDay = draft.reviewPerDay; progress.extraReview = 0; }
-  writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...progress }));
-  saveLimits(next);
+export function saveTodayLimits(limits: DailyLimits, extra: { extraNew: number; extraReview: number }) {
+  writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...loadProgress(), extraNew: extra.extraNew, extraReview: extra.extraReview }));
+  saveLimits(limits);
 }
 
 /** Giới hạn ôn thực tế hôm nay (0 = không giới hạn). */

@@ -309,8 +309,8 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
     return () => { document.removeEventListener("visibilitychange", onHide); flushDailySync(); };
   }, [syncUserId]);
 
-  const updateLimits = useCallback((next: DailyLimits) => {
-    saveTodayLimits(next);
+  const updateLimits = useCallback((next: DailyLimits, extra: { extraNew: number; extraReview: number }) => {
+    saveTodayLimits(next, extra);
     setLimitNotice(null);
   }, []);
 
