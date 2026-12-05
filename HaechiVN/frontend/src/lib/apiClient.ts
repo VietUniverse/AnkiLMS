@@ -346,10 +346,6 @@ export class ApiClient {
     }
   }
 
-  public static async getVocabGrowth(): Promise<{ day: string; young: number; mature: number }[]> {
-    return (await this.getVocabGrowthData()).days;
-  }
-
   /** Biểu đồ vốn từ (không gồm thẻ câu) và vốn câu = số câu mẫu đã chín. */
   public static async getVocabGrowthData(): Promise<{ days: { day: string; young: number; mature: number }[]; sentences: number }> {
     const res = await fetch("/api/card-states?growth=1", { credentials: "same-origin" });
