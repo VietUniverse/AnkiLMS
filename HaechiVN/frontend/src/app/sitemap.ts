@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { CURATED_DECKS } from "../data/curatedDecks";
+import { BETA_ROUTES } from "../lib/seo";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = "https://haechivn.com";
   // Chỉ liệt kê trang khách mở được; trang bắt đăng nhập (kể cả /topik/archive) và bộ thẻ khoá học (dữ liệu riêng) không cho máy tìm kiếm.
-  const pages = ["", "/classes", "/placement-test", "/dictionary", "/explore", "/lessons", "/topik", "/vocabulary", "/listen", "/shadowing", "/dictation", "/hangul", "/games", "/pricing", "/sach"];
+  const pages = ["", "/classes", "/placement-test", "/dictionary", "/explore", "/lessons", "/topik", "/vocabulary", "/listen", "/shadowing", "/dictation", "/hangul", "/games", "/pricing", "/sach"]
+    .filter((route) => !BETA_ROUTES.includes(route));
   const deckIds = CURATED_DECKS.map((deck) => deck.id);
   return [...pages, ...deckIds.map((id) => `/explore/${id}`)].map((route) => ({
     url: `${origin}${route}`,
