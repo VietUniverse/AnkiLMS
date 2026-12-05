@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import { ApiClient } from "../lib/apiClient";
 
-// Xoá tài khoản: chỉ bấm được khi gõ đúng email đăng ký.
+// Xoá tài khoản: chỉ bấm được khi gõ đúng email đăng ký. Máy chủ chờ 30 ngày mới xoá hẳn; đăng nhập lại thì huỷ.
 export function DeleteAccountSection({ email, isAdmin }: { email: string; isAdmin: boolean }) {
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
@@ -44,7 +44,7 @@ export function DeleteAccountSection({ email, isAdmin }: { email: string; isAdmi
       <div className="min-w-0 flex-1">
         <h2 className="text-sm font-black text-rose-700 dark:text-rose-300">Xoá tài khoản</h2>
         <p className="mt-1 text-[11px] font-semibold leading-5 text-rose-700/80 dark:text-rose-200/70">
-          {isAdmin ? "Tài khoản quản trị không thể tự xoá." : "Xoá vĩnh viễn tài khoản và toàn bộ tiến độ học. Không thể hoàn tác."}
+          {isAdmin ? "Tài khoản quản trị không thể tự xoá." : "Tài khoản và toàn bộ tiến độ học bị xoá vĩnh viễn sau 30 ngày. Đăng nhập lại trước hạn để giữ tài khoản."}
         </p>
       </div>
       {!isAdmin && (
@@ -68,9 +68,9 @@ export function DeleteAccountSection({ email, isAdmin }: { email: string; isAdmi
             onSubmit={(event) => { event.preventDefault(); void confirm(); }}
           >
             <div className="space-y-1">
-              <h2 id="delete-account-title" className="text-base font-black">Xoá tài khoản vĩnh viễn?</h2>
+              <h2 id="delete-account-title" className="text-base font-black">Xoá tài khoản sau 30 ngày?</h2>
               <p className="text-xs leading-5 text-stone-500 dark:text-stone-400">
-                Tiến độ thẻ, điểm, lớp và bài tập bạn tạo sẽ bị xoá. Gõ <b className="break-words text-stone-900 dark:text-white">{email}</b> để xác nhận.
+                Bạn sẽ được đăng xuất khỏi mọi thiết bị. Sau 30 ngày, tiến độ thẻ, điểm, lớp và bài tập bạn tạo bị xoá vĩnh viễn; đăng nhập lại trước hạn để huỷ. Gõ <b className="break-words text-stone-900 dark:text-white">{email}</b> để xác nhận.
               </p>
             </div>
             <input
@@ -100,7 +100,7 @@ export function DeleteAccountSection({ email, isAdmin }: { email: string; isAdmi
                 className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-rose-600 py-2 text-xs font-bold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {busy && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                Xoá vĩnh viễn
+                Xoá tài khoản
               </button>
             </div>
           </form>

@@ -57,7 +57,7 @@ export async function dueTodayCount(env: PushEnv, userId: string) {
 
 /** Cron 5h30 sáng: gửi nhắc cho mọi đăng ký có thẻ đến hạn hôm nay. */
 export async function sendDailyReminders(env: PushEnv) {
-  const subs = await env.DB.prepare("SELECT endpoint, user_id AS userId FROM push_subscriptions").all<{ endpoint: string; userId: string }>();
+  const subs = await env.DB.prepare("SELECT p.endpoint, p.user_id AS userId FROM push_subscriptions p JOIN users u ON u.id = p.user_id WHERE u.deletion_requested_at IS NULL").all<{ endpoint: string; userId: string }>();
   const counts = new Map<string, number>();
   let sent = 0;
   // shortcut: gửi tuần tự từng lô 20; cron free chỉ có 50 subrequest, nhiều người dùng thì cần Queue.

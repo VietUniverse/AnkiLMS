@@ -1,4 +1,4 @@
-import { deleteUserData } from "./_deleteUser";
+import { ACCOUNT_DELETION_GRACE_DAYS } from "./_deleteUser";
 import { SENTENCE_DECK_IDS, sentenceDeckPlaceholders } from "./_sentenceDecks";
 import { Env, authenticateRequest, clearLegacySessionCookie, clearSessionCookie, errorResponse, getSessionToken, isSameOriginRequest, jsonResponse } from "./_utils";
 
@@ -9,7 +9,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     const profile = await env.DB.prepare(
       `SELECT id, name, bio, avatar_url, profile_public, streak, longest_streak, xp, level,
               active_badge, active_frame, active_background, created_at, role, is_vip
-       FROM users WHERE id = ?`,
+       FROM users WHERE id = ? AND deletion_requested_at IS NULL`,
     ).bind(userId).first<any>();
     if (!profile) return errorResponse("Không tìm thấy hồ sơ này.", 404);
     const viewer = await authenticateRequest(request, env);
@@ -123,7 +123,7 @@ export const onRequestPut: PagesFunction<Env> = async ({ request, env }) => {
   }
 };
 
-// Người dùng tự xoá tài khoản: phải gõ lại đúng email đăng ký.
+// Người dùng tự xoá tài khoản: phải gõ lại đúng email đăng ký; xoá hẳn sau 30 ngày nếu không đăng nhập lại.
 export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
   if (!isSameOriginRequest(request)) return errorResponse("Yêu cầu không hợp lệ.", 403);
   const user = await authenticateRequest(request, env);
@@ -133,10 +133,13 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
   if (!typed || typed !== String(user.email || "").trim().toLowerCase()) return errorResponse("Email không khớp với tài khoản.", 400);
   if (user.role === "admin") return errorResponse("Tài khoản quản trị không thể tự xoá.", 409);
   try {
-    await deleteUserData(env, String(user.id));
+    // Chưa xoá ngay: đánh dấu, đăng xuất mọi thiết bị (tăng session_epoch); cron xoá hẳn sau 30 ngày.
+    await env.DB.prepare(
+      "UPDATE users SET deletion_requested_at = datetime('now'), session_epoch = COALESCE(session_epoch, 0) + 1 WHERE id = ?",
+    ).bind(String(user.id)).run();
     const token = getSessionToken(request);
     if (token) await env.SESSIONS.delete(token).catch(() => undefined);
-    const response = jsonResponse({ success: true }, 200, { "Set-Cookie": clearSessionCookie() });
+    const response = jsonResponse({ success: true, graceDays: ACCOUNT_DELETION_GRACE_DAYS }, 200, { "Set-Cookie": clearSessionCookie() });
     response.headers.append("Set-Cookie", clearLegacySessionCookie());
     return response;
   } catch {

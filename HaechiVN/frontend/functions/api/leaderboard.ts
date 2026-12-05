@@ -106,7 +106,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // Vốn từ không theo khoảng ngày: một key cho mọi period.
     // v=2: bản cache chứa cả danh sách, không chỉ 20 người.
     // v=3: vốn từ bỏ thẻ câu, thêm bảng vốn câu.
-    cacheUrl.search = `?period=${standing ? "all" : period}&sort=${sort}&day=${today}&v=3`;
+    // v=4: ẩn tài khoản đang chờ xoá.
+    cacheUrl.search = `?period=${standing ? "all" : period}&sort=${sort}&day=${today}&v=4`;
     const cacheRequest = new Request(cacheUrl.toString());
     const edgeCache = (caches as unknown as { default?: Cache }).default;
     if (edgeCache) {
@@ -125,7 +126,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       const active = await env.DB.prepare(
         `SELECT u.id, u.name, u.avatar_url, u.level, u.role, u.is_vip, u.streak
          FROM users u
-         WHERE u.last_checkin_date >= ?
+         WHERE u.last_checkin_date >= ? AND u.deletion_requested_at IS NULL
          ORDER BY u.streak DESC, u.name ASC`,
       ).bind(yesterday).all();
       leaderboard = (active.results || []).map(({ role, is_vip, ...row }: any) => ({
@@ -144,7 +145,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
              AND deck_id ${sort === "sentences" ? "IN" : "NOT IN"} (${sentenceDeckPlaceholders()})
            GROUP BY user_id
          ) m
-         JOIN users u ON u.id = m.user_id
+         JOIN users u ON u.id = m.user_id AND u.deletion_requested_at IS NULL
          ORDER BY m.vocab_total DESC, u.name ASC`,
       ).bind(...SENTENCE_DECK_IDS).all<VocabRow>();
       vocabulary = (vocabularyRows.results || []).map((row) => toVocabEntry(row));
@@ -156,7 +157,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                 COUNT(*) AS vocab_total,
                 SUM(CASE WHEN cs.last_review = date('now', '+7 hours') THEN 1 ELSE 0 END) AS vocab_today
          FROM card_states cs
-         JOIN users u ON u.id = cs.user_id
+         JOIN users u ON u.id = cs.user_id AND u.deletion_requested_at IS NULL
          WHERE cs.last_review BETWEEN ? AND ? AND cs.reps > 0
          GROUP BY u.id
          ORDER BY vocab_total DESC, vocab_today DESC, u.name ASC`,
@@ -178,7 +179,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
            SELECT user_id, SUM(xp_earned) AS xp FROM study_sessions
            WHERE date(created_at, '+7 hours') BETWEEN ? AND ? GROUP BY user_id
          ) s ON s.user_id = u.id
-         WHERE COALESCE(c.xp, 0) + COALESCE(s.xp, 0) > 0
+         WHERE COALESCE(c.xp, 0) + COALESCE(s.xp, 0) > 0 AND u.deletion_requested_at IS NULL
          ORDER BY xp DESC, u.name ASC`,
       ).bind(from, to, from, to).all();
       leaderboard = (topUsers.results || []).map(({ role, is_vip, ...row }: any) => ({

@@ -281,6 +281,8 @@ export function clearLegacySessionCookie(): string {
 
 export async function createSession(env: Env, user: Pick<UserRow, "id" | "email" | "name"> & { session_epoch?: number }): Promise<string> {
   const token = `hcv_${toHex(crypto.getRandomValues(new Uint8Array(32)))}`;
+  // Đăng nhập lại trong 30 ngày chờ xoá thì giữ tài khoản (huỷ yêu cầu xoá).
+  await env.DB.prepare("UPDATE users SET deletion_requested_at = NULL WHERE id = ? AND deletion_requested_at IS NOT NULL").bind(user.id).run();
   await env.SESSIONS.put(token, JSON.stringify({ userId: user.id, sessionEpoch: user.session_epoch ?? 0 }), { expirationTtl: SESSION_TTL_SECONDS });
   return token;
 }
