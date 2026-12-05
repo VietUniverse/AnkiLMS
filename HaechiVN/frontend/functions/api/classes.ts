@@ -1,6 +1,7 @@
 import { Env, authenticateRequest, errorResponse, isSameOriginRequest, jsonResponse } from "./_utils";
 import { dueAnchorOf, resolveAssignmentDueDate } from "./_dueDate";
 import { syncAssignmentProgress } from "./_assignmentProgress";
+import { classifyWords, type WordStateRow } from "./_wordStatus";
 
 type ClassRole = "owner" | "admin" | "staff" | "student";
 type ClassVisibility = "public" | "private" | "secret";
@@ -641,31 +642,41 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     if (body.action === "student_progress" || body.action === "student_detail") {
       // Tiến độ một học viên trong các bài tập của lớp (chỉ giáo viên).
       if (!isManager || !body.memberId) return errorResponse("Chỉ giáo viên mới xem được tiến độ học viên.", 403);
-      const member = await env.DB.prepare("SELECT 1 AS ok FROM classroom_members WHERE class_id = ? AND user_id = ? AND status = 'approved'")
-        .bind(classId, body.memberId).first();
+      // Chỉ học viên (không phải giáo vụ hay chủ lớp), như danh sách học viên ở assignment_today.
+      const member = await env.DB.prepare(
+        "SELECT 1 AS ok FROM classroom_members cm JOIN users u ON u.id = cm.user_id WHERE cm.class_id = ? AND cm.user_id = ? AND cm.status = 'approved' AND cm.role = 'student' AND u.role = 'student'",
+      ).bind(classId, body.memberId).first();
       if (!member) return errorResponse("Học viên không thuộc lớp này.", 404);
       const vnToday = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
 
       if (body.action === "student_progress") {
-        // Phân loại theo từ (thẻ Review, card_id dương): đến hạn > đang học > đã thuộc; còn lại là chưa học.
-        const decks = await env.DB.prepare("SELECT id, COALESCE(NULLIF(deck_name, ''), title) AS deckId FROM class_assignments WHERE class_id = ?")
-          .bind(classId).all<{ id: string; deckId: string }>();
+        // Phân loại theo từ của đúng bài đó (id trong deck_json): đến hạn > đang học > đã thuộc; còn lại là chưa học.
+        // Lọc theo id thẻ để hai bài trùng tên bộ, hay bộ cùng tên học viên tự học, không cộng lẫn vào nhau.
+        const decks = await env.DB.prepare(
+          "SELECT id, COALESCE(NULLIF(deck_name, ''), title) AS deckId, deck_json AS deckJson, total_cards AS totalCards FROM class_assignments WHERE class_id = ?",
+        ).bind(classId).all<{ id: string; deckId: string; deckJson: string | null; totalCards: number | null }>();
         const deckIds = [...new Set((decks.results || []).map((d) => d.deckId))];
-        type Counts = { learning: number; due: number; known: number };
-        const counts = deckIds.length
+        const states = deckIds.length
           ? await env.DB.prepare(
-              `SELECT deck_id AS deckId,
-                      SUM(CASE WHEN due_date <= ?1 THEN 1 ELSE 0 END) AS due,
-                      SUM(CASE WHEN due_date > ?1 AND state IN ('learning', 'relearning') THEN 1 ELSE 0 END) AS learning,
-                      SUM(CASE WHEN due_date > ?1 AND state = 'review' THEN 1 ELSE 0 END) AS known
-               FROM card_states
-               WHERE user_id = ?2 AND deck_id IN (${deckIds.map((_, i) => `?${i + 3}`).join(",")})
-                 AND state != 'new' AND reps > 0 AND CAST(card_id AS INTEGER) > 0
-               GROUP BY deck_id`,
-            ).bind(vnToday, body.memberId, ...deckIds).all<Counts & { deckId: string }>()
-          : { results: [] as (Counts & { deckId: string })[] };
-        const byDeck = new Map((counts.results || []).map((r) => [r.deckId, { learning: Number(r.learning) || 0, due: Number(r.due) || 0, known: Number(r.known) || 0 }]));
-        return jsonResponse({ assignments: Object.fromEntries((decks.results || []).map((d) => [d.id, byDeck.get(d.deckId) || { learning: 0, due: 0, known: 0 }])) });
+              `SELECT deck_id AS deckId, card_id AS cardId, state, reps, due_date AS dueDate, due_at AS dueAt FROM card_states
+               WHERE user_id = ? AND deck_id IN (${deckIds.map(() => "?").join(",")}) AND state != 'new' AND reps > 0`,
+            ).bind(body.memberId, ...deckIds).all<WordStateRow & { deckId: string }>()
+          : { results: [] as (WordStateRow & { deckId: string })[] };
+        const rowsByDeck = new Map<string, WordStateRow[]>();
+        for (const row of states.results || []) rowsByDeck.set(row.deckId, [...(rowsByDeck.get(row.deckId) || []), row]);
+        const now = new Date();
+        return jsonResponse({
+          assignments: Object.fromEntries((decks.results || []).map((d) => {
+            const rows = rowsByDeck.get(d.deckId) || [];
+            let cards: { id?: number | string }[] = [];
+            try { cards = JSON.parse(d.deckJson || "[]"); } catch { cards = []; }
+            const wordIds = new Set(cards.map((c) => Number(c.id)).filter((id) => Number.isFinite(id) && id > 0));
+            if (wordIds.size) return [d.id, classifyWords(rows, wordIds, now, vnToday)];
+            // Bài cũ không có deck_json: đếm mọi thẻ của bộ, "chưa học" theo tổng số từ của bài.
+            const counts = classifyWords(rows, new Set(rows.map((r) => Math.abs(Number(r.cardId)))), now, vnToday);
+            return [d.id, { ...counts, unseen: Math.max(0, (Number(d.totalCards) || 0) - counts.due - counts.learning - counts.known) }];
+          })),
+        });
       }
 
       // student_detail: lịch sử ôn 7 ngày và các từ hay quên trong một bài.

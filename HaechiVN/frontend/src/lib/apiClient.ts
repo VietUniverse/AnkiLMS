@@ -540,8 +540,8 @@ export class ApiClient {
     return data;
   }
 
-  /** Phân loại từ của một học viên theo id bài tập: đang học, đến hạn, đã thuộc (chỉ giáo viên). */
-  public static async getClassStudentProgress(classId: string, memberId: string): Promise<Record<string, { learning: number; due: number; known: number }>> {
+  /** Phân loại từ của một học viên theo id bài tập: đến hạn, đang học, đã thuộc, chưa học (chỉ giáo viên). */
+  public static async getClassStudentProgress(classId: string, memberId: string): Promise<Record<string, { learning: number; due: number; known: number; unseen: number }>> {
     const data = await this.classRequest({ action: "student_progress", classId, memberId }, "Không tải được tiến độ học viên.");
     return data.assignments || {};
   }

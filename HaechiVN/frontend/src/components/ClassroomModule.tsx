@@ -2437,10 +2437,10 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
             .filter((asg) => !asg.assignedUserIds || asg.assignedUserIds.includes(student.id))
             .map((asg) => {
               const point = (asg.progress || []).find((p) => p.studentId === student.id);
-              const total = point?.totalCards || asg.totalCards || 0;
-              const stat = studentStats?.[asg.id] || { learning: 0, due: 0, known: 0 };
-              const unseen = Math.max(0, total - stat.learning - stat.due - stat.known);
-              return { id: asg.id, title: asg.title, total, ...stat, unseen, completed: Boolean(point?.completed) };
+              // Máy chủ đếm theo đúng từ của bài nên 4 nhóm cộng lại bằng số từ; chưa tải xong thì coi như chưa học.
+              const stat = studentStats?.[asg.id] || { learning: 0, due: 0, known: 0, unseen: point?.totalCards || asg.totalCards || 0 };
+              const total = stat.learning + stat.due + stat.known + stat.unseen;
+              return { id: asg.id, title: asg.title, total, ...stat, completed: Boolean(point?.completed) };
             });
           const sum = rows.reduce((acc, r) => ({ unseen: acc.unseen + r.unseen, due: acc.due + r.due }), { unseen: 0, due: 0 });
           // Bốn nhóm từ: màu phẳng, một nhóm một màu, dùng chung cho thanh và chú thích.
