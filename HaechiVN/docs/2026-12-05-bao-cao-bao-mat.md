@@ -8,7 +8,7 @@ Ngưỡng báo: lỗ hổng có độ tin cậy từ 8/10 trở lên.
 
 ## Kết luận
 
-**Không có lỗ hổng nào đạt ngưỡng.** Có 3 điểm nên gia cố (dưới ngưỡng), chưa sửa.
+**Không có lỗ hổng nào đạt ngưỡng.** Có 3 điểm nên gia cố (dưới ngưỡng). Điểm 1 đã sửa ở `adda6fc` (chỉ nhận học viên, đếm theo id thẻ của bài), điểm 2 ở `e0a2cc9`; điểm 3 chưa làm.
 
 ## Đã kiểm, an toàn
 

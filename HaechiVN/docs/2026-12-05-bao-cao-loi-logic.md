@@ -4,7 +4,19 @@ Phạm vi: 16 commit `bf8b67e~1..b64a9d1` (48 file). Đọc code và chạy lạ
 (`scripts/check-study-queue.mjs`, `scripts/check-sentence-card.mjs`, đều qua). Chưa chạy thử từng lỗi trên trình duyệt.
 Diff lớn của `TopikExamModule.tsx` mới quét phần logic, chưa đọc từng dòng.
 
-**Kết luận:** 10 điểm, không có lỗi làm hỏng dữ liệu hay làm sập trang. Chưa sửa điểm nào.
+**Kết luận:** 10 điểm, không có lỗi làm hỏng dữ liệu hay làm sập trang.
+
+**Tình trạng (cập nhật 2026-12-05, theo `tasks/plan.md`):**
+
+| Điểm | Tình trạng | Commit |
+|------|-----------|--------|
+| 1, 2, 3 | Đã sửa: đếm theo đúng từ của bài, xét giờ thẻ learning; hai hộp cùng đếm theo từ | `88ef58c`, `adda6fc`, `773c1a7` |
+| 4 | Đã sửa; thêm: lịch sử 7 ngày cũng chỉ tính thẻ của bài | `b3a3cc5` |
+| 5 | Đã sửa | `c713231` |
+| 6 | Đã sửa | `e0a2cc9` |
+| 7 | Đã sửa (chưa nghe thử: audio không có trên localhost) | `0d374df` |
+| 8, 9 | Để sau, chỉ làm khi đo thấy cần | — |
+| 10 | Đã sửa | `81d85d4` |
 
 ## Tiến độ học viên (trang lớp học), nên sửa trước
 
