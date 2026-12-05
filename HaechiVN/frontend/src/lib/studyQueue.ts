@@ -20,7 +20,7 @@ export function buildStudyQueue(
   cards: VocabularyCard[],
   cardStateMap: Record<string, FSRSState>,
   /** countedToday: id từ (stateKeyOf thẻ Review) đã trừ hạn mức hôm nay, học tiếp không trừ thêm. */
-  opts: { now: Date; newLeft: number; reviewLeft: number; reviewOnly?: boolean; countedToday?: ReadonlySet<string>; skipTyping?: boolean },
+  opts: { now: Date; newLeft: number; reviewLeft: number; reviewOnly?: boolean; countedToday?: ReadonlySet<string> },
 ): StudyQueue {
   const dueCards: { card: VocabularyCard; state: FSRSState }[] = [];
   const today = formatLocalDate(opts.now);
@@ -34,7 +34,7 @@ export function buildStudyQueue(
   const writingDecks = new Set(cards.filter(isCardAWritingCard).map((c) => c.deckName));
   for (const base of cards) {
     // Câu mẫu không có chữ in đậm để điền thì cũng không có thẻ Gõ.
-    const kinds: (undefined | "typing")[] = opts.skipTyping || writingDecks.has(base.deckName) || base.sentenceData?.typing === false ? [undefined] : [undefined, "typing"];
+    const kinds: (undefined | "typing")[] = writingDecks.has(base.deckName) || base.sentenceData?.typing === false ? [undefined] : [undefined, "typing"];
     // Anki's suspended queue is intentional; keep it out of the review queue.
     if (base.ankiSchedule?.queue === -1) continue;
     const fresh: VocabularyCard[] = [];

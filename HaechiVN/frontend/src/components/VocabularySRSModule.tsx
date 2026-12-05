@@ -645,7 +645,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
     const now = new Date();
     
 const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).flatMap((card) => {
-  if (skipTyping || isCardAWritingCard(card) || card.sentenceData?.typing === false) return [card];
+  if (isCardAWritingCard(card) || card.sentenceData?.typing === false) return [card];
   return [card, { ...card, sibling: "typing" as const }];
 });
     const total = playableCards.length;
@@ -665,13 +665,13 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       if (state.lastReview && String(state.lastReview).slice(0, 10) === todayKey) doneToday += 1;
     }
     // Số Ôn lấy từ chính hàng đợi (đã bury thẻ anh em) để khớp số thẻ khi bấm Ôn tập.
-    const reviewCount = buildStudyQueue(cards, cardStateMap, { now, newLeft: 0, reviewLeft: Infinity, reviewOnly: true, skipTyping }).dueCount;
+    const reviewCount = buildStudyQueue(cards, cardStateMap, { now, newLeft: 0, reviewLeft: Infinity, reviewOnly: true }).dueCount;
     // % = hôm nay đã xong / (đã xong + còn lại). Trước đây chia cho tổng cả bộ nên bộ 100 thẻ
     // còn 8 thẻ ôn đã hiện 92% dù chưa học gì; giờ đầu ngày là 0%, xong hết mới 100%.
     const pending = newCount + reviewCount;
     const percent = pending === 0 ? 100 : Math.min(99, Math.round((doneToday / (doneToday + pending)) * 100));
     return { total, mastered, percent, newCount, reviewCount };
-  }, [cardStateMap, skipTyping]);
+  }, [cardStateMap]);
 
   // Exit study session
   const exitStudy = useCallback(() => {
@@ -696,7 +696,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const newLeft = remaining(effectiveNewLimit(dailyLimits, progress), progress.newDone);
     const reviewLeft = remaining(effectiveReviewLimit(dailyLimits, progress), progress.reviewDone);
     const { activeList, newWords, newWordCards, dueCount } = buildStudyQueue(cards, cardStateMap, {
-      now, newLeft, reviewLeft, reviewOnly: options?.reviewOnly, countedToday: new Set(progress.newWordIds), skipTyping,
+      now, newLeft, reviewLeft, reviewOnly: options?.reviewOnly, countedToday: new Set(progress.newWordIds),
     });
     // Hết hạn mức từ mới: chỉ hỏi học thêm khi không còn thẻ ôn trong lượt này.
     // Hết hạn mức (từ mới và/hoặc ôn) mà lượt này trống: hỏi học thêm cả hai trong một hộp.
@@ -768,7 +768,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
         void ApiClient.saveLastLesson(deckId, title).catch(() => {});
       }
     }
-  }, [cardStateMap, currentUser, dailyLimits, exitStudy, setActiveStudySession, setLastStudiedDeckId, setLastStudiedTitle, skipTyping]);
+  }, [cardStateMap, currentUser, dailyLimits, exitStudy, setActiveStudySession, setLastStudiedDeckId, setLastStudiedTitle]);
 
 
   // Resume last lesson (fallback to first available subdeck/lesson)
@@ -1107,7 +1107,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
   // Handle Response (Quên: false | Thuộc: true)
   const handleResponse = useCallback(async (isMastered: boolean, customRating?: FSRSRating) => {
     if (!currentCard) return;
-    if (studyMode === "typing" && isMastered && requireExactTyping && !isFlipped && !isTypedCorrect(typedInput)) return;
+    if (studyMode === "typing" && isMastered && requireExactTyping && !skipTyping && !isFlipped && !isTypedCorrect(typedInput)) return;
     const wordKey = currentCard.word;
     const activeKey = stateKeyOf(currentCard);
     if (lastRatedCardRef.current === activeKey || Date.now() - answerShownAtRef.current < 450) return;
@@ -1223,7 +1223,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     setSessionSummary({ title: activeDeckTitle, reviewed: activity.reviewed, correct: activity.correct, seconds: activity.activeSeconds, newWords: activity.newWords.size });
     finishSrsActivity();
     setViewMode("dashboard");
-  }, [activeCardsList, progressSegment, currentCard, cardStateMap, currentUser, activeDeckTitle, currentCardIndex, activeCardsList.length, finishSrsActivity, tickSrsActivity, ownedDecks, setUserDecks, studyMode, typedInput, randomBgEvery10, rotateRandomBackground, setCardStateMap, setMasteredWords, setReviewList]);
+  }, [activeCardsList, progressSegment, currentCard, cardStateMap, currentUser, activeDeckTitle, currentCardIndex, activeCardsList.length, finishSrsActivity, tickSrsActivity, ownedDecks, setUserDecks, studyMode, typedInput, randomBgEvery10, rotateRandomBackground, setCardStateMap, setMasteredWords, setReviewList, requireExactTyping, skipTyping]);
 
   // Give typing hint
   const handleGiveHint = () => {
@@ -1377,10 +1377,10 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
   // Auto-focus input when in typing mode and not flipped
   useEffect(() => {
-    if (viewMode === "study" && studyMode === "typing" && !isFlipped) {
+    if (viewMode === "study" && studyMode === "typing" && !isFlipped && !skipTyping) {
       setTimeout(() => inputRef.current?.focus(), 80);
     }
-  }, [viewMode, studyMode, currentCardIndex, isFlipped]);
+  }, [viewMode, studyMode, currentCardIndex, isFlipped, skipTyping]);
 
   // Image source for active card
   const activeImageSrc = useMemo(() => {
@@ -1745,7 +1745,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
                     <button
                       onClick={() => handleResponse(true)}
-                      disabled={studyMode === "typing" && !isFlipped && requireExactTyping && !isTypedCorrect(typedInput)}
+                      disabled={studyMode === "typing" && !isFlipped && requireExactTyping && !skipTyping && !isTypedCorrect(typedInput)}
                       style={dragButtonStyle(1)}
                       className="h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     >
@@ -1775,16 +1775,16 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
   // Cùng nguồn với startReviewAll để số khớp phiên ôn.
   const libraryDue = useMemo(
-    () => buildStudyQueue(reviewAllCards, cardStateMap, { now: new Date(), newLeft: 0, reviewLeft: Infinity, reviewOnly: true, skipTyping }).dueCount,
-    [reviewAllCards, cardStateMap, skipTyping],
+    () => buildStudyQueue(reviewAllCards, cardStateMap, { now: new Date(), newLeft: 0, reviewLeft: Infinity, reviewOnly: true }).dueCount,
+    [reviewAllCards, cardStateMap],
   );
 
   // Màn xong lượt: số thẻ bấm "Ôn tiếp" sẽ thật sự ôn, tức đã trừ hạn mức ôn còn lại hôm nay.
   const libraryReviewable = useMemo(() => {
     if (!sessionSummary) return 0;
     const reviewLeft = remaining(effectiveReviewLimit(dailyLimits, dailyProgress), dailyProgress.reviewDone);
-    return buildStudyQueue(reviewAllCards, cardStateMap, { now: new Date(), newLeft: 0, reviewLeft, reviewOnly: true, skipTyping }).activeList.length;
-  }, [sessionSummary, reviewAllCards, cardStateMap, skipTyping, dailyLimits, dailyProgress]);
+    return buildStudyQueue(reviewAllCards, cardStateMap, { now: new Date(), newLeft: 0, reviewLeft, reviewOnly: true }).activeList.length;
+  }, [sessionSummary, reviewAllCards, cardStateMap, dailyLimits, dailyProgress]);
 
   // Vào /flashcards?review=true (nút Ôn tập ở trang chủ): chờ thẻ đến hạn nạp xong rồi mở phiên ôn,
   // sau đó xoá param để reload không mở lại.
@@ -2664,7 +2664,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                       {renderTypingHintDisplay()}
 
                       {/* Có ảnh gợi ý thì cột chữ vẫn căn giữa: trước đây md:mx-0 đẩy ô gõ sát trái, chừa trống bên phải. */}
-                      {!(isFlipped && isTypedCorrect(typedInput)) && <div className="relative w-full max-w-sm mx-auto">
+                      {!skipTyping && !(isFlipped && isTypedCorrect(typedInput)) && <div className="relative w-full max-w-sm mx-auto">
                         <input
                           ref={inputRef}
                           type="text"
@@ -2695,7 +2695,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                         />
                       </div>}
 
-                      {!isFlipped && <div className="flex items-center justify-center gap-2">
+                      {!isFlipped && !skipTyping && <div className="flex items-center justify-center gap-2">
                         <button
                           type="button"
                           onClick={handleGiveHint}

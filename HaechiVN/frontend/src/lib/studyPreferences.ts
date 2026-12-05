@@ -250,7 +250,7 @@ export function setRequireExactTyping(required: boolean): void {
   writeMuted(REQUIRE_EXACT_TYPING_KEY, required);
 }
 
-// Không cần gõ: bỏ thẻ Typing khỏi lượt học (chỉ còn thẻ lật). Lịch thẻ Typing giữ nguyên, tắt là quay lại.
+// Không cần gõ: thẻ Typing vẫn ra như thường nhưng ẩn ô gõ, người học bấm Hiện đáp án rồi tự chấm.
 const SKIP_TYPING_KEY = "haechivn_skip_typing";
 
 export function useSkipTyping(): boolean {
