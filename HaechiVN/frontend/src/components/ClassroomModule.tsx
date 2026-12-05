@@ -2561,7 +2561,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                                     ) : (
                                       <ul className="mt-1.5 flex flex-wrap gap-1.5">
                                         {studentDetail.forgotten.map((w) => (
-                                          <li key={w.korean + w.meaning} className="rounded-lg bg-white px-2 py-1 text-xs dark:bg-white/10">
+                                          <li key={w.id} className="rounded-lg bg-white px-2 py-1 text-xs dark:bg-white/10">
                                             <span className="font-noto font-bold text-slate-900 dark:text-white">{w.korean}</span>
                                             <span className="text-slate-500 dark:text-slate-400"> {w.meaning}</span>
                                             <span className="ml-1 font-black tabular-nums text-rose-600 dark:text-rose-400">×{w.again}</span>

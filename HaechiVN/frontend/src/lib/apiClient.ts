@@ -549,7 +549,7 @@ export class ApiClient {
   /** Lịch sử ôn 7 ngày và các từ hay quên của một học viên trong một bài (chỉ giáo viên). */
   public static async getClassStudentDetail(classId: string, memberId: string, assignmentId: string): Promise<{
     days: { day: string; total: number; again: number; hard: number; good: number; easy: number }[];
-    forgotten: { korean: string; meaning: string; again: number }[];
+    forgotten: { id: number; korean: string; meaning: string; again: number }[];
   }> {
     const data = await this.classRequest({ action: "student_detail", classId, memberId, assignmentId }, "Không tải được lịch sử ôn.");
     return { days: data.days || [], forgotten: data.forgotten || [] };

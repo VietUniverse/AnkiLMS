@@ -691,26 +691,38 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       if (!asg) return errorResponse("Không tìm thấy bài tập.", 404);
       const since = new Date(`${vnToday}T00:00:00+07:00`);
       since.setUTCDate(since.getUTCDate() - 6);
-      const days = await env.DB.prepare(
-        `SELECT date(review_time, '+7 hours') AS day, COUNT(*) AS total,
-                SUM(CASE WHEN rating = 1 THEN 1 ELSE 0 END) AS again, SUM(CASE WHEN rating = 2 THEN 1 ELSE 0 END) AS hard,
-                SUM(CASE WHEN rating = 3 THEN 1 ELSE 0 END) AS good, SUM(CASE WHEN rating = 4 THEN 1 ELSE 0 END) AS easy
-         FROM review_logs WHERE user_id = ? AND deck_id = ? AND datetime(review_time) >= datetime(?)
-         GROUP BY day ORDER BY day`,
-      ).bind(body.memberId, asg.deckId, since.toISOString()).all<{ day: string; total: number; again: number; hard: number; good: number; easy: number }>();
-      const lapses = await env.DB.prepare(
-        `SELECT ABS(card_id) AS cardId, COUNT(*) AS again FROM review_logs
-         WHERE user_id = ? AND deck_id = ? AND rating = 1 GROUP BY ABS(card_id) ORDER BY again DESC LIMIT 8`,
-      ).bind(body.memberId, asg.deckId).all<{ cardId: number; again: number }>();
       let cards: { id: number; korean?: string; meaning?: string }[] = [];
       try { cards = JSON.parse(asg.deckJson || "[]"); } catch { cards = []; }
       const wordOf = new Map(cards.map((c) => [Number(c.id), c]));
+      // Chỉ tính lượt ôn của thẻ thuộc bài (bộ cùng tên học viên tự học không lẫn vào); bài cũ không có deck_json thì tính cả bộ.
+      const inAssignment = (cardId: number) => !wordOf.size || wordOf.has(Math.abs(Number(cardId)));
+      const dayRows = await env.DB.prepare(
+        `SELECT date(review_time, '+7 hours') AS day, ABS(card_id) AS cardId, COUNT(*) AS total,
+                SUM(CASE WHEN rating = 1 THEN 1 ELSE 0 END) AS again, SUM(CASE WHEN rating = 2 THEN 1 ELSE 0 END) AS hard,
+                SUM(CASE WHEN rating = 3 THEN 1 ELSE 0 END) AS good, SUM(CASE WHEN rating = 4 THEN 1 ELSE 0 END) AS easy
+         FROM review_logs WHERE user_id = ? AND deck_id = ? AND datetime(review_time) >= datetime(?)
+         GROUP BY day, ABS(card_id)`,
+      ).bind(body.memberId, asg.deckId, since.toISOString()).all<{ day: string; cardId: number; total: number; again: number; hard: number; good: number; easy: number }>();
+      const byDay = new Map<string, { day: string; total: number; again: number; hard: number; good: number; easy: number }>();
+      for (const r of dayRows.results || []) {
+        if (!inAssignment(r.cardId)) continue;
+        const d = byDay.get(r.day) || { day: r.day, total: 0, again: 0, hard: 0, good: 0, easy: 0 };
+        d.total += Number(r.total) || 0; d.again += Number(r.again) || 0; d.hard += Number(r.hard) || 0;
+        d.good += Number(r.good) || 0; d.easy += Number(r.easy) || 0;
+        byDay.set(r.day, d);
+      }
+      const lapses = await env.DB.prepare(
+        `SELECT ABS(card_id) AS cardId, COUNT(*) AS again FROM review_logs
+         WHERE user_id = ? AND deck_id = ? AND rating = 1 GROUP BY ABS(card_id) ORDER BY again DESC`,
+      ).bind(body.memberId, asg.deckId).all<{ cardId: number; again: number }>();
       return jsonResponse({
-        days: (days.results || []).map((d) => ({ day: d.day, total: Number(d.total) || 0, again: Number(d.again) || 0, hard: Number(d.hard) || 0, good: Number(d.good) || 0, easy: Number(d.easy) || 0 })),
+        days: [...byDay.values()].sort((x, y) => x.day.localeCompare(y.day)),
         forgotten: (lapses.results || [])
           .map((r) => ({ word: wordOf.get(Number(r.cardId)), again: Number(r.again) || 0 }))
+          // Lọc thẻ đã bị gỡ khỏi bài trước, rồi mới lấy 8 (một bộ chỉ vài trăm từ nên lấy hết vẫn nhẹ).
           .filter((r) => r.word)
-          .map((r) => ({ korean: String(r.word?.korean || "").replace(/<[^>]*>/g, ""), meaning: String(r.word?.meaning || "").replace(/<[^>]*>/g, ""), again: r.again })),
+          .slice(0, 8)
+          .map((r) => ({ id: Number(r.word?.id), korean: String(r.word?.korean || "").replace(/<[^>]*>/g, ""), meaning: String(r.word?.meaning || "").replace(/<[^>]*>/g, ""), again: r.again })),
       });
     }
 
