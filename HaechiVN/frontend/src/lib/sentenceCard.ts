@@ -54,3 +54,18 @@ export function blankWidth(answer: string): string {
   for (const ch of Array.from(answer)) width += /\s/.test(ch) ? 0.4 : /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(ch) ? 1.05 : 0.6;
   return `${Math.max(2.2, width).toFixed(2)}em`;
 }
+
+export type HintCell = { kind: "space" } | { kind: "punct"; ch: string } | { kind: "char"; typed?: string; correct: boolean; cursor: boolean };
+
+/** Gợi ý của một ô điền: mỗi chữ của đáp án một ô; dấu cách và dấu câu hiện sẵn, nên bỏ chúng khỏi chữ đã gõ trước khi so. */
+export function hintCells(answer: string, typedRaw: string): HintCell[] {
+  const typed = Array.from(typedRaw.normalize("NFC").replace(/[\s\p{P}~]/gu, ""));
+  let t = 0;
+  return Array.from(answer.normalize("NFC")).map((ch): HintCell => {
+    if (/\s/.test(ch)) return { kind: "space" };
+    if (/[\p{P}~]/u.test(ch)) return { kind: "punct", ch };
+    const cell = { kind: "char" as const, typed: typed[t], correct: typed[t] === ch, cursor: t === typed.length };
+    t += 1;
+    return cell;
+  });
+}

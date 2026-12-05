@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import DOMPurify from "dompurify";
 import { Volume2 } from "lucide-react";
-import { blankWidth, isAnswerRight, normAnswer, sentenceAnswerKey, splitSentence, type SentenceData } from "../lib/sentenceCard";
+import { blankWidth, hintCells, isAnswerRight, normAnswer, sentenceAnswerKey, splitSentence, type SentenceData } from "../lib/sentenceCard";
 import "./sentence-card.css";
 
 type Props = {
@@ -77,7 +77,8 @@ export function SentenceStudyCard({ data, typing, flipped, onTyped, onSubmit, on
   const sentence = (
     <p className={`sc-sentence sc-size-${size} ${/<br\s*\/?>/i.test(data.html) ? "sc-dialogue" : ""}`} lang="ko">
       {parts.map((part, idx) => {
-        if ("text" in part) return <span key={idx} dangerouslySetInnerHTML={{ __html: part.text }} />;
+        // Làm sạch lại từng đoạn: cắt HTML đã sạch bằng regex có thể tạo ra HTML khác (mXSS).
+        if ("text" in part) return <span key={idx} dangerouslySetInnerHTML={{ __html: clean(part.text) }} />;
         const i = blankIndex[idx];
         if (typing && !flipped) {
           return (
@@ -135,24 +136,16 @@ export function SentenceStudyCard({ data, typing, flipped, onTyped, onSubmit, on
         {typing && !flipped && (
           // Gợi ý như thẻ Gõ từ vựng: mỗi chữ của đáp án một gạch, gõ tới đâu hiện đúng (xanh) / sai (đỏ) tới đó.
           <div className="hint-display sc-hints justify-center" aria-hidden="true">
-            {answers.map((answer, i) => {
-              const target = answer.normalize("NFC");
-              const typed = (values[i] || "").normalize("NFC").replace(/\s+/g, "");
-              let t = 0;
-              return (
-                <span key={i} className="sc-hint-group">
-                  {Array.from(target).map((ch, j) => {
-                    if (/\s/.test(ch)) return <span key={j} className="inline-block w-3" />;
-                    if (/[\p{P}~]/u.test(ch)) return <span key={j} className="ch text-stone-400">{ch}</span>;
-                    const typedChar = typed[t];
-                    const cursor = i === active && t === typed.length;
-                    t += 1;
-                    if (typedChar === undefined) return <span key={j} className={`ch blank ${cursor ? "active-cursor" : ""}`}>_</span>;
-                    return <span key={j} className={`ch ${typedChar === ch ? "correct" : "incorrect"}`}>{typedChar}</span>;
-                  })}
-                </span>
-              );
-            })}
+            {answers.map((answer, i) => (
+              <span key={i} className="sc-hint-group">
+                {hintCells(answer, values[i] || "").map((cell, j) => {
+                  if (cell.kind === "space") return <span key={j} className="inline-block w-3" />;
+                  if (cell.kind === "punct") return <span key={j} className="ch text-stone-400">{cell.ch}</span>;
+                  if (cell.typed === undefined) return <span key={j} className={`ch blank ${i === active && cell.cursor ? "active-cursor" : ""}`}>_</span>;
+                  return <span key={j} className={`ch ${cell.correct ? "correct" : "incorrect"}`}>{cell.typed}</span>;
+                })}
+              </span>
+            ))}
           </div>
         )}
       </div>
