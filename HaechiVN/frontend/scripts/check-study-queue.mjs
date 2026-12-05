@@ -40,7 +40,9 @@ const learningState = { ...learned("2026-11-25"), state: "learning", interval: 0
 assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1: learningState, d_1_typing: learned("2026-12-30"), d_2: learned("2026-11-24") }, { ...opts, reviewLeft: 0, reviewOnly: true })), "R1");
 // Thẻ anh em đã ôn hôm nay → thẻ còn lại đến hạn để mai (bury như Anki, không lộ đáp án).
 const today = (() => { const d = opts.now; return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
-assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-12-30"), lastReview: today }, d_1_typing: learned("2026-11-24") }, { ...opts, reviewOnly: true })), "");
+assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-12-30"), lastReview: today }, d_1_typing: learned(today) }, { ...opts, reviewOnly: true })), "");
+// Nhưng thẻ đã quá hạn từ trước hôm nay (bị bỏ đói) thì học luôn hôm nay, không đợi mai.
+assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-12-30"), lastReview: today }, d_1_typing: learned("2026-11-24") }, { ...opts, reviewOnly: true })), "T1");
 // Hôm sau thẻ bị bury nợ lâu hơn nên được chọn: Review vừa ôn có hạn mới, Typing vẫn quá hạn từ trước → T1.
 assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-11-25"), lastReview: "2026-11-24" }, d_1_typing: learned("2026-11-22") }, { ...opts, reviewOnly: true })), "T1");
 // Thẻ đang học lại (vừa bấm Quên hôm nay, đã tới hạn) vẫn vào lượt khi mở lượt mới trong ngày.
@@ -56,8 +58,12 @@ assert.equal(label(buildStudyQueue([card(1), { ...card(2, { pos: "Viết" }), de
 // Hai thẻ anh em đều đang học (không bury): thẻ thứ hai dời xuống cuối.
 const lrn = { ...learned("2026-11-24"), state: "learning", interval: 0 };
 assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1: lrn, d_1_typing: lrn, d_2: lrn }, { ...opts, reviewOnly: true })), "R1 R2 T1");
-// Descending intervals: khoảng ôn dài ra trước.
+// Cùng ngày hạn: khoảng ôn dài ra trước.
 assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1: learned("2026-11-24"), d_2: { ...learned("2026-11-24"), interval: 40 } }, { ...opts, reviewOnly: true })), "R2 R1");
+// Hạn cũ nhất ra trước, dù khoảng ôn ngắn: thẻ Typing nợ từ 20/11 đứng trước thẻ Review khoảng ôn 40 ngày hạn 24/11,
+// nên ôn đợt nhỏ (hạn mức 1) vẫn tới thẻ Typing.
+assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1_typing: learned("2026-11-20"), d_1: learned("2026-12-30"), d_2: { ...learned("2026-11-24"), interval: 40 } }, { ...opts, reviewOnly: true })), "T1 R2");
+assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1_typing: learned("2026-11-20"), d_1: learned("2026-12-30"), d_2: { ...learned("2026-11-24"), interval: 40 } }, { ...opts, reviewOnly: true, reviewLeft: 1 })), "T1");
 // Chỉ Typing đến hạn → ôn Typing.
 assert.equal(label(buildStudyQueue([card(1)], { d_1: learned("2026-12-30"), d_1_typing: learned("2026-11-24") }, { ...opts, reviewOnly: true })), "T1");
 

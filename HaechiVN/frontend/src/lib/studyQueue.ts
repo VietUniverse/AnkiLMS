@@ -57,16 +57,25 @@ export function buildStudyQueue(
     const reviews = due
       .filter((d) => !isShortTermState(d.state))
       .sort((a, b) => dueTime(a.state) - dueTime(b.state) || String(a.state.lastReview || "").localeCompare(String(b.state.lastReview || "")));
-    const keepReview = learning.length || siblingReviewedToday ? [] : reviews.slice(0, 1);
+    // Ngoại lệ: thẻ đã quá hạn từ trước hôm nay (bị bỏ đói, vd thẻ Typing nợ từ tuần trước) thì không dời nữa,
+    // cho học ngay hôm nay. Hai thẻ cùng đến hạn hôm nay vẫn bury như thường.
+    // shortcut: thẻ đó có thể ra ở lượt sau trong cùng ngày với thẻ anh em vừa ôn (lộ đáp án một lần); chấp nhận để trả nợ.
+    const candidates = siblingReviewedToday ? reviews.filter((d) => Boolean(d.state.dueDate) && d.state.dueDate! < today) : reviews;
+    const keepReview = learning.length ? [] : candidates.slice(0, 1);
     dueCards.push(...learning, ...keepReview);
     if (fresh.length) (opts.countedToday?.has(stateKeyOf(base)) ? continuing : newCards).push(fresh);
   }
   // Đợt từ mới: hết Review của cả đợt rồi mới tới Typing, để không gõ ngay sau khi vừa thấy đáp án.
   const newBatch = [...continuing, ...newCards.slice(0, opts.newLeft)];
   const newSession = [...newBatch.flatMap((g) => g.filter((c) => !c.sibling)), ...newBatch.flatMap((g) => g.filter((c) => c.sibling))];
-  // Thứ tự ôn: descending intervals (khoảng ôn dài trước, như tùy chọn của Anki); bằng nhau giữ thứ tự bộ thẻ.
+  // Thứ tự ôn: hạn cũ nhất trước (nợ lâu ra trước, như mặc định của Anki), cùng ngày hạn thì khoảng ôn dài trước;
+  // bằng nhau giữ thứ tự bộ thẻ. Trước đây chỉ xếp khoảng ôn dài trước nên ôn từng đợt nhỏ (hạn mức 5) thì thẻ Typing
+  // (khoảng ôn ngắn) luôn đứng cuối và bị bỏ đói.
   // Thẻ anh em đã bị bury ở trên nên không cần xếp Review trước Typing.
-  const sorted = [...dueCards].sort((a, b) => (Number(b.state.interval) || 0) - (Number(a.state.interval) || 0)).map((d) => d.card);
+  const dueDay = (s: FSRSState) => s.dueDate || (s.dueAt || "").slice(0, 10);
+  const sorted = [...dueCards]
+    .sort((a, b) => dueDay(a.state).localeCompare(dueDay(b.state)) || (Number(b.state.interval) || 0) - (Number(a.state.interval) || 0))
+    .map((d) => d.card);
   // Thẻ đang học không bị bury nên có thể cả hai thẻ anh em cùng có mặt: thẻ thứ hai dời xuống cuối lượt.
   const seenWords = new Set<string>();
   const firsts: VocabularyCard[] = [];
