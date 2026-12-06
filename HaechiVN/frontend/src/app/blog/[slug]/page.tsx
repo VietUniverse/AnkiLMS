@@ -79,7 +79,7 @@ function structuredData(post: BlogPost) {
 }
 
 // scrollMarginTop: bấm mục lục thì tiêu đề không bị navbar cố định che.
-const H2 = { fontSize: 18, lineHeight: 1.35, scrollMarginTop: 96 } as const;
+const H2 = { fontSize: 22, lineHeight: 1.3, scrollMarginTop: 96 } as const;
 
 /** id neo cho tiêu đề: bỏ dấu tiếng Việt, chỉ giữ chữ số và gạch nối. */
 const headingId = (text: string) =>
@@ -116,19 +116,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 {/* Khung .topik-apple reset margin/cỡ chữ của h1/h2/p bằng CSS ngoài layer (thắng lớp Tailwind), nên khoảng cách đặt bằng flex gap ở div và cỡ chữ bằng style. */}
                 <div className="flex flex-col gap-2">
                   <h1 className="tracking-tight text-[var(--ta-fg)]" style={{ fontSize: "clamp(1.625rem, 1.4rem + 1vw, 2.125rem)", lineHeight: 1.2, fontWeight: 400 }}>{post.title}</h1>
-                  <p className="text-xs tabular-nums text-[var(--ta-meta)]">
-                    {post.author} · <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
-                    {updated && <> · Cập nhật <time dateTime={updated}>{formatBlogDate(updated)}</time></>}
+                  <p className="flex flex-wrap gap-x-4 text-sm tabular-nums text-[var(--ta-meta)]">
+                    <span>{post.author}</span>
+                    <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+                    {updated && <span>Cập nhật <time dateTime={updated}>{formatBlogDate(updated)}</time></span>}
                   </p>
                 </div>
-                <div className="mt-6 flex flex-col gap-8 text-[var(--ta-fg-2)]" style={{ fontSize: 16, lineHeight: 1.8 }}>
+                <div className="mt-6 flex flex-col gap-8 text-[var(--ta-fg-2)]" style={{ fontSize: 19, lineHeight: 1.75 }}>
                   {post.sections.map((section, i) => (
                     <section key={i} className="flex flex-col gap-4">
                       {section.heading && <h2 id={headingId(section.heading)} className="font-extrabold text-[var(--ta-fg)]" style={H2}>{section.heading}</h2>}
                       {section.paragraphs.map((p, j) => <p key={j}>{richText(p)}</p>)}
                       {section.table ? (
                         <div className="overflow-x-auto rounded-xl border border-[var(--ta-border)]">
-                          <table className="w-full border-collapse text-left tabular-nums" style={{ fontSize: 15, lineHeight: 1.5 }}>
+                          <table className="w-full border-collapse text-left tabular-nums" style={{ fontSize: 17, lineHeight: 1.5 }}>
                             <thead className="bg-[var(--ta-surface)] text-[var(--ta-fg)]">
                               <tr>{section.table.head.map((h) => <th key={h} scope="col" className="px-4 py-2.5 font-bold">{h}</th>)}</tr>
                             </thead>
@@ -154,7 +155,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       <h2 id="cau-hoi-thuong-gap" className="font-extrabold text-[var(--ta-fg)]" style={H2}>Câu hỏi thường gặp</h2>
                       {post.faq.map((f) => (
                         <div key={f.q} className="flex flex-col gap-1">
-                          <h3 className="font-bold text-[var(--ta-fg)]" style={{ fontSize: 16, lineHeight: 1.5 }}>{f.q}</h3>
+                          <h3 className="font-bold text-[var(--ta-fg)]" style={{ fontSize: 19, lineHeight: 1.45 }}>{f.q}</h3>
                           <p>{richText(f.a)}</p>
                         </div>
                       ))}
@@ -163,7 +164,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   {post.sources?.length ? (
                     <section className="flex flex-col gap-3">
                       <h2 id="nguon-tham-khao" className="font-extrabold text-[var(--ta-fg)]" style={H2}>Nguồn tham khảo</h2>
-                      <ol className="flex flex-col gap-1.5 text-[var(--ta-muted)]" style={{ fontSize: 14, lineHeight: 1.6, listStyle: "decimal", paddingLeft: 20 }}>
+                      <ol className="flex flex-col gap-1.5 text-[var(--ta-muted)]" style={{ fontSize: 16, lineHeight: 1.6, listStyle: "decimal", paddingLeft: 20 }}>
                         {post.sources.map((s) => (
                           <li key={s.url}><a href={s.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-[var(--ta-accent)]">{s.title}</a></li>
                         ))}
