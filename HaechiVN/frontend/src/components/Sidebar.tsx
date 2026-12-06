@@ -41,6 +41,7 @@ import {
   ClipboardCheck,
   BriefcaseBusiness,
   Target,
+  Newspaper,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -63,6 +64,7 @@ const mainNav = [
   { href: "/topik", label: "TOPIK", icon: GraduationCap, feature: "topik" },
   { href: "/placement-test", label: "Kiểm tra vốn từ", icon: ClipboardCheck, feature: "placementTest" },
   { href: "/dictionary", label: "Từ điển", icon: Search, feature: "dictionary" },
+  { href: "/blog", label: "Blog", icon: Newspaper },
 ] as const;
 
 const communityNav = [

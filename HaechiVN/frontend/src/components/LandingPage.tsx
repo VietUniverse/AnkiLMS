@@ -340,6 +340,7 @@ function Nav() {
           <span>Haechi<span style={{ color: ACCENT }}>VN</span></span>
         </Link>
         <div className="flex items-center gap-1">
+          <Link href="/blog" className="rounded-full px-3 py-1.5 text-sm font-medium transition-colors hover:bg-black/5" style={{ color: INK }}>Blog</Link>
           <Link href="/login" className="rounded-full px-4 py-1.5 text-sm font-medium transition-transform duration-100 active:scale-[0.97]" style={{ backgroundColor: INK, color: "#fff" }}>Học miễn phí</Link>
         </div>
       </nav>
