@@ -45,6 +45,8 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
   const [data, setData] = useState<ProfileData | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  // Ngày hôm nay theo giờ VN (khớp date(created_at, '+7 hours') của API); set lúc tải vì new Date() là impure.
+  const [todayKey, setTodayKey] = useState("");
 
   useEffect(() => {
     if (!profileId) { setError("Không tìm thấy mã hồ sơ."); setLoading(false); return; }
@@ -62,7 +64,7 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
         }
         const result = await response.json() as ProfileData & { error?: string };
         if (!response.ok) throw new Error(result.error || "Không xem được hồ sơ này.");
-        if (active) { setData(result); setError(""); }
+        if (active) { setData(result); setError(""); setTodayKey(new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10)); }
         return;
       }
     })().catch((cause) => {
@@ -85,6 +87,9 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
   const isMine = currentUser?.id === profile.id;
   // correct_count có thể vượt cards_reviewed (thẻ sibling), chặn ở 100 để không hiện 113%.
   const accuracy = summary.cards_reviewed ? Math.min(100, Math.round((summary.correct_count / summary.cards_reviewed) * 100)) : 0;
+  const today = days.find((day) => day.day === todayKey);
+  const todayMinutes = today?.minutes ?? 0;
+  const todayTime = todayMinutes >= 60 ? `${Math.floor(todayMinutes / 60)}h ${todayMinutes % 60}p` : `${todayMinutes}p`;
   const retention = summary.srs_cards_reviewed > 0 ? Math.min(100, Math.round((summary.srs_correct_count / summary.srs_cards_reviewed) * 100)) : null;
 
   return <div className="mx-auto max-w-5xl space-y-4 pb-24">
@@ -120,12 +125,12 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
 
     {/* Cùng bộ số liệu với trang hồ sơ cá nhân để xem người khác không bị lệch cách hiểu. */}
     <section className="grid grid-cols-2 divide-x divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900/70 sm:grid-cols-5 sm:divide-y-0">{[ 
-      { label: "Tổng thời gian học", value: duration(summary.duration_seconds), hint: `${summary.session_count.toLocaleString("vi-VN")} phiên học`, icon: Clock3, color: "text-sky-500" },
-      { label: "Thẻ", value: (summary.cards_learned ?? 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, icon: CheckCircle2, color: "text-emerald-500" },
+      { label: "Tổng thời gian học", value: duration(summary.duration_seconds), hint: `${summary.session_count.toLocaleString("vi-VN")} phiên học`, today: `Hôm nay ${todayTime}`, icon: Clock3, color: "text-sky-500" },
+      { label: "Thẻ", value: (summary.cards_learned ?? 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, today: `Hôm nay ${(today?.cards ?? 0).toLocaleString("vi-VN")} lượt ôn`, icon: CheckCircle2, color: "text-emerald-500" },
       { label: "Vốn từ", value: summary.vocab_count.toLocaleString("vi-VN"), hint: "từ đã chín", icon: Library, color: "text-amber-500" },
       { label: "Vốn câu", value: (summary.sentence_count ?? 0).toLocaleString("vi-VN"), hint: "câu mẫu đã chín", icon: MessageSquareText, color: "text-cyan-600" },
       { label: "Trí nhớ", value: retention === null ? "—" : `${retention}%`, hint: "Mục tiêu 90%", icon: Brain, color: "text-rose-500" },
-    ].map(({ label, value, hint, icon: Icon, color }) => <div key={label} className="p-4 text-center"><p className="flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300"><Icon className={`h-3.5 w-3.5 ${color}`} />{label}</p><p className="mt-1.5 text-xl font-black tabular-nums text-stone-900 dark:text-stone-100">{value}</p><p className="text-[11px] text-stone-600 dark:text-stone-300">{hint}</p></div>)}</section>
+    ].map(({ label, value, hint, today: todayHint, icon: Icon, color }: { label: string; value: string; hint: string; today?: string; icon: typeof Clock3; color: string }) => <div key={label} className="p-4 text-center"><p className="flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300"><Icon className={`h-3.5 w-3.5 ${color}`} />{label}</p><p className="mt-1.5 text-xl font-black tabular-nums text-stone-900 dark:text-stone-100">{value}</p><p className="text-[11px] text-stone-600 dark:text-stone-300">{hint}</p>{todayHint && todayKey && <p className="mt-0.5 text-[11px] font-bold text-stone-900 dark:text-stone-100">{todayHint}</p>}</div>)}</section>
 
     <StreakPanel data={heatmap} streak={profile.streak} longestStreak={profile.longest_streak || profile.streak} publicView />
     <OnigiriHeatmap data={heatmap} streak={profile.streak} />
