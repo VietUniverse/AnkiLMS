@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { AppShell } from "../../../components/AppShell";
 import { BLOG_POSTS, blogPostBySlug, formatBlogDate } from "../../../data/blogPosts";
 import { pageMeta } from "../../../lib/seo";
+import "../../topik/topik-apple.css";
 
 export const dynamicParams = false;
 
@@ -23,28 +24,31 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <AppShell>
-      <article className="mx-auto w-full max-w-2xl px-4 py-10 sm:py-16">
-        <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 transition-colors hover:text-blue-400">
-          <ArrowLeft className="h-4 w-4" aria-hidden />Blog
-        </Link>
-        <div className="mt-10">
-          <time dateTime={post.date} className="text-xs font-medium tabular-nums text-slate-500">{formatBlogDate(post.date)}</time>
-          <h1 className="mt-2 text-[clamp(1.875rem,1.5rem+1.5vw,2.5rem)] font-black leading-tight tracking-tight text-white">{post.title}</h1>
-          <p className="mt-4 text-lg leading-8 text-slate-400">{post.description}</p>
-        </div>
-        <div className="mt-12 max-w-[65ch] space-y-10 text-base leading-8 text-slate-200">
-          {post.sections.map((section, i) => (
-            <section key={i} className="space-y-5">
-              {section.heading && <h2 className="text-xl font-bold leading-snug text-white">{section.heading}</h2>}
-              {section.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
-            </section>
-          ))}
-        </div>
-        {/* Khách bấm sẽ được AppShell đưa sang trang đăng nhập; người đã đăng nhập vào thẳng màn học. */}
-        <Link href="/flashcards" className="mt-14 inline-block rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition-transform duration-100 hover:bg-blue-500 active:scale-[0.97]">
-          Bắt đầu học
-        </Link>
-      </article>
+      <div className="topik-apple">
+        <section className="ta-section">
+          <article className="ta-container">
+            <Link href="/blog" className="ta-link ta-back"><ArrowLeft aria-hidden="true" /> Blog</Link>
+            {/* Khung .topik-apple reset margin/cỡ chữ của h1/h2/p bằng CSS ngoài layer (thắng lớp Tailwind), nên khoảng cách đặt bằng flex gap ở div và cỡ chữ bằng style. */}
+            <div className="mt-4 flex max-w-[65ch] flex-col gap-2">
+              <time dateTime={post.date} className="text-xs tabular-nums text-[var(--ta-meta)]">{formatBlogDate(post.date)}</time>
+              <h1 className="font-extrabold tracking-tight text-[var(--ta-fg)]" style={{ fontSize: "clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem)", lineHeight: 1.25 }}>{post.title}</h1>
+              <p className="text-[var(--ta-muted)]" style={{ fontSize: 15, lineHeight: 1.75 }}>{post.description}</p>
+            </div>
+            <div className="mt-8 flex max-w-[65ch] flex-col gap-8 text-[var(--ta-fg-2)]" style={{ fontSize: 15, lineHeight: 1.75 }}>
+              {post.sections.map((section, i) => (
+                <section key={i} className="flex flex-col gap-4">
+                  {section.heading && <h2 className="font-extrabold text-[var(--ta-fg)]" style={{ fontSize: 17, lineHeight: 1.35 }}>{section.heading}</h2>}
+                  {section.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
+                </section>
+              ))}
+            </div>
+            {/* Khách bấm sẽ được AppShell đưa sang trang đăng nhập; người đã đăng nhập vào thẳng màn học. */}
+            <div className="mt-10">
+              <Link href="/flashcards" className="ta-btn ta-btn-primary">Bắt đầu học</Link>
+            </div>
+          </article>
+        </section>
+      </div>
     </AppShell>
   );
 }
