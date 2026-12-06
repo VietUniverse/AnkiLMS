@@ -27,6 +27,20 @@ export default function NotificationsPage() {
   const [pushError, setPushError] = useState("");
   const [testBusy, setTestBusy] = useState(false);
   const [testMsg, setTestMsg] = useState("");
+  const [joinState, setJoinState] = useState<Record<string, "busy" | "sent" | "error">>({});
+
+  // Lời mời lớp gửi tự động lúc tạo tài khoản: bấm là gửi yêu cầu tham gia (lớp riêng tư → chờ giáo viên duyệt).
+  const joinFromInvite = async (item: AppNotification) => {
+    const code = item.link?.split("/").filter(Boolean).pop() || "";
+    setJoinState((prev) => ({ ...prev, [item.id]: "busy" }));
+    try {
+      await ApiClient.joinClass({ code });
+      setJoinState((prev) => ({ ...prev, [item.id]: "sent" }));
+      openItem(item);
+    } catch {
+      setJoinState((prev) => ({ ...prev, [item.id]: "error" }));
+    }
+  };
 
   const load = useCallback(() => {
     setLoading(true);
@@ -263,7 +277,33 @@ export default function NotificationsPage() {
                   {!item.readAt && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-600" aria-label="Chưa đọc" />}
                 </div>
               );
-              return item.link ? (
+              const isInvite = item.kind === "class_suggest";
+              const invite = isInvite ? (
+                <div className="px-4 pb-4 -mt-1">
+                  {joinState[item.id] === "sent" ? (
+                    <p className="text-[11px] font-black text-emerald-300">Đã gửi yêu cầu, chờ giáo viên duyệt.</p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void joinFromInvite(item)}
+                      disabled={joinState[item.id] === "busy"}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-sky-700 px-3 py-2 text-[11px] font-black text-white transition-colors hover:bg-sky-600 disabled:opacity-60"
+                    >
+                      {joinState[item.id] === "busy" && <LoaderCircle className="h-3.5 w-3.5 animate-spin" />}
+                      Tham gia lớp
+                    </button>
+                  )}
+                  {joinState[item.id] === "error" && (
+                    <p className="mt-1 text-[11px] font-bold text-rose-300">Không gửi được yêu cầu, thử lại sau.</p>
+                  )}
+                </div>
+              ) : null;
+              return isInvite ? (
+                <div key={item.id}>
+                  {content}
+                  {invite}
+                </div>
+              ) : item.link ? (
                 <Link key={item.id} href={item.link} onClick={() => openItem(item)} className="block hover:bg-white/5">
                   {content}
                 </Link>
