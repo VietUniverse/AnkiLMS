@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BlogShell } from "../../components/BlogShell";
-import { BLOG_POSTS, formatBlogDate } from "../../data/blogPosts";
+import { BLOG_CATEGORIES, BLOG_POSTS } from "../../data/blogPosts";
+import { BlogCategoryList } from "../../components/BlogCategoryList";
+import { blogFont } from "./fonts";
 import { pageMeta } from "../../lib/seo";
 // Dùng chung khung với trang TOPIK (khối nền, tiêu đề nhỏ, ô nền phẳng) để các trang đồng nhất.
 import "../topik/topik-apple.css";
@@ -30,24 +31,16 @@ export default function BlogPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: blogLd }} />
       <BlogShell>
-        <div className="topik-apple">
+        <div className={`topik-apple blog-serif ${blogFont.variable}`}>
           <section className="ta-section">
             <div className="ta-container">
               {/* margin của h1/ul bị reset của khung (ngoài layer) ghi đè, nên giãn bằng gap. */}
-              <div className="flex flex-col gap-4">
-                <h1 className="ta-h2">Blog</h1>
-                <ul className="grid gap-3 md:grid-cols-2">
-                  {BLOG_POSTS.map((post) => (
-                    <li key={post.slug}>
-                      <Link href={`/blog/${post.slug}`} className="flex h-full flex-col gap-1.5 rounded-2xl bg-[var(--ta-surface)] p-5 transition-colors duration-150 hover:bg-[var(--ta-border)]">
-                        <time dateTime={post.date} className="text-xs tabular-nums text-[var(--ta-meta)]">{formatBlogDate(post.date)}</time>
-                        <h2 className="text-[17px] font-extrabold leading-snug text-[var(--ta-fg)]">{post.title}</h2>
-                        <span className="text-[13px] leading-relaxed text-[var(--ta-muted)]">{post.description}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Tiêu đề trang chỉ cho trình đọc màn hình và Google; người xem thấy ngay danh mục. */}
+              <h1 className="sr-only">Blog học tiếng Hàn</h1>
+              <BlogCategoryList
+                posts={BLOG_POSTS.map(({ slug, title, category }) => ({ slug, title, category }))}
+                categories={BLOG_CATEGORIES.map(({ id, label }) => ({ id, label }))}
+              />
             </div>
           </section>
         </div>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { posTone } from "../lib/vocabCards";
 import { speakKorean } from "../lib/koreanSpeech";
 import { LANDING_DECK, type LandingCard } from "../lib/landingDeck";
@@ -315,6 +316,7 @@ function BackgroundPlayground() {
 
 /** Thanh điều hướng dạng viên thuốc nổi giữa, kính mờ; bóng đậm hơn khi nội dung đã cuộn vào dưới nó. */
 export function LandingNav() {
+  const onBlog = usePathname()?.startsWith("/blog") ?? false;
   const [scrolled, setScrolled] = React.useState(false);
   React.useEffect(() => {
     const on = () => setScrolled(window.scrollY > 4);
@@ -340,7 +342,7 @@ export function LandingNav() {
           <span>Haechi<span style={{ color: ACCENT }}>VN</span></span>
         </Link>
         <div className="flex items-center gap-1">
-          <Link href="/blog" className="rounded-full px-3 py-1.5 text-sm font-medium transition-colors hover:bg-black/5" style={{ color: INK }}>Blog</Link>
+          <Link href="/blog" aria-current={onBlog ? "page" : undefined} className={`rounded-full px-3 py-1.5 text-sm transition-colors hover:bg-black/5 ${onBlog ? "bg-black/5 font-semibold" : "font-medium"}`} style={{ color: INK }}>Blog</Link>
           <Link href="/login" className="rounded-full px-4 py-1.5 text-sm font-medium transition-transform duration-100 active:scale-[0.97]" style={{ backgroundColor: INK, color: "#fff" }}>Học miễn phí</Link>
         </div>
       </nav>

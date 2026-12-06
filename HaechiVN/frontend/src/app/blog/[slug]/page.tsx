@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { BlogShell } from "../../../components/BlogShell";
+import { BlogToc, type TocItem } from "../../../components/BlogToc";
 import { BLOG_POSTS, blogPostBySlug, formatBlogDate, plainText, type BlogPost } from "../../../data/blogPosts";
 import "../../topik/topik-apple.css";
+import { blogFont } from "../fonts";
 
 const SITE = "https://haechivn.com";
 const LOGO = `${SITE}/brand/haechivn-mark.png`;
@@ -77,7 +78,12 @@ function structuredData(post: BlogPost) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
-const H2 = { fontSize: 18, lineHeight: 1.35 } as const;
+// scrollMarginTop: bấm mục lục thì tiêu đề không bị navbar cố định che.
+const H2 = { fontSize: 18, lineHeight: 1.35, scrollMarginTop: 96 } as const;
+
+/** id neo cho tiêu đề: bỏ dấu tiếng Việt, chỉ giữ chữ số và gạch nối. */
+const headingId = (text: string) =>
+  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Đoạn văn trong bài dùng **chữ** để in đậm keyword; còn lại là chữ thường (React tự escape). */
 function richText(text: string) {
@@ -88,35 +94,64 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = blogPostBySlug((await params).slug);
   if (!post) notFound();
   const updated = post.updated && post.updated !== post.date ? post.updated : null;
+  const toc: TocItem[] = [
+    ...post.sections.filter((section) => section.heading).map((section) => ({ id: headingId(section.heading!), label: section.heading! })),
+    ...(post.faq?.length ? [{ id: "cau-hoi-thuong-gap", label: "Câu hỏi thường gặp" }] : []),
+    ...(post.sources?.length ? [{ id: "nguon-tham-khao", label: "Nguồn tham khảo" }] : []),
+  ];
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(post) }} />
       <BlogShell>
-        <div className="topik-apple">
+        <div className={`topik-apple blog-serif ${blogFont.variable}`}>
           <section className="ta-section">
             <article className="ta-container">
               {/* Một cột đọc căn giữa khối, mọi đoạn cùng bề rộng (~70 ký tự). */}
-              <div className="mx-auto max-w-[42rem]">
-                <Link href="/blog" className="ta-link ta-back"><ArrowLeft aria-hidden="true" /> Blog</Link>
+              <div className="relative mx-auto max-w-[42rem]">
+                {/* Mục lục nằm ngoài cột đọc, bên phải; chỉ hiện khi còn đủ chỗ để cột đọc vẫn ở giữa. */}
+                <aside className="blog-toc absolute inset-y-0 left-full ml-12 w-56">
+                  <BlogToc items={toc} />
+                </aside>
                 {/* Khung .topik-apple reset margin/cỡ chữ của h1/h2/p bằng CSS ngoài layer (thắng lớp Tailwind), nên khoảng cách đặt bằng flex gap ở div và cỡ chữ bằng style. */}
-                <div className="mt-6 flex flex-col gap-2">
+                <div className="flex flex-col gap-2">
+                  <h1 className="tracking-tight text-[var(--ta-fg)]" style={{ fontSize: "clamp(1.625rem, 1.4rem + 1vw, 2.125rem)", lineHeight: 1.2, fontWeight: 400 }}>{post.title}</h1>
                   <p className="text-xs tabular-nums text-[var(--ta-meta)]">
                     {post.author} · <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
                     {updated && <> · Cập nhật <time dateTime={updated}>{formatBlogDate(updated)}</time></>}
                   </p>
-                  <h1 className="font-extrabold tracking-tight text-[var(--ta-fg)]" style={{ fontSize: "clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem)", lineHeight: 1.25 }}>{post.title}</h1>
                 </div>
                 <div className="mt-6 flex flex-col gap-8 text-[var(--ta-fg-2)]" style={{ fontSize: 16, lineHeight: 1.8 }}>
                   {post.sections.map((section, i) => (
                     <section key={i} className="flex flex-col gap-4">
-                      {section.heading && <h2 className="font-extrabold text-[var(--ta-fg)]" style={H2}>{section.heading}</h2>}
+                      {section.heading && <h2 id={headingId(section.heading)} className="font-extrabold text-[var(--ta-fg)]" style={H2}>{section.heading}</h2>}
                       {section.paragraphs.map((p, j) => <p key={j}>{richText(p)}</p>)}
+                      {section.table ? (
+                        <div className="overflow-x-auto rounded-xl border border-[var(--ta-border)]">
+                          <table className="w-full border-collapse text-left tabular-nums" style={{ fontSize: 15, lineHeight: 1.5 }}>
+                            <thead className="bg-[var(--ta-surface)] text-[var(--ta-fg)]">
+                              <tr>{section.table.head.map((h) => <th key={h} scope="col" className="px-4 py-2.5 font-bold">{h}</th>)}</tr>
+                            </thead>
+                            <tbody>
+                              {section.table.rows.map((row, r) => (
+                                <tr key={r} className="border-t border-[var(--ta-border)]">
+                                  {row.map((cell, c) => <td key={c} className="px-4 py-2">{richText(cell)}</td>)}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ) : null}
+                      {section.items?.length ? (
+                        <ul className="flex flex-col gap-2" style={{ listStyle: "disc", paddingLeft: 22 }}>
+                          {section.items.map((item, j) => <li key={j}>{richText(item)}</li>)}
+                        </ul>
+                      ) : null}
                     </section>
                   ))}
                   {post.faq?.length ? (
                     <section className="flex flex-col gap-5">
-                      <h2 className="font-extrabold text-[var(--ta-fg)]" style={H2}>Câu hỏi thường gặp</h2>
+                      <h2 id="cau-hoi-thuong-gap" className="font-extrabold text-[var(--ta-fg)]" style={H2}>Câu hỏi thường gặp</h2>
                       {post.faq.map((f) => (
                         <div key={f.q} className="flex flex-col gap-1">
                           <h3 className="font-bold text-[var(--ta-fg)]" style={{ fontSize: 16, lineHeight: 1.5 }}>{f.q}</h3>
@@ -127,7 +162,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   ) : null}
                   {post.sources?.length ? (
                     <section className="flex flex-col gap-3">
-                      <h2 className="font-extrabold text-[var(--ta-fg)]" style={H2}>Nguồn tham khảo</h2>
+                      <h2 id="nguon-tham-khao" className="font-extrabold text-[var(--ta-fg)]" style={H2}>Nguồn tham khảo</h2>
                       <ol className="flex flex-col gap-1.5 text-[var(--ta-muted)]" style={{ fontSize: 14, lineHeight: 1.6, listStyle: "decimal", paddingLeft: 20 }}>
                         {post.sources.map((s) => (
                           <li key={s.url}><a href={s.url} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-[var(--ta-accent)]">{s.title}</a></li>
@@ -138,7 +173,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
                 {/* Khách bấm sẽ được AppShell đưa sang trang đăng nhập; người đã đăng nhập vào thẳng màn học. */}
                 <div className="mt-10">
-                  <Link href="/flashcards" className="ta-btn ta-btn-primary">Bắt đầu học</Link>
+                  <Link href={post.cta?.href ?? "/flashcards"} className="ta-btn ta-btn-primary">{post.cta?.label ?? "Bắt đầu học"}</Link>
                 </div>
               </div>
             </article>

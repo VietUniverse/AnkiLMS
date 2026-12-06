@@ -29,4 +29,10 @@ html body .blog-guest .topik-apple {
 /* Khách: danh sách cũng là một cột đọc căn giữa, thẳng hàng với trang bài và footer. */
 .blog-guest .ta-container { width: min(100% - 32px, 42rem); }
 .blog-guest .ta-h2 { font-size: 28px; letter-spacing: -0.02em; }
-.blog-guest ul.grid { grid-template-columns: minmax(0, 1fr); }
+
+/* Mục lục bài blog: chỉ hiện khi bên phải cột đọc còn đủ chỗ (biến thể min-[…] của Tailwind không được sinh ở dự án này). */
+.blog-toc { display: none; }
+@media (min-width: 1440px) { .blog-toc { display: block; } }
+
+/* Font serif cho blog (Newsreader, có tiếng Việt); khung .topik-apple lấy font từ biến --ta-body. */
+.topik-apple.blog-serif { --ta-body: var(--font-blog), Georgia, serif; }
