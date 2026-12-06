@@ -14,6 +14,7 @@ import { Zap, X, Play, RotateCcw, ClipboardCheck, ArrowRight } from "lucide-reac
 import { ApiClient } from "../lib/apiClient";
 import { getStudyRank } from "../lib/studyRanks";
 import { vietnamToday } from "../lib/dailyLimits";
+import "./xp-card.css";
 
 const noopSubscribe = () => () => {};
 
@@ -151,16 +152,16 @@ export default function Home() {
             <div className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900/70">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-base font-black text-amber-700 dark:text-amber-300">{userLevel || 1}</span>
+                  <span className="reward-pop flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-base font-black text-amber-700 dark:text-amber-300">{userLevel || 1}</span>
                   <div className="min-w-0">
                     <p className="text-sm font-black text-stone-900 dark:text-white">{getStudyRank(userLevel)}</p>
                     <p className="text-xs text-stone-500 dark:text-stone-400">Còn {neededXPForNext} XP lên Lv.{(userLevel || 1) + 1}</p>
                   </div>
                 </div>
-                <p className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-stone-900 dark:text-white"><Zap className="h-4 w-4 fill-amber-400 text-amber-500" />{(currentUser.xp || 0).toLocaleString("vi-VN")}</p>
+                <p className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-stone-900 dark:text-white"><Zap className="xp-zap h-4 w-4 fill-amber-400 text-amber-500" />{(currentUser.xp || 0).toLocaleString("vi-VN")}</p>
               </div>
               <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={levelProgressPercent}>
-                <div className="h-full w-full origin-left rounded-full bg-amber-400 transition-transform duration-300" style={{ transform: `scaleX(${Math.max(4, levelProgressPercent || 0) / 100})` }} />
+                <div className="xp-fill h-full w-full origin-left rounded-full bg-amber-400 transition-transform duration-300" style={{ transform: `scaleX(${Math.max(4, levelProgressPercent || 0) / 100})` }} />
               </div>
             </div>
 

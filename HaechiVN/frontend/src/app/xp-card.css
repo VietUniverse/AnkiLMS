@@ -1,0 +1,15 @@
+/* Thẻ cấp độ trang chủ: thanh XP chạy từ 0 tới mức hiện tại, vệt sáng lướt qua định kỳ, tia sét nhấp nháy nhẹ. */
+@keyframes xpFill { from { transform: scaleX(0); } }
+@keyframes xpSheen { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+@keyframes xpZap { 0%, 88%, 100% { transform: scale(1) rotate(0); } 92% { transform: scale(1.3) rotate(-12deg); } 96% { transform: scale(0.95) rotate(6deg); } }
+.xp-fill { position: relative; overflow: hidden; animation: xpFill 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.xp-fill::after {
+  content: ""; position: absolute; inset: 0; width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  animation: xpSheen 3.2s ease-in-out 1.3s infinite;
+}
+.xp-zap { animation: xpZap 4s ease-in-out 1.2s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .xp-fill, .xp-fill::after, .xp-zap { animation: none; }
+  .xp-fill::after { display: none; }
+}

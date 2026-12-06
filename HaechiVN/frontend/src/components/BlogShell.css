@@ -31,8 +31,14 @@ html body .blog-guest .topik-apple {
 .blog-guest .ta-h2 { font-size: 28px; letter-spacing: -0.02em; }
 
 /* Mục lục bài blog: chỉ hiện khi bên phải cột đọc còn đủ chỗ (biến thể min-[…] của Tailwind không được sinh ở dự án này). */
+/* Trang bài: khung rộng hơn danh sách để chứa cột đọc + mục lục; cả cụm căn giữa nên cột đọc lệch trái, hết chỗ trống thừa. */
+.topik-apple .ta-container.blog-article { width: min(100% - 32px, 72rem); }
+.blog-layout { max-width: 46rem; margin-inline: auto; }
 .blog-toc { display: none; }
-@media (min-width: 1440px) { .blog-toc { display: block; } }
+@media (min-width: 1200px) {
+  .blog-layout { display: grid; grid-template-columns: minmax(0, 46rem) 15rem; gap: 4.5rem; justify-content: center; max-width: none; }
+  .blog-toc { display: block; }
+}
 
 /* Font serif cho blog (Newsreader, có tiếng Việt); khung .topik-apple lấy font từ biến --ta-body. */
 .topik-apple.blog-serif { --ta-body: var(--font-blog), Georgia, serif; }

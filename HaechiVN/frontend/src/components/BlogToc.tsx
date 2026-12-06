@@ -37,7 +37,7 @@ export function BlogToc({ items }: { items: TocItem[] }) {
   if (items.length < 2) return null;
 
   return (
-    <nav ref={navRef} aria-label="Mục lục" className="sticky top-24 flex flex-col gap-2 text-[13px] leading-snug">
+    <nav ref={navRef} aria-label="Mục lục" className="sticky top-24 flex flex-col gap-2 text-[14px] leading-snug">
       <p className="font-bold text-[var(--ta-fg)]">Mục lục</p>
       <ul className="flex flex-col border-l border-[var(--ta-border)]">
         {items.map((item) => (
