@@ -14,18 +14,21 @@ export default function BlogPage() {
       <div className="topik-apple">
         <section className="ta-section">
           <div className="ta-container">
-            <h1 className="ta-h2">Blog</h1>
-            <ul className="mt-5 grid gap-3 md:grid-cols-2">
-              {BLOG_POSTS.map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="flex h-full flex-col gap-1.5 rounded-2xl bg-[var(--ta-surface)] p-5 transition-colors duration-150 hover:bg-[var(--ta-border)]">
-                    <time dateTime={post.date} className="text-xs tabular-nums text-[var(--ta-meta)]">{formatBlogDate(post.date)}</time>
-                    <span className="text-[17px] font-extrabold leading-snug text-[var(--ta-fg)]">{post.title}</span>
-                    <span className="text-[13px] leading-relaxed text-[var(--ta-muted)]">{post.description}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {/* margin của h1/ul bị reset của khung (ngoài layer) ghi đè, nên giãn bằng gap. */}
+            <div className="flex flex-col gap-4">
+              <h1 className="ta-h2">Blog</h1>
+              <ul className="grid gap-3 md:grid-cols-2">
+                {BLOG_POSTS.map((post) => (
+                  <li key={post.slug}>
+                    <Link href={`/blog/${post.slug}`} className="flex h-full flex-col gap-1.5 rounded-2xl bg-[var(--ta-surface)] p-5 transition-colors duration-150 hover:bg-[var(--ta-border)]">
+                      <time dateTime={post.date} className="text-xs tabular-nums text-[var(--ta-meta)]">{formatBlogDate(post.date)}</time>
+                      <span className="text-[17px] font-extrabold leading-snug text-[var(--ta-fg)]">{post.title}</span>
+                      <span className="text-[13px] leading-relaxed text-[var(--ta-muted)]">{post.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       </div>
