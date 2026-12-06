@@ -1,0 +1,32 @@
+/* Blog cho khách: nền và màu chữ theo landing (luôn sáng), bỏ khối viền của khung .topik-apple. */
+.blog-guest {
+  background: #fbfbfd;
+  color: #1d1d1f;
+  color-scheme: light;
+}
+
+/* Chọn cụ thể hơn html[data-theme="dark"] .topik-apple để khách luôn đọc giao diện sáng như landing. */
+html body .blog-guest .topik-apple {
+  --ta-bg: transparent;
+  --ta-surface: #f0f0f3;
+  --ta-fg: #1d1d1f;
+  --ta-fg-2: #3a3a3c;
+  --ta-muted: #6e6e73;
+  --ta-meta: #86868b;
+  --ta-border: #e5e5ea;
+  --ta-accent: #0369a1;
+  --ta-accent-hover: #075985;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.blog-guest-footer {
+  color: #6e6e73;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Khách: danh sách cũng là một cột đọc căn giữa, thẳng hàng với trang bài và footer. */
+.blog-guest .ta-container { width: min(100% - 32px, 42rem); }
+.blog-guest .ta-h2 { font-size: 28px; letter-spacing: -0.02em; }
+.blog-guest ul.grid { grid-template-columns: minmax(0, 1fr); }

@@ -13,6 +13,6 @@ export const pageMeta = (title: string, description: string, path: string): Meta
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { type: "website", locale: "vi_VN", siteName: "HaechiVN", title, description, url: path },
+  openGraph: { type: "website", locale: "vi_VN", siteName: "HaechiVN", title, description, url: path, images: [{ url: "/brand/haechivn-mark.png", alt: "HaechiVN" }] },
   twitter: { card: "summary", title, description },
 });

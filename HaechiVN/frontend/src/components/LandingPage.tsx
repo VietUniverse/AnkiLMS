@@ -314,7 +314,7 @@ function BackgroundPlayground() {
 }
 
 /** Thanh điều hướng dạng viên thuốc nổi giữa, kính mờ; bóng đậm hơn khi nội dung đã cuộn vào dưới nó. */
-function Nav() {
+export function LandingNav() {
   const [scrolled, setScrolled] = React.useState(false);
   React.useEffect(() => {
     const on = () => setScrolled(window.scrollY > 4);
@@ -459,7 +459,7 @@ export function LandingPage() {
 
   return (
     <div className="min-h-dvh antialiased [&_h1]:text-balance [&_h2]:text-balance [&_p]:text-pretty" style={{ backgroundColor: CANVAS, color: INK, colorScheme: "light" }}>
-      <Nav />
+      <LandingNav />
       <ScrollTopButton />
 
       <main>

@@ -11,9 +11,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/classes", "/placement-test", "/dictionary", "/explore", "/lessons", "/topik", "/vocabulary", "/listen", "/shadowing", "/dictation", "/hangul", "/games", "/pricing", "/sach", "/blog"]
     .filter((route) => !BETA_ROUTES.includes(route));
   const deckIds = CURATED_DECKS.map((deck) => deck.id);
-  return [...pages, ...BLOG_POSTS.map((post) => `/blog/${post.slug}`), ...deckIds.map((id) => `/explore/${id}`)].map((route) => ({
+  const blog: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${origin}/blog/${post.slug}`,
+    lastModified: post.updated ?? post.date,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  const rest: MetadataRoute.Sitemap = [...pages, ...deckIds.map((id) => `/explore/${id}`)].map((route) => ({
     url: `${origin}${route}`,
     changeFrequency: route ? "monthly" : "weekly",
     priority: route ? (route.startsWith("/explore/") ? 0.5 : 0.8) : 1,
   }));
+  return [...rest, ...blog];
 }
