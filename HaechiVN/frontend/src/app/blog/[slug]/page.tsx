@@ -174,9 +174,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <Link href={post.cta?.href ?? "/flashcards"} className="ta-btn ta-btn-primary">{post.cta?.label ?? "Bắt đầu học"}</Link>
                 </div>
               </div>
-              <aside className="blog-toc">
+              {/* div, không dùng aside: globals.css tô nền trắng + màu link cho mọi aside (luật của sidebar app). */}
+              <div className="blog-toc">
                 <BlogToc items={toc} />
-              </aside>
+              </div>
               </div>
             </article>
           </section>

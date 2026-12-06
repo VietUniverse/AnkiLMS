@@ -27,6 +27,8 @@ export function BlogToc({ items }: { items: TocItem[] }) {
         const heading = article.querySelector<HTMLElement>(`[id="${item.id}"]`);
         if (heading && heading.getBoundingClientRect().top <= line) current = item.id;
       }
+      // Cuộn hết bài mà tiêu đề cuối không lên tới 1/3 màn hình (phần cuối ngắn) thì vẫn đánh dấu mục cuối.
+      if (items.length && article.getBoundingClientRect().bottom <= window.innerHeight + 2) current = items[items.length - 1].id;
       setActive(current);
     };
     document.addEventListener("scroll", update, { capture: true, passive: true });
@@ -53,7 +55,9 @@ export function BlogToc({ items }: { items: TocItem[] }) {
                 heading.scrollIntoView({ behavior: "smooth", block: "start" });
                 history.replaceState(null, "", `#${item.id}`);
               }}
-              className={`-ml-px block border-l py-1.5 pl-3 transition-colors duration-150 ${active === item.id ? "border-[var(--ta-fg)] text-[var(--ta-fg)]" : "border-transparent text-[var(--ta-muted)] hover:text-[var(--ta-fg)]"}`}
+              // Màu chữ đặt bằng style: reset `.topik-apple :where(a){color:inherit}` ngoài layer thắng lớp text-[…] của Tailwind.
+              style={{ color: active === item.id ? "var(--ta-fg)" : "var(--ta-muted)" }}
+              className={`-ml-px block border-l py-1.5 pl-3 transition-colors duration-150 hover:text-[var(--ta-fg)]! ${active === item.id ? "border-[var(--ta-fg)]" : "border-transparent"}`}
             >
               {item.label}
             </a>
