@@ -192,6 +192,19 @@ export class ApiClient {
     }
   }
 
+  /** Email này đã có tài khoản chưa, và có mật khẩu không (tài khoản Google thì không có). */
+  public static async checkEmail(email: string): Promise<{ exists: boolean; hasPassword: boolean }> {
+    const res = await fetch("/api/auth/check-email", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Không kiểm tra được email. Vui lòng thử lại.");
+    return { exists: !!data.exists, hasPassword: !!data.hasPassword };
+  }
+
   public static async register(email: string, name: string, password: string, translationLanguage: "vi" | "en" | "ja" = "vi", acceptPolicies = false): Promise<RegistrationResult> {
     const referralCode = typeof window !== "undefined" ? localStorage.getItem("haechivn_referral_code") || new URLSearchParams(window.location.search).get("ref") || undefined : undefined;
     try {
