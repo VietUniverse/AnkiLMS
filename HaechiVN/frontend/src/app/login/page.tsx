@@ -217,12 +217,11 @@ export default function LoginPage() {
       }}
     >
       {/* Dark overlay để ảnh nền sâu và không bị chói */}
-      <div className="fixed inset-0 pointer-events-none" style={{ backgroundColor: "rgba(2, 6, 23, 0.7)" }} />
+      <div className="fixed inset-0 pointer-events-none" style={{ backgroundColor: "rgba(2, 6, 23, 0.35)" }} />
 
-      {/* Main Box - Khối nguyên khối màu không viền, đổ bóng sâu */}
+      {/* Main Box - Khối nguyên khối màu không viền, đổ bóng sâu. Nền do 2 cột tự tô để cột phải còn 85% opacity. */}
       <div
         className="relative z-10 w-full max-w-5xl rounded-3xl shadow-2xl shadow-black/95 text-white overflow-hidden animate-fadeIn border-0"
-        style={{ backgroundColor: "rgba(9, 15, 30, 0.95)" }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[480px]">
           {/* Cột trái: Thương hiệu */}
@@ -238,7 +237,7 @@ export default function LoginPage() {
           </div>
 
           {/* Cột phải: Google trước, email sau */}
-          <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center space-y-5 border-0" style={{ backgroundColor: "#070d1a" }}>
+          <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center space-y-5 border-0" style={{ backgroundColor: "rgba(7, 13, 26, 0.85)" }}>
             <div className="text-center">
               <h2 className="text-2xl font-black tracking-tight text-white">Vào học</h2>
               <p className="mt-1 text-[11px] font-semibold text-slate-400">
