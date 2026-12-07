@@ -396,7 +396,7 @@ interface ClassroomModuleProps {
 export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, demo = false, onClassesChange, initialClassId = null, initialClassCode = null, onSelectedClassChange, onBack, assignPage = false, assignEditId = null }) => {
   const { handleOpenAuth, userDecks } = useApp();
   const isAdmin = currentUser?.role === "admin";
-  // Tạo lớp chỉ dành cho VIP (API cũng chặn); khách và tài khoản thường không thấy nút.
+  // Tạo lớp chỉ dành cho VIP (API cũng chặn); người khác thấy nút có khoá, bấm thì hiện hộp giải thích.
   const canCreateClass = Boolean(currentUser?.is_vip) || isAdmin;
 
   const [classes, setClasses] = useState<Classroom[]>([]);
@@ -465,6 +465,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
 
   // Create Class Modal
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [showVipLock, setShowVipLock] = useState(false);
   const [creating, setCreating] = useState(false);
   const [newClassName, setNewClassName] = useState("");
   const [newClassDesc, setNewClassDesc] = useState("");
@@ -856,6 +857,12 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   };
 
   // 2. Create Private Class
+  const openCreateClass = () => {
+    if (!currentUser) handleOpenAuth(false);
+    else if (!canCreateClass) setShowVipLock(true);
+    else setShowCreateModal(true);
+  };
+
   const handleCreateClass = async (e: React.FormEvent) => {
     e.preventDefault();
     setMsg(null);
@@ -3516,14 +3523,15 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
         </div>
         <div className="flex items-center justify-between gap-3 px-1 pt-1">
           <h1 className="text-xl font-black text-white">{statTitle}</h1>
-          {mainTab === "mine" && myClasses.length > 0 && canCreateClass && (
+          {mainTab === "mine" && myClasses.length > 0 && (
             <button
               type="button"
-              onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-700 px-3.5 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600"
+              onClick={openCreateClass}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-700 px-3.5 py-2 text-xs font-black text-white transition-colors hover:bg-sky-600${canCreateClass ? "" : " vip-outline"}`}
             >
-              <Plus className="h-4 w-4" />
+              {canCreateClass ? <Plus className="h-4 w-4" /> : <Lock className="h-4 w-4" aria-hidden="true" />}
               Tạo lớp
+              {!canCreateClass && <span className="vip-chip rounded-md px-1.5 py-0.5 text-[10px] font-black leading-none">VIP</span>}
             </button>
           )}
         </div>
@@ -3567,15 +3575,15 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 >
                   Tham gia bằng mã
                 </button>
-                {canCreateClass && (
-                  <button
-                    type="button"
-                    onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
-                    className="cursor-pointer rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-2.5 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40"
-                  >
-                    Tạo lớp học
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={openCreateClass}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-2.5 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40${canCreateClass ? "" : " vip-outline"}`}
+                >
+                  {!canCreateClass && <Lock className="h-3.5 w-3.5" aria-hidden="true" />}
+                  Tạo lớp học
+                  {!canCreateClass && <span className="vip-chip rounded-md px-1.5 py-0.5 text-[10px] font-black leading-none">VIP</span>}
+                </button>
               </div>
             </div>
           ) : (
@@ -3733,15 +3741,15 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 <UserPlus className="h-4 w-4" />
                 <span>Gửi</span>
               </button>
-              {canCreateClass && (
-                <button
-                  type="button"
-                  onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
-                  className="shrink-0 cursor-pointer rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-3 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40"
-                >
-                  Tạo lớp học
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={openCreateClass}
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-3 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40${canCreateClass ? "" : " vip-outline"}`}
+              >
+                {!canCreateClass && <Lock className="h-3.5 w-3.5" aria-hidden="true" />}
+                Tạo lớp học
+                {!canCreateClass && <span className="vip-chip rounded-md px-1.5 py-0.5 text-[10px] font-black leading-none">VIP</span>}
+              </button>
             </form>
             {msg && (
               <div
@@ -3830,6 +3838,39 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
               </div>
             )}
           </>
+        </div>
+      )}
+
+      {showVipLock && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4"
+          onClick={(event) => { if (event.target === event.currentTarget) setShowVipLock(false); }}
+          onKeyDown={(event) => { if (event.key === "Escape") setShowVipLock(false); }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="vip-lock-title"
+            className="vip-ring w-full max-w-sm rounded-t-2xl border-2 p-6 text-center sm:rounded-2xl dark:[--vip-surface:#0f1b38]"
+          >
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-white/5">
+              <Lock className="h-6 w-6 text-slate-700 dark:text-slate-200" aria-hidden="true" />
+            </div>
+            <h3 id="vip-lock-title" className="mt-3 text-lg font-black text-slate-900 dark:text-white">
+              Tạo lớp là tính năng <span className="vip-name">VIP</span>
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Tài khoản VIP mới tạo được lớp và giao bài cho học viên. Bạn vẫn tham gia lớp bằng mã mời như bình thường.
+            </p>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setShowVipLock(false)}
+              className="mt-5 w-full cursor-pointer rounded-xl bg-sky-700 py-2.5 text-sm font-black text-white transition-colors hover:bg-sky-800"
+            >
+              Đã hiểu
+            </button>
+          </div>
         </div>
       )}
 

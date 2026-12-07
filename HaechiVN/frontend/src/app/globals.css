@@ -4314,6 +4314,22 @@ html[data-theme] body .study-card-tinted input.study-input:focus { border-color:
   box-shadow: 0 10px 30px -14px rgb(168 85 247 / 0.55);
 }
 html[data-theme="dark"] .vip-ring { --vip-surface: #1c1917; }
+/* Viền cầu vồng bằng ::before + mask: không đụng background của nút (giao diện sáng ghi đè nền bằng !important). */
+.vip-outline { position: relative; }
+.vip-outline::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444);
+  background-size: 200% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: vip-flow-text 6s linear infinite;
+  pointer-events: none;
+}
 .vip-chip {
   background: linear-gradient(90deg, #f97316, #eab308, #22c55e, #3b82f6, #a855f7);
   color: #fff;
@@ -4327,7 +4343,7 @@ html[data-theme="dark"] .vip-ring { --vip-surface: #1c1917; }
   to { background-position: 200% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vip-name, .vip-ring { animation: none; }
+  .vip-name, .vip-ring, .vip-outline::before { animation: none; }
 }
 
 /* Màn hình xong lượt học: thưởng ngắn (pop + pháo giấy), tắt khi người dùng giảm chuyển động. */
