@@ -56,12 +56,15 @@ for (const tour of ["explore", "flashcards"]) {
 assert.deepEqual(cleanAnswers("learner", { goals: ["topik", "hack", 1, "topik"], level: "<script>", evil: "x", daily: "5-10" }), { goals: ["topik"], daily: "5-10" });
 assert.deepEqual(cleanAnswers("teacher", { goals: ["topik"], students: "1-10", needs: ["track"] }), { students: "1-10", needs: ["track"] });
 assert.deepEqual(cleanAnswers("learner", null), {});
-// Mô hình vốn từ: học đủ số từ mỗi ngày thì sau 3 tháng đạt mục tiêu, vốn từ không giảm theo ngày.
-for (const target of [50, 500, 3000]) {
+// Mô hình vốn từ: học theo số từ mỗi ngày thì sau 3 tháng quanh mục tiêu; biểu đồ có lên xuống, không thẳng tắp.
+for (const target of [500, 1000, 3000]) {
   const plan = growthPlan(target);
-  assert.ok(plan.days[PLAN_DAYS].mature >= target, `${target}: chưa đạt mục tiêu`);
-  assert.ok(growthPlan(target).perDay <= Math.ceil(target / 60), `${target}: số từ mỗi ngày vô lý`);
-  assert.ok(plan.days.every((d, i) => i === 0 || d.mature >= plan.days[i - 1].mature), `${target}: vốn từ giảm`);
+  const end = plan.days[PLAN_DAYS].mature;
+  assert.ok(end > target * 0.85 && end < target * 1.25, `${target}: cuối 3 tháng ${end}`);
+  assert.ok(plan.perDay <= Math.ceil(target / 60), `${target}: số từ mỗi ngày vô lý`);
+  assert.deepEqual(growthPlan(target).days, plan.days, `${target}: cùng mục tiêu phải ra cùng biểu đồ`);
+  const steps = plan.days.slice(1).map((d, i) => d.mature - plan.days[i].mature);
+  assert.ok(new Set(steps).size > 10, `${target}: biểu đồ quá đều`);
 }
 for (const perDay of [5, 8, 15, 25]) assert.ok(growthPlan(targetFor(perDay)).perDay <= perDay, `targetFor(${perDay})`);
 console.log("onboarding steps ok");

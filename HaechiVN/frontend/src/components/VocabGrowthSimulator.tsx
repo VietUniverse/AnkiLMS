@@ -38,7 +38,8 @@ export function VocabGrowthSimulator({ initialTarget = 500, onTargetChange }: { 
     const t0 = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const p = reduced ? 1 : Math.min(1, (now - t0) / DURATION);
+      // Mốc của khung hình đầu có thể sớm hơn t0 một chút, nên chặn dưới ở 0.
+      const p = reduced ? 1 : Math.min(1, Math.max(0, (now - t0) / DURATION));
       setDay(PLAN_DAYS * p);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
@@ -55,18 +56,15 @@ export function VocabGrowthSimulator({ initialTarget = 500, onTargetChange }: { 
   };
 
   const end = plan.days[PLAN_DAYS];
-  const top = Math.max(target, end.mature + end.young) * 1.08;
+  const top = Math.max(target, ...plan.days.map((d) => Math.max(d.mature, d.young))) * 1.08;
   const shownDays = Math.floor(day);
   const now = plan.days[shownDays];
   const px = (d: number) => (d / PLAN_DAYS) * W;
   const py = (v: number) => H - (v / top) * H;
   // Vẽ tới ngày hiện tại; phần sau chưa chạy tới thì chưa có.
   const upTo = plan.days.slice(0, shownDays + 1);
-  const area = (f: (d: { mature: number; young: number }) => number, base?: (d: { mature: number; young: number }) => number) => {
-    const topPts = upTo.map((d, i) => `${px(i).toFixed(1)},${py(f(d)).toFixed(1)}`);
-    const basePts = upTo.map((d, i) => `${px(i).toFixed(1)},${py(base ? base(d) : 0).toFixed(1)}`).reverse();
-    return [...topPts, ...basePts].join(" ");
-  };
+  // Hai đường riêng như biểu đồ ở Trang chủ: Đã chín (tô nền) và Đang học (đường lên xuống theo ngày).
+  const line = (key: "mature" | "young") => upTo.map((d, i) => `${px(i).toFixed(1)},${py(d[key]).toFixed(1)}`).join(" ");
   const targetY = (py(target) / H) * 100;
 
   return (
@@ -139,8 +137,9 @@ export function VocabGrowthSimulator({ initialTarget = 500, onTargetChange }: { 
               <line x1={0} x2={W} y1={H} y2={H} className="stroke-line" strokeWidth={1} vectorEffect="non-scaling-stroke" />
               {upTo.length > 1 && (
                 <>
-                  <polygon points={area((d) => d.mature + d.young, (d) => d.mature)} className="fill-lime-500/30 dark:fill-lime-400/25" />
-                  <polygon points={area((d) => d.mature)} className="fill-green-700 dark:fill-green-600" />
+                  <polygon points={`0,${H} ${line("mature")} ${px(upTo.length - 1).toFixed(1)},${H}`} className="fill-green-700/15 dark:fill-green-500/15" />
+                  <polyline points={line("mature")} fill="none" strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" className="stroke-green-700 dark:stroke-green-500" />
+                  <polyline points={line("young")} fill="none" strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" className="stroke-lime-500 dark:stroke-lime-400" />
                 </>
               )}
               {day < PLAN_DAYS && <line x1={px(day)} x2={px(day)} y1={0} y2={H} className="stroke-ink" strokeWidth={1} vectorEffect="non-scaling-stroke" />}
@@ -151,8 +150,8 @@ export function VocabGrowthSimulator({ initialTarget = 500, onTargetChange }: { 
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft">
-              <span className="flex items-center gap-2"><i aria-hidden className="size-2.5 rounded-sm bg-green-700 dark:bg-green-600" />Đã chín (khoảng ôn từ 21 ngày)</span>
-              <span className="flex items-center gap-2"><i aria-hidden className="size-2.5 rounded-sm bg-lime-500/50" />Đang học</span>
+              <span className="flex items-center gap-2"><i aria-hidden className="size-2.5 rounded-sm bg-green-700 dark:bg-green-500" />Đã chín (khoảng ôn từ 21 ngày)</span>
+              <span className="flex items-center gap-2"><i aria-hidden className="size-2.5 rounded-sm bg-lime-500 dark:bg-lime-400" />Đang học</span>
             </p>
             <button type="button" onClick={() => setRun((r) => r + 1)} className={`${FOCUS} flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 text-sm text-ink-soft hover:text-ink`}>
               <RotateCcw aria-hidden className="size-3.5" />Xem lại
