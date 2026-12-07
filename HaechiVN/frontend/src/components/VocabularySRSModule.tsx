@@ -1618,7 +1618,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       }
     }
 
-    return <div className={`hint-display justify-center ${activeImageSrc ? "md:justify-start" : ""}`}>{chars}</div>;
+    // Cột chữ căn giữa (cả khi có ảnh gợi ý) nên dòng gợi ý cũng căn giữa theo.
+    return <div className="hint-display justify-center">{chars}</div>;
   };
 
   // Smart ChatGPT prompt URL
