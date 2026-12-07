@@ -3,7 +3,13 @@
 import { FormEvent, useState } from "react";
 import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
-import { MessageSquareHeart, Send } from "lucide-react";
+
+const CATEGORIES = [
+  { value: "idea", label: "Ý tưởng" },
+  { value: "bug", label: "Báo lỗi" },
+  { value: "content", label: "Nội dung học" },
+  { value: "other", label: "Khác" },
+] as const;
 
 export default function FeedbackPage() {
   const { currentUser, handleOpenAuth } = useApp();
@@ -37,32 +43,65 @@ export default function FeedbackPage() {
     }
   }
 
+  const tooShort = message.trim().length < 10;
+
   return (
     <AppShell>
-      <div className="mx-auto max-w-2xl space-y-5 animate-fadeIn">
-        <header className="card-duo p-6">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-500/15 text-pink-300"><MessageSquareHeart className="h-6 w-6" /></div>
-          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-pink-300">Góp ý & đánh giá</p>
-          <h1 className="mt-2 text-2xl font-black text-white">Giúp HaechiVN tốt hơn</h1>
-          <p className="mt-2 text-sm leading-6 text-slate-400">Báo lỗi, góp ý về nội dung học hoặc đề xuất tính năng. Phản hồi chỉ hiển thị với đội ngũ quản trị.</p>
-        </header>
+      <div className="mx-auto max-w-xl px-1 py-6 sm:py-10 animate-fadeIn">
+        <h1 className="text-2xl font-black text-white">Góp ý</h1>
+        <p className="mt-1.5 text-sm text-slate-400">Báo lỗi hoặc đề xuất điều bạn muốn HaechiVN làm tốt hơn. Chỉ đội ngũ quản trị đọc được.</p>
 
-        <section className="card-duo p-5 sm:p-6">
-          <form onSubmit={submit} className="space-y-4">
-            <label className="block text-xs font-bold text-slate-300">Loại phản hồi
-              <select value={category} onChange={(event) => setCategory(event.target.value)} className="mt-2 block w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white focus:border-pink-500 focus:outline-none">
-                <option value="idea">Ý tưởng tính năng</option><option value="bug">Báo lỗi</option><option value="content">Nội dung học tập</option><option value="other">Khác</option>
-              </select>
-            </label>
-            <label className="block text-xs font-bold text-slate-300">Nội dung
-              <textarea value={message} onChange={(event) => setMessage(event.target.value)} minLength={10} maxLength={3000} rows={7} required placeholder="Mô tả cụ thể điều bạn gặp hoặc muốn cải thiện…" className="mt-2 block w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm leading-6 text-white placeholder:text-slate-500 focus:border-pink-500 focus:outline-none" />
-              <span className="mt-1 block text-right font-normal text-slate-500">{message.length}/3.000</span>
-            </label>
-            {error && <p role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-300">{error}</p>}
-            {success && <p role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300">{success}</p>}
-            {currentUser ? <button disabled={sending || message.trim().length < 10} className="btn-duo btn-duo-primary inline-flex items-center gap-2 px-5 py-3 text-xs disabled:opacity-50"><Send className="h-4 w-4" />{sending ? "Đang gửi…" : "Gửi phản hồi"}</button> : <button type="button" onClick={() => handleOpenAuth(false)} className="btn-duo btn-duo-primary px-5 py-3 text-xs">Đăng nhập để gửi phản hồi</button>}
-          </form>
-        </section>
+        <form onSubmit={submit} className="mt-8 flex flex-col gap-6">
+          <fieldset>
+            <legend className="text-xs font-bold text-slate-300">Loại</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {CATEGORIES.map((item) => {
+                const active = category === item.value;
+                return (
+                  <label
+                    key={item.value}
+                    className={`cursor-pointer rounded-lg border px-3 py-1.5 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blue-400 ${
+                      active ? "border-blue-500 bg-blue-500/10 font-bold text-blue-400" : "border-[#19284d] text-slate-400 hover:text-white"
+                    }`}
+                  >
+                    <input type="radio" name="category" value={item.value} checked={active} onChange={() => setCategory(item.value)} className="sr-only" />
+                    {item.label}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <label className="block text-xs font-bold text-slate-300">
+            Nội dung
+            <textarea
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              minLength={10}
+              maxLength={3000}
+              rows={7}
+              required
+              placeholder="Bạn gặp gì, ở trang nào, mong muốn ra sao…"
+              className="mt-2 block w-full resize-y rounded-xl border border-[#19284d] bg-transparent px-4 py-3 text-sm font-normal leading-6 text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            />
+            <span className="mt-1 block text-right font-normal tabular-nums text-slate-500">{message.length.toLocaleString("vi-VN")}/3.000</span>
+          </label>
+
+          {error && <p role="alert" className="text-sm text-rose-400">{error}</p>}
+          {success && <p role="status" className="text-sm text-emerald-400">{success}</p>}
+
+          <div>
+            {currentUser ? (
+              <button disabled={sending || tooShort} className="rounded-xl bg-blue-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-40">
+                {sending ? "Đang gửi…" : "Gửi góp ý"}
+              </button>
+            ) : (
+              <button type="button" onClick={() => handleOpenAuth(false)} className="rounded-xl bg-blue-500 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-400">
+                Đăng nhập để gửi
+              </button>
+            )}
+          </div>
+        </form>
       </div>
     </AppShell>
   );
