@@ -40,12 +40,12 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
   const today = (stats?.days || []).find((item) => item.day === todayKey);
   const todayMinutes = today?.minutes || 0;
   const todayTime = todayMinutes >= 60 ? `${Math.floor(todayMinutes / 60)}h ${todayMinutes % 60}p` : `${todayMinutes}p`;
-  const statsCards: { label: string; value: string; hint: string; today?: string; tint: string }[] = [
-    { label: "Tổng thời gian học", value: formatDuration(summary?.duration_seconds || 0), hint: `${summary?.session_count || 0} phiên học`, today: `Hôm nay ${todayTime}`, tint: "bg-sky-600 text-white dark:bg-sky-700 dark:text-white" },
-    { label: "Thẻ", value: (summary?.cards_learned || 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, today: `Hôm nay ${(today?.cards || 0).toLocaleString("vi-VN")} lượt ôn`, tint: "bg-emerald-600 text-white dark:bg-emerald-700 dark:text-white" },
-    { label: "Vốn từ", value: vocabCount === null ? "—" : vocabCount.toLocaleString("vi-VN"), hint: "từ đã chín", tint: "bg-amber-600 text-white dark:bg-amber-700 dark:text-white" },
-    { label: "Vốn câu", value: sentenceCount === null ? "—" : sentenceCount.toLocaleString("vi-VN"), hint: "câu mẫu đã chín", tint: "bg-cyan-700 text-white dark:bg-cyan-800 dark:text-white" },
-    { label: "Trí nhớ", value: retention === null ? "—" : `${retention}%`, hint: "Mục tiêu 90%", tint: "bg-rose-600 text-white dark:bg-rose-700 dark:text-white" },
+  const statsCards: { label: string; value: string; hint: string; today?: string; valueTone?: string }[] = [
+    { label: "Tổng thời gian học", value: formatDuration(summary?.duration_seconds || 0), hint: `${summary?.session_count || 0} phiên học`, today: `Hôm nay ${todayTime}` },
+    { label: "Thẻ", value: (summary?.cards_learned || 0).toLocaleString("vi-VN"), hint: `đã học, ${accuracy}% chính xác`, today: `Hôm nay ${(today?.cards || 0).toLocaleString("vi-VN")} lượt ôn` },
+    { label: "Vốn từ", value: vocabCount === null ? "—" : vocabCount.toLocaleString("vi-VN"), hint: "từ đã chín" },
+    { label: "Vốn câu", value: sentenceCount === null ? "—" : sentenceCount.toLocaleString("vi-VN"), hint: "câu mẫu đã chín" },
+    { label: "Trí nhớ", value: retention === null ? "—" : `${retention}%`, hint: "Mục tiêu 90%", valueTone: retention === null ? undefined : retention >= 90 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400" },
   ];
 
   // todayKey (giờ VN) được set trong effect vì new Date() là impure.
@@ -84,12 +84,12 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
   return (
     <>
       <section className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-        {statsCards.map(({ label, value, hint, today: todayHint, tint }) => (
-          <div key={label} className={`rounded-2xl p-4 text-center ${tint}`}>
-            <p className="text-[11px] font-bold uppercase tracking-wider opacity-80">{label}</p>
-            <p className="mt-1.5 text-xl font-black tabular-nums">{value}</p>
-            <p className="text-[11px] opacity-75">{hint}</p>
-            {todayHint && todayKey && <p className="mt-0.5 text-[11px] font-bold">{todayHint}</p>}
+        {statsCards.map(({ label, value, hint, today: todayHint, valueTone }) => (
+          <div key={label} className={`${card} p-4 text-center`}>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">{label}</p>
+            <p className={`mt-1.5 text-xl font-black tabular-nums ${valueTone ?? "text-stone-900 dark:text-stone-100"}`}>{value}</p>
+            <p className="text-[11px] text-stone-500 dark:text-stone-400">{hint}</p>
+            {todayHint && todayKey && <p className="mt-0.5 text-[11px] font-bold text-stone-700 dark:text-stone-300">{todayHint}</p>}
           </div>
         ))}
       </section>
