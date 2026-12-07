@@ -1863,7 +1863,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             {/* Thanh công cụ tìm kiếm và chuyển sang Khám phá */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex w-full items-center gap-2">
-                <div className="relative flex-1">
+                <div data-tour="flash-search" className="relative flex-1">
                   <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
                   <input
                     type="text"
@@ -1892,7 +1892,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             </div>
 
             {/* Banner tiếp tục học lượt trước + Ôn tập + Từ mới gộp chung một hàng trên desktop */}
-            <div className={`grid items-stretch gap-2 sm:gap-3 ${canResume ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" : "grid-cols-[minmax(0,1fr)_auto]"}`}>
+            <div data-tour="flash-actions" className={`grid items-stretch gap-2 sm:gap-3 ${canResume ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]" : "grid-cols-[minmax(0,1fr)_auto]"}`}>
             {canResume ? (
               <>
                 <button
@@ -1929,7 +1929,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
 
             {/* BẢNG ANKI ĐỒNG NHẤT TOÀN TRANG (DECK TREE) */}
-            <div className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/60 overflow-hidden shadow-xs">
+            <div data-tour="flash-decks" className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/60 overflow-hidden shadow-xs">
               {/* Header 4 Cột Chuẩn */}
               <div className="hidden sm:flex items-center justify-between px-4 sm:px-5 py-3 border-b border-stone-200 dark:border-stone-800 bg-stone-100/70 dark:bg-stone-800/50 text-[11px] font-bold tracking-wider uppercase text-stone-500 dark:text-stone-400 select-none">
                 <span className="font-bold">Nội dung</span>

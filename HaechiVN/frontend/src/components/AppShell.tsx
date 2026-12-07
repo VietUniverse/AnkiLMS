@@ -15,6 +15,9 @@ import { BrandLoadingMascot } from "./BrandLoadingMascot";
 import { installModalFocusTrap } from "../lib/modalFocusTrap";
 import { PWAInstallPrompt } from "./PWAInstallPrompt";
 import { NotificationPermissionPrompt } from "./NotificationPermissionPrompt";
+import { OnboardingTour } from "./OnboardingTour";
+import { isSeasonedLearner, pageTourFor, tourDoneKey, type TourId } from "../lib/onboardingSteps";
+import { onboardedKey } from "../lib/onboardingSurvey";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -51,6 +54,58 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     activeStudySession,
   } = useApp();
   const studyBackground = useStudyBackground();
+  const [openTour, setOpenTour] = useState<TourId | null>(null);
+  // Vừa đóng tour chung ở trang nào thì không bật ngay hướng dẫn của trang đó; lần sau vào trang mới hiện.
+  const [tourClosedAt, setTourClosedAt] = useState<string | null>(null);
+  const isTourOpen = openTour !== null;
+  // Đã làm (hoặc bỏ qua) khảo sát /welcome chưa: null = chưa biết. Chưa làm thì chuyển sang /welcome trước khi vào app.
+  const [onboarded, setOnboarded] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    if (!currentUser?.id || onboarded !== null || pathname.startsWith("/classes")) return;
+    const key = onboardedKey(currentUser.id);
+    let cancelled = false;
+    const markDone = () => { try { localStorage.setItem(key, "1"); } catch { /* bỏ qua */ } if (!cancelled) setOnboarded(true); };
+    try { if (localStorage.getItem(key)) { const t = window.setTimeout(() => setOnboarded(true), 0); return () => window.clearTimeout(t); } } catch { /* bỏ qua */ }
+    // Người đã học đều hơn 3 ngày coi như không phải người mới.
+    if (isSeasonedLearner(currentUser)) { const t = window.setTimeout(markDone, 0); return () => window.clearTimeout(t); }
+    fetch("/api/onboarding", { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data: { profile: unknown }) => {
+        if (cancelled) return;
+        if (data.profile) markDone();
+        else router.replace("/welcome");
+      })
+      // API lỗi (chưa chạy migration, mất mạng) thì không chặn người dùng.
+      .catch(() => { if (!cancelled) setOnboarded(true); });
+    return () => { cancelled = true; };
+  }, [currentUser, onboarded, pathname, router]);
+
+  // Tự mở một lần: tour chung trước, sau đó hướng dẫn riêng lần đầu vào Khám phá/Học tập.
+  // Người đã học đều hơn 3 ngày coi như đã quen web, không tự mở gì.
+  // Không mở ở trang Lớp học (thanh bên ẩn, có thể đang vào lớp từ link mời) và khi đang học thẻ.
+  useEffect(() => {
+    if (!currentUser?.id || !featureFlagsLoaded || !onboarded || activeStudySession || openTour || pathname.startsWith("/classes")) return;
+    const page = pageTourFor(pathname);
+    let next: TourId | null = null;
+    try {
+      const done = (tour: TourId) => !!localStorage.getItem(tourDoneKey(currentUser.id, tour));
+      if (isSeasonedLearner(currentUser)) return;
+      if (!done("app")) next = "app";
+      else if (page && !done(page) && tourClosedAt !== pathname) next = page;
+    } catch { return; }
+    if (!next) return;
+    // Mở ở lượt sau để điều hướng đã vẽ xong thì tour mới đo được vị trí các mục.
+    const tour = next;
+    const timer = window.setTimeout(() => setOpenTour(tour), 0);
+    return () => window.clearTimeout(timer);
+  }, [currentUser, featureFlagsLoaded, onboarded, activeStudySession, pathname, openTour, tourClosedAt]);
+
+  const closeTour = () => {
+    if (openTour === "app") setTourClosedAt(pathname);
+    try { if (currentUser?.id && openTour) localStorage.setItem(tourDoneKey(currentUser.id, openTour), "1"); } catch { /* bỏ qua */ }
+    setOpenTour(null);
+  };
   const studyBackgroundStyle = activeStudySession ? backgroundLayerStyle(studyBackground) : null;
 
   // Cửa vào cho khách: học thử lớp mở, kiểm tra trình độ, từ điển, sách tương tác và kho bộ thẻ, blog dùng được không cần đăng nhập.
@@ -84,6 +139,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
         isOpenMobile={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
         hideDesktop={!!activeStudySession || pathname.startsWith("/classes")}
+        onOpenTour={() => setOpenTour("app")}
       />
 
       {/* Nền tùy chỉnh khi học thẻ (gradient hoặc ảnh), nằm dưới nội dung */}
@@ -128,8 +184,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
       {/* Đang học thẻ thì ẩn thanh điều hướng dưới để dành chỗ cho nút Quên/Thuộc */}
       {!activeStudySession && <BottomNav onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />}
-      {!activeStudySession && !isMobileMenuOpen && <PWAInstallPrompt />}
-      {!activeStudySession && !isMobileMenuOpen && <NotificationPermissionPrompt />}
+      {!activeStudySession && !isMobileMenuOpen && !isTourOpen && <PWAInstallPrompt />}
+      {!activeStudySession && !isMobileMenuOpen && !isTourOpen && <NotificationPermissionPrompt />}
+      {openTour && !activeStudySession && <OnboardingTour key={openTour} tour={openTour} onClose={closeTour} />}
 
       {isFeatureEnabled("ankiImport") && <AnkiImporter
         isOpen={isImporterOpen}

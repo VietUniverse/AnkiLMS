@@ -42,6 +42,7 @@ import {
   BriefcaseBusiness,
   Target,
   Newspaper,
+  CircleHelp,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -53,6 +54,8 @@ interface SidebarProps {
   onCloseMobile?: () => void;
   /** Ẩn thanh bên trên máy tính (dùng khi đang học thẻ). */
   hideDesktop?: boolean;
+  /** Mở lại tour hướng dẫn chức năng. */
+  onOpenTour?: () => void;
 }
 
 const mainNav = [
@@ -99,6 +102,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOpenMobile = false,
   onCloseMobile,
   hideDesktop = false,
+  onOpenTour,
 }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(256);
@@ -153,6 +157,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         href={item.href}
         onClick={isMobile ? onCloseMobile : undefined}
         aria-current={active ? "page" : undefined}
+        data-tour={isMobile ? undefined : item.feature ?? (item.href === "/" ? "home" : item.href.slice(1))}
         className={`relative w-full flex items-center py-2.5 rounded-xl text-xs transition-colors border-0 ${
           collapsed && !isMobile ? "justify-center px-0" : "justify-between px-3"
         } ${
@@ -185,6 +190,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </Link>
     );
   };
+
+  const tourButton = (isMobile: boolean) => currentUser && onOpenTour && (
+    <button
+      type="button"
+      onClick={() => { if (isMobile) onCloseMobile?.(); onOpenTour(); }}
+      className={`w-full flex items-center gap-2.5 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-[#111c38] transition-colors cursor-pointer ${collapsed && !isMobile ? "justify-center px-0" : "px-3"}`}
+      title={!isMobile && collapsed ? "Xem hướng dẫn" : undefined}
+      aria-label="Xem hướng dẫn"
+    >
+      <CircleHelp className="w-4 h-4 shrink-0" />
+      {(!collapsed || isMobile) && <span>Xem hướng dẫn</span>}
+    </button>
+  );
 
   // Ô lưới trong bảng menu điện thoại: biểu tượng trên, chữ dưới, vùng bấm lớn.
   const renderNavTile = (item: { href: string; label: string; icon: any; badge?: string }) => {
@@ -297,6 +315,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
             {/* Mobile Footer User info */}
             <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2 border-t border-[#111c38]/70 bg-[#070d1a] shrink-0">
+              {tourButton(true)}
               <InstallAppButton onDone={onCloseMobile} />
               {currentUser ? (
                 <div className="flex items-center justify-between p-2 rounded-xl bg-[#0b1329]">
@@ -431,6 +450,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Bottom Action Area: Login / User Profile */}
       <div className="p-3 space-y-2 border-t border-[#111c38]/70 bg-[#070d1a] shrink-0">
+        {tourButton(false)}
         {!collapsed && <InstallAppButton />}
 
         {currentUser ? (

@@ -34,6 +34,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMobileMenu }) => {
           <a
             key={item.href}
             href={item.href}
+            data-tour={"feature" in item ? item.feature : item.href === "/" ? "home" : item.href.slice(1)}
             className={`relative flex min-w-0 flex-1 flex-col items-center gap-1 px-1 py-1.5 rounded-xl transition ${
               active ? "text-blue-400 bg-blue-500/10 font-bold" : "text-slate-400 hover:text-slate-200"
             }`}
@@ -52,6 +53,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMobileMenu }) => {
       {/* Menu button to open mobile drawer */}
       <button
         onClick={onOpenMobileMenu}
+        data-tour="menu"
         className="flex min-w-0 flex-1 flex-col items-center gap-1 px-1 py-1.5 rounded-xl text-slate-400 hover:text-slate-200 cursor-pointer transition"
         aria-label="Thêm menu"
       >
