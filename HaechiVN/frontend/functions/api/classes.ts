@@ -310,6 +310,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     actionName = body.action || "";
 
     if (body.action === "create") {
+      if (!user.is_vip && user.role !== "admin") return errorResponse("Tạo lớp chỉ dành cho tài khoản VIP.", 403);
       const name = typeof body.name === "string" ? body.name.trim() : "";
       const description = typeof body.description === "string" ? body.description.trim() : "";
       const visibility: ClassVisibility = CLASS_VISIBILITIES.includes(body.visibility as ClassVisibility)

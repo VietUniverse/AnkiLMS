@@ -396,6 +396,8 @@ interface ClassroomModuleProps {
 export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, demo = false, onClassesChange, initialClassId = null, initialClassCode = null, onSelectedClassChange, onBack, assignPage = false, assignEditId = null }) => {
   const { handleOpenAuth, userDecks } = useApp();
   const isAdmin = currentUser?.role === "admin";
+  // Tạo lớp chỉ dành cho VIP (API cũng chặn); khách và tài khoản thường không thấy nút.
+  const canCreateClass = Boolean(currentUser?.is_vip) || isAdmin;
 
   const [classes, setClasses] = useState<Classroom[]>([]);
   const [loading, setLoading] = useState(true);
@@ -3514,7 +3516,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
         </div>
         <div className="flex items-center justify-between gap-3 px-1 pt-1">
           <h1 className="text-xl font-black text-white">{statTitle}</h1>
-          {mainTab === "mine" && myClasses.length > 0 && (
+          {mainTab === "mine" && myClasses.length > 0 && canCreateClass && (
             <button
               type="button"
               onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
@@ -3565,13 +3567,15 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 >
                   Tham gia bằng mã
                 </button>
-                <button
-                  type="button"
-                  onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
-                  className="cursor-pointer rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-2.5 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40"
-                >
-                  Tạo lớp học
-                </button>
+                {canCreateClass && (
+                  <button
+                    type="button"
+                    onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
+                    className="cursor-pointer rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-2.5 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40"
+                  >
+                    Tạo lớp học
+                  </button>
+                )}
               </div>
             </div>
           ) : (
@@ -3729,13 +3733,15 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                 <UserPlus className="h-4 w-4" />
                 <span>Gửi</span>
               </button>
-              <button
-                type="button"
-                onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
-                className="shrink-0 cursor-pointer rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-3 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40"
-              >
-                Tạo lớp học
-              </button>
+              {canCreateClass && (
+                <button
+                  type="button"
+                  onClick={() => (currentUser ? setShowCreateModal(true) : handleOpenAuth(false))}
+                  className="shrink-0 cursor-pointer rounded-2xl border border-[#1e3a70] bg-[#132247] px-5 py-3 text-xs font-black text-slate-200 transition-colors hover:border-sky-500/40"
+                >
+                  Tạo lớp học
+                </button>
+              )}
             </form>
             {msg && (
               <div
