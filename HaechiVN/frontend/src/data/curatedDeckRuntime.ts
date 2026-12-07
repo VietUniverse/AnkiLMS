@@ -37,3 +37,6 @@ export function loadCuratedDecks(): Promise<CuratedDeckItem[]> {
   }
   return curatedDecksPromise;
 }
+
+/** Tên hiển thị của bộ: tên thật (deck.title) vẫn là tên deck trong Kho thẻ và được backend dùng nhận diện bộ ngữ pháp, nên chỉ đổi lúc hiển thị. */
+export const deckDisplayTitle = (title: string) => title.replace("서울대 한국어 플러스", "Seoul Plus").replace(/ · /g, " – ");

@@ -9,6 +9,7 @@ import { CURATED_DECKS, curatedDeckToAnkiDeck, IS_DEMO_DECKS_ENABLED, sharedDeck
 import { activateProps } from "../../../lib/a11y";
 import { deckTransitionName } from "../../../lib/viewTransition";
 import { DeckIcon } from "../../../components/DeckIcon";
+import { deckDisplayTitle } from "../../../data/curatedDeckRuntime";
 import { speakKorean } from "../../../lib/koreanSpeech";
 import { courseToExploreDeck, curriculumToExploreDeck, loadCourseVocabulary, loadSeoulExploreDecks, SEOUL_EXPLORE_DECK_IDS } from "../../../lib/courseVocabulary";
 import { ApiClient } from "../../../lib/apiClient";
@@ -189,7 +190,7 @@ export default function DeckDetailClient({ id }: { id: string }) {
     if (!deck || !currentUser) return;
     const ankiDeck = curatedDeckToAnkiDeck(deck);
     handleDeckImported(ankiDeck);
-    setToastMessage(`Đã thêm bộ thẻ "${deck.title}" vào Kho thẻ thành công!`);
+    setToastMessage(`Đã thêm bộ thẻ "${deckDisplayTitle(deck.title)}" vào Kho thẻ thành công!`);
     setTimeout(() => setToastMessage(null), 3500);
   };
 
@@ -283,7 +284,7 @@ export default function DeckDetailClient({ id }: { id: string }) {
                   <DeckIcon name={deck.iconName} className="w-7 h-7" />
                 </div>
                 <div className="min-w-0 space-y-3">
-                  <h1 className="text-2xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight leading-tight">{deck.title}</h1>
+                  <h1 className="text-2xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight leading-tight">{deckDisplayTitle(deck.title)}</h1>
                   <div className="flex items-center gap-1.5 flex-wrap text-xs font-semibold">
                     <span className={`rounded-full px-2.5 py-1 ${levelChip}`}>{deck.level}</span>
                     {deck.categoryLabel && deck.categoryLabel !== deck.level && (
@@ -421,7 +422,7 @@ export default function DeckDetailClient({ id }: { id: string }) {
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="min-w-0 text-sm font-semibold text-stone-800 dark:text-stone-200">
                         {section}
-                        {info.childCount > 0 && <span className="ml-1.5 text-xs font-normal text-stone-400">· {info.childCount} deck con</span>}
+                        {info.childCount > 0 && <span className="ml-1.5 text-xs font-normal text-stone-400">({info.childCount} deck con)</span>}
                       </span>
                       <span className="shrink-0 text-xs tabular-nums text-stone-500 dark:text-stone-400">{info.count.toLocaleString("vi-VN")}</span>
                     </div>
@@ -455,8 +456,8 @@ export default function DeckDetailClient({ id }: { id: string }) {
               </h3>
               <p className="mt-2 text-sm text-stone-600 dark:text-stone-300">
                 {confirmAction === "add"
-                  ? <>Thêm <strong>{deck.title}</strong> ({deck.cards.length.toLocaleString("vi-VN")} thẻ) vào Kho thẻ để học trong mục Học tập.</>
-                  : <>Gỡ <strong>{deck.title}</strong> khỏi Kho thẻ. Bộ thẻ sẽ không còn trong mục Học tập; bạn có thể thêm lại sau.</>}
+                  ? <>Thêm <strong>{deckDisplayTitle(deck.title)}</strong> ({deck.cards.length.toLocaleString("vi-VN")} thẻ) vào Kho thẻ để học trong mục Học tập.</>
+                  : <>Gỡ <strong>{deckDisplayTitle(deck.title)}</strong> khỏi Kho thẻ. Bộ thẻ sẽ không còn trong mục Học tập; bạn có thể thêm lại sau.</>}
               </p>
               <div className="mt-5 flex gap-2">
                 <button type="button" autoFocus onClick={() => setConfirmAction(null)} className="flex-1 rounded-xl border border-stone-200 py-2.5 text-sm font-bold text-stone-700 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800 cursor-pointer">

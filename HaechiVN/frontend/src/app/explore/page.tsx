@@ -6,6 +6,7 @@ import { useApp } from "../../contexts/AppProvider";
 import { CURATED_DECKS, curatedDeckToAnkiDeck, CuratedDeckItem, IS_DEMO_DECKS_ENABLED, sharedDeckToExploreDeck } from "../../data/curatedDecks";
 import { deckTransitionName } from "../../lib/viewTransition";
 import { DeckIcon } from "../../components/DeckIcon";
+import { deckDisplayTitle } from "../../data/curatedDeckRuntime";
 import { courseVocabularyToExploreDecks, loadCourseVocabulary, loadSeoulExploreDecks, SEOUL_EXPLORE_DECK_IDS } from "../../lib/courseVocabulary";
 import type { TopikDeck } from "../../lib/courseVocabulary";
 import { ApiClient } from "../../lib/apiClient";
@@ -29,6 +30,13 @@ import {
 const LEVEL_DECK_IDS = ["course-1100", "course-1200", "course-1300", "course-1400", "course-1500", "course-1600"];
 
 const COURSE_BOOK_IDS = ["course-2000", "course-2100", "course-2200", "course-2300", "course-2400", "course-2500", "course-3000", "course-3100", "course-3200", "course-3300"];
+
+// Tạm ẩn khỏi Khám phá: người đã thêm vẫn học bình thường, link /explore/<id> vẫn mở được.
+const HIDDEN_EXPLORE_IDS = new Set([
+  ...LEVEL_DECK_IDS, ...COURSE_BOOK_IDS,
+  "topik-vocab-level1-2", "topik-vocab-level3-4", "topik-vocab-level5-6", "topik-grammar-220",
+  "course-1000", "course-1700", "course-1800", "course-1900", "course-2600", "course-2700", "course-2800", "course-2900",
+]);
 
 
 type SortKey = "name" | "level" | "cards";
@@ -97,6 +105,7 @@ export default function ExplorePage() {
   const exploreDecks = useMemo(() => {
     const overrideMap = new Map(deckOverrides.map((item) => [item.deckId.replace(/^catalog:/, ""), item]));
     return baseDecks.flatMap((deck) => {
+      if (HIDDEN_EXPLORE_IDS.has(deck.id)) return [];
       const override = overrideMap.get(deck.id);
       if (override?.visibility === "private") return [];
       if (!override) return [deck];
@@ -136,7 +145,7 @@ export default function ExplorePage() {
       }
     }
     handleDeckImported(curatedDeckToAnkiDeck(currentDeck));
-    setAddedNotice(`Đã thêm bộ thẻ "${currentDeck.title}" vào Kho thẻ!`);
+    setAddedNotice(`Đã thêm bộ thẻ "${deckDisplayTitle(currentDeck.title)}" vào Kho thẻ!`);
     setTimeout(() => setAddedNotice(null), 3500);
   };
 
@@ -234,19 +243,19 @@ export default function ExplorePage() {
     // Tên đã có cấp độ (Từ vựng Sơ cấp 1...) thì không cần nhãn cấp độ nữa.
     const showLevel = !deck.title.toLowerCase().includes(deck.level.toLowerCase());
     return (
-      <li key={deck.id} className={`${ROW_GRID} relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 px-2 -mx-2 py-2.5 sm:py-3 rounded-xl transition-colors hover:bg-stone-100 dark:hover:bg-stone-800/60`}>
+      <li key={deck.id} data-tour="explore-deck" className={`${ROW_GRID} relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 px-2 -mx-2 py-2.5 sm:py-3 rounded-xl transition-colors hover:bg-stone-100 dark:hover:bg-stone-800/60`}>
         <a href={deckHref(deck)} className="flex items-center gap-3 min-w-0 group cursor-pointer after:absolute after:inset-0 after:content-['']">
           <DeckIcon name={deck.iconName} className="w-5 h-5 shrink-0 text-stone-400 group-hover:text-sky-500 transition" />
           <div className="min-w-0">
             <h3 className="min-w-0 text-sm font-semibold text-stone-900 dark:text-white line-clamp-2 sm:line-clamp-1 group-hover:text-sky-500 transition">
-              {deck.title}
+              {deckDisplayTitle(deck.title)}
               <span className="sm:hidden font-normal text-stone-500 dark:text-stone-400"> ({deckCardCount(deck).toLocaleString("vi-VN")})</span>
               {showLevel && <span className={`sm:hidden ml-1.5 align-middle rounded-full px-1.5 py-0.5 text-[10px] font-bold ${LEVEL_PILL[deck.level] || "bg-stone-100 text-stone-700"}`}>{deck.level}</span>}
             </h3>
             {isCommunity && deck.author?.name && (
               <p className="mt-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
                 Tác giả: <span className="font-bold text-sky-600 dark:text-sky-400">{deck.author.name}</span>
-                {deck.description && <span className="ml-1.5 text-stone-400 dark:text-stone-500">· {deck.description}</span>}
+                {deck.description && <span className="block text-stone-400 dark:text-stone-500">{deck.description}</span>}
               </p>
             )}
           </div>
@@ -278,7 +287,7 @@ export default function ExplorePage() {
             <button
               onClick={() => void handleAddDeck(deck)}
               title="Thêm vào kho thẻ"
-              aria-label={`Thêm ${deck.title} vào kho thẻ`}
+              aria-label={`Thêm ${deckDisplayTitle(deck.title)} vào kho thẻ`}
               className={`${iconAction} text-sky-600 dark:text-sky-400 hover:bg-sky-500/10`}
             >
               <Plus className="w-5 h-5" />
@@ -288,7 +297,7 @@ export default function ExplorePage() {
           <button
             onClick={() => void handleAddDeck(deck)}
             title="Thêm vào kho thẻ"
-            aria-label={`Thêm ${deck.title} vào kho thẻ`}
+            aria-label={`Thêm ${deckDisplayTitle(deck.title)} vào kho thẻ`}
             className={`${iconAction} justify-self-end text-sky-600 dark:text-sky-400 hover:bg-sky-500/10`}
           >
             <Plus className="w-5 h-5" />
@@ -331,7 +340,7 @@ export default function ExplorePage() {
 
         {/* Chỉ còn ô tìm kiếm */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
-          <div className="relative basis-full sm:basis-0 flex-1 min-w-0">
+          <div data-tour="explore-search" className="relative basis-full sm:basis-0 flex-1 min-w-0">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
             <input
               type="text"
@@ -342,7 +351,7 @@ export default function ExplorePage() {
               className="w-full h-10 text-sm pl-9 pr-3 rounded-xl bg-transparent border border-stone-200 dark:border-stone-800 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition"
             />
           </div>
-          <div role="group" aria-label="Kiểu hiển thị" className="ml-auto flex items-center gap-0.5 rounded-xl border border-stone-200 dark:border-stone-800 p-0.5">
+          <div role="group" aria-label="Kiểu hiển thị" data-tour="explore-view" className="ml-auto flex items-center gap-0.5 rounded-xl border border-stone-200 dark:border-stone-800 p-0.5">
             <button
               type="button"
               onClick={() => changeView("list")}
@@ -400,11 +409,12 @@ export default function ExplorePage() {
                 <a
                   key={deck.id}
                   href={deckHref(deck)}
+                  data-tour="explore-deck"
                   style={{ viewTransitionName: deckTransitionName(deck.id) }}
                   className={`group relative flex min-h-[6.5rem] flex-col justify-between gap-3 rounded-xl border p-4 transition-colors ${tone.card}`}
                 >
                   <h3 className={`text-sm font-bold leading-snug line-clamp-2 ${tone.title}`}>
-                    {deck.title}
+                    {deckDisplayTitle(deck.title)}
                   </h3>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${tone.pill}`}>
