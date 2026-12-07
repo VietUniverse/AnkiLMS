@@ -36,6 +36,7 @@ export default function LoginPage() {
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
   const [name, setName] = useState("");
   // Tài khoản tạo bằng Google không có mật khẩu: chỉ sang nút Google thay vì hiện ô mật khẩu.
   const [googleOnly, setGoogleOnly] = useState(false);
@@ -157,6 +158,10 @@ export default function LoginPage() {
     }
     if (password.length < 8) {
       setError("Mật khẩu phải có ít nhất 8 ký tự.");
+      return;
+    }
+    if (password !== passwordConfirm) {
+      setError("Hai lần nhập mật khẩu không khớp.");
       return;
     }
     if (!acceptedPolicies) {
@@ -336,6 +341,17 @@ export default function LoginPage() {
                   style={inputStyle}
                   className={inputClass}
                 />
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  value={passwordConfirm}
+                  onChange={(e) => setPasswordConfirm(e.target.value)}
+                  placeholder="Nhập lại mật khẩu"
+                  aria-invalid={passwordConfirm !== "" && passwordConfirm !== password}
+                  style={inputStyle}
+                  className={inputClass}
+                />
                 <PolicyAcceptance checked={acceptedPolicies} onChange={setAcceptedPolicies} />
                 <button type="submit" disabled={loading} className={primaryButtonClass}>
                   {loading ? <LoaderCircle className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
@@ -344,7 +360,7 @@ export default function LoginPage() {
               </form>
             )}
 
-            <p className="text-center text-[11px] font-semibold text-slate-500">Chưa có tài khoản? Nhập email ở trên, form đăng ký sẽ tự mở.</p>
+            {step === "email" && <p className="text-center text-[11px] font-semibold text-slate-500">Chưa có tài khoản? Nhập email ở trên, form đăng ký sẽ tự mở.</p>}
           </div>
         </div>
       </div>
