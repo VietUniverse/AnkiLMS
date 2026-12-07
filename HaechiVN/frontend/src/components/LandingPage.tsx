@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { posTone } from "../lib/vocabCards";
 import { speakKorean } from "../lib/koreanSpeech";
-import { LANDING_DECK, type LandingCard } from "../lib/landingDeck";
+import { LANDING_DECK } from "../lib/landingDeck";
+import { LOCALES, setLocale, useLocale, type Locale } from "../lib/i18n";
+import { LANDING, localizeCard } from "../locales/landing";
 
 // Trang giới thiệu cho khách chưa đăng nhập, theo tinh thần thiết kế của Apple:
 // chữ lớn tracking âm, nền trung tính, thanh điều hướng trong mờ, thẻ demo kéo bằng lò xo có quán tính.
@@ -19,6 +21,9 @@ const ACCENT = "#0369a1"; // sky-700, cùng màu nút "Học tiếp" trong app
 
 // Thẻ thật trích từ bộ "Tiếng Hàn Tổng Hợp"; bắt đầu ở 행복하다 cho câu mở đầu dễ thương.
 const DEMO = LANDING_DECK;
+type Card = ReturnType<typeof localizeCard>;
+type T = (typeof LANDING)[Locale];
+const useT = () => LANDING[useLocale()];
 
 
 let landingAudio: HTMLAudioElement | null = null;
@@ -35,21 +40,9 @@ function Speaker({ className }: { className?: string }) {
   return <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg>;
 }
 
-const FEATURES = [
-  { title: "Nhắc đúng lúc sắp quên", text: "Thuật toán FSRS tính ngày ôn cho từng từ. Bạn chỉ việc mở app." },
-  { title: "Gõ lại để nhớ mặt chữ", text: "Thẻ gõ cho nghe nghĩa, bạn tự gõ lại từ tiếng Hàn." },
-  { title: "Chuỗi ngày học", text: "Vài phút mỗi ngày. Biểu đồ cho thấy vốn từ lớn dần lên." },
-  { title: "Bảng xếp hạng", text: "Đua streak và XP với bạn bè, theo tuần, tháng hoặc mọi lúc." },
-  { title: "Lớp học với giáo viên", text: "Vào lớp bằng mã, nhận bài tập, giáo viên theo dõi tiến độ." },
-  { title: "Từ điển và ChatGPT", text: "Tra nghĩa, xem ví dụ, hỏi thêm ngay trên thẻ đang học." },
-];
-
 // Ảnh chụp từ localhost; tên người dùng trên bảng xếp hạng đã đổi thành tên giả.
-const SHOTS = [
-  { src: "/landing/dashboard.webp", alt: "Trang chủ HaechiVN: chuỗi ngày học, nút Học tiếp và các ô thống kê", caption: "Trang chủ", title: "Biết ngay hôm nay học gì." },
-  { src: "/landing/stats.webp", alt: "Thống kê 7 và 30 ngày qua cùng biểu đồ phát triển vốn từ", caption: "Thống kê", title: "Thấy rõ mình tiến bộ." },
-  { src: "/landing/leaderboard.webp", alt: "Bảng xếp hạng streak với bục 2-1-3", caption: "Bảng xếp hạng", title: "Có bạn đua thì khác." },
-];
+// Chữ (alt, caption, title) nằm trong locales/landing.ts, cùng thứ tự.
+const SHOTS = ["/landing/dashboard.webp", "/landing/stats.webp", "/landing/leaderboard.webp"];
 
 /** Khung iPhone đời mới. Mọi chi tiết (viền, bo góc, Dynamic Island, nút cạnh, thanh trạng thái) tính theo % bề rộng máy
  *  (container query `cqw`), nên máy to hay nhỏ vẫn đúng tỉ lệ thật. */
@@ -87,15 +80,16 @@ const MORE_COVER = GALLERY[11];
 const BG_COLORS = ["#fde2e4", "#fef3c7", "#dcfce7", "#dbeafe", "#ede9fe", "#1f2937"];
 
 /** Kết quả từ điển mẫu dựng từ chính thẻ đang học (dữ liệu bộ THTH, không gọi API). */
-function DictMock({ c }: { c: LandingCard }) {
-  const tone = posTone(c.pos);
+function DictMock({ c }: { c: Card }) {
+  const t = useT();
+  const tone = posTone(c.posVi);
   return (
     <div className="space-y-3">
       <div>
         <p className="text-xl font-bold" style={{ color: INK }} lang="ko">{c.word}</p>
         <p className="mt-1 flex items-center gap-1.5">
           <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${lightChip(tone?.chip)}`}>{c.pos}</span>
-          <span className="text-[10px]" style={{ color: MUTED }}>Tiếng Hàn Tổng Hợp 1 · Bài {c.lesson}</span>
+          <span className="text-[10px]" style={{ color: MUTED }}>{t.lessonOf(c.lesson)}</span>
         </p>
       </div>
       <p><b style={{ color: INK }}>{c.meaning}</b>{c.explain && <span style={{ color: MUTED }}> — {c.explain}</span>}</p>
@@ -103,25 +97,26 @@ function DictMock({ c }: { c: LandingCard }) {
         <p lang="ko">{c.ex}</p>
         <p style={{ color: MUTED }}>{c.exVi}</p>
       </div>
-      {c.collocation && <p><span className="font-semibold" style={{ color: INK }}>Hay đi với:</span> <span lang="ko">{c.collocation}</span></p>}
-      {c.antonym && <p><span className="font-semibold" style={{ color: INK }}>Trái nghĩa:</span> <span lang="ko">{c.antonym}</span></p>}
+      {c.collocation && <p><span className="font-semibold" style={{ color: INK }}>{t.collocation}</span> <span lang="ko">{c.collocation}</span></p>}
+      {c.antonym && <p><span className="font-semibold" style={{ color: INK }}>{t.antonym}</span> <span lang="ko">{c.antonym}</span></p>}
     </div>
   );
 }
 
 type GptBlock = { label: string; body: React.ReactNode };
-const gptBlocks = (c: LandingCard): GptBlock[] =>
+const gptBlocks = (c: Card, t: T): GptBlock[] =>
   ([
-    { label: "Nghĩa", body: <><b style={{ color: INK }}>{c.meaning}</b> <span style={{ color: MUTED }}>({c.pos})</span>{c.explain && <> — {c.explain}</>}</> },
-    { label: "Ví dụ", body: <><span lang="ko" style={{ color: INK }}>{c.ex}</span><br /><span style={{ color: MUTED }}>{c.exVi}</span></> },
-    c.collocation ? { label: "Hay gặp", body: <span lang="ko">{c.collocation}</span> } : null,
-    c.antonym ? { label: "Trái nghĩa", body: <span lang="ko">{c.antonym}</span> } : null,
-    { label: "Ghi nhớ", body: <>Từ ở Bài {c.lesson}, Tiếng Hàn Tổng Hợp 1. Đặt thử một câu với {c.word} để nhớ lâu hơn nhé.</> },
+    { label: t.gptMeaning, body: <><b style={{ color: INK }}>{c.meaning}</b> <span style={{ color: MUTED }}>({c.pos})</span>{c.explain && <> — {c.explain}</>}</> },
+    { label: t.gptExample, body: <><span lang="ko" style={{ color: INK }}>{c.ex}</span><br /><span style={{ color: MUTED }}>{c.exVi}</span></> },
+    c.collocation ? { label: t.gptCommon, body: <span lang="ko">{c.collocation}</span> } : null,
+    c.antonym ? { label: t.gptAntonym, body: <span lang="ko">{c.antonym}</span> } : null,
+    { label: t.gptRemember, body: t.gptTip(c.lesson, c.word) },
   ] as (GptBlock | null)[]).filter((x): x is GptBlock => x !== null);
 
 /** Màn ChatGPT mẫu: bong bóng câu hỏi, chấm "đang trả lời", rồi từng mục hiện dần như được gõ ra. */
-function GptMock({ c }: { c: LandingCard }) {
-  const blocks = gptBlocks(c);
+function GptMock({ c }: { c: Card }) {
+  const t = useT();
+  const blocks = gptBlocks(c, t);
   const [n, setN] = React.useState(0); // 0 = đang "suy nghĩ"
   React.useEffect(() => {
     const all = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,11 +126,11 @@ function GptMock({ c }: { c: LandingCard }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex-1 space-y-3">
-        <p className="ml-auto w-fit max-w-[85%] rounded-[18px] px-3 py-2" style={{ backgroundColor: "#f0f0f2", color: INK }}>Giải thích từ <span lang="ko">{c.word}</span> cho mình nhé</p>
+        <p className="ml-auto w-fit max-w-[85%] rounded-[18px] px-3 py-2" style={{ backgroundColor: "#f0f0f2", color: INK }}>{t.gptAsk.split("{w}")[0]}<span lang="ko">{c.word}</span>{t.gptAsk.split("{w}")[1]}</p>
         <div className="flex gap-2">
           <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold" style={{ backgroundColor: INK, color: "#fff" }} aria-hidden>AI</span>
           {n === 0 ? (
-            <span className="flex items-center gap-1 pt-1.5" aria-label="Đang trả lời">
+            <span className="flex items-center gap-1 pt-1.5" aria-label={t.gptTyping}>
               {[0, 150, 300].map((d) => <span key={d} className="h-1.5 w-1.5 animate-pulse rounded-full bg-black/40" style={{ animationDelay: `${d}ms` }} />)}
             </span>
           ) : (
@@ -173,7 +168,9 @@ function BackgroundPlayground() {
   const [sheet, setSheetRaw] = React.useState<null | "dict" | "gpt">(null);
   const [gptRun, setGptRun] = React.useState(0); // mỗi lần mở ChatGPT thì gõ lại câu trả lời
   const [k, setK] = React.useState(() => Math.max(0, DEMO.findIndex((c) => c.word === "좋다")));
-  const c = DEMO[k % DEMO.length];
+  const t = useT();
+  const locale = useLocale();
+  const c = localizeCard(DEMO[k % DEMO.length], locale);
   const [flipped, setFlipped] = React.useState(false);
   const nextCard = () => { setSheetRaw(null); setFlipped(false); setK((v) => v + 1); playCardAudio(DEMO[(k + 1) % DEMO.length].audioWord, DEMO[(k + 1) % DEMO.length].word); };
   const flip = () => { if (!flipped) playCardAudio(c.audioEx, c.ex); setFlipped(!flipped); };
@@ -202,9 +199,9 @@ function BackgroundPlayground() {
                 border: "1px solid rgba(255,255,255,0.5)",
               }}
             >
-              <button type="button" onClick={flip} aria-label={flipped ? `${c.word}: ${c.meaning}. Chạm để úp thẻ` : `${c.word}. Chạm để lật thẻ`} className="flex flex-col items-center gap-1 px-4 pb-5 pt-7 outline-none transition-transform duration-100 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-sky-300">
+              <button type="button" onClick={flip} aria-label={flipped ? t.flipBack(c.word, c.meaning) : t.flipFront(c.word)} className="flex flex-col items-center gap-1 px-4 pb-5 pt-7 outline-none transition-transform duration-100 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-sky-300">
                 <span className="text-[40px] font-bold leading-tight" style={{ color: INK, letterSpacing: "-0.03em" }} lang="ko">{c.word}</span>
-                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${lightChip(posTone(c.pos)?.chip)}`}>{c.pos}</span>
+                <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${lightChip(posTone(c.posVi)?.chip)}`}>{c.pos}</span>
                 <span className="flex min-h-[28px] items-center">
                   {flipped
                     ? <span className="animate-fadeIn text-xl font-semibold" style={{ color: ACCENT }}>{c.meaning}</span>
@@ -214,20 +211,20 @@ function BackgroundPlayground() {
                 {flipped && <span className="animate-fadeIn text-[11px] leading-snug" style={{ color: MUTED }}>{c.exVi}</span>}
               </button>
               <div className="flex items-center justify-end gap-0.5 whitespace-nowrap border-t px-2.5 py-1.5" style={{ borderColor: "rgba(0,0,0,0.06)" }}>
-                <button type="button" onClick={() => setSheet("dict")} className="shrink-0 rounded-md px-1.5 py-1 text-[11px] font-medium active:opacity-60" style={{ color: sheet === "dict" ? ACCENT : MUTED }}>Từ điển</button>
+                <button type="button" onClick={() => setSheet("dict")} className="shrink-0 rounded-md px-1.5 py-1 text-[11px] font-medium active:opacity-60" style={{ color: sheet === "dict" ? ACCENT : MUTED }}>{t.dict}</button>
                 <button type="button" onClick={() => setSheet("gpt")} className="shrink-0 rounded-md px-1.5 py-1 text-[11px] font-medium active:opacity-60" style={{ color: sheet === "gpt" ? ACCENT : MUTED }}>ChatGPT</button>
-                <button type="button" onClick={() => playCardAudio(c.audioWord, c.word)} aria-label={`Nghe phát âm ${c.word}`} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full active:scale-90" style={{ backgroundColor: "rgba(0,0,0,0.05)", color: INK }}><Speaker className="h-3.5 w-3.5" /></button>
+                <button type="button" onClick={() => playCardAudio(c.audioWord, c.word)} aria-label={t.listen(c.word)} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full active:scale-90" style={{ backgroundColor: "rgba(0,0,0,0.05)", color: INK }}><Speaker className="h-3.5 w-3.5" /></button>
               </div>
             </div>
             {/* Giống app: chưa lật thì chỉ có "Hiện đáp án", lật rồi mới chấm Quên/Thuộc. */}
             {flipped ? (
               <div className="absolute inset-x-4 bottom-8 grid grid-cols-2 gap-2">
-                <button type="button" onClick={nextCard} className="rounded-full py-2 text-center text-xs font-semibold transition-transform duration-100 active:scale-95" style={{ backgroundColor: "rgba(255,228,230,0.92)", color: "#be123c" }}>Quên</button>
-                <button type="button" onClick={nextCard} className="rounded-full py-2 text-center text-xs font-semibold transition-transform duration-100 active:scale-95" style={{ backgroundColor: "rgba(209,250,229,0.92)", color: "#047857" }}>Thuộc</button>
+                <button type="button" onClick={nextCard} className="rounded-full py-2 text-center text-xs font-semibold transition-transform duration-100 active:scale-95" style={{ backgroundColor: "rgba(255,228,230,0.92)", color: "#be123c" }}>{t.forgot}</button>
+                <button type="button" onClick={nextCard} className="rounded-full py-2 text-center text-xs font-semibold transition-transform duration-100 active:scale-95" style={{ backgroundColor: "rgba(209,250,229,0.92)", color: "#047857" }}>{t.know}</button>
               </div>
             ) : (
               <div className="absolute inset-x-4 bottom-8">
-                <button type="button" onClick={flip} className="w-full rounded-full py-2 text-center text-xs font-semibold transition-transform duration-100 active:scale-95" style={{ backgroundColor: ACCENT, color: "#fff" }}>Hiện đáp án</button>
+                <button type="button" onClick={flip} className="w-full rounded-full py-2 text-center text-xs font-semibold transition-transform duration-100 active:scale-95" style={{ backgroundColor: ACCENT, color: "#fff" }}>{t.showAnswer}</button>
               </div>
             )}
 
@@ -235,15 +232,15 @@ function BackgroundPlayground() {
             <div className={`absolute inset-0 z-20 bg-black/30 transition-opacity duration-300 ${sheet ? "opacity-100" : "pointer-events-none opacity-0"}`} onClick={() => setSheet(null)} aria-hidden />
             <div
               role="dialog"
-              aria-label={sheet === "gpt" ? "ChatGPT mẫu" : "Từ điển mẫu"}
+              aria-label={sheet === "gpt" ? t.gptDialog : t.dictDialog}
               aria-hidden={!sheet}
               className="absolute inset-x-0 bottom-0 z-30 flex h-[64%] flex-col rounded-t-[24px] bg-white text-left shadow-[0_-10px_30px_rgba(0,0,0,0.15)] transition-transform duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
               style={{ transform: sheet ? "translateY(0)" : "translateY(105%)" }}
             >
               <span className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-black/15" aria-hidden />
               <div className="flex items-center justify-between px-4 pb-2 pt-2">
-                <p className="text-sm font-semibold" style={{ color: INK }}>{sheet === "gpt" ? "ChatGPT" : "Từ điển"}</p>
-                <button type="button" onClick={() => setSheet(null)} tabIndex={sheet ? 0 : -1} className="text-xs font-medium active:opacity-60" style={{ color: ACCENT }}>Đóng</button>
+                <p className="text-sm font-semibold" style={{ color: INK }}>{sheet === "gpt" ? "ChatGPT" : t.dict}</p>
+                <button type="button" onClick={() => setSheet(null)} tabIndex={sheet ? 0 : -1} className="text-xs font-medium active:opacity-60" style={{ color: ACCENT }}>{t.close}</button>
               </div>
               <div className="flex-1 overflow-y-auto px-4 pb-6 text-[11.5px] leading-relaxed" style={{ color: "#3a3a3c" }}>
                 {sheet === "gpt" ? <GptMock key={`${gptRun}-${k}`} c={c} /> : <DictMock c={c} />}
@@ -255,20 +252,20 @@ function BackgroundPlayground() {
       </div>
 
       <div className="order-1 text-center md:order-none md:col-start-1 md:row-start-1 md:self-end md:text-left">
-        <h2 className="text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold" style={heading}>Học trên nền<br />bạn thích.</h2>
+        <h2 className="text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold" style={heading}>{t.bgTitleA}<br />{t.bgTitleB}</h2>
       </div>
 
       <div className="order-3 md:order-none md:col-start-1 md:row-start-2 md:self-start">
 
         <fieldset>
-          <legend className="text-sm font-semibold" style={{ color: INK }}>Ảnh nền</legend>
+          <legend className="text-sm font-semibold" style={{ color: INK }}>{t.bgImages}</legend>
           <div className="mt-3 flex flex-wrap justify-center gap-2.5 md:justify-start">
             {BG_PICKS.map((src, n) => (
               <button
                 key={src}
                 type="button"
                 onClick={() => setBg(src)}
-                aria-label={`Nền ${n + 1}`}
+                aria-label={t.bgN(n + 1)}
                 aria-pressed={src === bg}
                 className="h-14 w-14 rounded-2xl bg-cover bg-center transition-transform duration-100 active:scale-[0.94]"
                 style={{ backgroundImage: `url(${src})`, boxShadow: src === bg ? `0 0 0 2px ${CANVAS}, 0 0 0 4px ${ACCENT}` : "0 0 0 1px rgba(0,0,0,0.08)" }}
@@ -277,7 +274,7 @@ function BackgroundPlayground() {
             <button
               type="button"
               onClick={showMore}
-              aria-label="Xem thêm ảnh nền (25+ ảnh)"
+              aria-label={t.bgMore}
               className="relative h-14 w-14 overflow-hidden rounded-2xl bg-cover bg-center transition-transform duration-100 active:scale-[0.94]"
               style={{ backgroundImage: `url(${MORE_COVER})`, boxShadow: extra.includes(bg) ? `0 0 0 2px ${CANVAS}, 0 0 0 4px ${ACCENT}` : "0 0 0 1px rgba(0,0,0,0.08)" }}
             >
@@ -287,14 +284,14 @@ function BackgroundPlayground() {
         </fieldset>
 
         <fieldset className="mt-6">
-          <legend className="text-sm font-semibold" style={{ color: INK }}>Màu nền</legend>
+          <legend className="text-sm font-semibold" style={{ color: INK }}>{t.bgColors}</legend>
           <div className="mt-3 flex flex-wrap justify-center gap-2.5 md:justify-start">
             {BG_COLORS.map((col) => (
               <button
                 key={col}
                 type="button"
                 onClick={() => setBg(col)}
-                aria-label={`Màu nền ${col}`}
+                aria-label={t.bgColor(col)}
                 aria-pressed={bg === col}
                 className="h-10 w-10 rounded-full transition-transform duration-100 active:scale-[0.92]"
                 style={{ backgroundColor: col, boxShadow: bg === col ? `0 0 0 2px ${CANVAS}, 0 0 0 4px ${ACCENT}` : "inset 0 0 0 1px rgba(0,0,0,0.08)" }}
@@ -305,7 +302,7 @@ function BackgroundPlayground() {
 
         <label className="mx-auto mt-8 block max-w-sm md:mx-0 md:max-w-none">
           <span className="flex justify-between text-sm font-semibold" style={{ color: INK }}>
-            Độ đậm của thẻ <span className="tabular-nums" style={{ color: MUTED }}>{opacity}%</span>
+            {t.cardOpacity} <span className="tabular-nums" style={{ color: MUTED }}>{opacity}%</span>
           </span>
           <input type="range" min={30} max={100} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} className="mt-3 w-full" style={{ accentColor: ACCENT }} />
         </label>
@@ -317,6 +314,9 @@ function BackgroundPlayground() {
 /** Thanh điều hướng dạng viên thuốc nổi giữa, kính mờ; bóng đậm hơn khi nội dung đã cuộn vào dưới nó. */
 export function LandingNav() {
   const onBlog = usePathname()?.startsWith("/blog") ?? false;
+  const locale = useLocale();
+  // Blog chỉ có tiếng Việt nên ở đó nav giữ tiếng Việt và không hiện nút đổi ngôn ngữ.
+  const t = LANDING[onBlog ? "vi" : locale];
   const [scrolled, setScrolled] = React.useState(false);
   React.useEffect(() => {
     const on = () => setScrolled(window.scrollY > 4);
@@ -327,7 +327,7 @@ export function LandingNav() {
     <div className="pointer-events-none fixed inset-x-0 top-3 z-30 px-3 sm:top-4">
       <nav
         className="pointer-events-auto mx-auto flex h-14 w-fit items-center gap-[clamp(1.25rem,3vw,2rem)] rounded-full pl-4 pr-2 transition-shadow duration-200"
-        aria-label="Chính"
+        aria-label={t.navLabel}
         style={{
           backgroundColor: "rgba(255,255,255,0.72)",
           backdropFilter: "saturate(180%) blur(20px)",
@@ -342,8 +342,15 @@ export function LandingNav() {
           <span>Haechi<span style={{ color: ACCENT }}>VN</span></span>
         </Link>
         <div className="flex items-center gap-1">
-          <Link href="/blog" aria-current={onBlog ? "page" : undefined} className={`rounded-full px-3 py-1.5 text-sm transition-colors hover:bg-black/5 ${onBlog ? "bg-black/5 font-semibold" : "font-medium"}`} style={{ color: INK }}>Blog</Link>
-          <Link href="/login" className="rounded-full px-4 py-1.5 text-sm font-medium transition-transform duration-100 active:scale-[0.97]" style={{ backgroundColor: INK, color: "#fff" }}>Học miễn phí</Link>
+          {!onBlog && (
+            <div role="group" aria-label={t.switchLang} className="flex rounded-full p-0.5 text-xs font-semibold" style={{ backgroundColor: "rgba(0,0,0,0.05)" }}>
+              {LOCALES.map((l) => (
+                <button key={l} type="button" lang={l} onClick={() => setLocale(l)} aria-pressed={locale === l} className="rounded-full px-2 py-1 uppercase transition-colors" style={locale === l ? { backgroundColor: "#fff", color: INK } : { color: MUTED }}>{l}</button>
+              ))}
+            </div>
+          )}
+          <Link href="/blog" aria-current={onBlog ? "page" : undefined} className={`rounded-full px-3 py-1.5 text-sm transition-colors hover:bg-black/5 ${onBlog ? "bg-black/5 font-semibold" : "font-medium"}`} style={{ color: INK }}>{t.blog}</Link>
+          <Link href="/login" className="rounded-full px-4 py-1.5 text-sm font-medium transition-transform duration-100 active:scale-[0.97]" style={{ backgroundColor: INK, color: "#fff" }}>{t.startFree}</Link>
         </div>
       </nav>
     </div>
@@ -356,6 +363,7 @@ const heading = { color: INK, letterSpacing: "-0.02em", lineHeight: 1.22 } as co
 
 /** Nút tròn về đầu trang: hiện khi đã cuộn quá một màn hình. */
 function ScrollTopButton() {
+  const t = useT();
   const [show, setShow] = React.useState(false);
   React.useEffect(() => {
     const on = () => setShow(window.scrollY > window.innerHeight * 0.8);
@@ -366,7 +374,7 @@ function ScrollTopButton() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-      aria-label="Về đầu trang"
+      aria-label={t.toTop}
       tabIndex={show ? 0 : -1}
       className={`fixed bottom-5 right-5 z-30 flex h-12 w-12 items-center justify-center rounded-full transition-[opacity,transform,scale] duration-200 active:scale-90 sm:bottom-8 sm:right-8 ${show ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
       style={{
@@ -383,6 +391,12 @@ function ScrollTopButton() {
 }
 
 export function LandingPage() {
+  const locale = useLocale();
+  const t = LANDING[locale];
+  React.useEffect(() => {
+    document.documentElement.lang = locale;
+    return () => { document.documentElement.lang = "vi"; };
+  }, [locale]);
   // Màn rộng (mỗi section vừa một màn): lăn chuột một nấc là trượt hẳn sang section kế/trước.
   // Điện thoại dọc: section dài hơn màn nên chỉ "hít" nhẹ bằng CSS, không chiếm cuộn.
   React.useEffect(() => {
@@ -467,11 +481,11 @@ export function LandingPage() {
       <main>
         <section className="mx-auto flex min-h-dvh max-w-7xl snap-start snap-always flex-col items-center justify-center px-4 pb-12 pt-24 text-center sm:px-6">
           <h1 className="mx-auto max-w-[13em] text-[clamp(2.5rem,min(7.5vw,11vh),5.75rem)] font-bold" style={display}>
-            <span className="block text-balance">Nhớ từ vựng tiếng Hàn.</span>
-            <span className="block text-balance" style={{ color: ACCENT }}>Mỗi ngày một chút.</span>
+            <span className="block text-balance">{t.heroA}</span>
+            <span className="block text-balance" style={{ color: ACCENT }}>{t.heroB}</span>
           </h1>
           <p className="mx-auto mt-[0.9em] max-w-[30em] text-[clamp(1.0625rem,0.9rem+0.6vw,1.375rem)] leading-relaxed" style={{ color: MUTED }}>
-            <span className="block text-balance">Chỉ sau một ngày, bạn quên gần hết từ vừa học.</span><span className="block text-balance">Haechi nhắc lại đúng khoảnh khắc đó.</span>
+            <span className="block text-balance">{t.subA}</span><span className="block text-balance">{t.subB}</span>
           </p>
         </section>
 
@@ -481,14 +495,14 @@ export function LandingPage() {
           </div>
         </section>
 
-        {SHOTS.map((shot, n) => (
-          <section key={shot.src} id={n === 0 ? "giao-dien" : undefined} className="snap-start snap-always flex items-center py-16 md:min-h-dvh md:pb-10 md:pt-24" style={{ backgroundColor: n % 2 ? TILE : CANVAS }}>
+        {SHOTS.map((src, n) => { const shot = t.shots[n]; return (
+          <section key={src} id={n === 0 ? "giao-dien" : undefined} className="snap-start snap-always flex items-center py-16 md:min-h-dvh md:pb-10 md:pt-24" style={{ backgroundColor: n % 2 ? TILE : CANVAS }}>
             <div className={`mx-auto grid w-full max-w-5xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[minmax(0,30rem)_auto] md:justify-center md:gap-[clamp(2.5rem,6vw,6rem)]`}>
               {/* Điện thoại co theo chiều cao màn hình để luôn nằm gọn trong một màn ngang. */}
               <div className="mx-auto w-[min(72vw,calc((100dvh-15rem)*0.43))] max-w-[360px] md:w-[min(360px,calc((100dvh-8rem)*0.42))]">
                 <PhoneFrame>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={shot.src} alt={shot.alt} width={374} height={809} loading="lazy" className="block h-auto w-full" />
+                  <img src={src} alt={shot.alt} width={374} height={809} loading="lazy" className="block h-auto w-full" />
                 </PhoneFrame>
               </div>
               <div className="order-first text-center md:text-left">
@@ -497,13 +511,13 @@ export function LandingPage() {
               </div>
             </div>
           </section>
-        ))}
+        ); })}
 
         <section className="snap-start snap-always flex items-center py-16 md:min-h-dvh md:pb-10 md:pt-24" style={{ backgroundColor: TILE }}>
           <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-            <h2 className="max-w-[16em] text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold" style={heading}>Mọi thứ để học đều đặn.<br /><span style={{ color: MUTED }}>Không cần tự nhớ hôm nay ôn gì.</span></h2>
+            <h2 className="max-w-[16em] text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold" style={heading}>{t.featuresTitle}<br /><span style={{ color: MUTED }}>{t.featuresSub}</span></h2>
             <dl className="mt-[clamp(2rem,6vh,3.5rem)] grid gap-x-[clamp(1.5rem,3vw,2.5rem)] gap-y-[clamp(1.5rem,4vh,2.5rem)] sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map((f) => (
+              {t.features.map((f) => (
                 <div key={f.title} className="border-t pt-5" style={{ borderColor: "rgba(0,0,0,0.08)" }}>
                   <dt className="text-[clamp(1rem,0.92rem+0.35vw,1.2rem)] font-semibold" style={{ color: INK, letterSpacing: "-0.01em" }}>{f.title}</dt>
                   <dd className="mt-1.5 text-[clamp(0.9375rem,0.88rem+0.25vw,1.0625rem)] leading-relaxed" style={{ color: MUTED }}>{f.text}</dd>
@@ -513,12 +527,30 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="snap-start snap-always flex items-center py-16 md:min-h-dvh md:pb-10 md:pt-24 justify-center px-4 text-center sm:px-6">
+        <section className="snap-start snap-always flex items-center py-16 md:min-h-dvh md:pb-10 md:pt-24">
+          <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+            <h2 className="text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-bold" style={heading}>{t.faqTitle}</h2>
+            {/* <details name> = accordion gốc của trình duyệt: mở câu này thì câu đang mở tự đóng, không cần JS. */}
+            <div className="mt-[clamp(1.5rem,5vh,3rem)] border-b" style={{ borderColor: "rgba(0,0,0,0.08)" }}>
+              {t.faq.map((f) => (
+                <details key={f.q} name="landing-faq" className="group border-t" style={{ borderColor: "rgba(0,0,0,0.08)" }}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[clamp(1rem,0.92rem+0.35vw,1.2rem)] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: INK, letterSpacing: "-0.01em" }}>
+                    {f.q}
+                    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden style={{ color: MUTED }}><path d="M12 5v14M5 12h14" /></svg>
+                  </summary>
+                  <p className="pb-5 pr-9 text-[clamp(0.9375rem,0.88rem+0.25vw,1.0625rem)] leading-relaxed" style={{ color: MUTED }}>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="snap-start snap-always flex items-center py-16 md:min-h-dvh md:pb-10 md:pt-24 justify-center px-4 text-center sm:px-6" style={{ backgroundColor: TILE }}>
           <div>
-            <h2 className="mx-auto max-w-[12em] text-[clamp(2.25rem,1.2rem+4vw,4.25rem)] font-bold" style={display}>Học từ đầu tiên ngay hôm nay.</h2>
-            <p className="mx-auto mt-5 max-w-[30em] text-[clamp(1rem,0.9rem+0.45vw,1.25rem)]" style={{ color: MUTED }}>Miễn phí. Đăng ký bằng email hoặc Google trong vài giây.</p>
+            <h2 className="mx-auto max-w-[12em] text-[clamp(2.25rem,1.2rem+4vw,4.25rem)] font-bold" style={display}>{t.ctaTitle}</h2>
+            <p className="mx-auto mt-5 max-w-[30em] text-[clamp(1rem,0.9rem+0.45vw,1.25rem)]" style={{ color: MUTED }}>{t.ctaSub}</p>
             <Link href="/login?mode=register" className="mt-8 inline-block rounded-full px-[1.9em] py-[0.9em] text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] font-medium transition-transform duration-100 active:scale-[0.97]" style={{ backgroundColor: ACCENT, color: "#fff" }}>
-              Tạo tài khoản
+              {t.ctaButton}
             </Link>
           </div>
         </section>
@@ -528,9 +560,9 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 sm:flex-row">
           <p>© {new Date().getFullYear()} HaechiVN</p>
           <div className="flex gap-5">
-            <Link href="/terms" className="hover:underline">Điều khoản</Link>
-            <Link href="/privacy" className="hover:underline">Quyền riêng tư</Link>
-            <Link href="/login" className="hover:underline">Đăng nhập</Link>
+            <Link href="/terms" className="hover:underline">{t.terms}</Link>
+            <Link href="/privacy" className="hover:underline">{t.privacy}</Link>
+            <Link href="/login" className="hover:underline">{t.login}</Link>
           </div>
         </div>
       </footer>
