@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = "https://haechivn.com";
   // Chỉ liệt kê trang khách mở được; trang bắt đăng nhập (kể cả /topik/archive) và bộ thẻ khoá học (dữ liệu riêng) không cho máy tìm kiếm.
-  const pages = ["", "/classes", "/placement-test", "/dictionary", "/explore", "/lessons", "/topik", "/vocabulary", "/listen", "/shadowing", "/dictation", "/hangul", "/games", "/pricing", "/sach", "/blog"]
+  const pages = ["", "/classes", "/placement-test", "/dictionary", "/explore", "/lessons", "/topik", "/listen", "/shadowing", "/dictation", "/hangul", "/games", "/pricing", "/sach", "/blog"]
     .filter((route) => !BETA_ROUTES.includes(route));
   const deckIds = CURATED_DECKS.map((deck) => deck.id);
   const blog: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
