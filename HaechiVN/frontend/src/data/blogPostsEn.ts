@@ -9730,6 +9730,4822 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEn> = {
       }
     ]
   },
+  "gks-dai-hoc-han-quoc": {
+    "title": "GKS Undergraduate Scholarship 2027: eligibility, documents, deadline and benefits",
+    "description": "The 2027 GKS undergraduate program offers 286 places, with online applications closing at 18:00 on 30 September 2026 and final results expected on 7 January 2027.",
+    "sections": [
+      {
+        "heading": "How many places does GKS Undergraduate 2027 offer, and when do you apply?",
+        "paragraphs": [
+          "The 2027 round offers **286 places**: 156 through the embassy track, 100 in the UIC program and 30 associate-degree places through the university track. The online portal is open from **15 September until 18:00 on 30 September 2026** Korea time, with final results expected on **7 January 2027**. This is a full scholarship from the Korean government, not a partial award from a single university."
+        ]
+      },
+      {
+        "heading": "What are the eligibility requirements?",
+        "paragraphs": [
+          "You must be **under 25**, meaning born after 1 March 2002, hold a non-Korean citizenship and have never graduated from a Korean high school or associate degree program. Dual citizens who hold Korean nationality, and applicants whose parents have not renounced Korean citizenship, are not eligible.",
+          "Academics must meet one of three thresholds: an average of **80/100**, a class rank in the **top 20%**, or a CGPA of at least **2.64/4.0** (equivalent to 2.80/4.3 or 2.91/4.5). If your transcript has no CGPA, you must submit a conversion certified by your school rather than calculating it yourself.",
+          "Applicants who already hold a bachelor's degree cannot apply. You also cannot have received another Korean government degree scholarship, and you are excluded if you were previously selected for GKS and withdrew before enrolling within the last **3 years**."
+        ]
+      },
+      {
+        "heading": "Which documents do you need?",
+        "paragraphs": [
+          "The file contains seven forms (Forms 1–7), a recommendation letter, your high school diploma and transcript with **apostille or consular confirmation**, a passport, proof of family relationship and a TOPIK or IELTS score report.",
+          "The essays are a personal statement and a study plan written directly in the system, limited to **3,000 Korean characters or 5,000 English characters**. The awards section accepts at most **5 documents**, so pick the ones closest to your intended major.",
+          "A missing apostille or an uncertified translation is the most common reason files fail the first screening. Originals must be delivered after you pass round one, not scans."
+        ]
+      },
+      {
+        "heading": "What does the 2027 GKS-U scholarship cover?",
+        "paragraphs": [
+          "NIIED pays tuition of **up to KRW 5 million per year**; the university covers anything above that plus the admission fee. The Korean language year is funded at **KRW 5.2 million**, with a one-way economy class flight to Korea.",
+          "The monthly allowance is a lump sum: **KRW 13.56 million per year** during the language year and **KRW 14.4 million per year** once you start your degree. It already includes housing, health insurance, the TOPIK fee, Korean proficiency grants and a completion grant, so rent comes out of your own pocket.",
+          "The award runs **5–7 years**, one language year plus 4–6 degree years. Applicants with TOPIK level 5 or 6 skip the language year entirely and receive the proficiency grant from the start."
+        ]
+      },
+      {
+        "heading": "How do the two application tracks differ?",
+        "paragraphs": [
+          "The embassy track is applied for online with up to **3 universities**, at least one of which must be a Type B (regional) university. The university track is run by each school, you choose **one university and one department**, and you may reapply there if you fail the embassy first round.",
+          "The university track includes 100 UIC places in industry-linked science and engineering programs plus 30 associate-degree places. The embassy track is allocated by country: Vietnam has **one general and one R-GKS place** in the 2027 round.",
+          "Listing three top-ranked universities is a way of eliminating yourself, because round three is decided by those universities and failing all three ends your round."
+        ]
+      },
+      {
+        "heading": "Mistakes that get a GKS application rejected",
+        "paragraphs": [
+          "Most rejected files fail on procedure, not grades. Check this list before you submit."
+        ],
+        "items": [
+          "Submitting after 18:00 on 30 September 2026 Korea time: the system closes and does not reopen.",
+          "Choosing a university or department that is not in the 2027 University Information file.",
+          "Not delivering originals to the embassy after passing round one.",
+          "Withdrawing within the first three months of enrolment: you must return everything received, including airfare and allowances.",
+          "Asking to change majors after selection: the guidelines do not allow it."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can you apply for GKS-U without TOPIK or IELTS?",
+        "a": "Yes, neither certificate is mandatory. Language scores do count in the competency review: TOPIK level 5 or above earns 100% of the language points, TOPIK 3 about 80%, and IELTS 6.0 about 70%. With no score at all you lose most of that category."
+      },
+      {
+        "q": "Is there still a chance after failing the embassy first round?",
+        "a": "Yes. The university track accepts applications into November 2026 on each school's own schedule, and the guidelines allow embassy first-round failures to apply. Check the university deadline before the first-round results are published."
+      },
+      {
+        "q": "Is one year of Korean language study compulsory?",
+        "a": "No, if you already hold TOPIK level 5 or 6 when applying. If you reach level 5–6 within the first six months of the language year, the remaining six months are waived and you start your degree in September 2027."
+      }
+    ]
+  },
+  "gks-thac-si-tien-si-han-quoc": {
+    "title": "GKS Master's and PhD Scholarship: eligibility, three-round process and benefits",
+    "description": "GKS-G 2026 offers 2,000 places, a three-year master's, a four-year PhD and KRW 16.56 million a year during the degree. See age, GPA and deadline rules.",
+    "sections": [
+      {
+        "heading": "What is the GKS graduate scholarship and how many places does it offer?",
+        "paragraphs": [
+          "GKS-G is the Korean government's full scholarship for master's and doctoral study. The 2026 round offers **2,000 places**, 800 through embassies and 1,200 through universities. A master's takes **3 years** (one language year plus two) and a PhD **4 years** (one plus three). The 2027 guidelines had not been published as of December 2026."
+        ]
+      },
+      {
+        "heading": "Age, degree and academic requirements",
+        "paragraphs": [
+          "You must be **under 40**, meaning born after 1 September 1986. Serving academics in ODA recipient countries get an extension to **under 45**, born after 1 September 1981.",
+          "A master's applicant needs a bachelor's degree; a doctoral applicant needs a master's. Grades must reach **80/100**, the top 20% of the class, or a CGPA of at least 2.64/4.0, 2.80/4.3, 2.91/4.5 or 3.23/5.0.",
+          "You are not eligible if you graduated from a Korean university, including online programs, or previously received a degree scholarship from another Korean government body outside NIIED."
+        ]
+      },
+      {
+        "heading": "The three rounds and the 2026 timeline",
+        "paragraphs": [
+          "The embassy track runs three rounds: the embassy screens, NIIED reviews the file, then the three chosen universities decide. The university track has two rounds because the university screens before forwarding to NIIED.",
+          "In 2026 the portal ran from 11:00 on **12 February** to 18:00 on **25 February** Korea time. First-round results came on 17 March, files reached NIIED by 1 April, second-round results in early May and third-round results by 6 June."
+        ],
+        "table": {
+          "head": [
+            "Stage",
+            "Date (2026)"
+          ],
+          "rows": [
+            [
+              "Application",
+              "12–25 February"
+            ],
+            [
+              "First-round result",
+              "17 March"
+            ],
+            [
+              "Files reach NIIED",
+              "1 April"
+            ],
+            [
+              "Second-round result",
+              "early May"
+            ],
+            [
+              "Third-round result",
+              "6 June"
+            ],
+            [
+              "Final university choice",
+              "12 June"
+            ],
+            [
+              "Final results",
+              "late June"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What the 2026 GKS-G award covers",
+        "paragraphs": [
+          "Tuition is covered **up to KRW 5 million per year**, with the university paying the excess and the admission fee. The Korean language year is funded at **KRW 5.2 million**, paid in four quarters.",
+          "The allowance depends on stage: **KRW 14.4 million per year** during the language year, **KRW 16.56 million per year** during the degree, and **KRW 20.88 million per year** for the research program. It is a lump sum covering housing, insurance, the TOPIK fee and Korean proficiency grants."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "2026 amount"
+          ],
+          "rows": [
+            [
+              "Tuition",
+              "up to KRW 5 million per year"
+            ],
+            [
+              "Korean language course",
+              "KRW 5.2 million per year (4 quarters)"
+            ],
+            [
+              "Airfare",
+              "economy class, actual cost"
+            ],
+            [
+              "Allowance, language year",
+              "KRW 14.4 million per year"
+            ],
+            [
+              "Allowance, degree program",
+              "KRW 16.56 million per year"
+            ],
+            [
+              "Allowance, research program",
+              "KRW 20.88 million per year"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Embassy track or university track?",
+        "paragraphs": [
+          "The embassy track has 800 places but allocates them by nationality, so you compete with applicants from your own country. The university track has 1,200 places, including 480 R-GKS, 403 R&D and 80 Global Network places.",
+          "The university track lets you contact a professor and the graduate office before applying; R&D and Global Network places are selected by each university on its own criteria rather than a common GPA cut-off.",
+          "You may apply through one track only. Applying twice, or naming two departments in one file, leads to disqualification."
+        ]
+      },
+      {
+        "heading": "Details applicants tend to miss",
+        "paragraphs": [
+          "The 2027 GKS-G guidelines had not been released, and usually appear in February. The dates above are from the 2026 round so you can plan ahead."
+        ],
+        "items": [
+          "TOPIK 5–6 exempts you from the language year; students in 100% English-taught programs and ODA academics can also request an exemption.",
+          "Applicants from China and the Czech Republic do not receive round-trip airfare under bilateral agreements.",
+          "Withdrawing within the first three months of enrolment requires repaying everything received.",
+          "The research program covers no tuition and no language course, only the allowance.",
+          "Transferring to another university after selection is almost never approved."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can you apply for GKS-G without TOPIK?",
+        "a": "Yes. The guidelines allow applications without a valid TOPIK certificate, but language scores still count in the review and you must meet the Korean requirement to enter the language year. TOPIK level 3 or above is a clear advantage."
+      },
+      {
+        "q": "Can you apply for GKS-G after studying in Korea?",
+        "a": "No. Anyone who graduated, or expects to graduate, from a Korean university, including online programs, is ineligible. The rule applies to both master's and doctoral applicants."
+      },
+      {
+        "q": "Can you apply through both the embassy and university tracks?",
+        "a": "No. Each applicant may use one track and name one department at one university. Duplicate applications are removed during document screening."
+      }
+    ]
+  },
+  "hoc-bong-cua-truong-han-quoc": {
+    "title": "University scholarships in Korea: how much KAIST, POSTECH, Yonsei and Korea University waive",
+    "description": "KAIST and POSTECH waive 100% of tuition for international students, Yonsei UIC 100% for up to four years, and Korea University 30% to 100%. Compare the terms.",
+    "sections": [
+      {
+        "heading": "How much do Korean university scholarships actually cover?",
+        "paragraphs": [
+          "Most awards cover **30–100% of tuition**, and top universities assess you automatically when you apply. KAIST and POSTECH waive **100% of tuition** for admitted international students; Yonsei UIC waives 100% for up to four years; Korea University offers tiers from 30% to 100%. Average annual tuition at four-year universities in 2026 was **KRW 7.27 million**."
+        ]
+      },
+      {
+        "heading": "KAIST and POSTECH: effectively free if you get in",
+        "paragraphs": [
+          "The KAIST Scholarship covers **full tuition for eight semesters** plus **KRW 350,000 per month** and health insurance. There is no separate application: you tick the KAIST Scholarship box in the financial resources section of your admission file.",
+          "To keep it you must hold a GPA **above 2.7/4.3** after your freshman year. That is a forgiving threshold for a science and engineering school, but falling below it costs you that semester's support.",
+          "POSTECH waives 100% of tuition for up to eight semesters for **every** admitted international student, adds **KRW 500,000 per month** with no GPA requirement. Students with TOPIK level 4 or above receive a one-off KRW 300,000, and arrival support of up to KRW 2.5 million."
+        ]
+      },
+      {
+        "heading": "Yonsei and Korea University: admission rank plus semester GPA",
+        "paragraphs": [
+          "Yonsei UIC students are automatically considered for an admissions scholarship that can cover **100% of tuition for up to four years**, provided they maintain a GPA of **3.0/4.3**. UIC also offers merit awards of 100%, 50% and one-third of tuition based on the previous semester's GPA.",
+          "Korea University's Anam Global Scholarship covers 100% for eight semesters for the top admitted student in each track. Semester awards include Excellence A at 100%, Excellence B at 65% and High Achievers at 50%.",
+          "The remaining tiers are Challenge A at 30% for students who improved their grades and Bright Futures at 50% for students in financial need; both require a separate application. Every KU award requires at least **12 credits** in the semester being assessed."
+        ],
+        "table": {
+          "head": [
+            "University",
+            "Scholarship",
+            "Coverage",
+            "Renewal condition"
+          ],
+          "rows": [
+            [
+              "KAIST",
+              "KAIST Scholarship",
+              "100% tuition + KRW 350,000/month",
+              "GPA above 2.7/4.3 after freshman year"
+            ],
+            [
+              "POSTECH",
+              "Basic / Jigok",
+              "100% tuition + KRW 500,000/month",
+              "University's continued-support criteria"
+            ],
+            [
+              "Yonsei UIC",
+              "Admissions Scholarship",
+              "100% for up to 4 years",
+              "GPA 3.0/4.3"
+            ],
+            [
+              "Korea University",
+              "Excellence A / B",
+              "100% / 65%",
+              "12 credits, GPA ranking"
+            ],
+            [
+              "Korea University",
+              "High Achievers",
+              "50%",
+              "12 credits in each of two semesters"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What do other universities offer?",
+        "paragraphs": [
+          "UNIST gives **every** international student 100% tuition in the first semester. From the second semester the award becomes 100% or 50% depending on academic performance, with a minimum of 12 credits.",
+          "Ewha Womans University runs the EGPP program: 100% of tuition including the admission fee, dormitory and a stipend, for up to eight semesters. It is judged on leadership potential through the application file, with no published score cut-off.",
+          "Other universities typically waive 20–50% based on TOPIK or GPA, but many disclose the figure only after admission. Ask the international admissions office before you apply to get the real number."
+        ]
+      },
+      {
+        "heading": "How to compare university scholarships properly",
+        "paragraphs": [
+          "Compare **what you still pay**, not the percentage. Yonsei's annual tuition in 2026 was **KRW 9.95 million**, against KRW 4.25 million at a national university, so a 50% waiver at Yonsei can cost more than a 30% waiver at a public school.",
+          "Ask three questions before choosing: whether the award renews automatically, whether it stacks with other scholarships, and whether a minimum credit load applies.",
+          "Admissions scholarships are usually guaranteed only for the first semester. From then on you move to GPA-based awards, so read the renewal terms instead of looking at the 100% headline."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do you need a separate scholarship application?",
+        "a": "Mostly no. KAIST, POSTECH and the Yonsei UIC admissions scholarship are assessed together with your admission file. Korea University's Challenge A and Bright Futures are the exception and require an application through KUPID within the published window."
+      },
+      {
+        "q": "Is a 100% tuition waiver enough to live on?",
+        "a": "Not quite. KAIST pays KRW 350,000 per month and POSTECH KRW 500,000, while housing and food in Daejeon or Pohang usually exceed that. You still need a few hundred thousand won a month from another source."
+      },
+      {
+        "q": "Do universities require TOPIK for a scholarship?",
+        "a": "Not at KAIST or POSTECH. POSTECH only adds a one-off KRW 300,000 for TOPIK level 4 or above. Many other universities use TOPIK to set tuition discounts, so a certificate still helps."
+      }
+    ]
+  },
+  "hoc-bong-quy-doanh-nghiep-han-quoc": {
+    "title": "Foundation and corporate scholarships in Korea: POSCO, Samsung and Hyundai",
+    "description": "POSCO Global Scholarship funds full master's and PhD study, Samsung Global Hope covers 100% of tuition plus KRW 800,000 a month, Hyundai CMK targets eight ASEAN countries.",
+    "sections": [
+      {
+        "heading": "Which foundation and corporate scholarships exist in Korea?",
+        "paragraphs": [
+          "The three worth tracking are **POSCO Global Scholarship** (full master's and PhD funding, 19 recipients in 2026), **Samsung Global Hope** (100% tuition plus KRW 800,000 a month for undergraduates) and **Hyundai Motor Chung Mong-Koo** (eight ASEAN countries, Vietnam included). Places are scarce: for one program a university may nominate at most 4 candidates."
+        ]
+      },
+      {
+        "heading": "POSCO Global Scholarship: full funding for graduate study",
+        "paragraphs": [
+          "The POSCO TJ Park Foundation covers **full tuition and a monthly living allowance** for international master's and doctoral students in Korea. In 2026 it selected **19 scholars** after a three-month process and expanded from Asia to **27 countries**.",
+          "The program has run since 2005 and has supported **532 scholars** with roughly **KRW 22.8 billion** in cumulative funding. It is not an open year-round portal: notices usually appear on the foundation's site and on individual university boards.",
+          "Current GKS recipients cannot apply alongside it. If you already hold GKS, look for smaller top-up awards instead of forcing a POSCO application."
+        ]
+      },
+      {
+        "heading": "Samsung Global Hope: full tuition plus a stipend",
+        "paragraphs": [
+          "The Samsung Dream Scholarship Foundation gives undergraduates **100% tuition and KRW 800,000 per month**; graduate students receive **up to KRW 4.8 million per semester**, adjusted for other scholarships they hold.",
+          "Eligibility is narrow: citizenship in an OECD DAC list country, **TOPIK level 2** or above, no prior schooling in Korea, no Korean ethnicity and no GKS award.",
+          "Each university may nominate at most **4 candidates** for about two places, which makes it an internal competition. At Seoul National University the Fall 2026 deadline was **8 July 2026**."
+        ]
+      },
+      {
+        "heading": "Hyundai Motor Chung Mong-Koo: a narrow door for Southeast Asia",
+        "paragraphs": [
+          "The Chung Mong-Koo Foundation funds master's and doctoral study for **eight ASEAN countries**: Vietnam, Indonesia, Malaysia, the Philippines, Thailand, Laos, Myanmar and Cambodia.",
+          "Priority fields are business and economics, future-industry technology, Korean language and studies, and public policy. It is one of the few awards where Vietnamese students have an edge because their nationality is on the list."
+        ]
+      },
+      {
+        "heading": "Why corporate scholarships are hard, and how to improve your odds",
+        "paragraphs": [
+          "Corporate foundations do not hand out awards to whoever clears a score. They select by nationality, field and fit with the foundation's network, so a file that tells the right story matters more than a high GPA."
+        ],
+        "items": [
+          "Watch the international office notice board: announcements often appear only there, not on the foundation's homepage.",
+          "Reach TOPIK level 2 or above before applying; without it you are not eligible for Samsung Global Hope at all.",
+          "Ask your supervisor or department head for a reference that states your research plan and what you will contribute after graduating.",
+          "Choose a field that matches the foundation's criteria: STEM, public policy or Korean studies.",
+          "Do not double-apply with GKS: both POSCO and Samsung exclude current GKS recipients."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can second-year students apply for Samsung Global Hope?",
+        "a": "Yes. The program accepts both new entrants and students already enrolled in bachelor's, master's, doctoral or combined programs. You must not have attended school in Korea and must not fall under the exclusions."
+      },
+      {
+        "q": "Can Vietnamese students apply for the POSCO Global Scholarship?",
+        "a": "Yes. In 2026 the foundation expanded to 27 countries and Vietnamese scholars were among those selected. The main conditions are studying, or about to study, a master's or PhD at a Korean university and not holding GKS."
+      },
+      {
+        "q": "Can you hold GKS and a corporate scholarship at the same time?",
+        "a": "Not with these two. Both POSCO Global Scholarship and Samsung Global Hope state that current GKS recipients are ineligible. If you already hold GKS, look at smaller university support such as research grants or merit awards."
+      }
+    ]
+  },
+  "giu-hoc-bong-gpa-han-quoc": {
+    "title": "Keeping your scholarship in Korea: the GPA you need and how Korean GPAs work",
+    "description": "Korean scholarship renewal usually requires a 2.7 to 3.0 GPA on the 4.3 scale plus 12 credits. See how GPA is calculated, converted and why awards get cancelled.",
+    "sections": [
+      {
+        "heading": "What GPA do you need to keep a scholarship in Korea?",
+        "paragraphs": [
+          "Korea has no single GPA scale: GKS accepts 4.0, 4.3, 4.5, 5.0 and the 100-point scale. Renewal thresholds typically sit at **2.7–3.0** on the 4.3 scale, plus at least **12 credits** per semester. Falling below your university's threshold costs you the award, even if you are not expelled."
+        ]
+      },
+      {
+        "heading": "How a Korean GPA is calculated",
+        "paragraphs": [
+          "The formula is the sum of grade points multiplied by credits, divided by total credits. On the 4.5 scale, a 3-credit A (4.0) gives 12 and a 2-credit B+ (3.5) gives 7, so 19 divided by 5 credits is **3.8**.",
+          "An F stays in the denominator and drags the average down hard, so one failed course can erase a semester's work. A retake replaces the grade only if the university allows overwriting; otherwise both attempts appear on the transcript.",
+          "Never average the grade points themselves. A 3-credit course weighs three times a 1-credit course, and this mistake is why many students believe they are still above the threshold."
+        ]
+      },
+      {
+        "heading": "Converting between scales",
+        "paragraphs": [
+          "The GKS conversion table puts **80/100** at 2.64/4.0, 2.80/4.3 or 2.91/4.5. A score of 85/100 corresponds to roughly 3.07/4.0 and 3.27/4.3.",
+          "Universities accept a conversion certified by your previous school, not a table you build yourself. If your transcript uses a 10-point or 100-point scale only, request an official grading-system certificate at the start."
+        ],
+        "table": {
+          "head": [
+            "100-point",
+            "4.0 scale",
+            "4.3 scale",
+            "4.5 scale",
+            "5.0 scale"
+          ],
+          "rows": [
+            [
+              "80",
+              "2.64–2.71",
+              "2.80–2.89",
+              "2.91–3.00",
+              "3.23–3.33"
+            ],
+            [
+              "85",
+              "3.07–3.14",
+              "3.27–3.36",
+              "3.41–3.50",
+              "3.79–3.89"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Renewal thresholds at individual universities",
+        "paragraphs": [
+          "The KAIST Scholarship requires a GPA **above 2.7/4.3** after freshman year. That is far below the admission bar, but still enough to catch students who coast through their first semester.",
+          "Yonsei UIC's admissions scholarship requires **3.0/4.3**. Dropping below it costs the admissions award, though you can still apply for the semester-based tiers.",
+          "Korea University publishes no single threshold: Excellence A and B are ranked by GPA, but every applicant needs at least **12 credits**. POSTECH requires its continued-support criteria; failing them costs the award and can trigger repayment."
+        ]
+      },
+      {
+        "heading": "When a scholarship is cancelled outright",
+        "paragraphs": [
+          "With GKS, the award is cancelled when a scholar accumulates enough academic warnings or withdraws from the program. The guidelines call this cancellation of scholarship and use it as an exclusion criterion in later rounds.",
+          "Withdrawing within the first three months of enrolment means repaying everything received, including airfare, allowances and tuition. After three months, partial repayment is decided case by case.",
+          "For university awards the penalty depends on the type: semester-based awards stop for that semester, while multi-year admissions awards are renewed or cut at the university's discretion."
+        ]
+      },
+      {
+        "heading": "How to protect your GPA while studying in Korean",
+        "paragraphs": [
+          "Take **12–15 credits** in your first semester rather than 18 to stay on schedule. A weak first semester drags your cumulative GPA and is hard to repair later."
+        ],
+        "items": [
+          "Prioritise 3-credit courses early, since they move your GPA more than 1-credit courses.",
+          "Keep at least 12 credits every semester if your award is assessed per semester; fewer means losing it despite good grades.",
+          "Ask each professor how grades are weighted in week one: midterm, final and assignments vary widely between courses.",
+          "Calculate your GPA on your university's own scale instead of converting to 4.0 and comparing against a 4.3 threshold.",
+          "If you fail a course, ask the academic office whether a retake replaces the grade or simply adds another entry."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does one bad semester cost you the scholarship permanently?",
+        "a": "It depends on the award. Semester-based scholarships are reassessed next term, so you can recover if your grades rise. For multi-year admissions awards, the university decides whether to cut the remaining years or issue a warning."
+      },
+      {
+        "q": "Is 12 credits per semester mandatory to keep a scholarship?",
+        "a": "Many awards require it, including all Korea University international undergraduate scholarships. KAIST and POSTECH focus on GPA rather than credit count, but you still need enough credits to avoid an academic warning."
+      },
+      {
+        "q": "What is the GKS GPA conversion table for?",
+        "a": "It is only for the application, so the committee can compare transcripts from different systems. Once you enrol, your GPA is calculated on your university's scale and renewal follows that university's rules."
+      }
+    ]
+  },
+  "du-hoc-han-quoc-va-nhat-ban": {
+    "title": "Studying in Korea vs Japan: which should you choose?",
+    "description": "Korea vs Japan for international students in 2026: tuition, living costs, language tests, visas and job prospects compared side by side.",
+    "sections": [
+      {
+        "heading": "Korea or Japan: which should you choose?",
+        "paragraphs": [
+          "There is no single answer, but there is a quick way to decide. If your budget is tight and you want a private university in a big city, Korea is easier. If you are aiming at engineering, want to stay and work long term, and can absorb higher costs, Japan is worth considering."
+        ]
+      },
+      {
+        "heading": "Tuition: Korea is clearly cheaper at private universities",
+        "paragraphs": [
+          "According to Study in Korea, 2026 undergraduate tuition averages **4.27 million won per year** at national universities and **7.63 million won** at private ones. The overall average is 6.82 million won.",
+          "In Japan, a national university costs about **820,000 yen for the first year** and a private one about **1.3 million yen**; medical and dental programmes cost far more. Japanese language schools range from 610,000 to 1.9 million yen per year.",
+          "Roughly converted, Korean private universities are about a third cheaper than Japanese private ones. National university fees, by contrast, are close, so do not pick a country on this number alone."
+        ],
+        "table": {
+          "head": [
+            "Cost item",
+            "Korea",
+            "Japan"
+          ],
+          "rows": [
+            [
+              "National university tuition/year",
+              "4.27 million won",
+              "~820,000 yen (first year)"
+            ],
+            [
+              "Private university tuition/year",
+              "7.63 million won",
+              "~1.3 million yen (first year)"
+            ],
+            [
+              "Living costs/month",
+              "750,000–1,000,000 won",
+              "~105,000 yen"
+            ],
+            [
+              "Max part-time hours/week",
+              "30 hours (undergraduate)",
+              "28 hours"
+            ],
+            [
+              "Main language test",
+              "TOPIK",
+              "JLPT, EJU"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Living costs: a smaller gap than you think",
+        "paragraphs": [
+          "Study in Korea estimates **750,000–1,000,000 won per month**, including 500,000–700,000 won for housing and 200,000–300,000 won for food.",
+          "Study in Japan gives **105,000 yen per month** based on the 2023 JASSO survey, excluding tuition. Average rent is 41,000 yen nationally and 57,000 yen in Tokyo.",
+          "The two figures are broadly comparable, but Tokyo is more expensive than Seoul for housing. Outside the capital regions, both countries get noticeably cheaper."
+        ]
+      },
+      {
+        "heading": "Language: TOPIK is gentler at the entry level",
+        "paragraphs": [
+          "TOPIK has only two papers (TOPIK I and TOPIK II). **A score of 120/300 on TOPIK II is level 3**, and 150 is level 4 — the common threshold for Korean university admission.",
+          "Japan uses the JLPT with five levels; N2 is usually the minimum for university admission or employment. Undergraduate applicants also sit the EJU, a separate exam for international students, not just a language test.",
+          "In short, Korea needs one language exam and Japan needs two. In return, the JLPT carries wider international recognition than TOPIK."
+        ]
+      },
+      {
+        "heading": "Visas: Korea's D-2 and Japan's COE",
+        "paragraphs": [
+          "Korea: the university issues an admission letter and you apply for a D-2 visa at the embassy or a visa application centre. For undergraduate study in the capital region, the bank balance required is **20 million won, held for at least three months**; elsewhere it is 16 million won.",
+          "Japan: the school applies for a **Certificate of Eligibility (COE)** first, and only then do you apply for the visa. From 1 July 2026, the single-entry visa fee is about **15,000 yen**, double the previous rate.",
+          "Japan adds the COE as an extra step, while Korea funnels documents through one channel. Both require proof of funds and a clear academic record."
+        ]
+      },
+      {
+        "heading": "Part-time work and staying on after graduation",
+        "paragraphs": [
+          "D-2 students in Korea may work **30 hours per week** at undergraduate level and 35 hours at graduate level, according to Study in Korea. After graduation you can move to D-10 and then E-7 if the job matches your major.",
+          "In Japan the cap is **28 hours per week**. About 65% of self-funded international students work part-time, earning an average of 81,000 yen per month — enough to offset costs, not to live on.",
+          "Long term, Korea offers the easier bridge to a work visa if you speak Korean, because D-10 lets you stay while job hunting. Japan requires N2 and usually hires through school or company referrals."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which country is cheaper for tuition?",
+        "a": "Korean private universities are roughly a third cheaper than Japanese private ones (7.63 million won versus about 1.3 million yen per year). National university fees are similar, so tuition is only part of the equation."
+      },
+      {
+        "q": "Do I need the language before I go?",
+        "a": "Yes. Korea requires TOPIK 3 for most Korean-taught undergraduate programmes, and Japan requires N2 plus the EJU. If you are short, study at home first or take a D-4 language course in Korea and then switch to D-2."
+      },
+      {
+        "q": "Where is it easier to stay and work?",
+        "a": "Korea has the smoother transition: D-2 to D-10 for job hunting, then E-7 once you have a contract. Japan requires N2 and hires through schools or company referrals, so it depends heavily on your network."
+      }
+    ]
+  },
+  "chuan-bi-du-hoc-han-quoc-bao-lau": {
+    "title": "How long does it take to prepare for studying in Korea? A 6–12 month plan",
+    "description": "Preparing to study in Korea usually takes 6–12 months. A milestone plan: choose schools, take TOPIK, prove funds, get a D-2 visa and arrive.",
+    "sections": [
+      {
+        "heading": "How long does preparation take?",
+        "paragraphs": [
+          "On average **6–12 months** from starting your school search to your flight. If you already have TOPIK 3 and target a school with an early admission round, six months is enough. If you are starting the language from scratch or waiting for the next intake, plan for 9–12 months."
+        ]
+      },
+      {
+        "heading": "Milestone 1: 12–9 months out — choose schools and do the maths",
+        "paragraphs": [
+          "Start with three to five schools filtered by programme, tuition and language requirements. This is when you need the real numbers: national university tuition averages **4.27 million won per year**, private **7.63 million won**, plus 750,000–1,000,000 won per month in living costs.",
+          "Do not pick from a ranking and check the price later. The right order is programme, then language requirement, then affordability, then location."
+        ]
+      },
+      {
+        "heading": "Milestone 2: 9–6 months out — language and paperwork",
+        "paragraphs": [
+          "Register for TOPIK early: there are only a few sittings a year and seats in Vietnam fill quickly. The target is **TOPIK 3 (120/300)**, required by most Korean-taught undergraduate programmes.",
+          "In parallel, notarise your diploma, transcripts and birth certificate, and obtain an **apostille** or consular legalisation. Translations must be notarised, and academic documents are usually only accepted with consular confirmation issued within the past year."
+        ]
+      },
+      {
+        "heading": "Milestone 3: 6–3 months out — applications and proof of funds",
+        "paragraphs": [
+          "Apply in the school's admission round; the two main intakes are March and September. The file includes the application form, transcripts, recommendation letters, a study plan and financial documents.",
+          "This is where most applications fail: for undergraduate study in the capital region the bank balance must be **20 million won, held for at least three months** (16 million won elsewhere). Open the account late and you lose an entire intake."
+        ]
+      },
+      {
+        "heading": "Milestone 4: 3–1 months out — visa, flights, housing",
+        "paragraphs": [
+          "Once the admission letter arrives, apply for the D-2 visa at the embassy or a visa centre. You need a passport, photo, admission letter, financial documents and a **tuberculosis test result** from a designated hospital.",
+          "While the visa is processing, book flights and apply for a dormitory. Dorms often fill months before term starts, and if you miss out you will be renting privately with a much larger deposit."
+        ]
+      },
+      {
+        "heading": "Milestone 5: the last month and your first week in Korea",
+        "paragraphs": [
+          "Pack, change a small amount of won, install map apps and buy travel insurance for the first days. Keep paper copies of your admission letter and financial documents in your carry-on.",
+          "After arrival you must register for the **Alien Registration Card (ARC) within 90 days**, open a bank account and sign up for courses. Do not leave this to the deadline — immigration appointments in Seoul are usually fully booked."
+        ],
+        "table": {
+          "head": [
+            "Timing",
+            "Main task",
+            "Checkpoint"
+          ],
+          "rows": [
+            [
+              "12–9 months out",
+              "Choose schools, budget",
+              "Shortlist of 3–5 schools"
+            ],
+            [
+              "9–6 months out",
+              "TOPIK, notarisation, apostille",
+              "TOPIK 3"
+            ],
+            [
+              "6–3 months out",
+              "Apply, open savings account",
+              "20 million won / 3 months"
+            ],
+            [
+              "3–1 months out",
+              "D-2 visa, flights, housing",
+              "Admission letter + visa"
+            ],
+            [
+              "Final month",
+              "Fly, register for ARC",
+              "ARC within 90 days"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I prepare in three months?",
+        "a": "Very hard. The savings account alone needs a three-month holding period, before document review and visa processing. Only applicants who already have TOPIK, the full balance and the right intake can make it in 3–4 months."
+      },
+      {
+        "q": "Should I take TOPIK or apply first?",
+        "a": "Take TOPIK first. Your score determines which schools and programmes will accept you, and many schools only review applications with a certificate in hand. Choosing an intake after you have the score means less rework."
+      },
+      {
+        "q": "What if I miss the intake?",
+        "a": "Move to the next round, usually six months later. Use the gap to raise your TOPIK by one level or add a scholarship, since reapplications are judged more favourably when there is visible progress."
+      }
+    ]
+  },
+  "hanh-ly-sang-han-quoc": {
+    "title": "Packing for Korea: what to bring and what to leave behind",
+    "description": "Packing for Korea as a student: what to bring, what to leave, and Korea's 2026 customs rules — the US$800 allowance, banned goods and declaring.",
+    "sections": [
+      {
+        "heading": "Packing for Korea: what to bring and what to skip?",
+        "paragraphs": [
+          "The short rule: bring **documents, medication and clothes for your first season**, and buy the rest in Korea. Do not bring fresh food, meat, seeds or dairy — Korean customs stops them at the border, and you can be fined on your first day in the country."
+        ]
+      },
+      {
+        "heading": "Bring: documents, medication, hard-to-find items",
+        "paragraphs": [
+          "Documents cannot be replaced: passport, admission letter, financial papers, notarised diplomas, ID photos and copies. Carry paper copies and scans on your phone, stored in two different bags.",
+          "Bring enough medication for the first one to two months, with the prescription or original packaging. Medicines containing controlled substances must be declared; if you are unsure, ask before flying rather than risk it at customs.",
+          "Korean sockets take **two round pins (type C/F)** while Vietnam uses flat pins, so a universal adapter is worth packing. Keep clothes to the season you arrive in — winter clothing in Korea is cheap and better suited to the weather."
+        ],
+        "items": [
+          "Passport, admission letter, financial documents (originals + scans)",
+          "Notarised diplomas and transcripts with apostille",
+          "Personal medication with prescription, 1–2 months' supply",
+          "Plug adapter, power bank, charging cables",
+          "One traditional outfit for holidays and events",
+          "Laptop and external drive — both cost more in Korea"
+        ]
+      },
+      {
+        "heading": "Leave behind: fresh food and risky items",
+        "paragraphs": [
+          "Korea enforces strict quarantine on **meat, animal products, fresh fruit, seeds and dairy**. Instant noodles and factory-sealed snacks usually pass, but dried fish, dried squid and salted eggs do not.",
+          "Do not pack large quantities of cosmetics, appliances or clothes to resell. Beyond duty, volume looks commercial and goods can be held.",
+          "Unnecessary document copies, heavy books and fragile decorations should stay home. Paying for excess baggage costs more than buying replacements in Korea."
+        ],
+        "items": [
+          "Meat, sausages, dried fish, dried squid, salted eggs",
+          "Fresh fruit, vegetables, seeds, plants",
+          "Milk, cheese, butter and dairy products",
+          "Unlabelled medication or products with unclear ingredients",
+          "Large quantities that look commercial",
+          "Gas canisters and loose lithium batteries in checked baggage"
+        ]
+      },
+      {
+        "heading": "Customs: the US$800 duty-free allowance",
+        "paragraphs": [
+          "According to the Korea Customs Service, travellers may import goods worth up to **US$800** duty free, including purchases at airport duty-free shops. Alcohol and perfume fall under separate allowances on top of the US$800.",
+          "Every traveller must submit a **personal effects declaration form**. If you carry declarable goods and fail to declare them, you face penalties and possible seizure, so use the \"goods to declare\" channel rather than the green channel.",
+          "Prohibited imports include publications, images and documents that undermine constitutional order or public security, espionage equipment and counterfeit currency. Agricultural, fishery and livestock products are subject to separate quarantine declaration."
+        ]
+      },
+      {
+        "heading": "Packing: carry-on and your first day",
+        "paragraphs": [
+          "Your carry-on should hold documents, medication, one change of clothes, chargers and power banks. Liquids must be in small bottles inside a clear bag under airport security rules; lithium batteries cannot go in checked baggage.",
+          "On your first day in Korea you only need three things: a SIM card, a blanket and a small pot. Daiso and student markets stock everything at prices far below bringing it from Vietnam."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much cash can I bring into Korea?",
+        "a": "On the Korean side you must declare foreign currency above the set threshold, so keep cash to one or two months of expenses and transfer the rest. Change a small amount of won before flying to cover the bus and your first meals."
+      },
+      {
+        "q": "Can I bring instant noodles, coffee or fish sauce?",
+        "a": "Factory-sealed noodles and coffee are generally accepted. Fish sauce and fermented fish products of animal origin are often stopped under quarantine rules, so do not pack them in large quantities."
+      },
+      {
+        "q": "What if my suitcase is overweight?",
+        "a": "Weigh it at home first and drop anything you can buy in Korea: hangers, pots, blankets, shampoo. Excess baggage fees usually exceed the price of buying replacements, and you still have to carry them through the airport."
+      }
+    ]
+  },
+  "tu-san-bay-incheon-vao-trung-tam-seoul": {
+    "title": "Incheon Airport to central Seoul: AREX, bus or taxi?",
+    "description": "Incheon Airport to Seoul in 2026: AREX train at 13,000 won, bus at 17,000 won, taxi, and how long each takes so you pick right on arrival day.",
+    "sections": [
+      {
+        "heading": "How do you get from Incheon Airport to Seoul?",
+        "paragraphs": [
+          "Three main options: the **AREX train** (13,000 won, 43 minutes to Seoul Station), the **limousine bus** (17,000 won, 60–90 minutes depending on stop) and a **taxi** (most expensive, easiest with luggage). On your first day, AREX is the best balance of price and predictability."
+        ]
+      },
+      {
+        "heading": "AREX: fastest if you stay near Seoul Station",
+        "paragraphs": [
+          "The express runs non-stop for **13,000 won** per adult, about 43 minutes from Terminal 1 and 51 minutes from Terminal 2. The all-stop train serves all 14 stations for roughly **4,750 won from T1 and 5,350 won from T2**, taking 59–66 minutes.",
+          "The trade-off is clear: pay over 8,000 won more to save 15–20 minutes and get a reserved seat and luggage space. All-stop trains run every 5–10 minutes; express trains every 30–50 minutes.",
+          "If you are staying in Hongdae, Gongdeok or near Gimpo, do not take the express to Seoul Station and backtrack — the all-stop train stops at your station and costs less."
+        ],
+        "table": {
+          "head": [
+            "Option",
+            "Adult fare",
+            "Travel time",
+            "Best when"
+          ],
+          "rows": [
+            [
+              "AREX Express",
+              "13,000 won",
+              "43 min (T1), 51 min (T2)",
+              "Near Seoul Station, heavy luggage"
+            ],
+            [
+              "AREX All-stop",
+              "4,750–5,350 won",
+              "59–66 min",
+              "Hongdae, Gongdeok, Gimpo"
+            ],
+            [
+              "Limousine bus",
+              "17,000 won",
+              "60–90 min",
+              "Myeongdong, Dongdaemun"
+            ],
+            [
+              "Taxi",
+              "Base fare 4,800 won",
+              "Traffic dependent",
+              "Groups, lots of luggage, late night"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Limousine bus: one seat, no transfers",
+        "paragraphs": [
+          "According to Incheon Airport, bus fares into Seoul are **17,000 won** on direct routes and **16,000 won** via Gimpo; children aged 6–13 pay 12,000 won. That table was updated in August 2024.",
+          "The bus wins because you never drag a suitcase through a subway station. Route 6001 serves Myeongdong, Dongdaemun and Yongsan — exactly where many students rent.",
+          "The downside is traffic. In the evening peak, 60 minutes can turn into 90."
+        ]
+      },
+      {
+        "heading": "Taxi: expensive, but worth it in a group or at night",
+        "paragraphs": [
+          "The standard taxi base fare at the airport is **4,800 won** (2026). A 20% night surcharge applies from 22:00–23:00 and 02:00–04:00, and 40% from 23:00–02:00 — exactly when many flights land.",
+          "Split between two or three people, a taxi can cost about the same as the bus and is far quicker. Alone, it is hard to justify unless you land after midnight with no trains running.",
+          "Only use the official taxi rank in the arrivals hall. The airport warns about unlicensed drivers soliciting passengers and overcharging, and once you are in the car the money is hard to recover."
+        ]
+      },
+      {
+        "heading": "A few times worth memorising for arrival day",
+        "paragraphs": [
+          "Express trains leave the airport roughly 05:24–22:48 from T1. Land after 22:00 and you will likely need a night bus or a taxi.",
+          "The Seoul Station check-in counter opens 05:20–19:00 and is only for express ticket holders — useful for your trip home, not your arrival.",
+          "Buy a T-money card at the airport and load 20,000–30,000 won. It works on all-stop trains, buses and convenience stores."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is AREX or the bus cheaper?",
+        "a": "The all-stop AREX train is cheapest at about 4,750–5,350 won. The limousine bus costs 17,000 won but needs no transfer and stops closer to hotels, which is often worth the difference on a first arrival."
+      },
+      {
+        "q": "What runs if I land at night?",
+        "a": "Express trains stop around 22:48, so after that you have night buses and taxis. Night buses are far cheaper than a taxi but follow fixed routes — check that one stops near your accommodation before heading to the stand."
+      },
+      {
+        "q": "Should I book AREX in advance?",
+        "a": "Not required, but express trains have reserved seats and run only every 30–50 minutes, so booking ahead in peak season saves waiting for the next departure. All-stop trains need no booking; just tap your card."
+      }
+    ]
+  },
+  "hoc-tieng-han-bao-lau-du-hoc": {
+    "title": "How long does it take to learn Korean for TOPIK 3 or 4?",
+    "description": "How long to learn Korean for TOPIK 3 or 4 before studying abroad: a realistic 6–12 month plan by study hours, and whether to study in Vietnam or Korea.",
+    "sections": [
+      {
+        "heading": "How long until TOPIK 3?",
+        "paragraphs": [
+          "For a complete beginner, **6–12 months** is the realistic range for TOPIK 3, depending on intensity. Studying four hours a day with a Korean university curriculum usually takes about **7–8 months**; two evening hours a day usually takes 12–18 months."
+        ]
+      },
+      {
+        "heading": "What separates TOPIK 3 from TOPIK 4?",
+        "paragraphs": [
+          "TOPIK II is scored out of 300: **120 points is level 3**, **150 is level 4**. There is no minimum per section, so a strong section can carry a weak one.",
+          "Level 3 is enough for most Korean-taught undergraduate programmes and for a legal part-time job. Level 4 is the safer target: many top universities, medical programmes and scholarships ask for it, and lectures become easier to follow."
+        ]
+      },
+      {
+        "heading": "Plan by hours studied, not by feeling",
+        "paragraphs": [
+          "A Korean language term at a Korean university is typically **10 weeks and 200 hours**, four hours a day. Each level is therefore about 200 classroom hours, and going from zero to the end of level 3 is roughly **600 hours** — three terms, or about 7.5 months of continuous study.",
+          "In Korea, one such term at Yonsei's Korean Language Institute costs **1,860,000 won** (2026), excluding textbooks. Add 750,000–1,000,000 won a month in living costs and three terms come to roughly 8–10 million won.",
+          "In Vietnam the cost is far lower, but you have to build your own speaking environment. A good centre in Hanoi or Ho Chi Minh City can take you to TOPIK 3 in 9–12 months at three or four sessions a week."
+        ],
+        "table": {
+          "head": [
+            "Intensity",
+            "Hours/week",
+            "Time to TOPIK 3",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Full-time in Korea (D-4)",
+              "20 hours",
+              "~7.5 months",
+              "3 terms, 600 hours"
+            ],
+            [
+              "Language centre in Vietnam",
+              "6–8 hours",
+              "9–12 months",
+              "Cheaper, practise speaking yourself"
+            ],
+            [
+              "Self-study with a tutor",
+              "4–6 hours",
+              "12–18 months",
+              "Easy to slip without mock tests"
+            ],
+            [
+              "Already at TOPIK 2",
+              "10–15 hours",
+              "4–6 months",
+              "Mostly past papers and writing"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Study in Vietnam or take a D-4 course in Korea?",
+        "paragraphs": [
+          "Studying in Vietnam is cheap and safe, but lacks listening and speaking practice. Many students reach TOPIK 3 at home and still cannot follow a lecturer in their first month in Korea.",
+          "A D-4 course in Korea gives you four hours a day of Korean, an academic environment and a feel for the university before switching to D-2. In exchange it costs several times more, and the D-4 file requires proof of **10 million won held for six months** in the capital region.",
+          "For most people the sensible path is to reach TOPIK 2 or 3 in Vietnam, then take one D-4 term in Korea to adjust before starting a degree."
+        ]
+      },
+      {
+        "heading": "Three mistakes that slow the timeline",
+        "paragraphs": [
+          "First, studying grammar without speaking. TOPIK II tests writing and listening, but speaking reflexes decide whether you can actually live in Korea.",
+          "Second, skipping timed mock tests. Many students practise question by question and only discover in the exam room that 70 minutes is not enough for the reading section.",
+          "Third, registering late. There are only a few sittings a year and seats fill fast, so aim one sitting earlier than you need, leaving room for a second attempt."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I reach TOPIK 3 in six months from zero?",
+        "a": "Yes, but it takes roughly 20 hours a week with a structured curriculum. At four hours a day, 600 classroom hours works out to about 7.5 months, so six months is tight and usually needs extra study outside class."
+      },
+      {
+        "q": "Is TOPIK 3 enough for a scholarship?",
+        "a": "It makes you eligible at many universities, but larger scholarships usually require TOPIK 4 or above. If lowering tuition is the goal, aim for level 4 rather than stopping at level 3."
+      },
+      {
+        "q": "Should I take TOPIK in Vietnam or Korea?",
+        "a": "Either is recognised. Vietnam is cheaper and you control the schedule; Korea has more sittings and is closer to campus. What matters is that your certificate is still valid when you apply."
+      }
+    ]
+  },
+  "kaist-postech-du-hoc-sinh": {
+    "title": "KAIST and POSTECH: what international students get",
+    "description": "KAIST and POSTECH waive tuition for admitted international students and pay a monthly stipend. 2026 costs, admission steps and campus life, explained.",
+    "sections": [
+      {
+        "heading": "Is it hard for international students to get into KAIST and POSTECH?",
+        "paragraphs": [
+          "Not easy, but the payoff is unusually clear. Both schools **waive tuition for admitted international students**, and KAIST's published 2026 tuition of KRW 3,433,000 per semester is covered, along with a KRW 350,000 monthly stipend that covers living costs and insurance.",
+          "The hard part is the file, not the money: transcripts, recommendation letters, essays and sometimes an interview. Both schools admit very few, so start at least nine months before the deadline."
+        ]
+      },
+      {
+        "heading": "Requirements and deadlines",
+        "paragraphs": [
+          "KAIST lists two rounds for 2027 entry: early applications 22 Sep–22 Oct 2026, regular 10 Nov 2026–14 Jan 2027, Korea time. Regular results are announced on 25 March 2027.",
+          "Applications are submitted online with transcripts, recommendation letters and essays. **Interviews happen only if the school requests one**, so do not treat it as a mandatory stage.",
+          "POSTECH runs its own admission and does not share a file with KAIST. You must submit two separate applications if you want to try both."
+        ]
+      },
+      {
+        "heading": "Tuition and scholarships: the real numbers",
+        "paragraphs": [
+          "KAIST's cost table lists tuition at KRW 3,433,000 per semester, or KRW 6,866,000 a year. National health insurance is KRW 76,390 a month, housing KRW 166,000 a month for a shared room, and a cafeteria meal KRW 5,000.",
+          "The KAIST Scholarship covers eight semesters of tuition and pays KRW 350,000 a month. It is renewed if you keep **a GPA above 2.7 out of 4.3 after freshman year**, so track it from the first semester.",
+          "POSTECH also covers full tuition for admitted international students, renewable for up to eight semesters if you meet its criteria. Its scholarship page does not publish a fixed stipend, so do not budget for one."
+        ],
+        "table": {
+          "head": [
+            "Cost at KAIST (2026)",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "Tuition per semester",
+              "KRW 3,433,000"
+            ],
+            [
+              "National health insurance",
+              "KRW 76,390/month"
+            ],
+            [
+              "Dormitory (2-person room)",
+              "KRW 166,000/month"
+            ],
+            [
+              "Cafeteria meal",
+              "KRW 5,000/meal"
+            ],
+            [
+              "Scholarship stipend",
+              "KRW 350,000/month"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Life in Daejeon and Pohang",
+        "paragraphs": [
+          "KAIST sits in Daejeon and POSTECH in Pohang. Both are mid-sized cities where **off-campus rent is cheaper than Seoul**, but part-time work is scarcer.",
+          "Almost everyone lives in the dorm in year one because it is cheap and close to the labs. In year two, some students move to apartments near campus.",
+          "Winters in Pohang are cold and windy; Daejeon is drier and better connected to Seoul. Neither is as loud as the capital."
+        ]
+      },
+      {
+        "heading": "Which school should you pick?",
+        "paragraphs": [
+          "KAIST has a broader program list and is strong in AI and semiconductors. POSTECH is smaller, focused on engineering and basic science, and suits students who want deep lab work.",
+          "**Do not choose by ranking.** Read the faculty list and research topics, because the scholarship is the same but the research environment is very different."
+        ],
+        "items": [
+          "Want more majors and a bigger city: KAIST",
+          "Want a small campus and dense research: POSTECH",
+          "Need a guaranteed scholarship from year one: both, but read the renewal rules"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does KAIST require TOPIK?",
+        "a": "KAIST's international admissions pages do not make TOPIK a mandatory requirement; academic records and English ability carry the weight. If you plan to study in Korean, ask the admissions office directly before applying."
+      },
+      {
+        "q": "Can the scholarship be cut midway?",
+        "a": "Yes. KAIST requires a GPA above 2.7 out of 4.3 after freshman year, and POSTECH sets renewal criteria for each scholarship type. Read the conditions before you accept."
+      },
+      {
+        "q": "Can I work part-time at KAIST or POSTECH?",
+        "a": "D-2 students may work within the hourly limits set by immigration law, but lab schedules at both schools are heavy. Do not build your budget around part-time income."
+      }
+    ]
+  },
+  "sky-truong-han-quoc-du-hoc-sinh": {
+    "title": "SKY for international students: bars, fees and real odds",
+    "description": "SNU costs KRW 2.44 million per semester in 2026, while Yonsei and Korea University charge KRW 3.8–5.4 million. TOPIK 3 minimums and honest odds.",
+    "sections": [
+      {
+        "heading": "Is SKY as expensive as you think?",
+        "paragraphs": [
+          "Not really. SNU is public, so 2026 tuition is only KRW 2,442,000 per semester in the humanities and KRW 2,998,000 in engineering. Yonsei and Korea University are private and nearly double that, at roughly KRW 3.8–5.4 million per semester of study.",
+          "In return, SKY offers alumni networks and corporate ties that provincial schools cannot match. **Tuition is only part of the equation**; the harder part is the application."
+        ]
+      },
+      {
+        "heading": "Entry bar: TOPIK 3 is the minimum",
+        "paragraphs": [
+          "SNU requires TOPIK level 3 or equivalent English scores. Yonsei also requires TOPIK 3, except for medicine, dentistry, pharmacy and nursing, which ask for level 5.",
+          "Korea University sets TOPIK 3 as its minimum. But **meeting the bar does not mean admission**: international seats are few compared with the number of applicants.",
+          "Grades, essays and extracurriculars decide most outcomes. Do not apply just because you have TOPIK 3."
+        ]
+      },
+      {
+        "heading": "2026 tuition: side by side",
+        "paragraphs": [
+          "The figures below are published tuition for one semester, taken from each school's official 2026 table. The first semester is higher because it includes an entrance fee.",
+          "Note: **international students may pay a separate, higher rate** than the domestic table, and private schools raise that rate every year. Ask for the international fee sheet before you budget."
+        ],
+        "table": {
+          "head": [
+            "School",
+            "Field",
+            "Semester 1",
+            "From semester 2"
+          ],
+          "rows": [
+            [
+              "SNU",
+              "Humanities",
+              "2,442,000",
+              "2,442,000"
+            ],
+            [
+              "SNU",
+              "Engineering",
+              "2,998,000",
+              "2,998,000"
+            ],
+            [
+              "Yonsei",
+              "Humanities",
+              "4,004,000",
+              "3,809,000"
+            ],
+            [
+              "Yonsei",
+              "Engineering",
+              "5,216,000",
+              "5,021,000"
+            ],
+            [
+              "Korea University",
+              "Humanities",
+              "4,059,000",
+              "3,846,000"
+            ],
+            [
+              "Korea University",
+              "Engineering",
+              "5,442,000",
+              "5,229,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Scholarships: which door is real?",
+        "paragraphs": [
+          "All three schools offer international scholarships judged on TOPIK and grades. Coverage ranges from partial to full, so **read the renewal terms** instead of only the first-year figure.",
+          "The government's GKS scholarship is another route and covers living costs too, but it is far more competitive. Without GKS, plan to self-fund at least the first year."
+        ]
+      },
+      {
+        "heading": "What advantage is actually different?",
+        "paragraphs": [
+          "SKY's biggest value is **access to professors, labs and internships**. All three have ties to major conglomerates that provincial schools struggle to match.",
+          "But if your goal is to work in engineering at low cost, a provincial national university makes more sense. **Do not pick SKY for the name alone.**"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is TOPIK 3 enough for SKY?",
+        "a": "Enough to apply, not enough to be sure. Check past cutoffs for the exact major you want, because each department admits at a different level."
+      },
+      {
+        "q": "Is SNU easier because it is cheaper?",
+        "a": "No. Tuition is low because SNU is public, while its competition rate is among the highest in Korea."
+      },
+      {
+        "q": "Where should I learn Korean before SKY?",
+        "a": "Studying at the language institute of your target school helps you learn the campus and the application process, but fees in Seoul are higher than in provincial cities."
+      }
+    ]
+  },
+  "dai-hoc-quoc-lap-tinh-han-quoc": {
+    "title": "Provincial national universities: how much cheaper, what you trade",
+    "description": "Kangwon charges KRW 1.71–2.31 million per semester in 2026, and Chungnam and Jeonbuk have frozen fees for 18 years. The real trade-offs.",
+    "sections": [
+      {
+        "heading": "Should you choose a provincial national university?",
+        "paragraphs": [
+          "Yes, if cost is your priority. Kangwon's 2026 tuition is KRW 1,712,000 per semester in the humanities and KRW 2,218,000 in engineering, roughly half of what a private school in Seoul charges for the same field, with the same legal degree.",
+          "In exchange, you get fewer English-taught classes, fewer part-time jobs and a thinner recruiting network. **The degree is still a four-year bachelor's**, with the same legal standing."
+        ]
+      },
+      {
+        "heading": "2026 tuition at a few schools",
+        "paragraphs": [
+          "Kangwon has frozen tuition for a 17th straight year. Per semester: humanities KRW 1,712,000, natural sciences KRW 2,100,000, engineering KRW 2,218,000, arts KRW 2,309,000.",
+          "Chungnam and Jeonbuk also froze 2026 tuition, the 18th year in a row. Department-level figures must come from each school's table; **the national university average is KRW 4,265,841 a year** according to Study in Korea, accessed December 2026.",
+          "These are published rates for domestic students. International students may be charged a separate schedule, so ask the international office before you calculate."
+        ],
+        "table": {
+          "head": [
+            "Field at Kangwon (2026)",
+            "Tuition per semester"
+          ],
+          "rows": [
+            [
+              "Humanities and social sciences",
+              "KRW 1,712,000"
+            ],
+            [
+              "Natural sciences",
+              "KRW 2,100,000"
+            ],
+            [
+              "Engineering",
+              "KRW 2,218,000"
+            ],
+            [
+              "Arts and physical education",
+              "KRW 2,309,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Living costs outside Seoul",
+        "paragraphs": [
+          "Housing is the biggest difference. A school dorm costs less than a room in Seoul, and you avoid a deposit of tens of millions of won.",
+          "Food and transport are cheaper too. **But do not count on part-time work from the first semester**, because jobs for international students are scarce in provincial cities.",
+          "Without a scholarship, prepare a budget for the first 12 months, covering two semesters of tuition plus living costs. The total depends on the city and on whether you stay in a dorm or rent outside."
+        ]
+      },
+      {
+        "heading": "Advantages",
+        "paragraphs": [
+          "The clearest strengths are cost and comfort. Campuses are spacious, dorms are easy to get, and professors are more accessible than at large schools."
+        ],
+        "items": [
+          "Low tuition that rises slowly",
+          "Dorms are cheap and available",
+          "Small classes, approachable professors",
+          "Less internal competition for scholarships"
+        ]
+      },
+      {
+        "heading": "Drawbacks",
+        "paragraphs": [
+          "The weakness is opportunity. Fewer English-taught courses, fewer companies recruiting on campus, and distance makes Seoul interviews harder."
+        ],
+        "items": [
+          "Few English-taught programs",
+          "Few part-time jobs",
+          "Thin recruiting network",
+          "Long trips if you want Seoul on weekends"
+        ]
+      },
+      {
+        "heading": "Which province?",
+        "paragraphs": [
+          "Kangwon's main campus is in Chuncheon, the closest of the three to Seoul. Chungnam is in Daejeon and Jeonbuk in Jeonju.",
+          "**Do not choose by province name.** Compare the department, the faculty and the tuition for the exact major you want, because quality gaps within a narrow field are large."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Will provincial national tuition rise?",
+        "a": "All three have frozen or cut tuition for years: Kangwon for 17 years, Chungnam and Jeonbuk for 18 as of 2026. Nothing guarantees that continues."
+      },
+      {
+        "q": "Are there scholarships for international students?",
+        "a": "Yes. Each school runs its own program, usually based on TOPIK and grades, so ask the international office before applying."
+      },
+      {
+        "q": "Is part-time work harder outside Seoul?",
+        "a": "Clearly harder than in Seoul. If you need income, pick a school near an industrial zone or a large city such as Daejeon."
+      }
+    ]
+  },
+  "cao-dang-2-nam-han-quoc": {
+    "title": "Two-year colleges in Korea: degree, fees and transfer",
+    "description": "Korean vocational colleges take two to three years and average KRW 6.1 million a year in private fees. How transfer works and who should choose this path.",
+    "sections": [
+      {
+        "heading": "What is a two-year college in Korea?",
+        "paragraphs": [
+          "It is a 전문대학, awarding an associate degree after two years; some fields such as nursing or physical therapy take three. Nationwide average tuition is KRW 6,109,570 a year at private colleges and KRW 1,884,132 at public colleges, according to Study in Korea.",
+          "This is a sensible route if you want vocational training, to start work early, or a stepping stone into a four-year university. It also suits people already working who want to retrain in a trade."
+        ]
+      },
+      {
+        "heading": "What degree do you get?",
+        "paragraphs": [
+          "You graduate with a 전문학사, an associate degree. **It is not a bachelor's degree**, even though people often call both of them college.",
+          "Two paths open from there: transfer into year three of a four-year university, or take a two-year 전공심화과정 at the college itself to earn a bachelor's. Both add two more years of study.",
+          "The 전공심화과정 is defined in Korea's Higher Education Act and **awards a degree equivalent to a four-year bachelor's**, but only some fields and some colleges offer it. If your field is not covered, plan on a transfer instead."
+        ]
+      },
+      {
+        "heading": "Tuition compared with four-year universities",
+        "paragraphs": [
+          "Private colleges are not much cheaper than private universities, but public colleges are far cheaper. These are the national averages per year from Study in Korea, accessed December 2026.",
+          "The figures are nationwide averages and exclude entrance fees and insurance. **Health and arts programs run well above the average.**"
+        ],
+        "table": {
+          "head": [
+            "Institution type",
+            "Average tuition per year"
+          ],
+          "rows": [
+            [
+              "Public college",
+              "KRW 1,884,132"
+            ],
+            [
+              "Private college",
+              "KRW 6,109,570"
+            ],
+            [
+              "Public four-year university",
+              "KRW 4,265,842"
+            ],
+            [
+              "Private four-year university",
+              "KRW 7,625,336"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Transferring to a university: what to prepare",
+        "paragraphs": [
+          "Each university sets its own rules on credits, GPA and TOPIK. **There is no nationwide standard**, so ask the target school's academic office from your first year.",
+          "Transfer usually starts in year three, not year one, which saves you two years. But the target major must be close to what you studied, or you will repeat many courses. Ask the target school how many credits it will accept before you apply."
+        ]
+      },
+      {
+        "heading": "Which fields are worth it?",
+        "paragraphs": [
+          "Health and hands-on technical fields have the steadiest hiring demand. Culinary, baking and design suit you if you already have practical skills."
+        ],
+        "items": [
+          "Nursing, physical therapy, dental hygiene (3 years)",
+          "Culinary arts, baking, barista training",
+          "IT, design, smart manufacturing",
+          "Early childhood education"
+        ]
+      },
+      {
+        "heading": "Who is this path for?",
+        "paragraphs": [
+          "It fits a tight budget, a preference for practice over theory, and a plan to work within two or three years. Decide on the field before you apply, because switching after year one costs time.",
+          "It does not fit research ambitions, an immediate master's, or careers that require a four-year degree for licensing. For those goals, a four-year university remains the better route."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the associate degree recognized in Vietnam?",
+        "a": "The degree is issued by a Korean college, and you need to complete degree recognition procedures in Vietnam to use it for further study or exams. Check the list of recognized schools before applying."
+      },
+      {
+        "q": "Can college students get a D-2 visa?",
+        "a": "Yes, associate programs use the D-2-1 visa. Its validity follows the program length and must be extended in Korea."
+      },
+      {
+        "q": "Can I work while studying?",
+        "a": "Yes, but hourly limits depend on your Korean level and program type. Do not count part-time income in your first-year financial plan."
+      }
+    ]
+  },
+  "truong-ngon-ngu-han-quoc-chon": {
+    "title": "Choosing a Korean language school: fees and how to pick",
+    "description": "Korean language institutes cost about KRW 1.5–1.9 million per 10-week term in 2026. Yonsei vs SNU, schedules and how to choose the right program.",
+    "sections": [
+      {
+        "heading": "Choosing a language school: price is not the whole story",
+        "paragraphs": [
+          "One 10-week term costs KRW 1.5–1.9 million: Yonsei charges KRW 1,860,000, SNU charges KRW 1,800,000 for mornings and KRW 1,650,000 for afternoons. The gap is small, so **goal and location matter more than the price tag**, because the schedule decides your free hours.",
+          "For the same money you can sit in a large class in central Seoul or a smaller one at a provincial university. What decides it is what you need after the course."
+        ]
+      },
+      {
+        "heading": "Fees and schedules in 2026",
+        "paragraphs": [
+          "Yonsei KLI charges KRW 1,860,000 per term plus a non-refundable KRW 120,000 application fee. Each term runs 10 weeks and 200 hours, four terms a year, five days a week.",
+          "SNU LEI has three rates: KRW 1,800,000 for mornings, KRW 1,650,000 for afternoons and KRW 1,450,000 for the research track. **Afternoons are KRW 150,000 cheaper** but end at 17:50, which rules out afternoon shifts.",
+          "Both split students into six levels aligned with TOPIK. Yonsei states that classes with fewer than 11 students may not open."
+        ],
+        "table": {
+          "head": [
+            "School",
+            "Tuition per term",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Yonsei KLI",
+              "KRW 1,860,000",
+              "+KRW 120,000 application fee"
+            ],
+            [
+              "SNU LEI (morning)",
+              "KRW 1,800,000",
+              ""
+            ],
+            [
+              "SNU LEI (afternoon)",
+              "KRW 1,650,000",
+              ""
+            ],
+            [
+              "SNU LEI (research)",
+              "KRW 1,450,000",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Choose by goal",
+        "paragraphs": [
+          "If you aim for a Seoul university, studying at that school's own institute helps: you learn the campus, the teachers and the application process. That matters if you plan to apply right after the course.",
+          "If you want TOPIK quickly at low cost, provincial universities are notably cheaper. **Private academies are cheaper still but cannot sponsor a D-4 visa.**"
+        ],
+        "items": [
+          "Targeting SKY: Yonsei KLI or SNU LEI",
+          "Tight budget: a national university institute outside Seoul",
+          "Small classes, flexible hours: private academies (no D-4)"
+        ]
+      },
+      {
+        "heading": "What few people mention",
+        "paragraphs": [
+          "Tuition can rise mid-course. SNU LEI states that if fees increase, students pay the difference even after payment, so budget an extra 5–10%.",
+          "Spring and autumn terms fill early, especially at top schools. **Do not wait for the deadline**, because the system closes automatically and accepts no late entries.",
+          "Switching schools after enrolling is hard: SNU LEI states you cannot move to another institution after cancelling enrollment. A wrong choice costs a term."
+        ]
+      },
+      {
+        "heading": "How to apply",
+        "paragraphs": [
+          "Apply online and upload a photo, passport and high school diploma. Yonsei requires notarization by the **country that issued the document**, not your nationality.",
+          "Once admitted, the school issues an acceptance letter for your D-4 visa. Keep tuition receipts and financial documents, because the visa file requires them."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long does it take to reach TOPIK 3?",
+        "a": "There is no single answer: each level usually maps to one 10-week term, and speed depends on where you start."
+      },
+      {
+        "q": "Can I switch from D-4 to D-2?",
+        "a": "Yes, if you are admitted to a university or college. You need the acceptance letter and financial documents to change your status in Korea."
+      },
+      {
+        "q": "Morning or afternoon classes?",
+        "a": "Mornings cost KRW 150,000 more per term at SNU but finish at 13:00, leaving the afternoon for self-study or work."
+      }
+    ]
+  },
+  "doi-visa-d4-sang-d2": {
+    "title": "Switching from D-4 to D-2 in Korea: requirements, documents and timing",
+    "description": "Already studying Korean in Korea with an admission letter? See the requirements, documents, 135,000 won fee and timing for switching from D-4 to D-2.",
+    "sections": [
+      {
+        "heading": "Can you switch from D-4 to D-2 inside Korea?",
+        "paragraphs": [
+          "Yes. If you hold a D-4-1 visa and have been admitted to a degree programme, you apply to change your status of stay at the immigration office covering your address, without flying home for a new visa. Your D-4 must still be valid, you need the admission letter, and you must prove you can fund your first year."
+        ]
+      },
+      {
+        "heading": "What you need before applying",
+        "paragraphs": [
+          "Immigration weighs three things: a genuine admission, genuine money, and a clean language-course record. **If one of the three is missing, the file is held or sent back.**"
+        ],
+        "items": [
+          "D-4 still valid on the filing date, with no immigration violations on record.",
+          "A standard admission letter (표준입학허가서) from the university, usually valid for 3 months.",
+          "Proof of funds: a bank balance certificate in your name, with a traceable source.",
+          "An attendance rate that meets the school's and the office's threshold; below 80% usually triggers a written explanation.",
+          "No part-time work without the immigration office's permission."
+        ]
+      },
+      {
+        "heading": "Documents for the status change",
+        "paragraphs": [
+          "The list below follows Yonsei University's Graduate School guidance for D-4 students moving to D-2. Each school adds or drops items, so check with the international office first."
+        ],
+        "table": {
+          "head": [
+            "Document",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Application form + 3.5 x 4.5 cm photo",
+              "Taken within 6 months, white background"
+            ],
+            [
+              "Passport and D-4 alien registration card",
+              "Hand in the old card, receive a new one"
+            ],
+            [
+              "Standard admission letter",
+              "Issued within the last 3 months"
+            ],
+            [
+              "Language-course enrolment certificate and transcript",
+              "The school may waive these if the data is already in FIMS"
+            ],
+            [
+              "Proof of residence",
+              "Lease, dormitory confirmation, or a residence provision form"
+            ],
+            [
+              "Fee",
+              "135,000 won, including the new residence card"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "When to file so you never fall out of status",
+        "paragraphs": [
+          "File before the D-4 expires and before classes start. In practice, **apply 1–2 months early**, because HiKorea appointment slots fill up in January–February and July–August."
+        ],
+        "items": [
+          "Yonsei lists 5–6 weeks of processing, holidays included.",
+          "You may not leave Korea while the application is pending.",
+          "If the D-4 expires long before the semester starts, you may have to go home and apply for D-2 at the embassy."
+        ]
+      },
+      {
+        "heading": "Common risks and how to avoid them",
+        "paragraphs": [
+          "Most files are returned over order and timing, not missing paper. **Attending every class until the last day of your language course** is the cheapest way to avoid losing a semester."
+        ],
+        "items": [
+          "Attendance below 80%, or an F grade with no explanation: risk of refusal.",
+          "Moving house without reporting the new address within 14 days: a fine and a slower file.",
+          "A sudden jump in your bank balance just before filing: a request to explain the source.",
+          "Working without a permit on D-4: you can be barred from switching to D-2."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I have to go back to Vietnam to switch from D-4 to D-2?",
+        "a": "No, as long as your D-4 is valid and you hold an admission letter. You file at the immigration office for your address. You only need to go home if the visa expires long before the semester begins."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "Yonsei University's guidance lists 5–6 weeks from filing, holidays included. Peak season can take longer, so apply 1–2 months early."
+      },
+      {
+        "q": "Can I travel abroad while waiting?",
+        "a": "Better not. Both Yonsei and the immigration office advise against leaving Korea until the change is complete, because you have no valid residence card to re-enter with."
+      }
+    ]
+  },
+  "gia-han-visa-d2-han-quoc": {
+    "title": "D-2 visa extension in Korea: when to apply, documents, fees and refusals",
+    "description": "D-2 extensions open 4 months before expiry and cost 50,000–60,000 won. See the documents, processing time and the four mistakes that get files refused.",
+    "sections": [
+      {
+        "heading": "When can you apply for an extension?",
+        "paragraphs": [
+          "HiKorea accepts applications from **4 months before the expiry date up to the expiry date itself**. Filing late brings a fine; filing too early is not accepted. Book a HiKorea slot in advance, because February and August are always full."
+        ]
+      },
+      {
+        "heading": "Documents to prepare",
+        "paragraphs": [
+          "The list below follows Inha University's International Center guidance for undergraduate and graduate D-2 students. Other schools may ask for more."
+        ],
+        "items": [
+          "Extension application form (no photo needed unless you are reissuing your residence card).",
+          "Passport and alien registration card.",
+          "Certificate of enrolment.",
+          "Transcript; two or more F grades require a written explanation.",
+          "Tuition payment receipt or scholarship certificate.",
+          "Proof of residence showing the address, tenant name and lease period."
+        ]
+      },
+      {
+        "heading": "Fees and processing time",
+        "paragraphs": [
+          "Applying in person costs **60,000 won**; applying online through HiKorea costs **50,000 won**. These are the figures on Inha University's current guidance page, in line with the Ministry of Justice fee schedule."
+        ],
+        "table": {
+          "head": [
+            "Method",
+            "Fee",
+            "Processing"
+          ],
+          "rows": [
+            [
+              "In person at the immigration office",
+              "60,000 won",
+              "2–3 weeks"
+            ],
+            [
+              "Online on HiKorea",
+              "50,000 won",
+              "2–3 weeks"
+            ],
+            [
+              "Reissuing the residence card",
+              "+30,000 won",
+              "By appointment"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Why files get refused",
+        "paragraphs": [
+          "The most common reasons are **grades and money flow**, not forged paper. The officer reads your transcript, attendance and bank statements together, so one F or one unexplained deposit is enough to stall the file."
+        ],
+        "items": [
+          "A GPA below 2.0, or too many F grades with no explanation.",
+          "Insufficient balance, or money transferred in by someone else right before filing.",
+          "Studying beyond the standard programme length without your supervisor's confirmation.",
+          "Filing after expiry: a fine of at least 100,000 won and possibly an order to leave."
+        ]
+      },
+      {
+        "heading": "How to prepare so you never queue twice",
+        "paragraphs": [
+          "One morning at the international office is enough if you know what to ask for. **Request the enrolment certificate, transcript and tuition receipt together**, then check that the address on your lease matches the one you reported."
+        ],
+        "items": [
+          "Check the expiry date on your residence card, not just the visa in your passport.",
+          "File online at least one day before expiry, because the system closes outside business hours.",
+          "Keep 10,000,000 won in the account if you are studying beyond the standard length, and do not withdraw it before the decision."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I extend online?",
+        "a": "Yes. HiKorea has an extension service for registered foreigners at 50,000 won, 10,000 won cheaper than in person. The system only accepts small image or PDF files, so scan clearly first."
+      },
+      {
+        "q": "What happens if I file one day late?",
+        "a": "You pay a fine. Inha University lists a minimum of 100,000 won for filing after expiry, and it grows with the number of days. If you are already late, go and file immediately."
+      },
+      {
+        "q": "Can I go back to Vietnam while the extension is pending?",
+        "a": "Better not. Inha states you may not leave Korea before processing is complete, because you do not yet have the new residence card and may be stopped at re-entry."
+      }
+    ]
+  },
+  "kham-suc-khoe-visa-du-hoc-han": {
+    "title": "Health checks and TB tests for a Korean student visa",
+    "description": "D-2 and D-4 applicants must submit a TB certificate from a designated hospital, valid for 3 months. See where to test, what it costs and which papers matter.",
+    "sections": [
+      {
+        "heading": "Is a health check mandatory?",
+        "paragraphs": [
+          "What is mandatory is the **tuberculosis certificate**, not a general health check. The Korean Embassy in Vietnam requires it for long-term visas over 90 days, issued by a hospital on its designated list, and it is valid for only 3 months."
+        ]
+      },
+      {
+        "heading": "Two different certificates, do not mix them up",
+        "paragraphs": [
+          "Many applicants hand in a general health check and get the file returned. **The general check is a university requirement; the TB certificate is an embassy requirement.**"
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "TB test",
+            "General health check"
+          ],
+          "rows": [
+            [
+              "Used for",
+              "Long-term visa",
+              "University file, if required"
+            ],
+            [
+              "Where",
+              "Designated hospitals only",
+              "Any hospital"
+            ],
+            [
+              "Content",
+              "Chest X-ray, sometimes a sputum test",
+              "Examination on the school's form"
+            ],
+            [
+              "Validity",
+              "3 months",
+              "Usually 3–6 months"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to get tested",
+        "paragraphs": [
+          "The embassy and each consulate publish their own hospital list by the region where you file. The list is updated, so call ahead to confirm."
+        ],
+        "items": [
+          "North: National Lung Hospital, Hong Ngoc Yen Ninh, Hanoi Family Medical Practice.",
+          "Central: Da Nang Hospital for Women and Children, Family Hospital Da Nang.",
+          "South: Phuoc An Medical Center, University Medical Center HCMC.",
+          "Costs run about 120,000–500,000 VND, depending on the hospital and whether a sputum test is needed."
+        ]
+      },
+      {
+        "heading": "Validity and turnaround",
+        "paragraphs": [
+          "The TB certificate is valid for **3 months from the issue date**, counted to the visa filing date, not the flight date. So do not test too early."
+        ],
+        "items": [
+          "Results usually take 3–5 working days.",
+          "Ask for 2–3 bilingual Vietnamese–English copies, in case the university wants one.",
+          "Bring your passport and ID card; some hospitals also ask for a photo.",
+          "If the X-ray looks abnormal, the hospital will order a sputum test and it takes longer."
+        ]
+      },
+      {
+        "heading": "Do you need another test after arriving?",
+        "paragraphs": [
+          "Not for everyone, but when you change status or extend your stay the immigration office may ask for a fresh TB certificate. Since 2020, Korea has applied this requirement to nationals of 35 high-burden countries, Vietnam included."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long is the TB certificate valid?",
+        "a": "3 months from the issue date, according to the Korean Embassy in Vietnam's validity table. It is counted to the filing date, so testing 2–4 weeks before you submit is reasonable."
+      },
+      {
+        "q": "Can I test at a hospital near my home?",
+        "a": "No. The embassy only accepts certificates from hospitals on its designated list, published on the embassy website. A certificate from any other hospital is worthless for the visa."
+      },
+      {
+        "q": "Can I get a visa if I had TB and was cured?",
+        "a": "Yes, if the certificate shows no active TB now. Korea manages cases rather than banning anyone who ever had the disease; only drug-resistant cases face restrictions on stay."
+      }
+    ]
+  },
+  "ly-lich-tu-phap-du-hoc-han-quoc": {
+    "title": "Criminal record checks for a Korean student visa: needed or not",
+    "description": "D-2 and D-4 visas usually do not require a criminal record certificate. See when it is mandatory, where to get it, the 200,000 VND fee and legalisation.",
+    "sections": [
+      {
+        "heading": "Does a Korean student visa need a criminal record check?",
+        "paragraphs": [
+          "Usually **not**. The Korean Embassy in Vietnam's D-2 and D-4 document list contains only the admission letter and the university's business registration, with no criminal record certificate. The certificate is mandatory for the F-6 marriage visa and several work visas."
+        ]
+      },
+      {
+        "heading": "Which categories actually need it",
+        "paragraphs": [
+          "Do not order one before checking that you need it. **The certificate is valid for 3 months**, so only apply if your category appears below."
+        ],
+        "table": {
+          "head": [
+            "Visa category",
+            "Certificate required?"
+          ],
+          "rows": [
+            [
+              "D-2, D-4 study",
+              "Not on the document list"
+            ],
+            [
+              "F-6-1 marriage, F-6-2 child rearing",
+              "Yes, original"
+            ],
+            [
+              "E-8, E-9, E-10, H-2 work",
+              "Yes"
+            ],
+            [
+              "C-3 tourism and family visits",
+              "No"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Where to get the No. 2 criminal record certificate",
+        "paragraphs": [
+          "You file at the provincial or city police office where you live, or online through the national public service portal. **The fee is 200,000 VND per person per request, and processing takes 10 days** from a valid application."
+        ],
+        "items": [
+          "Bring your passport, ID card and proof of residence.",
+          "Do not rely on the electronic copy: since 2026 the embassy and KVAC accept only originals with a red seal and a handwritten signature.",
+          "If you have a criminal record, attach a notarised Korean or English translation; a clean certificate needs no translation."
+        ]
+      },
+      {
+        "heading": "Legalisation or just an apostille",
+        "paragraphs": [
+          "For Korean authorities, since **11 September 2026** a Vietnamese criminal record certificate only needs an apostille from Vietnam's Ministry of Foreign Affairs, not consular legalisation at the Korean Embassy."
+        ],
+        "items": [
+          "Apostilles are issued by the Ministry of Foreign Affairs or its authorised offices.",
+          "Korean-issued documents used in Vietnam need an apostille through apostille.go.kr.",
+          "Always ask the receiving office first, because the embassy, KVAC and universities can differ."
+        ]
+      },
+      {
+        "heading": "If you have lived in Korea before",
+        "paragraphs": [
+          "In that case you need the Korean police certificate, called 범죄·수사경력 회보서, not the Vietnamese one. **Apply through the Korean Embassy in Hanoi or the Consulate General in Ho Chi Minh City; it is free and takes about 14 working days.**"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need a criminal record certificate for a student visa?",
+        "a": "Under the Korean Embassy in Vietnam's document list, D-2 and D-4 do not require one. You need the admission letter and the university's business registration instead."
+      },
+      {
+        "q": "How long is the certificate valid?",
+        "a": "The embassy accepts only certificates issued within the last 3 months. Do not apply too early, and remember that the electronic version is not accepted."
+      },
+      {
+        "q": "Can I get a student visa with a criminal record?",
+        "a": "There is no absolute ban, but the file is scrutinised more closely and the embassy may ask for an explanation. If the certificate shows a record, attach a notarised translation with the original."
+      }
+    ]
+  },
+  "bao-lanh-tham-than-han-quoc": {
+    "title": "Inviting your parents to visit you as a student in Korea: which visa, which papers",
+    "description": "Parents visiting a student in Korea usually use C-3-1, staying up to 90 days per trip. See documents for both sides, fees, timing and what to watch.",
+    "sections": [
+      {
+        "heading": "How long can your parents stay?",
+        "paragraphs": [
+          "The usual route is **C-3-1 short-term family visit**: up to 90 days per stay, with a single-entry visa valid for 3 months. Parents of master's or doctoral students may qualify for F-1-15, with the stay period set by the immigration office; a spouse and minor children use F-3."
+        ]
+      },
+      {
+        "heading": "Pick the right category first",
+        "paragraphs": [
+          "Choosing the wrong category is a common reason files are returned. **C-3-1 is for short visits and does not allow work**, so do not plan a long stay around extending it."
+        ],
+        "table": {
+          "head": [
+            "Category",
+            "Who qualifies",
+            "Duration"
+          ],
+          "rows": [
+            [
+              "C-3-1",
+              "Parents and relatives visiting",
+              "Up to 90 days per stay"
+            ],
+            [
+              "F-1-15",
+              "Parents of master's or doctoral students",
+              "Long-term, at the office's discretion"
+            ],
+            [
+              "F-3",
+              "Spouse and minor children",
+              "Tied to the main visa holder"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Documents from you, the inviter",
+        "paragraphs": [
+          "You are the inviter, so your papers carry half the file. **The invitation letter must state the purpose, the dates and who pays**, and you should commit to your parents' return."
+        ],
+        "items": [
+          "Original invitation letter, signed, naming the relationship and the stay period.",
+          "Certificate of enrolment plus a transcript or student ID.",
+          "Copies of your passport and residence card.",
+          "Proof of address: lease or dormitory confirmation.",
+          "Bank statements if you are covering their costs."
+        ]
+      },
+      {
+        "heading": "Documents from your parents",
+        "paragraphs": [
+          "The Vietnamese side follows the KVAC checklist for the office where they file. **Proof of relationship is questioned most often**, so use a birth certificate copy with the Ministry of Justice stamp."
+        ],
+        "items": [
+          "Passport valid at least 6 months, ID card original and copy.",
+          "Visa application form and a 3.5 x 4.5 cm white-background photo taken within 6 months.",
+          "Your birth certificate or the family household book, with a notarised translation if needed.",
+          "Proof of funds: 6 months of bank statements, employment letter or business registration.",
+          "CT07 residence confirmation if they file outside their registered province."
+        ]
+      },
+      {
+        "heading": "Fees, timing and the easy ways to lose the visa",
+        "paragraphs": [
+          "The short-term visa fee is **USD 30 single entry and USD 50 multiple entry**, plus a 390,000 VND KVAC handling fee if they file through a centre. Processing usually takes 10–17 working days."
+        ],
+        "items": [
+          "There is no expedited service, so do not file at the last minute.",
+          "The passport is held during processing, so do not plan other travel.",
+          "Staying past 90 days or working on C-3-1 will affect their next visa application."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can my parents stay with me for a whole year?",
+        "a": "Not on C-3-1, which allows up to 90 days per stay. If you are a master's or doctoral student, look at F-1-15; otherwise plan repeated short visits."
+      },
+      {
+        "q": "Do they need an invitation letter from the university?",
+        "a": "Not necessarily. Your own invitation letter, with your enrolment certificate and residence card, is enough to prove you are studying legally in Korea."
+      },
+      {
+        "q": "How long until the visa is issued?",
+        "a": "About 10–17 working days depending on the office and category, based on the embassy and consulate processing times published in 2026. A file with missing papers gets a request for more and takes longer."
+      }
+    ]
+  },
+  "xin-phep-lam-them-han-quoc": {
+    "title": "Part-time work permit in Korea: documents, where to apply, processing time",
+    "description": "You must get a part-time work permit (시간제취업허가) before you start: contract, school confirmation, a HiKorea filing, about 10 days and no fee.",
+    "sections": [
+      {
+        "heading": "Apply first, and never start work before approval",
+        "paragraphs": [
+          "You must get your school's confirmation and the immigration office's approval **before your first working day**. The main documents are your passport, residence card, employment contract, the school's confirmation form and proof of Korean ability. You file on HiKorea or at the immigration office; the fee is **0 won** and processing normally takes **10 days**."
+        ]
+      },
+      {
+        "heading": "Documents to prepare, in order",
+        "paragraphs": [
+          "Order matters more than volume: you need a job offer first, then the school's confirmation. **The employment contract must state the workplace, duties, term, wage and weekly hours**; a missing item can trigger a request for more documents.",
+          "D-4-1 holders may only apply after **6 months** from entry or from the date their status changed. D-2 students normally need a grade point average of **2.0** or higher on their school's scale for the previous semester."
+        ],
+        "items": [
+          "Passport and valid residence card (외국인등록증)",
+          "Application for permission for activities outside your status (통합신청서)",
+          "International student part-time work confirmation form (외국인 유학생 시간제취업 확인서), signed by the international office",
+          "Standard employment contract signed by both parties",
+          "Transcript or attendance certificate for the previous semester",
+          "TOPIK, KIIP or Sejong certificate if you rely on it for extra hours",
+          "Copy of the employer's business registration certificate"
+        ]
+      },
+      {
+        "heading": "Where to apply and how long it takes",
+        "paragraphs": [
+          "The **10-day** figure is typical, not guaranteed; an incomplete file or an occupation that needs review can stretch it to **2 months**. While you wait you **must not start work**, even if the contract already shows a start date.",
+          "The part-time work permit is free for D-2 and D-4-1 holders under HiKorea's guidance. If you apply in person, book a slot on HiKorea first so you do not have to come back a second time."
+        ],
+        "table": {
+          "head": [
+            "Method",
+            "Where",
+            "Processing time"
+          ],
+          "rows": [
+            [
+              "Online",
+              "HiKorea → 전자민원 → permission for activities outside status",
+              "About 10 days"
+            ],
+            [
+              "In person",
+              "Immigration office covering your address, by appointment",
+              "About 10 days"
+            ],
+            [
+              "Cases needing investigation",
+              "Immigration office",
+              "Up to 2 months"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How long the permit lasts, and changing workplaces",
+        "paragraphs": [
+          "The permit is tied to **one workplace, one job and one period**, for up to 1 year and up to 2 workplaces. Changing employers or moving to another branch requires a new permit before you start.",
+          "Many students assume the old permit still covers them and simply move to a new shop; that is **unauthorised work** and can draw a fine of up to **30 million won** or deportation. Keep a copy of the permit on your phone so an employer can check it."
+        ]
+      },
+      {
+        "heading": "Mistakes that delay or sink an application",
+        "paragraphs": [
+          "If your file is returned, you usually only need to add documents and can reapply. But **the waiting time still counts against your plans**, so prepare before you sign a contract."
+        ],
+        "items": [
+          "Business registration lists 제조업 or 건설업: both are restricted, even if you only make drinks",
+          "Start date is too close to the filing date; set it at least 2 weeks later",
+          "Working more hours than approved, including voluntary overtime",
+          "Not declaring a second workplace; hours are added together across jobs",
+          "A school confirmation form without the responsible officer's signature"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I work while waiting for the result?",
+        "a": "No. You may only start after approval; working earlier is treated as unauthorised employment."
+      },
+      {
+        "q": "How much does the permit cost?",
+        "a": "For D-2 and D-4-1 holders the fee is waived (0 won) under HiKorea's guidance."
+      },
+      {
+        "q": "Do I need a new permit to change part-time jobs?",
+        "a": "Yes. When the employer or workplace changes, you need a new permit before your first day at the new place."
+      }
+    ]
+  },
+  "gioi-han-gio-lam-theo-topik": {
+    "title": "Part-time work hour limits by TOPIK level and degree in 2026",
+    "description": "First- and second-year undergraduates need TOPIK 3, third- and fourth-year students and postgraduates need TOPIK 4 to work 25-30 hours a week; below that, the limit is 10-15 hours.",
+    "sections": [
+      {
+        "heading": "Hours depend on TOPIK, not just your degree level",
+        "paragraphs": [
+          "On a D-2 visa, first- and second-year undergraduates need **TOPIK 3**, while third- and fourth-year students and postgraduates need **TOPIK 4**. If you meet the standard you may work **25 hours a week** (30 for master's and doctoral students) on weekdays; if not, the limit is **10 hours** (15 for postgraduates). Weekends and holidays are unrestricted if you meet the standard."
+        ]
+      },
+      {
+        "heading": "Detailed hours table by degree level",
+        "paragraphs": [
+          "The table below applies to **2026**. The **preferential** column applies to certified universities (인증대학), students with an A average in the previous semester, or those with TOPIK 5 or higher. It is not added automatically: the number printed on your permit is the one you must follow."
+        ],
+        "table": {
+          "head": [
+            "Course",
+            "Korean requirement",
+            "Below standard",
+            "Meets standard (weekdays)",
+            "Preferential (weekdays)"
+          ],
+          "rows": [
+            [
+              "D-4-1 language course",
+              "TOPIK 2 / KIIP 2",
+              "10 hours/week",
+              "20 hours/week",
+              "25 hours/week"
+            ],
+            [
+              "Associate degree (전문학사)",
+              "TOPIK 3 / KIIP 3",
+              "10 hours/week",
+              "25 hours/week",
+              "30 hours/week"
+            ],
+            [
+              "Bachelor's years 1-2",
+              "TOPIK 3 / KIIP 3",
+              "10 hours/week",
+              "25 hours/week",
+              "30 hours/week"
+            ],
+            [
+              "Bachelor's years 3-4",
+              "TOPIK 4 / KIIP 4",
+              "10 hours/week",
+              "25 hours/week",
+              "30 hours/week"
+            ],
+            [
+              "Master's and doctoral",
+              "TOPIK 4 / KIIP 4",
+              "15 hours/week",
+              "30 hours/week",
+              "35 hours/week"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Why some sources say 20 hours and others 25",
+        "paragraphs": [
+          "You will see both numbers because the rule changed in **July 2023**: the base figure for associate and bachelor's degrees rose from 20 to **25 hours a week**. Older articles and forms still show 20, so check your school's latest guidance.",
+          "Some certified universities print 30 hours for undergraduates and 35 for postgraduates because the preferential allowance is already included. If your school is not in that category, the correct figures are 25 and 30."
+        ]
+      },
+      {
+        "heading": "Weekends, public holidays and vacations",
+        "paragraphs": [
+          "For D-2 students who meet the Korean standard, **Saturday, Sunday, public holidays and vacations carry no hours cap** under immigration rules. That does not mean any job is allowed: the workplace, duties and dates must still match the permit.",
+          "D-4-1 students **do not** get the unlimited weekend rule. Your total weekly hours, including Saturday and Sunday, must stay within the approved 20 or 10 hours.",
+          "If you work at two places, the hours are **added together** for the weekly limit, not counted separately. Declare both workplaces in your application."
+        ]
+      },
+      {
+        "heading": "Special cases that are easy to get wrong",
+        "paragraphs": [
+          "If one of these applies, do not infer the answer from the table; ask your international office and call **1345** before signing a contract. Do not assume your old hours still apply if you have changed degree level or transferred schools."
+        ],
+        "items": [
+          "Master's or doctoral students who finished coursework and are writing a thesis: up to 30 hours a week, without the unlimited weekend and vacation rule",
+          "Students without TOPIK in an English-track programme may use TOEFL iBT 71, IELTS 5.5 or CEFR B2 instead",
+          "D-4-1 Korean language students may only apply after 6 months from entry",
+          "Students whose studies were extended for missing credits are not eligible for a work permit"
+        ]
+      },
+      {
+        "heading": "What happens if you exceed the hours",
+        "paragraphs": [
+          "Working beyond the permit is treated as activity outside your status, even if you go over by only a few hours. Penalties can reach **3 years in prison or 30 million won**, with the risk of visa cancellation and problems on a later D-10 application.",
+          "Employers are also penalised for hiring someone without a permit or for exceeding the approved hours. Show your permit to the employer and record the correct hours on the timesheet."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I work 25 hours with TOPIK 3?",
+        "a": "Yes, if you are in the first two years of a bachelor's degree or in an associate programme. Third- and fourth-year students need TOPIK 4."
+      },
+      {
+        "q": "Can I work full-time during summer vacation?",
+        "a": "For D-2 students who meet the Korean standard, immigration rules set no hours cap during vacations; you must still work at the approved workplace and job."
+      },
+      {
+        "q": "Is it a problem to work 15 hours at each of two jobs?",
+        "a": "Yes, because 30 hours a week exceeds the 25-hour undergraduate limit. Hours are added together across workplaces."
+      }
+    ]
+  },
+  "tim-viec-lam-them-han-quoc": {
+    "title": "Finding a part-time job in Korea: real channels and the 2026 minimum wage",
+    "description": "The three practical channels are Albamon, Daangn Jobs and your school's job board; the 2026 minimum wage is 10,320 won an hour, or 2,156,880 won a month.",
+    "sections": [
+      {
+        "heading": "Which channels have real jobs, and what they pay",
+        "paragraphs": [
+          "The three most practical channels are **Albamon**, **Daangn Jobs** and your school's job board or employment centre. The minimum wage from **1 January 2026** is **10,320 won an hour**, equivalent to **2,156,880 won a month** based on 209 hours. Wherever you find the job, you still need a part-time work permit before you start."
+        ]
+      },
+      {
+        "heading": "Three channels to try first",
+        "paragraphs": [
+          "Do not overlook **campus jobs**: the library, labs and dormitory reception usually pay legally and work around your class schedule. They also rarely require a high level of Korean."
+        ],
+        "items": [
+          "**Albamon (알바몬)**: plenty of restaurant, cafe and shop work; filter by area and hourly rate",
+          "**Daangn Jobs (당근알바)**: neighbourhood jobs, short shifts, urgent hiring; useful when you have just arrived and have no experience",
+          "**School boards and the international office**: campus jobs, teaching assistance, translation and events; safer than open ads",
+          "**Vietnamese Facebook and KakaoTalk groups**: fast, but many cash-only offers with no contract"
+        ]
+      },
+      {
+        "heading": "The 2026 minimum wage and how it is calculated",
+        "paragraphs": [
+          "The **10,320 won** rate covers every industry, regardless of nationality or contract type. If an employer pays less, you can refuse and report it to the local labour office.",
+          "Beyond the hourly rate, someone working at least **15 hours a week** at a workplace with five or more employees may qualify for **주휴수당** (weekly holiday pay). That is paid on top of, not instead of, the hourly wage."
+        ],
+        "table": {
+          "head": [
+            "Year",
+            "Hourly wage",
+            "Monthly wage (209 hours)"
+          ],
+          "rows": [
+            [
+              "2026",
+              "10,320 won",
+              "2,156,880 won"
+            ],
+            [
+              "2027",
+              "10,700 won",
+              "2,236,300 won"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Read job ads to avoid traps",
+        "paragraphs": [
+          "A good sign is an employer who **asks to see your work permit** before hiring. People who know the law usually do not want to hire undocumented labour, because they are penalised too."
+        ],
+        "items": [
+          "An unusually high monthly figure with no hours listed: ask for total weekly hours immediately",
+          "Unpaid trial shifts: not lawful if you actually perform work",
+          "Cash pay with no contract: you lose your right to complain and risk being treated as an unauthorised worker",
+          "Delivery, construction and manufacturing: mostly banned for international students",
+          "A workplace far from where you live: the application may be refused on distance grounds"
+        ]
+      },
+      {
+        "heading": "From job ad to first day",
+        "paragraphs": [
+          "Approval usually takes about **10 days**, so set your start date at least two weeks after you file. Many employers will wait if you explain this from the start."
+        ],
+        "items": [
+          "Call or message, and confirm hours, pay, duties and start date",
+          "Ask for the address and owner's name to check distance and the registered industry",
+          "Sign the standard employment contract and keep a copy",
+          "Take the contract to the international office for confirmation",
+          "File on HiKorea or at the immigration office",
+          "Start only after you receive approval"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I find a job without TOPIK?",
+        "a": "Yes, but choose roles with little talking such as kitchen help, stocking or cleaning; you are still limited to 10 hours a week if you do not meet the Korean standard."
+      },
+      {
+        "q": "Is 10,320 won before or after tax?",
+        "a": "It is the gross rate before tax. Tax and insurance, if applicable, are deducted under the contract and the rules."
+      },
+      {
+        "q": "Can I be paid in cash?",
+        "a": "It is possible, but ask for a contract and pay records so you can prove your hours and avoid disputes."
+      }
+    ]
+  },
+  "thuc-tap-du-hoc-sinh-han-quoc": {
+    "title": "Does an internship in Korea count as part-time work?",
+    "description": "Internships under the standard field training semester or required by law need no work permit; internships outside the curriculum still need one and count toward your hours.",
+    "sections": [
+      {
+        "heading": "When an internship is not part-time work",
+        "paragraphs": [
+          "If the placement is **field training required by law** or part of the Ministry of Education's **standard field training semester (표준현장실습학기제)**, you **do not need a part-time work permit** and it does not count toward the 25-hour cap. A paid internship outside the curriculum still needs a permit like any part-time job."
+        ]
+      },
+      {
+        "heading": "Three kinds of internship, three rules",
+        "paragraphs": [
+          "The line is drawn by **the contract and the credits**, not by the label. At the same company, a school-arranged contract with credits makes it a course; if you apply yourself and are paid by the hour, it is part-time work."
+        ],
+        "table": {
+          "head": [
+            "Type",
+            "Example",
+            "Permit needed?",
+            "Counts toward work hours?"
+          ],
+          "rows": [
+            [
+              "Required by law or standard field training semester",
+              "Credit-bearing graduation placement, school signs with the company",
+              "No",
+              "No"
+            ],
+            [
+              "Major-related internship during vacation",
+              "Placement at a company in your field in summer or winter",
+              "Yes",
+              "Yes, within the permit"
+            ],
+            [
+              "Part-time job outside the curriculum",
+              "Cafe, shop or office work",
+              "Yes",
+              "Yes"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What the standard field training semester is",
+        "paragraphs": [
+          "It is a **credit-bearing, semester-long** placement organised by the university under Ministry of Education rules. International students take part on the same terms as Korean students and do not need a separate work permit.",
+          "The key condition is that **the school must be a party**: a school-company contract, a supervisor, reports and assessment. If you find the company yourself and ask the school to recognise it afterwards, check with the international office whether it can still qualify."
+        ]
+      },
+      {
+        "heading": "Paid internships and moving into a full-time job",
+        "paragraphs": [
+          "A paid internship can still be exempt from the work permit if it sits inside the standard semester. However, **the amount and method of payment must be stated in the internship contract**, not in an hourly employment contract.",
+          "If the company wants to keep you after graduation, you cannot keep working on a D-2 visa. You need to change to **D-10** to look for work, or **E-7** if you already have an offer, and you may only start once the new visa is granted.",
+          "Vacation internships in a company related to your major have been allowed since **July 2023**, but they still need a work permit and must fall within your remaining period of stay. If the company will not sign an internship contract with the school, apply for a work permit as usual."
+        ]
+      },
+      {
+        "heading": "Documents schools usually ask for",
+        "paragraphs": [
+          "Keep **scanned copies of the contract and timesheets** until the programme ends. When you apply for D-10 or E-7, relevant internship experience is the part employers ask about most."
+        ],
+        "items": [
+          "Internship course registration form approved by your department",
+          "School-company internship contract stating dates, duties and supervisor",
+          "The company's business registration certificate",
+          "Accident or internship insurance required by the school",
+          "Weekly reports and a final internship report"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need a permit for an unpaid internship?",
+        "a": "If it is a required course or a standard field training semester, no. If you arrange it yourself outside the curriculum, you still need a work permit even without pay."
+      },
+      {
+        "q": "Does an internship count toward the 25-hour weekly limit?",
+        "a": "A standard semester placement does not. An internship outside the curriculum counts as working hours and must stay within the permitted limit."
+      },
+      {
+        "q": "Can I stay on at the company after the internship?",
+        "a": "Not on a D-2 visa. You must change to D-10 or E-7 before your first official working day."
+      }
+    ]
+  },
+  "viec-lam-sau-tot-nghiep-d10": {
+    "title": "D-10 after graduation: eligibility, duration and the route to E-7",
+    "description": "D-10 lets you stay to look for work for 1 year per grant, up to 3 years; you need a degree and a job in the E-1 to E-7 range, then switch to E-7 before you start.",
+    "sections": [
+      {
+        "heading": "What D-10 is and how long it lasts",
+        "paragraphs": [
+          "D-10 is a **post-graduation job-seeking visa** that lets you stay in Korea to apply for roles in the **E-1 to E-7** categories. Since **29 October 2025**, each grant lasts **1 year** and the total is capped at **3 years**, replacing the previous 6-month grant and 2-year cap."
+        ]
+      },
+      {
+        "heading": "D-10 eligibility",
+        "paragraphs": [
+          "The file usually includes your passport, residence card, degree certificate, transcript, job-search plan and proof of funds. **Apply before your D-2 expires**, ideally one to two months before your expected graduation date."
+        ],
+        "items": [
+          "An associate degree or higher, including a degree awarded by a Korean school",
+          "A target job in the E-1 to E-7 range that matches your major",
+          "At least 60 out of 190 points, with at least 20 in the basic category, unless exempt",
+          "Point exemption: graduated from a Korean school within 3 years with TOPIK 4 or higher",
+          "Proof that you can support yourself while job hunting"
+        ]
+      },
+      {
+        "heading": "What changed on 29 October 2025",
+        "paragraphs": [
+          "The change gives you more time to find work without repeated extensions. But **not everyone gets 3 years**: the actual period depends on your points, degree type and immigration history, so read the grant notice carefully."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Before 29 Oct 2025",
+            "From 29 Oct 2025"
+          ],
+          "rows": [
+            [
+              "Duration per grant",
+              "6 months",
+              "1 year"
+            ],
+            [
+              "Maximum total stay",
+              "2 years",
+              "3 years"
+            ],
+            [
+              "Internship at one company",
+              "Up to 6 months",
+              "Up to 1 year"
+            ],
+            [
+              "Total internship time",
+              "Up to 1 year",
+              "No cumulative cap"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What you may do on D-10",
+        "paragraphs": [
+          "Once you accept a job, you must **switch to E-7 before your first working day**. Working while on D-10 is treated as unauthorised employment, even if the company has already agreed to hire you."
+        ],
+        "items": [
+          "Apply, attend interviews and job fairs",
+          "Do an internship within the period stated on your visa",
+          "Take skills courses or prepare for TOPIK",
+          "**Not** sign a full employment contract and start work",
+          "**Not** open a shop or run a for-profit business"
+        ]
+      },
+      {
+        "heading": "Switching to E-7: the practical requirements",
+        "paragraphs": [
+          "E-7 is an employer-sponsored work visa and requires **a job in your field** and **a sponsoring company**. For E-7-1 you need a relevant bachelor's degree plus at least **1 year of experience**, or a master's degree; graduates of Korean universities may be exempt from the experience requirement in some cases.",
+          "The minimum base salary for E-7-1 in **2026** is **31,120,000 won a year**. Only base salary and fixed allowances count; meal money, transport and bonuses do not.",
+          "The file includes the employment contract, an apostilled degree, the company's business registration, financial statements and tax returns. Processing takes several weeks, so prepare before your D-10 expires."
+        ]
+      },
+      {
+        "heading": "Prepare while you are still studying",
+        "paragraphs": [
+          "Do not wait until graduation day to prepare. **The earlier you secure D-10, the more time you have for interviews**, and a visa gap is the hardest mistake to fix when job hunting."
+        ],
+        "items": [
+          "Take TOPIK 4 before your final year; it is the most common point exemption",
+          "Do an internship in your field so you have experience for your CV",
+          "Keep transcripts, internship certificates and a professor's reference letter",
+          "Track your D-2 expiry and file for D-10 at least a month before it ends"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I get D-10 with an associate degree?",
+        "a": "Yes. An associate or bachelor's degree from a Korean school meets the education requirement."
+      },
+      {
+        "q": "Can I work part-time on D-10?",
+        "a": "D-10 is not a work visa, so you cannot sign a full employment contract. Part-time work is only allowed with separate immigration approval, so ask 1345 first."
+      },
+      {
+        "q": "Can I apply for E-7 after I already have a job offer?",
+        "a": "You need the employment contract first, then you and the company apply to change to E-7. You may not start work before E-7 is granted."
+      }
+    ]
+  },
+  "doi-visa-e7-sau-tot-nghiep": {
+    "title": "Switching to an E-7 Visa After Graduation: Rules, Jobs, Documents",
+    "description": "From D-2 or D-10 to E-7 after graduation: you need a job matching an approved occupation code, a salary of at least KRW 31.12 million (2026), and full papers.",
+    "sections": [
+      {
+        "heading": "Short answer: possible, but not automatic",
+        "paragraphs": [
+          "You can change from D-2 or D-10 to E-7 inside Korea if you have a job offer that matches an approved occupation code, the right degree and a salary of at least **KRW 31.12 million a year** for E-7-1 professional status (1 February–31 December 2026). The visa does not change by itself when you graduate: you must file before your residence card expires."
+        ]
+      },
+      {
+        "heading": "E-7 reviews you and your employer",
+        "paragraphs": [
+          "E-7 is a work visa tied to a **specific occupation code**, not permission to take any job. Immigration looks at both sides: your documents (degree, experience, contract) and the company's standing (business status, taxes, ratio of Korean staff).",
+          "The occupation list is grouped into managers, professionals, office workers, service, agriculture and manufacturing skills. **The job description matters more than the job title** — choosing the wrong code is the most common reason an application is returned."
+        ],
+        "items": [
+          "E-7-1 professional: engineers, developers, designers, marketers, translators, researchers.",
+          "E-7-2 semi-professional and E-7-3 skilled: specialist chefs, welders, mechanics, repair technicians.",
+          "E-7-4 skilled workers: technical staff moving from E-9/E-10, assessed on points."
+        ]
+      },
+      {
+        "heading": "Degree requirements: three routes",
+        "paragraphs": [
+          "In principle you need a degree **in the same field** as the job plus one year of experience, or five years of experience without a degree. Graduates of Korean universities get an important exemption.",
+          "A four-year Korean bachelor's degree waives the one-year experience rule and **does not have to match the job field**; a Korean associate degree waives experience only when the job matches your major. That is why many students who changed fields still qualify for E-7."
+        ],
+        "items": [
+          "Master's degree or higher in the field: eligible with no experience.",
+          "Bachelor's in the field plus one year of experience after graduation.",
+          "Five years of relevant experience, no degree required.",
+          "Korean university graduate: one-year experience rule waived, major match waived."
+        ]
+      },
+      {
+        "heading": "Minimum salary by E-7 type in 2026",
+        "paragraphs": [
+          "The Ministry of Justice sets a salary floor for each category (Notice 2025-406). A contract below that figure is refused even when the company and your degree are otherwise fine."
+        ],
+        "table": {
+          "head": [
+            "Visa type",
+            "Minimum annual salary (2026)"
+          ],
+          "rows": [
+            [
+              "E-7-1 Professional",
+              "KRW 31.12 million"
+            ],
+            [
+              "E-7-2 Semi-professional",
+              "KRW 25.89 million"
+            ],
+            [
+              "E-7-3 General skilled",
+              "KRW 25.89 million"
+            ],
+            [
+              "E-7-4 Skilled worker",
+              "KRW 26.00 million"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Documents and filing order",
+        "paragraphs": [
+          "File at the immigration office covering your address, **before your residence card expires**. If you are on D-10 with a signed contract, you change status in Korea and do not need to fly home."
+        ],
+        "items": [
+          "Company papers: business registration, corporate registry, tax certificate, list of insured employees.",
+          "Personal papers: passport, residence card, degree and transcript (apostilled or legalised where required).",
+          "Job papers: employment contract, detailed job description, statement explaining why a foreign hire is needed.",
+          "Change-of-status form and the fee in force at the time you file."
+        ]
+      },
+      {
+        "heading": "Common reasons applications are refused",
+        "paragraphs": [
+          "The three most common mistakes: **an occupation code that does not match the duties**, a company with fewer than five Korean employees that mainly serves the domestic market, and a salary below the floor. For occupations covered by domestic-employment protection, foreign staff may make up at most **20%** of Korean employees; advanced-industry sectors may reach 50% with a government recommendation.",
+          "One change to watch: the Ministry of Justice has announced an **E-7-M** visa for graduates of Korean technical colleges, aimed at keeping people already educated and settled in Korea. Rules change by year, so confirm with the 1345 hotline or HiKorea before filing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "I am on D-10. Can I start work as soon as I sign a contract?",
+        "a": "No. You may work only after E-7 is granted or your eligibility is confirmed. Working before the status change violates the Immigration Act and can affect your next extension."
+      },
+      {
+        "q": "Can I get E-7 if my degree is in a different field?",
+        "a": "Yes, if you graduated from a four-year Korean university: the major-match and one-year experience rules are waived, provided you can show why the hire is necessary. Associate-degree holders must still work in their major field."
+      },
+      {
+        "q": "Is the KRW 31.12 million figure base pay or does it include allowances?",
+        "a": "It is the minimum annual salary that must appear in the contract for visa purposes. Separate base pay, fixed allowances and bonuses clearly in your file, because reviewers may count only fixed components."
+      }
+    ]
+  },
+  "diem-f2-7-du-hoc-sinh": {
+    "title": "F-2-7 Points for International Students: Score Table and the 80 Mark",
+    "description": "F-2-7 needs 80 of 170 points and the right applicant category. See the age, education, Korean and income scores plus the route from D-2 to long-term residence.",
+    "sections": [
+      {
+        "heading": "Short answer: 80 points, but points alone are not enough",
+        "paragraphs": [
+          "F-2-7 requires **80 of 170 points** on the Ministry of Justice score sheet. Points are only one condition: you must also fit one of five applicant categories, such as the professional route with three years of residence (waived if last year's income was at least KRW 40 million) or the study-talent route for a Korean master's degree."
+        ]
+      },
+      {
+        "heading": "The F-2-7 score table in force",
+        "paragraphs": [
+          "The four core items total 130 points, plus up to 40 bonus points and up to 70 points in deductions. The table below follows Ministry of Justice Notice 2025-408, effective 24 October 2025.",
+          "Note that **ages 25–29 score highest (25)**, not the youngest group. After 40, age points fall sharply, so income and education have to carry the total."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Max points",
+            "How it is measured"
+          ],
+          "rows": [
+            [
+              "Age",
+              "25",
+              "Date of birth in your passport on the filing date"
+            ],
+            [
+              "Education",
+              "25",
+              "STEM master's 20, other master's 17"
+            ],
+            [
+              "Korean ability",
+              "20",
+              "TOPIK 5–6 or KIIP Stage 5 scores 20"
+            ],
+            [
+              "Annual income",
+              "60",
+              "Tax office income certificate"
+            ],
+            [
+              "Bonus",
+              "+40",
+              "KIIP 5, top university, Korean degree, volunteering"
+            ],
+            [
+              "Deductions",
+              "-70",
+              "Immigration violations or criminal penalties"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Income is the heaviest item",
+        "paragraphs": [
+          "Income accounts for 60 of the 130 common points, nearly half the base score. It is measured on the **taxable income certificate** for the latest year, not the salary in your contract, so untaxed allowances do not count."
+        ],
+        "table": {
+          "head": [
+            "Annual income",
+            "Points"
+          ],
+          "rows": [
+            [
+              "KRW 100 million and above",
+              "60"
+            ],
+            [
+              "KRW 90–99 million",
+              "58"
+            ],
+            [
+              "KRW 80–89 million",
+              "56"
+            ],
+            [
+              "KRW 70–79 million",
+              "53"
+            ],
+            [
+              "KRW 60–69 million",
+              "50"
+            ],
+            [
+              "KRW 50–59 million",
+              "45"
+            ],
+            [
+              "KRW 40–49 million",
+              "40"
+            ],
+            [
+              "KRW 30–39 million",
+              "30"
+            ],
+            [
+              "Minimum wage to under KRW 30 million",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Bonuses, deductions and deadlines",
+        "paragraphs": [
+          "The bonus that matters most for students is **KIIP Stage 5: 10 points**, on top of the 20 Korean-ability points, for 30 points linked to Korean in total — more than TOPIK 6 (20 maximum). A Korean master's adds 7 points, a Korean bachelor's 5; a university in the QS top 500 or THE top 200 adds more (20 for a master's, 15 for a bachelor's).",
+          "Deductions can wipe out that advantage: an immigration penalty of KRW 3 million or more costs 30 points, a criminal fine of KRW 3 million or more costs 40. Some violations disqualify you outright rather than costing points."
+        ]
+      },
+      {
+        "heading": "The route from an international student",
+        "paragraphs": [
+          "The usual path is D-2 → D-10 → E-7 → F-2-7. With a Korean master's degree, the study-talent category lets you apply within **five years** of graduation, as long as you hold a job in the E-1 to E-7 range.",
+          "The three examples below show that the gap between passing and failing is often a few points."
+        ],
+        "table": {
+          "head": [
+            "Profile",
+            "Age",
+            "Education",
+            "Korean",
+            "Income",
+            "Total"
+          ],
+          "rows": [
+            [
+              "32, non-STEM bachelor's, TOPIK 4, KRW 45 million",
+              "23",
+              "15",
+              "15",
+              "40",
+              "93"
+            ],
+            [
+              "29, STEM bachelor's, KIIP 5, KRW 38 million",
+              "25",
+              "17",
+              "20 (+10)",
+              "30",
+              "102"
+            ],
+            [
+              "26, Korean STEM master's, TOPIK 5, KRW 32 million",
+              "25",
+              "20 (+7)",
+              "20",
+              "30",
+              "102"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Cost and length of stay granted",
+        "paragraphs": [
+          "Your score sets the residence period: 80–109 points gives one year, 110–119 two years, 120–129 three years, and 130 or more (or income of at least KRW 50 million) five years. The change-of-status fee is **KRW 100,000**, extension KRW 60,000, with a 20% discount online.",
+          "F-2-7 is not tied to one employer: you can change jobs without a new sponsor, and time on F-2-7 counts toward the F-5 permanent-residence requirements later."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can a fresh bachelor's graduate apply for F-2-7 right away?",
+        "a": "Usually not. The professional route needs three years of lawful residence, or last year's income of at least KRW 40 million to waive it. The faster path is to work on E-7, build one year of income, then score, or take a master's to enter the study-talent category."
+      },
+      {
+        "q": "Is TOPIK mandatory for F-2-7?",
+        "a": "No, but without Korean you lose up to 20 core points. If high income still takes you past 80, you can apply with no TOPIK at all."
+      },
+      {
+        "q": "Is the score checked again at extension?",
+        "a": "Yes. Immigration recalculates your points at extension and uses the result to set the period granted, so a drop in income can shorten your stay."
+      }
+    ]
+  },
+  "luong-khoi-diem-han-quoc": {
+    "title": "Starting Salaries in Korea for New Graduates",
+    "description": "Starting pay in Korea by industry and company size: the E-7 floor of KRW 31.12 million a year, 30–36 million at SMEs, 45–60 million at large groups (2026).",
+    "sections": [
+      {
+        "heading": "Short answer: KRW 31.12 million floor, KRW 30–60 million in practice",
+        "paragraphs": [
+          "A foreign graduate on E-7-1 must have a contract of at least **KRW 31.12 million a year** (2026). In practice, small and mid-sized firms pay around KRW 30–36 million, while large groups and the semiconductor and IT sectors pay KRW 45–60 million. The statutory minimum wage is KRW 10,320 an hour, or KRW 2,156,880 a month."
+        ]
+      },
+      {
+        "heading": "By company size",
+        "paragraphs": [
+          "A Korea Enterprises Federation (KEF) survey published in January 2025, using 2023 wage data, shows the gap between large and small employers. These figures are for **Korean new graduates** and serve as a benchmark for foreign hires.",
+          "For foreign workers, the E-7 floor is higher than the starting pay at firms with fewer than five staff, so most compliant jobs sit in the KRW 30 million-plus band."
+        ],
+        "table": {
+          "head": [
+            "Company size",
+            "Average starting salary a year"
+          ],
+          "rows": [
+            [
+              "All companies",
+              "KRW 36.75 million"
+            ],
+            [
+              "300 or more employees",
+              "KRW 50.01 million"
+            ],
+            [
+              "Fewer than 300 employees",
+              "KRW 32.38 million"
+            ],
+            [
+              "30–299 employees",
+              "KRW 35.95 million"
+            ],
+            [
+              "5–29 employees",
+              "KRW 30.70 million"
+            ],
+            [
+              "Fewer than 5 employees",
+              "KRW 27.31 million"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "By industry and type of employer",
+        "paragraphs": [
+          "Industry gaps mostly follow whether the sector has large conglomerates. Semiconductors and IT lead; car manufacturing and electronics follow; services, hotels and retail tend to sit near the minimum wage.",
+          "The table below shows estimated 2026 starting pay at large employers, based on recruitment-market data. These are entry-level figures and exclude performance bonuses."
+        ],
+        "table": {
+          "head": [
+            "Company/sector",
+            "Starting salary a year"
+          ],
+          "rows": [
+            [
+              "SK Hynix (semiconductors)",
+              "KRW 60–65 million"
+            ],
+            [
+              "Samsung Electronics DS (semiconductors)",
+              "KRW 55–62 million"
+            ],
+            [
+              "Naver, Kakao (IT)",
+              "KRW 50–60 million"
+            ],
+            [
+              "Hyundai Motor (cars)",
+              "KRW 48–55 million"
+            ],
+            [
+              "LG Electronics (electronics)",
+              "KRW 45–52 million"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Why the same degree earns different pay",
+        "paragraphs": [
+          "Four factors decide: **company size**, the E-7 occupation code (some occupations have their own floor), whether the sector is prioritised, and Korean ability. For the same marketing role, a TOPIK 5 holder is usually paid more than an English-only speaker at a domestic firm.",
+          "One factor is rarely mentioned: hiring cost and visa processing time lead many small firms to pay less but offer flexible hours or housing support. Compare the whole package, not just base pay."
+        ]
+      },
+      {
+        "heading": "How to read a Korean salary offer",
+        "paragraphs": [
+          "Salaries in Korea are usually quoted **gross**, before tax and insurance. Take-home pay is lower, and the gap grows with income. When comparing two offers, put both on the same basis.",
+          "Three questions for the recruiter: what is the base salary, which allowances are fixed, and how are the New Year and performance bonuses calculated. For E-7, base pay also decides your extension and your F-2-7 score later (the waiver threshold is KRW 40 million)."
+        ],
+        "items": [
+          "Check that annual pay meets the E-7 floor for your exact visa type.",
+          "Ask whether meal and transport allowances are taxable.",
+          "Confirm whether bonuses count toward the income used for visa review.",
+          "Compare take-home pay after insurance and tax, not gross."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can a foreign graduate be paid below the E-7 floor?",
+        "a": "Not on E-7-1. A contract under KRW 31.12 million a year will not be approved. Lower floors apply to E-7-2 and E-7-3 (KRW 25.89 million) and E-7-4 (KRW 26 million)."
+      },
+      {
+        "q": "Is KRW 30 million a year enough to live in Seoul?",
+        "a": "It covers a frugal life: about KRW 2.5 million a month before tax, and less after insurance and tax. If you rent privately, budget for the deposit and maintenance fee, which rarely appear in salary advertising."
+      },
+      {
+        "q": "Does a master's degree raise starting pay?",
+        "a": "No rule obliges a company to pay more for a master's. The advantage lies in specialist roles, E-7 eligibility and F-2-7 points, not an automatic pay scale."
+      }
+    ]
+  },
+  "cong-ty-han-tuyen-nguoi-nuoc-ngoai": {
+    "title": "How Korean Companies Hire Foreigners: Channels, Korean Skills, Traps",
+    "description": "Korean firms hire foreigners through K-Work, Work24, job fairs and referrals. What TOPIK level matters, how occupation codes work and why the 20% cap applies.",
+    "sections": [
+      {
+        "heading": "Short answer: four channels, one legal condition",
+        "paragraphs": [
+          "Korean companies hire foreign staff mainly through **K-Work, the Work24 portal, university job fairs and internal referrals**. A Korean certificate is not required by law, but TOPIK 3–5 is the practical bar. For occupations covered by domestic-employment protection, foreign staff may fill at most 20% of Korean employees."
+        ]
+      },
+      {
+        "heading": "Which companies actually need people",
+        "paragraphs": [
+          "A September 2025 survey by the Korea Federation of SMEs (KBIZ) of 503 firms that hired foreign workers found that **93.8% already employ foreign staff**, 98.2% plan to keep or raise that number, and 55.5% expect to hire more within three years.",
+          "The opportunity is therefore not mainly at conglomerates but at mid-sized manufacturers, food processing and service firms in the provinces. The trade-off is usually lower pay and less stability."
+        ]
+      },
+      {
+        "heading": "Four channels that work",
+        "paragraphs": [
+          "Use at least two in parallel: one official channel so your record is verifiable, and one direct channel to speed up responses."
+        ],
+        "table": {
+          "head": [
+            "Channel",
+            "Best for",
+            "Note"
+          ],
+          "rows": [
+            [
+              "K-Work (Ministry of SMEs and Startups)",
+              "International students seeking work in Korea",
+              "Dedicated student portal, many SME listings"
+            ],
+            [
+              "Work24 (고용24)",
+              "Full-time roles with visa checks",
+              "Listings state TOPIK and visa requirements"
+            ],
+            [
+              "International student job fairs",
+              "Final-year students and recent graduates",
+              "Seasonal events in Seoul, Busan and provincial cities"
+            ],
+            [
+              "Referrals, professors, alumni",
+              "Any role",
+              "Highest success rate but takes time to build"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Korean ability: how much is enough",
+        "paragraphs": [
+          "No law requires TOPIK for E-7. Employers, however, need you to work with Korean colleagues, so **TOPIK 3 is the minimum in manufacturing**, and TOPIK 4–5 for office, sales and customer-facing roles.",
+          "If you plan to stay long term, KIIP Stage 5 is the better investment: it covers workplace communication, gives 20 Korean-ability points and 10 bonus points for F-2-7. At IT firms or companies with international clients, good English can offset some Korean, but rarely all of it."
+        ]
+      },
+      {
+        "heading": "Legal traps when accepting a job",
+        "paragraphs": [
+          "Three ways to lose money and your visa: working before E-7 is granted, joining a company that cannot sponsor you, and changing jobs without permission. The contract must match the approved occupation code; moving to different duties can be treated as activity outside your status.",
+          "Companies with fewer than five Korean employees that mainly serve the domestic market face restrictions on E-7 hiring. The company must also have no unpaid taxes and no ban on inviting foreign workers."
+        ]
+      },
+      {
+        "heading": "How to get more interview calls",
+        "paragraphs": [
+          "Foreign applicants are often filtered out by software for missing information, not for lack of ability. Write your CV in Korean, state your visa type and expiry date, and describe experience with the same verbs as the job posting."
+        ],
+        "items": [
+          "Put your current visa, work rights and remaining validity at the top of the CV.",
+          "Give two or three measurable results instead of a list of duties.",
+          "Name your university, major and TOPIK/KIIP level — Korean recruiters filter on these.",
+          "Prepare a short explanation of the occupation code to send at the interview stage."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I get a Korean company job without TOPIK?",
+        "a": "Yes, mainly at IT firms, startups or companies with international clients where English is the working language. The range of roles is narrower and pay is usually lower than for candidates with TOPIK 4 or above."
+      },
+      {
+        "q": "Can a small company sponsor an E-7 visa?",
+        "a": "Yes, but it is restricted if the firm has fewer than five Korean employees and mainly serves the domestic market. It must also have no unpaid taxes and no ban on hiring foreign workers."
+      },
+      {
+        "q": "I am on D-10. Can I start work and apply for the visa afterwards?",
+        "a": "No. E-7 must be granted before you start. Working first can lead to a fine and affect your next application."
+      }
+    ]
+  },
+  "hoc-thac-si-o-han-quoc": {
+    "title": "Should You Do a Master's in Korea After Your Bachelor's?",
+    "description": "A master's in Korea: two years, KRW 8–30 million in tuition if self-funded, or GKS covering tuition plus KRW 1 million a month. Is it worth it, and which visa?",
+    "sections": [
+      {
+        "heading": "Short answer: worth it if you plan to stay",
+        "paragraphs": [
+          "A Korean master's is worth it if you want to **stay and work long term**: you qualify for the F-2-7 study-talent category, education points rise from 17 to 20, you gain 7 points for a Korean degree, and the E-7 major-match rule is waived. If you want to start work now, two years is expensive compared with D-10 and then E-7."
+        ]
+      },
+      {
+        "heading": "The real cost of two years",
+        "paragraphs": [
+          "Korean graduate tuition is charged per semester, and a master's usually runs four semesters. The table shows **one semester** of tuition at general graduate schools in 2025, from published university data.",
+          "The gap between national and private universities is large: for the same engineering field, a national university may charge KRW 3 million a semester while a top private university charges over KRW 7 million."
+        ],
+        "table": {
+          "head": [
+            "Type of university",
+            "Tuition per semester",
+            "Total for 4 semesters"
+          ],
+          "rows": [
+            [
+              "National, humanities/social",
+              "KRW 2.0–2.7 million",
+              "KRW 8–11 million"
+            ],
+            [
+              "National, engineering",
+              "KRW 2.6–3.5 million",
+              "KRW 10–14 million"
+            ],
+            [
+              "Private, humanities/social",
+              "KRW 4.0–5.6 million",
+              "KRW 16–22 million"
+            ],
+            [
+              "Private, engineering",
+              "KRW 5.2–7.4 million",
+              "KRW 21–30 million"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Length and structure",
+        "paragraphs": [
+          "A Korean master's is usually **two years, four semesters**, combining coursework and a thesis. Some professional or industry-linked programmes finish in 18 months, but that is not the norm.",
+          "Without TOPIK 4 you will need another six months to a year of Korean study before the programme starts. In total, from day one to graduation can be 2.5–3 years — time with no full-time income."
+        ]
+      },
+      {
+        "heading": "The GKS-G scholarship: close to a full ride",
+        "paragraphs": [
+          "The Global Korea Scholarship, run by NIIED, is the most realistic way to study without paying tuition. Under the 2026 guidelines it covers **full tuition up to KRW 5 million a semester**, a **KRW 1 million monthly stipend**, round-trip airfare, KRW 20,000 a month in insurance and one year of Korean language training.",
+          "Graduate scholars also receive a research allowance of KRW 210,000 a month (humanities) or KRW 240,000 (sciences), plus KRW 500,000–800,000 toward thesis printing. Basic conditions: under 40, no Korean citizenship, and a GPA of at least 2.64/4.0, 80%, or top 20% of the class."
+        ]
+      },
+      {
+        "heading": "The real value: visa, points, pay",
+        "paragraphs": [
+          "The clearest value is the visa path. The study-talent category lets a Korean master's graduate apply for F-2-7 within **five years** of graduation, provided they hold a job in the E-1 to E-7 range. On points, a STEM master's earns 20 for education (a bachelor's earns 17), plus 7 for a Korean degree; a university in the QS top 500 or THE top 200 adds 20.",
+          "On pay, no rule requires companies to pay master's holders more. The advantage is in specialist and R&D roles and in promotion prospects, not an automatic salary scale."
+        ]
+      },
+      {
+        "heading": "When to do it and when not to",
+        "paragraphs": [
+          "Do it if you have a GKS scholarship or a lab stipend, want to work in R&D, or need a stable route to stay in Korea without depending on one sponsoring employer.",
+          "Skip it if you already have a good E-7 job, only want a pay rise now, or would borrow money for private tuition with no plan to stay. In that case, a year of work brings income and F-2-7 points faster."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need Korean to do a master's in Korea?",
+        "a": "No. Many programmes are taught entirely in English, especially in engineering and science. Korean still matters for daily life, internships and job hunting after graduation."
+      },
+      {
+        "q": "Can I stay and work after finishing?",
+        "a": "Yes. You can switch to D-10 to job hunt, or apply for E-7 once you have a contract. With a Korean master's and an E-1 to E-7 job within five years, you fall under the F-2-7 study-talent category."
+      },
+      {
+        "q": "Does GKS require work experience?",
+        "a": "No. The main conditions are a bachelor's degree, being under 40, meeting the minimum GPA and holding no Korean citizenship. Work experience helps in selection but is not mandatory."
+      }
+    ]
+  },
+  "chi-phi-sinh-hoat-seoul-va-tinh": {
+    "title": "Cost of living in Seoul vs provincial Korea: how big is the gap?",
+    "description": "Seoul costs about 250,000 won more per month than Daejeon for the same lifestyle, almost all of it rent. Rent, food and transport prices as of December 2026.",
+    "sections": [
+      {
+        "heading": "How much more expensive is Seoul?",
+        "paragraphs": [
+          "Seoul is dearer than the provinces mainly because of **rent**, not meals or subway fares. Numbeo's December 2026 data puts a central Seoul one-bedroom at 1,281,250 won a month, against 500,000 won in Daejeon. A subway ride differs by 50 won and a cheap meal by 1,500 won, so the same lifestyle costs **250,000–300,000 won more a month**."
+        ]
+      },
+      {
+        "heading": "Rent and everyday prices",
+        "paragraphs": [
+          "The figures below are average user-reported prices on Numbeo, updated December 2026. They cover whole apartments rather than student rooms, which makes them higher than what most students pay, but they are consistent enough to compare the two cities.",
+          "A figure closer to student reality: a Dabang survey published in August 2026 found that 33 m² rooms near ten major Seoul universities rent for **625,000 won**, plus an **84,000 won** maintenance fee, or 709,000 won a month, based on a 10 million won deposit."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Seoul",
+            "Daejeon"
+          ],
+          "rows": [
+            [
+              "One-bedroom, city centre (won/month)",
+              "1,281,250",
+              "500,000"
+            ],
+            [
+              "Cheap meal at a restaurant",
+              "12,000",
+              "10,500"
+            ],
+            [
+              "Single subway ride",
+              "1,550",
+              "1,500"
+            ],
+            [
+              "Electricity, water, waste for 85 m²",
+              "258,032",
+              "240,000"
+            ],
+            [
+              "Taxi base fare",
+              "4,800",
+              "4,650"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The deposit is the real barrier",
+        "paragraphs": [
+          "Renting in Korea is not just a monthly payment. You pay a deposit up front, and the Dabang survey prices rooms on a **10 million won** deposit; full apartments require far more. The deposit is returned when the contract ends, but you need the cash on day one.",
+          "If your starting budget is tight, a university dormitory is the way to avoid that deposit. In exchange you accept curfews and usually share a room with two to four people."
+        ]
+      },
+      {
+        "heading": "Food and transport barely differ",
+        "paragraphs": [
+          "A cheap meal costs 12,000 won in Seoul, 10,500 won in Daejeon and 10,000 won in Busan. If you cook, the gap disappears because grocery prices are broadly the same nationwide.",
+          "Transport: a subway ride is 1,550 won in Seoul and 1,500 won in Daejeon. At 44 rides a month you spend 68,200 won in Seoul and 66,000 won in Daejeon. A 2,200 won difference is no reason to choose a city."
+        ]
+      },
+      {
+        "heading": "A realistic monthly budget",
+        "paragraphs": [
+          "The table below is HaechiVN's estimate from the prices cited above: a rented room, breakfast and dinner cooked at home, lunch at the university cafeteria, and two subway rides a day for 22 days.",
+          "A more comfortable month — eating out twice a day and renting a better room — lands around **1.6 million won** in Seoul and **1.2 million won** in Daejeon."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Seoul",
+            "Daejeon"
+          ],
+          "rows": [
+            [
+              "Housing (rented room)",
+              "709,000",
+              "500,000"
+            ],
+            [
+              "Food",
+              "300,000",
+              "270,000"
+            ],
+            [
+              "Transport (44 rides)",
+              "68,200",
+              "66,000"
+            ],
+            [
+              "Electricity, water, internet",
+              "120,000",
+              "110,000"
+            ],
+            [
+              "Total",
+              "1,197,200",
+              "946,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "So where should you study?",
+        "paragraphs": [
+          "If scholarships and programmes are equal, studying outside Seoul saves roughly **3 million won a year** in rent. That is close to one semester of tuition at a public university.",
+          "In return, Seoul offers more part-time jobs, more recruitment events and a denser Vietnamese community. Count the extra income, not only the extra cost.",
+          "A common path: spend year one in a provincial city to settle in, then move to Seoul in year three if your programme offers exchanges or internships there."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much does a month in Seoul cost?",
+        "a": "About 1.2 million won on a tight budget: 709,000 won for a room, 300,000 won for food, 68,200 won for transport and 120,000 won for utilities and internet. A comfortable month runs about 1.6 million won."
+      },
+      {
+        "q": "Is provincial Korea really cheaper?",
+        "a": "Yes, mostly because of rent: 500,000 won for a one-bedroom in Daejeon versus 1,281,250 won in central Seoul. Food and transport are almost identical."
+      },
+      {
+        "q": "Should I live in a dormitory?",
+        "a": "Yes, if you have just arrived and do not have a 10 million won deposit. Dorms usually include utilities and need no deposit, but they set curfews and often require sharing."
+      }
+    ]
+  },
+  "an-uong-tiet-kiem-han-quoc": {
+    "title": "Eating cheaply in Korea: is 200,000 won a month enough?",
+    "description": "International students spend 200,000–300,000 won a month on food when they cook. Grocery prices, cafeterias, convenience-store lunches and three budget tiers.",
+    "sections": [
+      {
+        "heading": "What does a month of food cost?",
+        "paragraphs": [
+          "According to Study in Korea (NIIED), international students spend **200,000–300,000 won a month** on food, and a university cafeteria meal costs 5,000–15,000 won. That figure only holds if you cook most meals: eating out twice a day at 12,000 won a meal already reaches 720,000 won a month."
+        ]
+      },
+      {
+        "heading": "What groceries actually cost",
+        "paragraphs": [
+          "These are Seoul averages from Numbeo, updated December 2026. In provincial cities vegetables and meat are slightly cheaper, while imported goods cost about the same.",
+          "A kilogram of chicken breast at 15,195 won covers five to six meals. A kilogram of rice at 5,608 won makes about ten bowls. Those two items keep a meal around 3,000 won."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Price (won)"
+          ],
+          "rows": [
+            [
+              "White rice, 1 kg",
+              "5,608"
+            ],
+            [
+              "Eggs, 12",
+              "4,895"
+            ],
+            [
+              "Chicken breast, 1 kg",
+              "15,195"
+            ],
+            [
+              "Beef, 1 kg",
+              "45,467"
+            ],
+            [
+              "Milk, 1 litre",
+              "2,858"
+            ],
+            [
+              "White bread, 500 g",
+              "4,170"
+            ],
+            [
+              "Onions, 1 kg",
+              "3,239"
+            ],
+            [
+              "Potatoes, 1 kg",
+              "4,516"
+            ],
+            [
+              "Bananas, 1 kg",
+              "3,937"
+            ],
+            [
+              "Tomatoes, 1 kg",
+              "6,714"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Four ways to eat, four price points",
+        "paragraphs": [
+          "The table converts to a 30-day month using the prices above: a home-cooked meal at 2,000–3,500 won, a cafeteria meal at 5,000–15,000 won, a convenience-store lunch box at 4,300 won and a cheap restaurant meal at 12,000 won.",
+          "The notable point: three convenience-store meals a day are cheaper than eating out but dearer than cooking, and short on vegetables. The campus cafeteria is convenient, not cheap."
+        ],
+        "table": {
+          "head": [
+            "Way of eating",
+            "Per day",
+            "Per month"
+          ],
+          "rows": [
+            [
+              "Home-cooked, all three meals",
+              "6,000–10,500",
+              "180,000–315,000"
+            ],
+            [
+              "Two home-cooked + one cafeteria",
+              "9,000–22,000",
+              "270,000–660,000"
+            ],
+            [
+              "Three convenience-store meals",
+              "7,600",
+              "228,000"
+            ],
+            [
+              "Three restaurant meals",
+              "36,000",
+              "1,080,000"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What can you cook in a dorm?",
+        "paragraphs": [
+          "Many dormitories ban gas stoves but allow induction hobs, rice cookers and microwaves in shared kitchens. Ask the dorm office for the list of permitted appliances before buying anything — a pot carried from Vietnam that turns out to be banned is just extra luggage.",
+          "The minimum kit is a small rice cooker, one frying pan, one pot, a cutting board, a knife and lunch boxes, bought at Daiso or a wholesale market. Cook two meals a day and the kit pays for itself within a few weeks."
+        ]
+      },
+      {
+        "heading": "Three budget tiers",
+        "paragraphs": [
+          "**Frugal — about 250,000 won:** cook almost everything, buy meat and vegetables at the market, use the cafeteria when the cheap menu is on.",
+          "**Moderate — about 350,000 won:** cook two meals, eat out two or three times a week, one or two coffees.",
+          "**Comfortable — about 500,000 won:** one restaurant meal a day without checking prices. Still well below the 720,000 won of eating out all day."
+        ]
+      },
+      {
+        "heading": "Five ways to cut the food bill",
+        "paragraphs": [
+          "None of these requires buying anything extra; they only change how you shop and cook."
+        ],
+        "items": [
+          "**The 1,000 won breakfast:** since 2026, around 200 universities offer students breakfast for 1,000 won, with the government and the university covering the rest.",
+          "**Convenience-store happy hour:** 1+1 and 2+1 deals usually cover milk, noodles and snacks, and near-expiry items are heavily discounted in the evening.",
+          "**Buy by the kilogram at the market:** meat, vegetables and eggs cost less than at supermarkets, but go in the morning because markets close in the early afternoon.",
+          "**Cook once, eat twice:** make rice and meat for two or three portions, refrigerate and reheat the next day.",
+          "**Do not skip meals to save:** medicine and lost study time cost more than the money you save."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is 200,000 won a month enough for food?",
+        "a": "Enough if you cook almost everything and buy ingredients at a market. That works out to about 6,700 won a day, or two to three home-cooked meals."
+      },
+      {
+        "q": "Is the campus cafeteria cheaper than cooking?",
+        "a": "Not really. A cafeteria meal costs 5,000–15,000 won, while a home-cooked meal costs about 2,000–3,500 won. The cafeteria is more convenient, not cheaper."
+      },
+      {
+        "q": "Should I eat at convenience stores every day?",
+        "a": "Only when you are busy. Three convenience-store meals cost about 7,600 won a day, less than eating out but short on vegetables and usually high in salt."
+      }
+    ]
+  },
+  "the-tmoney-giao-thong-han-quoc": {
+    "title": "T-money and transport prices in Korea 2026: subway, taxi, saving tips",
+    "description": "A T-money card costs 3,000 won, a subway ride 1,550 won since 28 June 2025, and a taxi starts at 4,800 won. Fares and money-saving tips for students in Korea.",
+    "sections": [
+      {
+        "heading": "What does getting around cost?",
+        "paragraphs": [
+          "A blank T-money card costs about **3,000 won**, a single subway ride **1,550 won** (since 28 June 2025) and a city bus ride 1,500 won. Two rides a day for 22 days comes to 68,200 won a month — roughly 1.3 million dong. These are capital-area fares, applied in Seoul, Gyeonggi, Incheon and on Korail lines."
+        ]
+      },
+      {
+        "heading": "Fare table",
+        "paragraphs": [
+          "The prices below are Seoul list prices as of December 2026. The monthly pass figure comes from Numbeo; the rest follow city and operator notices."
+        ],
+        "table": {
+          "head": [
+            "Type",
+            "Price (won)"
+          ],
+          "rows": [
+            [
+              "Blank T-money card",
+              "3,000"
+            ],
+            [
+              "Subway, card fare",
+              "1,550"
+            ],
+            [
+              "Subway, paper ticket",
+              "1,650"
+            ],
+            [
+              "City bus",
+              "1,500"
+            ],
+            [
+              "Village bus",
+              "1,200"
+            ],
+            [
+              "Monthly pass (reference)",
+              "63,500"
+            ],
+            [
+              "Taxi base fare (first 1.6 km)",
+              "4,800"
+            ],
+            [
+              "Taxi, each additional km",
+              "800"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Buying, topping up and refunding",
+        "paragraphs": [
+          "Buy one at a convenience store (GS25, CU, 7-Eleven, Emart24) or from a ticket machine in a station. Top up with cash at the counter or a machine, in multiples of 1,000 won.",
+          "The card works nationwide and does not expire. You can refund the remaining balance before leaving the country, and keeping the card is fine too because it still works on your next trip."
+        ]
+      },
+      {
+        "heading": "Three mistakes that cost you money",
+        "paragraphs": [
+          "Most extra charges come from how you travel, not from the fare itself. These three are the most common among new students."
+        ],
+        "items": [
+          "**Not tapping out:** the system does not know where you exited, so your next tap is charged as a new journey and you lose the transfer discount.",
+          "**Buying a paper ticket:** 100 won more per ride and no free transfer.",
+          "**Riding beyond 10 km:** the base fare covers the first 10 km, with 100 won added for each further segment."
+        ]
+      },
+      {
+        "heading": "Taxis and ride-hailing apps",
+        "paragraphs": [
+          "A Seoul taxi starts at **4,800 won** for the first 1.6 km, then about **800 won** per kilometre, with a night surcharge from 22:00 to 04:00. Travelling alone, a taxi costs several times a subway fare, so use one for groups or genuine urgency.",
+          "The common app is **Kakao T**, alongside UT and TABA. Kakao T hails both regular and branded taxis; with branded taxis the fare is shown before you confirm."
+        ]
+      },
+      {
+        "heading": "How to spend less on transport",
+        "paragraphs": [
+          "**K-패스:** refunds 20% for riders aged 35 and over, 30% for ages 19–34 and 53.3% for low-income households, provided you take at least 15 trips a month. The refund arrives the following month.",
+          "**Walking and public bikes:** Ttareungyi has stations across Seoul, and trips under 2 km are often faster by bike because you skip the platforms.",
+          "**Avoid taxis after 22:00:** the night surcharge is added to the base fare, so even a short ride costs noticeably more than in daytime."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much is a T-money card?",
+        "a": "About 3,000 won for a blank card, not including credit. Character or limited-edition cards cost more."
+      },
+      {
+        "q": "How much does a month of subway travel cost?",
+        "a": "Two rides a day for 22 days is 68,200 won. If you buy a monthly pass, Numbeo lists a reference price of 63,500 won."
+      },
+      {
+        "q": "Are Seoul taxis expensive?",
+        "a": "The base fare is 4,800 won for 1.6 km, then about 800 won per kilometre, plus a 22:00–04:00 surcharge. Alone, a taxi costs several times a subway fare."
+      }
+    ]
+  },
+  "gui-tien-ve-viet-nam-tu-han": {
+    "title": "Sending money from Korea to Vietnam: fees, rates and legal limits",
+    "description": "KB Quick Send charges a flat 5,000 won, the reference rate is 1 won = 19.34 dong, and foreigners without income proof are capped at USD 50,000 a year.",
+    "sections": [
+      {
+        "heading": "How do you send money home?",
+        "paragraphs": [
+          "There are two common routes: a Korean bank transfer, or an international money-transfer service. For a few hundred thousand won at a time, **KB Quick Send** is the cheapest option inside the banking system: a flat **5,000 won** fee, arrival the same or next business day, and coverage of Vietnam.",
+          "The reference rate on 8 December 2026 was **1 won = 19.34 dong** according to Wise. Rates move constantly, so check again just before you send rather than trusting the figure in this article."
+        ]
+      },
+      {
+        "heading": "Comparing fees",
+        "paragraphs": [
+          "The table uses KB's fee schedule published in January 2026. A standard transfer charges a tiered fee plus a fixed cable charge, so one large transfer is much cheaper than several small ones.",
+          "Money-transfer services do not publish a single fee because it depends on the amount and the rate at the time. Compare what the recipient actually receives, not the headline fee."
+        ],
+        "table": {
+          "head": [
+            "Channel",
+            "Fee",
+            "Speed"
+          ],
+          "rows": [
+            [
+              "KB Quick Send",
+              "5,000 won",
+              "Same day – 1 business day"
+            ],
+            [
+              "KB standard transfer, under USD 500",
+              "5,000 + 8,000 = 13,000 won",
+              "1–3 days"
+            ],
+            [
+              "KB standard transfer, over USD 10,000",
+              "25,000 + 8,000 = 33,000 won",
+              "1–3 days"
+            ],
+            [
+              "International transfer service",
+              "Own schedule + rate margin",
+              "Minutes – 1 day"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "The legal limits you need to know",
+        "paragraphs": [
+          "For a foreign resident in Korea without income documents, the cap is **USD 50,000 a year**. That limit includes money sent abroad, deposits into your own foreign-currency account and spending on cards overseas.",
+          "With documents — an employment contract, payslips, a scholarship certificate — you can send up to the amount you can prove, with no USD 50,000 ceiling. Korean nationals without documents may send USD 100,000 a year.",
+          "Never split transfers to get around the cap. Regulators treat that as structuring and prosecute it; there are cases of people charged for breaking payments into thousands of small transfers."
+        ]
+      },
+      {
+        "heading": "The hidden cost is the exchange rate",
+        "paragraphs": [
+          "Banks do not usually call the rate margin a fee, but it is the largest cost. On 1,000,000 won, a 1% margin is 10,000 won — twice the KB Quick Send fee.",
+          "The receiving bank in Vietnam may deduct another charge. Ask whether inbound remittances are free, and use a branch that handles remittances rather than a plain account."
+        ]
+      },
+      {
+        "heading": "Sending while you are still studying",
+        "paragraphs": [
+          "Scholarships and part-time wages are the two legitimate sources. Keep your employment contract, payslips and scholarship certificate — the bank may ask once the amount grows.",
+          "If your parents send money to you and you send it back, explain the source when you transact. Repeated back-and-forth with the same person tends to trigger longer checks."
+        ]
+      },
+      {
+        "heading": "Checklist before you hit send",
+        "paragraphs": [
+          "These five steps take a few minutes and typically save hundreds of thousands of won a year."
+        ],
+        "items": [
+          "**Compare the bank rate with the mid-market rate:** if the gap exceeds 1.5%, look elsewhere.",
+          "**Combine small transfers into one:** the fee is fixed, so three transfers cost three times as much.",
+          "**Check the recipient's name and account number:** one wrong character means a correction fee or lost money.",
+          "**Keep the receipt and transaction number** until the recipient confirms the money arrived.",
+          "**Avoid sending just before a weekend or Korean holiday:** the transfer may sit until Monday."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much does it cost to send 1 million won to Vietnam?",
+        "a": "With KB Quick Send the fee is 5,000 won. The recipient gets about 19.3 million dong at 1 won = 19.34 dong, minus any fee charged by the Vietnamese bank."
+      },
+      {
+        "q": "How much can a foreigner send?",
+        "a": "USD 50,000 a year without income documents; with documents, up to the income you can prove. Splitting transfers to bypass the cap is not allowed."
+      },
+      {
+        "q": "Should I use a transfer service instead of a bank?",
+        "a": "Compare both the fee and the rate. For small amounts the flat 5,000 won KB Quick Send fee is hard to beat; for large amounts the rate margin matters more than the fee."
+      }
+    ]
+  },
+  "vay-hoac-tra-gop-hoc-phi-du-hoc-han": {
+    "title": "Loans and tuition instalments for studying in Korea: what is real?",
+    "description": "Korean banks rarely lend to international students: most use 2–4 tuition instalments, a Gwangju Bank loan up to 3 million won, or a BIDV loan at 7–13%.",
+    "sections": [
+      {
+        "heading": "Can you borrow for tuition in Korea?",
+        "paragraphs": [
+          "Yes, but with far fewer options than you would expect. Korean banks rarely lend tuition money to international students because you have no credit history and no stable income. Three routes genuinely exist: **instalments through your university**, **a small student loan**, and **a loan from a Vietnamese bank**.",
+          "University instalments are the most common route and carry no interest. The other two require paperwork and carry their own risks, so read the terms before signing."
+        ]
+      },
+      {
+        "heading": "Paying tuition in instalments",
+        "paragraphs": [
+          "Many universities split tuition into **two to four instalments** per semester, with online registration before a deadline. Jeonbuk National University (JBNU), for example, opens registration in February for the first semester and lets students choose two or four payments.",
+          "Not every university allows international students to use the scheme. Some state plainly in the notice that foreign students are excluded, so read your own university's notice rather than relying on another school's experience.",
+          "The risk: miss one instalment and the right is cancelled, with the remaining balance due immediately; staying overdue can lead to being deregistered for non-payment."
+        ]
+      },
+      {
+        "heading": "Borrowing from a Korean bank",
+        "paragraphs": [
+          "Products designed for international students are rare. **Gwangju Bank's TOGETHER student credit loan** was the first of its kind: **1–3 million won**, a minimum term of three months, open to students from 12 countries including Vietnam.",
+          "That covers part of a semester's tuition or a few months of living costs, not a full year. In exchange the paperwork is simple, the application runs through the bank's app and no collateral is required."
+        ],
+        "table": {
+          "head": [
+            "Route",
+            "Limit",
+            "Term / rate",
+            "Main condition"
+          ],
+          "rows": [
+            [
+              "University instalments",
+              "Full tuition for that semester",
+              "2–4 payments, no interest",
+              "Register on time; some universities exclude foreign students"
+            ],
+            [
+              "Gwangju Bank TOGETHER",
+              "1–3 million won",
+              "Minimum 3 months",
+              "Students from 12 countries enrolled in a Korean university"
+            ],
+            [
+              "Study loan in Vietnam (BIDV)",
+              "Up to 100% of costs",
+              "Up to 10 years, 7–13% a year",
+              "Collateral required"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Borrowing from Vietnam",
+        "paragraphs": [
+          "Vietnamese banks lend up to **100% of total study costs** for up to **10 years**, at a reference rate of **7–13% a year** according to BIDV's 2026 publication. Collateral such as land, property or a savings book is mandatory.",
+          "The loan is denominated in dong and your parents repay in dong. If the won weakens, the money you send home converts into fewer dong while the debt stays in dong — an exchange-rate risk that is easy to overlook."
+        ]
+      },
+      {
+        "heading": "Risks to understand before signing",
+        "paragraphs": [
+          "No loan is cheaper than a scholarship. Before borrowing, apply for university waivers and scholarship funds, because that money is never repaid."
+        ],
+        "items": [
+          "**Losing the instalment plan mid-semester:** one late payment makes the entire balance due at once.",
+          "**Visa renewal:** a D-2 extension needs a certificate showing tuition is paid; an unfinished instalment plan means no certificate.",
+          "**Floating rates:** Vietnamese study loans are usually fixed for the first year, then priced off deposit rates plus a margin.",
+          "**Payday loans and document services:** rates are extreme, and forged papers are a crime that can also cost you a visa.",
+          "**No credit history:** a small Korean loan repaid on time builds the record you need for later borrowing."
+        ]
+      },
+      {
+        "heading": "Which route should you choose?",
+        "paragraphs": [
+          "The practical order: scholarships and university waivers first, then instalments, then borrowing. Each step reduces the amount that accrues interest.",
+          "If you must borrow, a collateral-backed loan in Vietnam is usually cheaper than Korean consumer credit, but borrow only for tuition, not for living costs.",
+          "Before signing, calculate the total repayment rather than the first-year rate. A 7% loan repaid in equal instalments over 10 years costs nearly 40% of the original principal in interest."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can international students borrow tuition in Korea?",
+        "a": "Yes, but narrowly. The best-known option is Gwangju Bank's TOGETHER loan, up to 3 million won. Most tuition still comes from family savings or a loan taken in Vietnam."
+      },
+      {
+        "q": "Do tuition instalments charge interest?",
+        "a": "No, universities do not add interest. But you must register on time and never miss a payment, or the remaining balance falls due immediately."
+      },
+      {
+        "q": "What does a BIDV study loan require?",
+        "a": "Collateral such as property or a savings book, admission documents and proof of costs. The limit is up to 100% of costs, the term up to 10 years, and the reference rate 7–13% a year."
+      }
+    ]
+  },
+  "kham-benh-o-han-quoc-du-hoc-sinh": {
+    "title": "Seeing a Doctor in Korea: Clinic or Hospital, Booking and Costs",
+    "description": "Seeing a doctor in Korea: minor illness at a 의원 with no appointment, big hospitals need a referral. Copays of 30–60% and Korean phrases you need before you go.",
+    "sections": [
+      {
+        "heading": "Where should you go first when you feel unwell?",
+        "paragraphs": [
+          "For everyday problems like a cold, sore throat or stomach ache, go to a **의원** (private clinic) near you. These clinics are quick, usually take walk-ins, and you pay only about 30% of the bill. Save larger hospitals for serious cases or tests that need specialist equipment."
+        ]
+      },
+      {
+        "heading": "How do 의원, 병원 and large hospitals differ?",
+        "paragraphs": [
+          "**의원** is a clinic with one or a few departments, mostly outpatient. **병원** has inpatient beds and more departments, while a **종합병원** must have at least 100 beds and seven or more departments under the Medical Service Act, so it can handle more complex cases.",
+          "At the top is the **상급종합병원** (tertiary hospital), where serious illness is treated. You should bring a **진료의뢰서** (referral letter) from a clinic or lower-tier hospital. Without one you can still be seen, but you pay the full initial consultation fee and a higher share of the rest."
+        ],
+        "table": {
+          "head": [
+            "Facility",
+            "Best for",
+            "You pay (outpatient, insured, 2025)"
+          ],
+          "rows": [
+            [
+              "의원 (clinic)",
+              "Colds, sore throat, stomach ache, follow-ups",
+              "30%"
+            ],
+            [
+              "병원",
+              "Illness needing inpatient care or several departments",
+              "40%"
+            ],
+            [
+              "종합병원",
+              "Serious illness, tests and specialists",
+              "50%"
+            ],
+            [
+              "상급종합병원",
+              "Critical illness, complex cases",
+              "100% of consultation + 60% of the rest"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Booking and the steps of a visit",
+        "paragraphs": [
+          "Small clinics usually accept walk-ins. Take a number at the desk, fill in the **문진표** (patient information form) and wait to be called. If you want certainty, phone ahead or book through Naver Map or KakaoTalk when the clinic supports it.",
+          "In the room, describe your symptoms in simple Korean or open a translation app. The doctor examines you and writes a **처방전** (prescription); you pay at **수납** and collect the medicine from the pharmacy next door."
+        ],
+        "items": [
+          "Headache — 머리가 아파요",
+          "Fever — 열이 있어요",
+          "Cough — 기침이 나요",
+          "Stomach ache — 배가 아파요",
+          "I am allergic to medicine — 약 알레르기가 있어요",
+          "Do you speak English? — 영어 할 수 있어요?"
+        ]
+      },
+      {
+        "heading": "What will the visit cost?",
+        "paragraphs": [
+          "Under the National Health Insurance fee schedule for 2025, you pay **30%** at a 의원, **40%** at a 병원 and **50%** at a 종합병원. At a 상급종합병원 you pay 100% of the initial consultation and 60% of the remaining covered cost. Prescription medicine at the pharmacy also has a 30% copay.",
+          "Not everything is covered. **비급여** services such as cosmetic treatment, glasses, braces, premium rooms or elective tests are paid in full. Ask “이거 보험 되나요?” (is this covered?) before you agree if you want certainty.",
+          "Without insurance you pay 100% of the bill, so even a minor visit can become expensive. Among foreign residents who reported financial difficulty, **36.2%** said they had skipped care because of hospital costs in a survey published in 2026, so keep your insurance continuous."
+        ]
+      },
+      {
+        "heading": "What if you do not speak Korean?",
+        "paragraphs": [
+          "Large hospitals often have a **국제진료센터** (international clinic) with English-speaking staff. You can call **1345** for information in Vietnamese before you go, or ask your university's international office for a clinic used to foreign students.",
+          "On campus, the **health centre** is often free or very cheap for students, staffed by nurses and sometimes a doctor. It is the first stop for a cold, a sick note or a vaccination; if you need a specialist, they will point you to the right place.",
+          "Bring your **ARC** and insurance card if you have one. At reception, the two phrases you need are “예약했어요” (I have an appointment) and “처음 왔어요” (this is my first visit)."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much does one visit cost without insurance?",
+        "a": "You pay the full bill at that facility's rates, so the amount varies widely between a small clinic and a large hospital. Ask the desk for the price first, choose a 의원 for minor illness and complete your insurance registration as soon as you can. Do not rely on numbers you see online, because each hospital quotes differently."
+      },
+      {
+        "q": "Do I need to book ahead?",
+        "a": "Small clinics usually take walk-ins, but booking saves you a long wait. Hospitals and tertiary centres almost always require an appointment, and some departments ask for a referral. Calling ahead or checking Naver Map is the fastest way to confirm."
+      },
+      {
+        "q": "Can I use my university insurance instead of NHIS?",
+        "a": "No. University accident insurance covers only part of the cost and does not replace mandatory National Health Insurance. At the hospital, staff look you up by ARC number and apply NHIS benefits; private insurance, if you have it, usually means paying first and claiming a refund later."
+      }
+    ]
+  },
+  "muc-dong-bao-hiem-y-te-nhis-sinh-vien": {
+    "title": "NHIS Health Insurance for International Students: Formula, Reduction and Payment",
+    "description": "D-2 and D-4 students pay KRW 79,320 a month in 2026, 50% of the KRW 158,630 foreigner average. The formula, reduction rules and how to pay on time in 2026.",
+    "sections": [
+      {
+        "heading": "How much do international students pay for health insurance?",
+        "paragraphs": [
+          "In 2026, D-2 and D-4 students pay **KRW 79,320 a month**, which is 50% of the KRW 158,630 average for foreign subscribers. The amount includes health insurance and long-term care, starts when your alien registration is complete, and is due before the 25th of each month."
+        ]
+      },
+      {
+        "heading": "How the premium is calculated",
+        "paragraphs": [
+          "Long-stay foreigners are assessed like Korean residents: **monthly income × 7.19%** plus **property points × KRW 211.5** (2026 rates). If the result is below the average, NHIS charges the average instead of the calculated amount.",
+          "For students with little or no income and no property in Korea, the average is what applies in practice. In 2026 the foreign-subscriber average is **KRW 158,630**, made up of KRW 140,210 for health insurance and KRW 18,420 for long-term care. After the 50% reduction, you pay **KRW 79,320**.",
+          "That is a small rise from KRW 76,390 in 2025. Rates are set annually, so your January bill may differ from December of the previous year; check the new notice rather than relying on an old figure."
+        ],
+        "table": {
+          "head": [
+            "Component",
+            "2026 amount"
+          ],
+          "rows": [
+            [
+              "Health insurance rate",
+              "7.19%"
+            ],
+            [
+              "Long-term care rate",
+              "0.9448%"
+            ],
+            [
+              "Price per property point",
+              "KRW 211.5"
+            ],
+            [
+              "Foreign-subscriber average",
+              "KRW 158,630/month"
+            ],
+            [
+              "D-2, D-4 students after 50% reduction",
+              "KRW 79,320/month"
+            ],
+            [
+              "2025 amount",
+              "KRW 76,390/month"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Who gets the 50% reduction?",
+        "paragraphs": [
+          "**D-2** (degree study), **D-4** (language study), overseas Korean students and F-4 students get a 50% reduction. D-6 (religious) and G-1-6 holders get 30%.",
+          "The reduction also requires monthly income of **KRW 300,000 or less** and a property tax base of **KRW 135 million or less**. NHIS applies it automatically by residence code, but if your records do not match, you can still be charged the full amount.",
+          "If your first bill is higher than KRW 79,320, do not guess. Visit an NHIS branch or call **033-811-2000** to check before paying, because a small error can lead to arrears later."
+        ]
+      },
+      {
+        "heading": "How to pay, and what happens if you are late",
+        "paragraphs": [
+          "The bill is sent to the address you registered with NHIS. Pay **before the 25th** of each month for the following month by direct debit, virtual account, bank transfer, electronic payment, card at a branch, or the collection portal.",
+          "Set up **자동이체** (direct debit) and **환급사전계좌** (a refund account) so you do not forget and can receive any refund. When you move, update your address with NHIS and your university so the bill does not go missing.",
+          "Late payment does more than suspend your medical benefits. NHIS states that arrears can restrict visa extension, and contributions already paid are not refunded when you leave Korea."
+        ]
+      },
+      {
+        "heading": "Checking, correcting and leaving Korea",
+        "paragraphs": [
+          "You can check your premium and payment history in the **The건강보험** app or on the NHIS website. If something looks wrong, call **1577-1000** (press 7 for foreign-language service) or **033-811-2000** for Vietnamese.",
+          "Before leaving Korea for good, notify NHIS and keep your receipts and confirmation. Insurance does not refund contributions already paid, but these documents matter for closing your record and avoiding later claims.",
+          "When you return to study, you are registered again under your new ARC. Do not leave a long gap without checking, because benefits count only from the date you are re-registered."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does KRW 79,320 include long-term care insurance?",
+        "a": "Yes. The figure universities announce is the total monthly contribution, covering both health insurance and long-term care. If your bill lists them separately, add the two lines together before comparing."
+      },
+      {
+        "q": "Will a part-time job remove the 50% reduction?",
+        "a": "The reduction requires monthly income of KRW 300,000 or less and taxable property of KRW 135 million or less. If your income exceeds that and is recorded, the reduction may be adjusted. Ask NHIS before taking a job with higher pay."
+      },
+      {
+        "q": "Can unpaid insurance block my visa extension?",
+        "a": "It can. NHIS states that arrears restrict both medical benefits and visa extension. Before submitting an extension, check and clear any balance, because immigration checks this."
+      }
+    ]
+  },
+  "suc-khoe-tinh-than-du-hoc-sinh": {
+    "title": "Mental Health While Studying in Korea: Campus Counselling and Helplines",
+    "description": "Stress, insomnia and loneliness are common while studying abroad. Campus counselling is free; 109 and centres for foreigners can help when you need it.",
+    "sections": [
+      {
+        "heading": "Who should you turn to when your mental health dips?",
+        "paragraphs": [
+          "When your mental health dips, you do not have to manage alone. Most universities offer **free counselling**, usually open to international students, and you can book online or by email. In a crisis, call **109** or go to a centre for foreign residents."
+        ]
+      },
+      {
+        "heading": "What are the signs that you should seek help?",
+        "paragraphs": [
+          "Missing home, feeling low and being tired for the first few weeks is a normal reaction to a new environment. What matters is when these feelings **last more than two weeks** and start affecting your studies, sleep or relationships.",
+          "Signs that warrant support include insomnia or sleeping too much, a clear change in appetite, losing interest in things you used to enjoy, being unable to concentrate, persistent anxiety, or withdrawing from friends. Thoughts of harming yourself need help **immediately**, not later.",
+          "This is not a question of willpower or weakness. Like a fever or stomach pain, mental health can need assessment and treatment; the sooner you speak up, the less you carry alone."
+        ]
+      },
+      {
+        "heading": "Campus counselling: free and confidential",
+        "paragraphs": [
+          "Most Korean universities have a **학생상담센터** (student counselling centre) staffed by professional counsellors. The first session is usually a conversation to understand the problem; together you then set goals and a number of sessions. What you say is confidential and is not recorded in your academic file.",
+          "For example, Seoul National University's Center for Campus Life and Culture offers counselling for international students on **02-880-9535~8**. Other universities have a similar contact under Student Support on their website.",
+          "If the issue is beyond counselling, the centre can refer you to a **정신건강의학과** (psychiatry department) at a hospital. Seeing a specialist does not mean you are seriously ill; it is the next step in care when it is needed."
+        ]
+      },
+      {
+        "heading": "Helplines and services off campus",
+        "paragraphs": [
+          "**109** is the Ministry of Health and Welfare's crisis line, free to call and able to connect you with emergency services when needed. If you are in immediate danger, call **119** to be taken to hospital.",
+          "In Seoul, the **Seoul Foreign Residents Centre** runs free one-to-one counselling, five sessions, in Korean, English or Chinese. The 2026 programme accepts registrations from February to October at 40 Dosin-ro, Yeongdeungpo-gu; phone **02-2229-4900**.",
+          "The **1345** hotline gives everyday information in Vietnamese, including medical facilities and procedures. You can also ask your university's international office for a list of English-speaking doctors or counsellors near campus."
+        ]
+      },
+      {
+        "heading": "How to ask for help",
+        "paragraphs": [
+          "You do not have to tell the whole story in the first session. Start with three things: what you feel, how long it has lasted, and which part of daily life it affects. Write them down first if you are afraid of forgetting or embarrassed to speak."
+        ],
+        "items": [
+          "I cannot sleep — 요즘 잠을 못 자요",
+          "I am very anxious — 너무 불안해요",
+          "I would like counselling — 상담받고 싶어요",
+          "I need to see a doctor — 의사 선생님을 만나고 싶어요",
+          "Do you speak English? — 영어 할 수 있어요?"
+        ]
+      },
+      {
+        "heading": "Looking after yourself day to day",
+        "paragraphs": [
+          "Going to bed at a regular time, eating properly and moving a little every day steadies your mood. Stay in touch with family and one trusted friend, even when you feel like going quiet; regular contact matters more than long calls.",
+          "Join a club or an international student group so you have people who share the experience. If you notice you are avoiding every activity, that is the point to book counselling rather than waiting until you feel better.",
+          "Do not buy sleeping pills on your own or drink to fall asleep. These hide symptoms temporarily and can make the problem worse; let a doctor or pharmacist advise you."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is campus counselling free?",
+        "a": "Most universities provide it free to enrolled students, usually with a limit on sessions per semester. Ask about the number of sessions, their length and whether interpretation is available when you book. Off-campus services and specialist care may charge a fee."
+      },
+      {
+        "q": "Can I speak Vietnamese on the 109 line?",
+        "a": "If your Korean is not yet good enough to call 109, ask a roommate or your international office to call with you. For counselling in English, the Seoul Foreign Residents Centre is a better fit. If you are in danger, call 119 first."
+      },
+      {
+        "q": "Does seeing a counsellor affect my visa?",
+        "a": "No. Medical and counselling records are confidential and are not automatically sent to your university or immigration. Seeking care is not a reason to refuse a visa extension; what affects your visa is insurance arrears or a breach of residence rules."
+      }
+    ]
+  },
+  "cap-cuu-va-goi-119-han-quoc": {
+    "title": "Calling 119 in Korea: How to Call, Ambulance Costs and Hospital Bills",
+    "description": "A 119 ambulance is free across Korea. How to call, what to say, when to call 119 instead of going yourself, and the hospital costs that follow an emergency.",
+    "sections": [
+      {
+        "heading": "When should you call 119, and does it cost anything?",
+        "paragraphs": [
+          "Call **119** when life is in danger or you need an ambulance. Fire-service ambulances are **free anywhere in Korea**, with no charge by distance; the hospital bill afterwards is what you pay under your insurance. When you call, give a clear address and the patient's condition."
+        ]
+      },
+      {
+        "heading": "When should you call 119?",
+        "paragraphs": [
+          "Call immediately for **chest pain, difficulty breathing, fainting, seizures, heavy bleeding, serious injury** or a traffic accident. Poisoning, severe burns, drowning and any case with a risk of death also belong here.",
+          "Do not use 119 for a mild cold, a routine follow-up or simply to reach hospital faster. Ambulances are dispatched from the nearest station and may be needed elsewhere; an unnecessary call can delay someone who is critically ill.",
+          "If you are unsure whether you need emergency care, call. The dispatcher will ask about symptoms and decide whether to send a vehicle or direct you to an appropriate facility."
+        ]
+      },
+      {
+        "heading": "How to call and what to say",
+        "paragraphs": [
+          "Dial **119** and say “구급차” (ambulance) or “응급환자” (emergency patient). The address needs a street name, building number, floor and a landmark; on campus, give the building name and the nearest gate."
+        ],
+        "items": [
+          "I cannot breathe — 숨을 못 쉬어요",
+          "Chest pain — 가슴이 아파요",
+          "Heavy bleeding — 피가 많이 나요",
+          "Unconscious — 의식이 없어요",
+          "I had an accident — 사고가 났어요",
+          "Please help me — 도와주세요"
+        ]
+      },
+      {
+        "heading": "119 ambulances and private ambulances",
+        "paragraphs": [
+          "Follow the dispatcher's first-aid instructions and **do not hang up** until told to. If someone nearby speaks better Korean, hand them the phone, and send someone down to meet the ambulance.",
+          "You can send your location through the **119신고** app if you do not know the exact address. The app also lets you call without saying much, which helps when you are panicking or your Korean is limited."
+        ],
+        "table": {
+          "head": [
+            "Criterion",
+            "119 ambulance",
+            "Private/hospital ambulance"
+          ],
+          "rows": [
+            [
+              "Cost",
+              "Free",
+              "Charged by distance and service"
+            ],
+            [
+              "Choice of hospital",
+              "Nearest facility able to treat you",
+              "Can be chosen on request"
+            ],
+            [
+              "When to use",
+              "Emergency, danger to life",
+              "Planned transfer, private service"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What the hospital bill looks like",
+        "paragraphs": [
+          "A free ambulance does not mean a free emergency. With insurance you pay **20%** for inpatient care and **30–60%** for outpatient care depending on the facility; non-covered items such as a private room or special supplies may be charged in full.",
+          "Keep the **itemised bill and discharge papers** for your insurer or private policy. If the hospital asks for a deposit, clarify which items insurance covers and which it does not before you sign.",
+          "Without insurance, emergency care can be very expensive. That is why you should keep National Health Insurance continuous, even in a semester when you do not see a doctor."
+        ]
+      },
+      {
+        "heading": "Prepare before you need it",
+        "paragraphs": [
+          "Save **119**, your address in Korean, your current medicines, allergies and an emergency contact in your phone. A paper copy in your wallet helps if the phone dies.",
+          "Teach a roommate or relative how to call 119 and give your name. When you arrive in Korea, find the nearest hospital with an emergency department and save the address; do not wait until you need it.",
+          "Some regions such as Chungnam, Chungbuk and Incheon offer three-way interpretation on 119 calls, but this is not nationwide. Do not rely on it completely; have your address written down and ask someone nearby for help."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the 119 ambulance really free?",
+        "a": "Yes. According to 119.go.kr, fire-service ambulances are free nationwide, regardless of distance or the number of patients. Private ambulances and those run by hospitals charge a fee, so distinguish clearly when you call."
+      },
+      {
+        "q": "Will 119 take me to the hospital I choose?",
+        "a": "Not on personal request. The ambulance goes to the nearest facility able to handle your condition, because the aim is to save time. If you want a specific hospital, travel there yourself or use a private ambulance when your condition allows."
+      },
+      {
+        "q": "How do I call 119 if I do not speak Korean?",
+        "a": "Say “English” or the name of your language, and give the address slowly. If someone nearby speaks Korean, hand them the phone; the 119신고 app sends your location so the dispatcher can still find you. In some regions, the call centre can connect a three-way interpreter."
+      }
+    ]
+  },
+  "nha-thuoc-mua-thuoc-han-quoc": {
+    "title": "Pharmacies and Medicine in Korea: Prescriptions, Cold Remedies and Pharmacists",
+    "description": "In Korea, prescription drugs need a doctor's 처방전; cold medicine is sold at pharmacies, some at convenience stores. How to read the label and ask a pharmacist.",
+    "sections": [
+      {
+        "heading": "Do you need a prescription to buy medicine in Korea?",
+        "paragraphs": [
+          "In Korea, a **약국** (pharmacy) sells over-the-counter medicine and dispenses prescriptions. Antibiotics and medicines for chronic conditions require a **doctor's prescription**; cold, pain and digestive remedies are usually available, and the pharmacist will advise you in person."
+        ]
+      },
+      {
+        "heading": "The three groups of medicine you will see",
+        "paragraphs": [
+          "**전문의약품** are prescription-only: antibiotics, blood-pressure medicine, sleeping pills and antidepressants are sold only with a 처방전. **일반의약품** are over-the-counter medicines bought at a pharmacy with the pharmacist's advice.",
+          "**안전상비의약품** is a short list allowed in convenience stores, covering pain and fever relievers, cold medicine, digestive remedies and some patches. The list is set by the Ministry of Food and Drug Safety and is no substitute for seeing a doctor.",
+          "Do not use leftover antibiotics, buy medicine from unknown online sellers or take someone else's pills. These habits mask symptoms and can cause resistance or a serious reaction."
+        ]
+      },
+      {
+        "heading": "From the clinic to the pharmacy",
+        "paragraphs": [
+          "The doctor writes a **처방전** with the medicine name, strength, doses per day and number of days. Take it to a pharmacy, usually next door to the clinic; the pharmacist prepares it, labels it and explains how to use it.",
+          "For prescription medicine you pay **30%** of the price (2025 rate); insurance pays the rest. Over-the-counter medicine is paid in full, so ask the price first if money is tight."
+        ],
+        "items": [
+          "Prescription — 처방전",
+          "How do I take this? — 이 약 어떻게 먹어요?",
+          "How many times a day? — 하루 몇 번이에요?",
+          "After a meal? — 식후에 먹어요?",
+          "Does it make you sleepy? — 졸려요?",
+          "I am taking this medicine — 이 약을 먹고 있어요"
+        ]
+      },
+      {
+        "heading": "Reading the prescription and the box",
+        "paragraphs": [
+          "On the prescription, **1일 3회** means three times a day, **식후 30분** means 30 minutes after a meal, and **7일분** means a seven-day supply. **아침/점심/저녁** are morning, lunch and evening; do not map them onto your usual routine at home.",
+          "On the box, **효능·효과** is the indication, **용법·용량** is how to take it and the dose, **주의사항** are precautions and **유효기간** is the expiry date. A photo or translation can help, but ask the pharmacist to confirm before you take anything.",
+          "Cold medicines often contain acetaminophen; adding another pain reliever with the same ingredient can exceed the safe dose. Show the pharmacist everything you take, including supplements and medicine brought from Vietnam."
+        ]
+      },
+      {
+        "heading": "When should you go back to the doctor?",
+        "paragraphs": [
+          "A fever lasting more than three days, pain that worsens despite medicine, difficulty breathing, a rash, yellowing skin or bloody diarrhoea are reasons to go back. Do not keep self-medicating if symptoms do not improve within 3–5 days.",
+          "If you have an allergic reaction such as hives, swollen lips or breathing trouble after taking medicine, stop it and go to a medical facility immediately. Bring the packaging or prescription so the doctor knows what you took.",
+          "On your next visit, bring the old prescription and a list of current medicines. This avoids duplicate ingredients and helps the doctor understand why the last treatment did not work."
+        ]
+      },
+      {
+        "heading": "Finding a pharmacy and its opening hours",
+        "paragraphs": [
+          "Pharmacies display a green **약** sign or the word 약국; search “약국” on Naver Map and check the opening hours. Many close at lunch and on Sundays, though hospital pharmacies and busy districts may stay open later.",
+          "Convenience stores sell only **안전상비의약품**, usually pain relievers, cold medicine, digestive remedies and patches. If symptoms are unclear, or you are pregnant or taking other medicines, go to a pharmacy instead of choosing alone.",
+          "Keep the pharmacy receipt if you need to claim from private insurance. With National Health Insurance, the pharmacy deducts the covered portion at the counter, so you pay only your share."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I buy antibiotics without a prescription?",
+        "a": "No. Antibiotics are prescription-only, and a pharmacy cannot sell them without a 처방전. If you have leftovers, do not reuse them, because the dose and the bacteria may be different; see a doctor for an appropriate prescription."
+      },
+      {
+        "q": "Where can I buy cold medicine?",
+        "a": "You can buy over-the-counter cold medicine at a 약국 and ask the pharmacist about your symptoms. Some products are on the 안전상비의약품 list and sold in convenience stores, but they are only for mild symptoms and short-term use."
+      },
+      {
+        "q": "Does insurance cover prescription medicine?",
+        "a": "Yes, for medicines on the covered list you pay about 30% of the prescription price. Non-covered medicines and over-the-counter products are paid in full. Ask the pharmacist “보험 되나요?” if you want to know beforehand."
+      }
+    ]
+  },
+  "dang-ky-mon-hoc-han-quoc": {
+    "title": "Course registration at Korean universities: choosing, grabbing a seat and credits",
+    "description": "Course registration in Korea runs in three rounds: cart, registration by year, and a correction week. Here are the credit caps, time slots and tactics you need.",
+    "sections": [
+      {
+        "heading": "Is course registration in Korea hard?",
+        "paragraphs": [
+          "Course registration (수강신청) at a Korean university is not a single day but three rounds: a shopping cart, official registration by year, and a correction week. You do not win by luck; you win by knowing your credit cap, your year's time slot and your required courses."
+        ]
+      },
+      {
+        "heading": "Three rounds, skip none of them",
+        "paragraphs": [
+          "The first round is **예비수강신청**, a shopping cart: you load courses early without competing for seats. If fewer people load a course than its capacity, the school confirms it; Jeonbuk National University (JBNU) gives the example of a 60-seat class with 45 carts, where everyone is confirmed.",
+          "The second round is **본 수강신청**, split into time slots by year so the server survives. For Chungnam National University (CNU) in semester 1 of 2025: fourth years registered on 5 February from 9:30–11:30, third years the same day 15:00–17:00, second and first years on 6 February, and all years 7–11 February.",
+          "The third round is **정정기간**, usually the first week of term; CNU opened 4–10 March 2025 to add or drop courses. Classes below the minimum enrolment are cancelled (폐강), so never build a timetable around one section."
+        ]
+      },
+      {
+        "heading": "Credits: the number to know before you click",
+        "paragraphs": [
+          "JBNU caps registration at **18 credits** per semester; students with a 4.0+ GPA in the previous term may add 3, for 21. The minimum is 6 credits, or 1 from the eighth semester; registering below it counts as not studying and leads to expulsion (제적).",
+          "International students can face a tighter cap: JBNU limits students with TOPIK 3 or below to **12 credits**. Other universities may set different numbers, so read your own academic rules (학칙) instead of asking friends.",
+          "One limit few notice: pre-recorded e-learning courses are capped by proportion. Hanyang University limits them to **30% of credits**, and from semester 2 of 2025 undergraduates may register for only one such course per term."
+        ]
+      },
+      {
+        "heading": "Choosing courses: read before you click",
+        "paragraphs": [
+          "In the course catalogue (수강편람), every class has a **syllabus (강의계획서)**: grading, assignments, attendance weight, midterm and final. Five minutes here saves fifteen weeks.",
+          "Do not stack two classes at the same time: CNU states that timetable clashes are cancelled. Do not forget departmental requirements and graduation prerequisites either; they often run only once a year.",
+          "If you must retake a course, CNU allows it only for **C+ or below**, and the highest grade you can receive is **A0**. That calculation matters more than squeezing in another elective."
+        ]
+      },
+      {
+        "heading": "The first week and its traps",
+        "paragraphs": [
+          "Timetables can change lecturers or rooms after you register; CNU advises checking again before classes start. Screenshot your registration confirmation in case the system is wrong.",
+          "To drop a course, do it before the **one-quarter mark** of the semester; JBNU does not allow drops after that. Missing the deadline usually means an F in your GPA.",
+          "If a class is full, log in at the exact opening time, retry during the correction period and ask the department office. Never sit in a class that does not list your name."
+        ],
+        "table": {
+          "head": [
+            "Round",
+            "Timing (CNU, semester 1 2025)",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "Cart (예비수강신청)",
+              "31 Jan–3 Feb",
+              "Load courses, check which ones are confirmed"
+            ],
+            [
+              "Official registration",
+              "5–11 Feb, by year",
+              "Click in your own year's slot"
+            ],
+            [
+              "Correction",
+              "4–10 Mar",
+              "Add, drop, replace cancelled classes"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I register for more than 18 credits?",
+        "a": "Yes, if your university allows it and you qualify. JBNU adds 3 credits for students with a previous-term GPA of 4.0 or above; CNU allows up to 21 for 3.75 and above. The exact figure is in each university's academic rules."
+      },
+      {
+        "q": "Do international students have a credit limit?",
+        "a": "Yes, depending on the university and TOPIK level. JBNU caps students with TOPIK 3 or below at 12 credits per semester; those with TOPIK 4 usually follow the general limit."
+      },
+      {
+        "q": "Do I have to retake a failed course?",
+        "a": "Not mandatory, but an F stays in your GPA. If you retake it, CNU accepts only courses graded C+ or below and caps the new grade at A0, so weigh a summer term carefully."
+      }
+    ]
+  },
+  "cach-tinh-diem-gpa-han-quoc": {
+    "title": "How GPA works at Korean universities: the 4.5 scale, grades and scholarships",
+    "description": "Korean GPA is a weighted average: grade points times credits, divided by total credits. Here is how the 4.5 scale converts and where scholarship cut-offs sit.",
+    "sections": [
+      {
+        "heading": "How is GPA calculated in Korea?",
+        "paragraphs": [
+          "Korean GPA is a weighted average, not a plain average of letter grades. Each course's grade point (A+ = 4.5, A0 = 4.0, B+ = 3.5…) is multiplied by its credits, summed, then divided by total credits. The 4.5 scale is the most common, but some universities use 4.3."
+        ]
+      },
+      {
+        "heading": "The formula and a worked example",
+        "paragraphs": [
+          "Myongji University (MJU) states the formula as **the sum of (credits × grade points) divided by total registered credits**, rounded to two decimal places; P/N courses are excluded.",
+          "Suppose you have an A+ in a 3-credit course, a B+ in a 3-credit course and an A0 in a 2-credit course. The total is 13.5 + 10.5 + 8 = 32; divided by 8 credits, the GPA is **4.00**.",
+          "A 1-credit course therefore matters less than a 3-credit one. That is why failing a major course hurts more than a weak grade in an elective."
+        ]
+      },
+      {
+        "heading": "4.5 versus 4.3: do not convert by multiplication",
+        "paragraphs": [
+          "The 4.5 scale has no A−: A+ 4.5, A0 4.0, B+ 3.5, B0 3.0, C+ 2.5, C0 2.0, D+ 1.5, D0 1.0, F 0. The 4.3 scale has A− at 3.7 and A+ at only 4.3.",
+          "Yonsei University uses the 4.3 scale and sets its academic warning threshold at **1.75/4.3**. Reading 1.75 against a 4.5 scale will make you misjudge how serious it is.",
+          "When applying for scholarships or transferring, ask for the university's own conversion table instead of doing the arithmetic yourself, because every school has its own."
+        ]
+      },
+      {
+        "heading": "How scholarships read your GPA",
+        "paragraphs": [
+          "Konkuk University published its international student scholarship criteria for semester 2 of 2026: a minimum **3.0 GPA** and **12 credits** in the previous term.",
+          "The real cut-off is much higher because awards are ranked. The **100% tuition** award started at 4.18 (non-STEM), 4.16 (STEM) and 4.50 (international college); the 60% award at 3.90/3.78/4.20; the 30% award at 3.69/3.50/4.07.",
+          "Cut-offs move every term with the quality of the cohort, so those numbers are a reference, not a contract."
+        ]
+      },
+      {
+        "heading": "Raising your GPA without adding courses",
+        "paragraphs": [
+          "Prioritise retaking a failed course: replacing an F with an A0 lifts your GPA more than adding a B+ course. At CNU, retakes are limited to C+ or below and capped at A0.",
+          "Understand how each class is graded: MJU grades **on a curve**, with A+ capped at 20% and the A+/A0 group at 40%, so large classes are usually more competitive than small ones.",
+          "Do not skip attendance: MJU makes any student missing more than one-fifth of classes an automatic F, and three late arrivals count as one absence."
+        ],
+        "table": {
+          "head": [
+            "Letter grade",
+            "4.5 scale",
+            "4.3 scale"
+          ],
+          "rows": [
+            [
+              "A+",
+              "4.5",
+              "4.3"
+            ],
+            [
+              "A0",
+              "4.0",
+              "4.0"
+            ],
+            [
+              "A−",
+              "—",
+              "3.7"
+            ],
+            [
+              "B+",
+              "3.5",
+              "3.3"
+            ],
+            [
+              "B0",
+              "3.0",
+              "3.0"
+            ],
+            [
+              "C+",
+              "2.5",
+              "2.3"
+            ],
+            [
+              "C0",
+              "2.0",
+              "2.0"
+            ],
+            [
+              "D+",
+              "1.5",
+              "1.3"
+            ],
+            [
+              "D0",
+              "1.0",
+              "1.0"
+            ],
+            [
+              "F",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a 3.5/4.5 GPA good?",
+        "a": "It is decent but not enough for a full scholarship. In semester 2 of 2026, Konkuk's 100% tuition award started at 4.16–4.50 depending on the college; 3.50 sat in the 30% band for STEM."
+      },
+      {
+        "q": "Can an F be removed from my GPA?",
+        "a": "It stays in your academic history, but you can retake the course to replace the grade. CNU limits retakes to C+ or below and caps the new grade at A0."
+      },
+      {
+        "q": "Do P/F courses count toward GPA?",
+        "a": "No. MJU states that P/N courses are excluded from the GPA formula, so they neither raise nor lower your average."
+      }
+    ]
+  },
+  "nghi-hoc-tam-thoi-han-quoc": {
+    "title": "Leave of absence (휴학) on a D-2 visa: conditions, duration and your visa",
+    "description": "If you take a leave of absence on D-2, you must leave Korea within 15 days because the visa stops being valid. Here are the conditions and how to return.",
+    "sections": [
+      {
+        "heading": "Taking a leave of absence on D-2: what happens?",
+        "paragraphs": [
+          "When you take a leave of absence (**휴학**) on a D-2 visa, the visa stops being valid once the university approves it, and you must leave Korea within **15 days**. This is not an internal school matter: the day the university processes it starts the clock, and staying past it makes you an overstayer."
+        ]
+      },
+      {
+        "heading": "Conditions and timing",
+        "paragraphs": [
+          "Konkuk University rules: if you have already paid tuition, you must apply before **midterm exams** begin; if you have not paid, before 10 March (semester 1) or 10 September (semester 2). Tuition already paid is carried over, so you do not pay twice when you return.",
+          "The leave is granted for **1 year**; you can apply to return after 6 months. Extending it requires a new application, it is not automatic; if it expires with no action, you are expelled (제적).",
+          "For students admitted from 2024, Konkuk limits personal leave to **6 semesters** in total (4 semesters for transfer students)."
+        ]
+      },
+      {
+        "heading": "The visa: 15 days, no automatic exception",
+        "paragraphs": [
+          "Konkuk states plainly: during a leave of absence you **may not reside in Korea**, and the D-2 loses effect from the day the college processes it. Leaving within 15 days is an obligation, not advice.",
+          "To resume, you obtain a new **standard admission letter (표준입학허가서)** from the university and apply for a new visa at an embassy; you cannot extend the old visa in place. Get the paperwork before you fly, not days before term starts.",
+          "If you have an exceptional reason, ask immigration (출입국) before the deadline; do not simply stay because you assume an extension will be granted."
+        ]
+      },
+      {
+        "heading": "Illness or accident: possible, not guaranteed",
+        "paragraphs": [
+          "The Study in Korea guidebook states that leave for personal reasons or insufficient credits **does not qualify for a D-2 extension**, but illness or accident may be considered for retaining status.",
+          "That is a conditional exception, not a right. You will usually need hospital records, a written explanation in Korean, and submissions to both the university and immigration before your permitted stay ends.",
+          "Do not take leave first and ask afterwards; the reverse order is often refused."
+        ]
+      },
+      {
+        "heading": "Checklist before you fly",
+        "paragraphs": [
+          "Confirm the 휴학 status in the portal, print the certificate, vacate the dorm and settle your housing contract, and suspend insurance and your bank account.",
+          "Book a flight within **15 days** as soon as you know the processing date, because the clock starts then, not when you receive the email.",
+          "Before leaving, ask the international office what you need for the return: transcripts, the leave certificate, a new admission letter and deadlines."
+        ],
+        "table": {
+          "head": [
+            "Step",
+            "Timing",
+            "Note"
+          ],
+          "rows": [
+            [
+              "University approves 휴학",
+              "Day 0",
+              "D-2 starts losing effect"
+            ],
+            [
+              "Departure",
+              "Within 15 days",
+              "Staying is overstaying"
+            ],
+            [
+              "New visa",
+              "Before term starts",
+              "Requires a new standard admission letter"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I stay in Korea during a leave of absence?",
+        "a": "Not under the normal route. Konkuk states that students on leave may not reside in Korea and must depart within 15 days; the D-2 loses effect on the day the university processes it."
+      },
+      {
+        "q": "Does one semester off cancel my visa?",
+        "a": "Yes. D-2 is tied to active study; a leave ends its validity even for a single term. To return you apply for a new visa rather than extending the old one."
+      },
+      {
+        "q": "Can I stay if I am ill?",
+        "a": "It may be considered, but it is not automatic. The Study in Korea guidebook lists illness and accident as exceptions to the D-2 extension rule; you need medical documents and must ask immigration first."
+      }
+    ]
+  },
+  "canh-bao-hoc-vu-han-quoc": {
+    "title": "Academic warning (학사경고) in Korea: does it affect your visa and how to recover",
+    "description": "An academic warning does not cancel your visa immediately, but three can lead to expulsion. Here are the thresholds, D-2 effects and how to fix your grades.",
+    "sections": [
+      {
+        "heading": "Does an academic warning cost you your visa?",
+        "paragraphs": [
+          "**Not immediately.** 학사경고 is a university warning issued when your semester GPA falls below a threshold, and it does not by itself cancel a D-2 visa. But three warnings lead to expulsion (제적), which is when status is lost, and each warning weakens your next visa extension."
+        ]
+      },
+      {
+        "heading": "Thresholds differ by university",
+        "paragraphs": [
+          "The Study in Korea guidebook gives the common range as **1.5–2.0 on the 4.5 scale**, depending on the university and year; three accumulated warnings lead to expulsion.",
+          "Yonsei University, for example, issues a warning below **1.75/4.3**. Because the scale differs, do not compare that directly with 1.75/4.5.",
+          "These are reference points, not a common standard: a university may add its own conditions, so read your own academic rules."
+        ]
+      },
+      {
+        "heading": "What happens in the next semester",
+        "paragraphs": [
+          "Yonsei requires a warned student to receive **advising from a supervisor or the department** and submit a confirmation before registering for the next semester.",
+          "JBNU cuts the registration cap by **3 credits** for a warned student the following term; CNU also cuts 3 credits if the student does not complete the programme set by the president.",
+          "Scholarships are easily lost too: Konkuk requires at least a 3.0 GPA and 12 credits each term, so one bad semester is enough to lose the award."
+        ]
+      },
+      {
+        "heading": "The visa: when it becomes dangerous",
+        "paragraphs": [
+          "D-2 extensions assess whether you maintain at least a **C average (2.0)**. The guidebook notes that a GPA below D (1.0) gets closer scrutiny, and that an academic warning may count against you at extension.",
+          "If you are expelled after three warnings, you lose student status and must leave Korea or change visa category; that is when the visa is genuinely lost.",
+          "One warning is rarely enough to refuse an extension, but do not let it become two and then three."
+        ]
+      },
+      {
+        "heading": "How to recover",
+        "paragraphs": [
+          "Check your grades as soon as they are published and request a review within the deadline; input errors do happen and can be corrected.",
+          "Retake courses graded C+ or below to replace the grade, but remember CNU's **A0** cap. A 3-credit course moving from F to A0 lifts a GPA more than a new B+ course.",
+          "Lighten your next semester, use the summer term to clear failed courses, and see an adviser before choosing classes. If illness or family circumstances are behind the drop, ask for support before grades collapse.",
+          "Do not hide the warning from the international office: they are the people who handle your visa extension."
+        ],
+        "table": {
+          "head": [
+            "Source",
+            "Warning threshold",
+            "Consequence"
+          ],
+          "rows": [
+            [
+              "Study in Korea guidebook",
+              "1.5–2.0 / 4.5",
+              "3 warnings → expulsion, disadvantage at visa extension"
+            ],
+            [
+              "Yonsei",
+              "1.75 / 4.3",
+              "3 warnings → expulsion, advising required before registration"
+            ],
+            [
+              "JBNU",
+              "Per university rules",
+              "3-credit cut to the registration cap next term"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does one academic warning cancel my visa?",
+        "a": "No. A warning is an academic measure, not an immigration decision. The risk lies in your next D-2 extension and in accumulating three warnings."
+      },
+      {
+        "q": "What happens after three warnings?",
+        "a": "You are expelled under the common rule. You then lose student status and must leave Korea or change visa category."
+      },
+      {
+        "q": "Can a warning be erased?",
+        "a": "It stays on your record, but the next semester's GPA is calculated separately. At Yonsei, a student expelled for grades may reapply only after two years."
+      }
+    ]
+  },
+  "luan-van-thac-si-han-quoc": {
+    "title": "Writing a master's thesis in Korea: process, Korean language, timing and defence",
+    "description": "A Korean master's takes about two years, 24 credits and a defence before at least three examiners. Here are the conditions, timeline and TOPIK 4 rule.",
+    "sections": [
+      {
+        "heading": "The master's thesis in Korea at a glance",
+        "paragraphs": [
+          "A Korean master's programme usually runs **2 years** for about **24 credits**, plus a foreign-language exam, a comprehensive exam and a thesis defended before **at least three examiners**. International students usually must submit **TOPIK 4** before they can register for the defence."
+        ]
+      },
+      {
+        "heading": "Who can register for the defence",
+        "paragraphs": [
+          "Hankuk University of Foreign Studies (HUFS) lists: registration from **semester 4**, completed credits, passes in the foreign-language and comprehensive exams, completion of Thesis Guidance I (논문지도 I), and TOPIK 4 or above for international students.",
+          "The timeline: apply in early March and September; defend between April–June or October–December; submit results in June/December; upload the thesis file in July/January.",
+          "This is one university's calendar, but the semester structure is similar at most Korean universities."
+        ]
+      },
+      {
+        "heading": "The process from supervisor to library",
+        "paragraphs": [
+          "The first step is choosing a **supervisor (지도교수)** at the start of semester 3 or earlier, then drafting a proposal and defending it (제안심사). Thesis Guidance I and II follow over one or two terms.",
+          "Once eligible, you file the thesis registration (학위청구논문), the university forms a committee, you defend, revise according to their comments, run a plagiarism check and submit the final copy to the library.",
+          "HUFS also requires a **research ethics training certificate** and a Turnitin similarity report; one missing document sends the file back."
+        ]
+      },
+      {
+        "heading": "Korean: is TOPIK 4 enough?",
+        "paragraphs": [
+          "TOPIK 4 is the common administrative threshold for submitting a thesis, but it is not academic writing ability. Reading sources and drafting chapters in Korean is a different job.",
+          "Many departments still require the thesis in Korean even when courses are taught in English. Ask your department about the submission language **before** choosing a topic, not in your final term.",
+          "A practical approach: read two or three master's theses from your department, copy their structure and vocabulary, and ask your supervisor to review chapter by chapter rather than writing in one go."
+        ]
+      },
+      {
+        "heading": "Time, cost and the late-graduation trap",
+        "paragraphs": [
+          "The standard plan is four semesters. If you are not finished, HUFS allows **research registration (연구등록)** to keep your status instead of paying full tuition.",
+          "Do not forget to extend your D-2 before it expires; a certificate confirming you are working on the thesis is one of the documents proving you are still studying.",
+          "Printing, plagiarism checks and travel to the defence are small but real costs; ask the department in advance so nothing surprises you."
+        ],
+        "table": {
+          "head": [
+            "Milestone",
+            "Timing (HUFS)",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "Choose supervisor",
+              "Start of semester 3",
+              "Agree on the topic"
+            ],
+            [
+              "Register for defence",
+              "Early March / September",
+              "Credits, exams, Thesis Guidance I, TOPIK 4"
+            ],
+            [
+              "Defence",
+              "April–June / October–December",
+              "Committee reviews and comments"
+            ],
+            [
+              "Final submission",
+              "July / January",
+              "PDF, plagiarism check, printed copies"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is TOPIK 4 mandatory?",
+        "a": "For international students at many universities, yes. HUFS requires TOPIK 4 or above when registering the thesis; other universities may accept an English test instead, so ask your department."
+      },
+      {
+        "q": "Can I write the thesis in English?",
+        "a": "It depends on the department and programme. Many science and engineering departments allow English; humanities and social science departments often require Korean. Confirm with the department before choosing a topic."
+      },
+      {
+        "q": "Does a late graduation affect my visa?",
+        "a": "Not if you remain registered for coursework or research and extend your D-2 on time. The problem is staying past your permitted period without an extension."
+      }
+    ]
+  },
+  "van-hoa-hoc-duong-han-quoc": {
+    "title": "Korean university culture: 선후배, team projects, 회식 and talking to professors",
+    "description": "Korean campus life runs on age-based hierarchy (선후배), graded group projects (팀플), group dinners (회식) and honorifics with professors. Here is what to expect.",
+    "sections": [
+      {
+        "heading": "What does Korean university culture consist of?",
+        "paragraphs": [
+          "Three things shape almost every day of your degree: **age-based hierarchy** (선후배), **group projects** (팀플) and **group socialising** (회식, MT). Professors are addressed in honorifics, classes are competitive, and many courses are graded on a curve. Understand these three and your classmates' behaviour stops being a mystery."
+        ]
+      },
+      {
+        "heading": "선후배: whoever enrolled first has seniority",
+        "paragraphs": [
+          "In a class, **your admission year decides rank**, not your age. Whoever entered the school earlier is 선배 (senior); you are 후배 (junior). Koreans use age to choose speech style, and on campus they add the year: same age but enrolled earlier still makes them 선배님.",
+          "A sunbae has real duties: showing you how course registration works, passing on old exam papers, introducing you to a club, sometimes paying for the first meal. A hoobae answers by greeting first, pouring drinks with both hands, texting politely and never using a bare name. It is a **two-way exchange**, not hazing; but if you only take and never return the gesture, the relationship cools fast.",
+          "On a first meeting, **“선배님”** is the safest address. Do not use “씨” for someone older, and do not call them by name alone."
+        ]
+      },
+      {
+        "heading": "팀플: group work is a graded subject, not a side task",
+        "paragraphs": [
+          "팀플 (team projects) carry a large share of the grade in many courses, especially major courses and English-taught classes. Teams are usually small, with a leader, a KakaoTalk group chat and work split by deliverable. Your individual mark can be **adjusted by peer evaluation** at the end.",
+          "The real barrier for international students is language and decision-making. Korean students often debate rapidly in Korean and only then ask your opinion, and “it's fine” can be pure politeness. The Korea Herald documented exactly this: an international student asked to redo her slides several times without being told why.",
+          "Three habits keep you from being left out: claim **one clearly defined piece of work** in the first meeting, post written updates in the group chat, and say out loud when you do not understand. Silence reads as zero contribution."
+        ]
+      },
+      {
+        "heading": "회식 and MT: drinking is for people who drink",
+        "paragraphs": [
+          "회식 is a group meal after class, usually with alcohol. For Koreans, eating together is how **hierarchy loosens** and people talk honestly; Korea.net describes hoesik as a ritual that turns colleagues into family. On campus, its variants are OT and MT.",
+          "MT (Membership Training) is a **one-to-three-day** trip early in the year, usually in April, for freshmen to meet their cohort and clubs. You sleep in shared rooms, play games and eat dinner together. It is optional, but it is where class relationships form fastest.",
+          "You have the right to refuse alcohol. The safe line is “저는 술을 못 마셔요” (I can't drink), then raise a glass of water instead. If someone pushes, change seats or leave early; no decent person will force you to drink until you lose control."
+        ]
+      },
+      {
+        "heading": "Talking to professors: short, polite, with your student number",
+        "paragraphs": [
+          "A professor is always **교수님**; refer to yourself as “저” and use the **-습니다/-요** endings. Do not open with “안녕하세요” and jump straight into a request; state the course, your student number, the problem and what you have already tried.",
+          "Give the email a clear subject: “[Course name] 질문 있습니다 – Hong Gildong 20261234”. Keep the body short and name attachments properly. If you need a meeting, ask for office hours instead of knocking on the door. Korean professors reply more slowly than you expect, so ask at least a week before the deadline.",
+          "In class, cutting off a professor is a serious mistake. Raise your hand, wait your turn, and if you want to disagree, open with “교수님, 제가 이해한 바로는…” rather than “아니요”."
+        ]
+      },
+      {
+        "heading": "What to do in the first week",
+        "paragraphs": [
+          "These four small tasks save you a whole semester. Do not wait until the first assignment to start meeting people."
+        ],
+        "items": [
+          "Attend the department orientation and write down the professor, teaching assistant and class rep.",
+          "Join the class and cohort group chats; exam notices often appear nowhere else.",
+          "Check the midterm dates as soon as you get the syllabus, and do not book a flight home around exam week.",
+          "Pick one small club so you know somebody before exam season."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do Korean students discriminate against international students?",
+        "a": "Some international students do get left out of groups, but it usually comes from language barriers and work habits rather than malice. The practical fix is to claim clear tasks, keep written updates and ask the professor to step in if the team leader never assigns you work."
+      },
+      {
+        "q": "Will I be isolated if I do not drink?",
+        "a": "Not if you still show up and still talk. Say “저는 술을 못 마셔요” up front, toast with water and stay until the meal ends. Koreans are more put off by someone who declines without explaining than by someone who simply does not drink."
+      },
+      {
+        "q": "Is MT mandatory?",
+        "a": "No. MT is a voluntary department or club activity with a fee. Skipping it costs you one chance to meet your cohort, but it does not affect your grades or student status."
+      }
+    ]
+  },
+  "phep-lich-su-o-han-quoc-du-hoc-sinh": {
+    "title": "Korean etiquette for students: names, bows and when 반말 is allowed",
+    "description": "In Korea, default to honorifics (존댓말), bow when you greet anyone older, use a title plus 님, and switch to 반말 only when an older person invites you to do so.",
+    "sections": [
+      {
+        "heading": "What is the minimum etiquette in Korea?",
+        "paragraphs": [
+          "Default to **존댓말** with anyone you are not close to, **bow** when greeting someone older or a professor, address people by **title + 님**, and use **반말** only after the other person says “말 놓으세요”. A little politeness in the right place saves you a lot of misunderstandings later."
+        ]
+      },
+      {
+        "heading": "Address: never use a bare name",
+        "paragraphs": [
+          "Many languages let you call people by name alone; Korean does not. For anyone older, use **선배님, 교수님, 사장님, 부장님**; for an older stranger, “아저씨/아주머니” sounds friendly but can come across as too familiar, so “저기요” is safer when calling staff.",
+          "“씨” is only for peers or people below you, and rarely stands alone with a name. “너” is effectively banned with anyone older. 형/누나/오빠/언니 come only after both sides agree; using them early reads as overstepping.",
+          "One useful exception: Koreans often call you “학생” or your name plus 씨 when they do not know your age. You can answer an older stranger with “선생님”, but at a university a professor must be 교수님."
+        ]
+      },
+      {
+        "heading": "Bowing: how low is enough",
+        "paragraphs": [
+          "Greeting a professor or an older person: bow **low, without rushing**, hands in front of your stomach, eyes down. Greeting friends: a slight nod is enough, and a deep bow looks strange. When you enter a meeting room, classroom or someone's home, bow once before walking in.",
+          "On the phone, “여보세요” is enough; bowing is for face-to-face meetings. If you are seated when an older person walks in, standing up is the default courtesy, except in a cinema or on a bus.",
+          "Never fold 90 degrees at a same-age friend: Koreans read it as distance or sarcasm, not respect. A slight bow, eye contact and a smile is the right register."
+        ]
+      },
+      {
+        "heading": "반말: only when you are invited",
+        "paragraphs": [
+          "Koreans switch to 반말 by **age and relationship**, not by how close you feel. The standard invitation is “우리 말 놓을까요?” or “편하게 말씀하세요”. The older person must offer first; you do not drop your own speech level.",
+          "Same age (동갑) does not automatically mean 반말 either. If you are unsure, stay in 존댓말; Koreans respect a foreigner who is slightly too polite far more than one who is too casual.",
+          "Never use 반말 with professors, school staff, shop workers, drivers or anyone older. This is the mistake people remember longest."
+        ]
+      },
+      {
+        "heading": "Korean age changed in 2023",
+        "paragraphs": [
+          "Since **28 June 2023**, Korea uses international age in documents and contracts, so the “Korean age” that added one or two years now survives only in daily life. Asking someone's age when you first meet is still normal, because it decides how you address them.",
+          "When asked, answer directly: “저는 2004년생이에요” (I was born in 2004). Do not ask an older person's age in front of a group, and do not guess age from appearance.",
+          "The table below covers the safest forms for the situations you meet every day. When in doubt, choose the more polite column."
+        ],
+        "table": {
+          "head": [
+            "Situation",
+            "Address them as",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Professor",
+              "교수님",
+              "Always honorific, even if young"
+            ],
+            [
+              "Senior in your programme",
+              "선배님",
+              "Even if you are the same age"
+            ],
+            [
+              "A classmate you are close to",
+              "Name + 씨 or 반말",
+              "Only after both agree"
+            ],
+            [
+              "Stranger, calling staff",
+              "저기요",
+              "Not “아저씨” to younger staff"
+            ],
+            [
+              "Boss or manager",
+              "사장님, 부장님",
+              "Title + 님"
+            ],
+            [
+              "Junior in your programme",
+              "후배, first name",
+              "First name is fine, still polite"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I call a university professor “선생님”?",
+        "a": "It is not grammatically wrong, but it is imprecise. At a Korean university, faculty are 교수님; 선생님 is for school teachers or instructors at a private academy. Use 교수님 in email, in class and when introducing them."
+      },
+      {
+        "q": "Will bad honorifics make people think less of me?",
+        "a": "Do not worry about grammar slips; Koreans remember how you address them. A wrong verb ending is fine, but a bare name or 반말 to someone older is the serious error. When unsure, use 존댓말."
+      },
+      {
+        "q": "How long until I can use 반말 with Korean friends?",
+        "a": "There is no fixed timeline. Koreans often take months before suggesting “말 놓자”, and they make the suggestion first. If they still use 존댓말 despite being close, keep using it; do not switch on your own."
+      }
+    ]
+  },
+  "ket-ban-voi-nguoi-han-quoc": {
+    "title": "Making Korean friends: four channels that work and the mistakes to avoid",
+    "description": "Making Korean friends is hard because of language and closed social circles. Clubs, buddy programmes, language exchange and classes are four channels that work.",
+    "sections": [
+      {
+        "heading": "Is it hard to make Korean friends?",
+        "paragraphs": [
+          "Harder than you expect, but not because Koreans are cold. They are **polite and keep their distance** with newcomers, socialise in groups they formed long before university, and are shy about speaking English. What you need is to **meet the same person repeatedly** inside an activity that exists for its own reason."
+        ]
+      },
+      {
+        "heading": "Why it is hard: three real barriers",
+        "paragraphs": [
+          "The first barrier is language. When your Korean is slow, Koreans tend to switch to English or drop the conversation; many international students described exactly this to The Korea Herald.",
+          "The second is that friend groups are already closed. Koreans usually keep the circle they formed before university and expand it slowly. In group projects, international students often get the presentation slide and then have it rewritten several times without explanation.",
+          "The third is indirect speech. Korea.net quoted a Russian student: in Korea, if people dislike something, they will not say it outright. So “let me think about it” often means no, and you have to read the silence, not just the sentence."
+        ]
+      },
+      {
+        "heading": "The four channels that actually work",
+        "paragraphs": [
+          "Pick a channel with a **weekly repeated activity**, not the one with the most Koreans in the room. These four keep you in front of the same group long enough to become familiar."
+        ],
+        "items": [
+          "**동아리 (student club)** — small group, fixed meetings, seniors who teach you. Fastest channel, but it asks for a few months of commitment.",
+          "**Buddy or mentor programme** — the university pairs you with a Korean student. SNU Buddy is known for its Buddy Matching; Yonsei has run Mentors Club since 2002.",
+          "**Language exchange** — a Korean wants Vietnamese, you want Korean. Works with a fixed schedule, fails when it is only texting.",
+          "**Classes and international clubs** — Korean language classes, major courses with group work, or the Vietnamese student association at your school."
+        ]
+      },
+      {
+        "heading": "Language exchange: do not turn your partner into a free tutor",
+        "paragraphs": [
+          "A proper session splits **30-60 minutes of Korean and 30-60 minutes of Vietnamese**, with topics prepared in advance. Do not let every meeting become you asking grammar questions while they answer.",
+          "Correct each other, but do not correct every sentence; pick three to five repeated errors and write them down. End with food or a walk, because Korean relationships form over a meal, not in a classroom.",
+          "If you only want free practice, say so at the start. Koreans care about balance; the side that only takes gets cut off."
+        ]
+      },
+      {
+        "heading": "Six common mistakes",
+        "paragraphs": [
+          "None of these is rude on its own, but together they put you in the “hard to get close to” box. Most come from applying home habits to Korean classmates."
+        ],
+        "items": [
+          "Spending every break with Vietnamese friends, then complaining that you have no Korean friends.",
+          "Expecting K-drama friendship: best friends after one meeting.",
+          "Asking age, salary or grades on the first meeting, before any closeness.",
+          "Declining three invitations in a row; Koreans read that as disinterest.",
+          "Leaving messages unanswered, or replying two days later with no explanation.",
+          "Missing the indirect signal and pushing harder after they have already said “it's a bit difficult”."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do Koreans like it when foreigners speak Korean?",
+        "a": "Yes, even when you make mistakes. What bothers them is a foreigner who lives here for years without trying. One correctly used greeting or thank-you builds more goodwill than fluent English."
+      },
+      {
+        "q": "Should I invite a Korean friend out one-on-one?",
+        "a": "Yes, but start with a group. Koreans feel safer in a party of three or four and go one-on-one after a few meetings. Pick a restaurant whose prices and dishes you know, so they are not the one choosing for you."
+      },
+      {
+        "q": "How long does it take to become close friends?",
+        "a": "Usually months, measured in meetings rather than messages. Koreans call someone a “친한 친구” after eating together, hanging out and getting through at least one difficult thing together."
+      }
+    ]
+  },
+  "cau-lac-bo-truong-han-quoc": {
+    "title": "Student clubs at Korean universities: types, how to join, real benefits",
+    "description": "Korean university clubs (동아리) recruit at the start of each semester's club fair, from major-related societies to sports, arts and international student clubs.",
+    "sections": [
+      {
+        "heading": "What is 동아리 and is it mandatory?",
+        "paragraphs": [
+          "동아리 is a student club: **not mandatory**, but the backbone of Korean campus life. Universities run a **club fair** at the start of each semester so clubs can recruit. Joining one is the fastest way to get Korean practice and a fixed group of friends."
+        ]
+      },
+      {
+        "heading": "Types of clubs",
+        "paragraphs": [
+          "Every university has a wide range of clubs, grouped by category. Yonsei lists six main groups: performance, social activities, religion, creative arts, sports, and academic and culture.",
+          "Do not judge by the club name. Two “academic” clubs can differ completely: one meets weekly, another runs once a semester. Ask about meeting frequency before you pay the fee."
+        ],
+        "table": {
+          "head": [
+            "Club type",
+            "Examples",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "Major and academic",
+              "Economics, coding, law societies",
+              "People who want more than lectures"
+            ],
+            [
+              "Sports",
+              "Football, hiking, judo, swimming",
+              "People who want exercise and fast friends"
+            ],
+            [
+              "Arts and performance",
+              "Band, dance, choir, photography",
+              "People with an existing hobby"
+            ],
+            [
+              "Religion and volunteering",
+              "Buddhist, Catholic, volunteer clubs",
+              "People who want community service"
+            ],
+            [
+              "International and exchange",
+              "Mentors Club, Yonsei Global, SNU Buddy",
+              "New international students with weak Korean"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How to join: fair, form, interview",
+        "paragraphs": [
+          "The main door is the **club fair** at the start of the semester, usually in the campus square or student union building. You visit each table, leave your number and get invited to an introduction session. Larger clubs recruit through an online form and a short interview.",
+          "Big clubs often require **at least a two-semester commitment**; Yonsei states this for major student clubs. If you are only exchange for one semester, choose a club under the international office or an international student club.",
+          "There is a membership fee covering food and activities. Ask before paying; do not assume every club charges the same."
+        ]
+      },
+      {
+        "heading": "The real benefits and the real cost",
+        "paragraphs": [
+          "The clearest benefit is **conversational Korean**: you hear the same group every week and pick up slang and humour that no class teaches. The second is a network: club seniors tell you which courses to take, how to apply for internships, where to find housing.",
+          "The cost is time. A performance club can take two or three evenings a week, right in exam season. Choose **one club, two at most**, and state your schedule up front.",
+          "Do not join just to pad a CV. Korean interviewers ask what you actually did in the club, not how many clubs you belonged to."
+        ]
+      },
+      {
+        "heading": "Clubs made for international students",
+        "paragraphs": [
+          "Most large universities have organisations for international students. SNU has SISA (founded in March 2007), SNU Buddy for one-to-one matching with Korean students, and ISO representing students from different countries.",
+          "Yonsei has Mentors Club (since 2002) and Yonsei Global (since 2003) under the international office, plus the Vietnamese Student Association VSAY. These are the easiest entry point if your Korean is not yet good enough for a major club audition.",
+          "The weakness is that you can stay inside an English-speaking bubble. Use it as a bridge for one semester, then move to a Korean club."
+        ]
+      },
+      {
+        "heading": "How not to get left behind",
+        "paragraphs": [
+          "Clubs die from silent members, not from a lack of talented ones. These five habits keep you in the group after the first enthusiastic week."
+        ],
+        "items": [
+          "Show up consistently for the first four weeks; that is when the group forms its habits.",
+          "Take one small job: attendance, photos, keeping the group chat alive.",
+          "Learn 20 club-specific words before the second meeting.",
+          "Go to the meal after the meeting; that is where the real relationships form.",
+          "If you cannot come, say so in advance instead of disappearing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I join a club if my Korean is weak?",
+        "a": "Yes, for sports, volunteering and international student clubs. Performance and academic clubs usually interview in Korean and expect you to follow the meeting. The practical route is one semester in an international club while you study, then switch."
+      },
+      {
+        "q": "Do clubs charge a fee?",
+        "a": "Most charge a membership fee, plus food and activity costs. Ask about the fee and the meeting schedule before paying; a good club can answer both questions immediately."
+      },
+      {
+        "q": "Do clubs affect my grades?",
+        "a": "They do not count toward your GPA. But they eat time exactly during exam weeks, so if your Korean is still weak in your first semester, pick a light club or wait until the second."
+      }
+    ]
+  },
+  "thi-giua-ky-o-han-quoc": {
+    "title": "Midterms in Korea: schedule, exam formats and how grading works",
+    "description": "Midterms usually fall in weeks 7-8 and finals in weeks 15-16. Exams can be multiple choice, essays or presentations, and many courses are graded on a curve.",
+    "sections": [
+      {
+        "heading": "How do midterms and finals work in Korea?",
+        "paragraphs": [
+          "Midterms usually fall in **weeks 7-8** of a 16-week semester, and finals in **weeks 15-16**. The format depends on the course: multiple choice, written essays, presentations or a take-home paper. Many courses grade on a **curve**, so your rank in class matters as much as your raw score."
+        ]
+      },
+      {
+        "heading": "The calendar: weeks 8 and 16",
+        "paragraphs": [
+          "Korea University's fall 2026 semester starts on 1 September, holds midterms on **20-26 October**, finals on **14-18 December**, and ends on 18 December, exactly week 16. That is the typical Korean university frame, not an exception.",
+          "Each course sets its own date in the syllabus, and some exams are earlier or held in class. Do not book a flight home around weeks 7-8 or 15-16; cheap advance tickets tend to land in exam season.",
+          "Before each exam period, libraries and 24-hour study cafes fill up. Korean students usually start focused revision **about two weeks before the exam**, as international students described to Korea.net."
+        ]
+      },
+      {
+        "heading": "Four common exam formats",
+        "paragraphs": [
+          "Not every course has a written exam. Ask the professor in week one so you know what you are preparing for."
+        ],
+        "items": [
+          "**객관식 (multiple choice)** — large general courses; marks split evenly, one wrong answer costs a fixed share.",
+          "**서술형 (written essay)** — major courses; argue a position, cite the theory from lectures, do not memorise paragraphs.",
+          "**발표/과제 (presentation, term paper)** — replaces or adds to the exam; graded against a rubric handed out in advance.",
+          "**Open-book or oral exam** — less common, but used in seminars and language courses; orals usually run a few minutes per student."
+        ]
+      },
+      {
+        "heading": "The scale is 4.5, not 4.0",
+        "paragraphs": [
+          "Korea University uses a **4.5** scale with A+ at 4.50, while Yonsei uses a **4.3** scale with A+ at 4.3. The same GPA therefore converts differently to a 4.0 system; do not compare the two schools directly.",
+          "Most general courses are graded **on a curve**: at KU, A+ and A together can cover at most 35% of the class, A through B at most 70%, and at least 30% receive C or below. Your grade depends on the people sitting next to you.",
+          "Some courses are graded absolutely, usually small classes or English-taught seminars. The syllabus states which system applies, and that matters more than the course title.",
+          "Academic warning: KU issues one when your semester GPA falls below **1.75**, and three consecutive warnings remove you from the student register. Study in Korea's guidebook puts the common threshold at 1.5-2.0 out of 4.5 depending on the school."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Korea University",
+            "Yonsei"
+          ],
+          "rows": [
+            [
+              "Scale",
+              "4.5",
+              "4.3"
+            ],
+            [
+              "A+ points",
+              "4.50",
+              "4.3"
+            ],
+            [
+              "Maximum A+/A share (general courses)",
+              "35%",
+              "—"
+            ],
+            [
+              "Academic warning threshold",
+              "GPA below 1.75",
+              "—"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How to revise in the last ten days",
+        "paragraphs": [
+          "Start from the **syllabus and your lecture notes**, not from the textbook. Korean professors tend to examine what they emphasised in class; your notes are the revision outline.",
+          "Ask seniors in your club or cohort chat for **족보** (past exams). Do not memorise the answers; use them to learn the question types and to practise timing.",
+          "Study in groups of three or four and have each person teach one chapter back. It works especially well for essay exams because it forces you to say the argument out loud. And sleep: a long written exam does not forgive an all-nighter."
+        ]
+      },
+      {
+        "heading": "Mistakes that cost easy points",
+        "paragraphs": [
+          "These are more common than you think, and all of them are fixable from week one. Run through the list before every exam period."
+        ],
+        "items": [
+          "Not reading the syllabus, so you never learn how much the exam is worth.",
+          "Missing more classes than the allowed limit; many courses deduct attendance marks before grading.",
+          "Submitting a few minutes late because the portal closes on time.",
+          "Copying sources without citation and being flagged for plagiarism.",
+          "Never asking the professor about the exam scope, even though office hours are open to the class."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are midterms mandatory?",
+        "a": "It depends on the course. Most general courses have one, but some only hold a final or replace it with a term paper. The syllabus is the only reliable source; do not trust last year's cohort, because the professor can change the assessment."
+      },
+      {
+        "q": "How hard is an A+ at a Korean university?",
+        "a": "Hard because of the curve cap, not because the paper is impossible. At KU, A+ and A together cover at most 35% of a general course, so you need to be in the leading group. Small classes and absolute grading are easier."
+      },
+      {
+        "q": "Can I bring notes into the exam?",
+        "a": "Only when the syllabus says open-book. The default is no, not even one sheet. If it is unclear, ask a week ahead; bringing unauthorised material is the most serious mistake on the list."
+      }
+    ]
+  },
 };
 
 export const blogPostEnBySlug = (slug: string): BlogPostEn | undefined => BLOG_POSTS_EN[slug];

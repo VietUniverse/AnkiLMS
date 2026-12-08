@@ -11094,6 +11094,5846 @@ export const BLOG_POSTS: BlogPost[] = [
       href: "/topik",
       label: "Xem lộ trình TOPIK"
     }
+  },
+  {
+    slug: "gks-dai-hoc-han-quoc",
+    category: "du-hoc",
+    title: "Học bổng GKS bậc đại học 2027: điều kiện, hồ sơ, hạn nộp và trợ cấp",
+    description: "GKS đại học 2027 có 286 suất, nộp online đến 18h ngày 30/9/2026, kết quả cuối cùng 7/1/2027. Xem kỹ điều kiện tuổi, GPA, bộ hồ sơ và mức trợ cấp thực tế.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "GKS bậc đại học 2027 có bao nhiêu suất và nộp khi nào?",
+        paragraphs: [
+          "Kỳ 2027 có **286 suất**: 156 suất theo đường đại sứ quán, 100 suất UIC và 30 suất cao đẳng theo đường đại học. Cổng nộp trực tuyến mở từ **15/9 đến 18h ngày 30/9/2026** theo giờ Hàn Quốc, kết quả cuối dự kiến **7/1/2027**. Đây là học bổng toàn phần của Chính phủ Hàn Quốc."
+        ]
+      },
+      {
+        heading: "Điều kiện dự tuyển gồm những gì?",
+        paragraphs: [
+          "Bạn phải **dưới 25 tuổi**, tức sinh sau ngày 1/3/2002, giữ quốc tịch nước ngoài và chưa từng tốt nghiệp trung học phổ thông hoặc cao đẳng tại Hàn Quốc. Người mang hai quốc tịch trong đó có Hàn, hoặc cha mẹ từng có quốc tịch Hàn mà chưa từ bỏ, đều không đủ điều kiện.",
+          "Học lực cần đạt một trong ba mốc: điểm trung bình **80/100**, nằm trong **top 20%** của lớp, hoặc CGPA tối thiểu **2,64/4,0** (tương đương 2,80/4,3 hay 2,91/4,5). Bảng điểm không ghi CGPA thì phải nộp bản quy đổi do trường cũ xác nhận, không được tự làm.",
+          "Người đã có bằng đại học cũng không được nộp. Ngoài ra, bạn không được từng nhận học bổng bậc học của Chính phủ Hàn, và không thuộc nhóm từng trúng GKS rồi bỏ trước khi nhập học trong **3 năm** gần nhất."
+        ]
+      },
+      {
+        heading: "Hồ sơ cần chuẩn bị những giấy tờ nào?",
+        paragraphs: [
+          "Bộ hồ sơ gồm 7 biểu mẫu (Form 1–7), thư giới thiệu, bằng tốt nghiệp THPT và học bạ có **apostille hoặc xác nhận lãnh sự**, hộ chiếu, giấy chứng nhận quan hệ gia đình và chứng chỉ TOPIK hoặc IELTS.",
+          "Bài luận gồm personal statement và study plan, viết trực tiếp trên hệ thống với giới hạn **3.000 ký tự tiếng Hàn hoặc 5.000 ký tự tiếng Anh**. Phần giải thưởng và hoạt động chỉ nhận tối đa **5 tài liệu**, nên chọn cái liên quan trực tiếp đến ngành bạn xin học.",
+          "Thiếu apostille hoặc nộp bản dịch không công chứng là lỗi bị loại phổ biến nhất ở vòng sơ loại. Giấy tờ phải nộp đúng bản gốc khi qua vòng 1, không phải bản scan."
+        ]
+      },
+      {
+        heading: "Trợ cấp của GKS-U 2027 gồm những khoản nào?",
+        paragraphs: [
+          "Học phí do NIIED trả **tối đa 5 triệu KRW/năm**; phần vượt và phí nhập học do trường đài thọ. Năm học tiếng Hàn được cấp **5,2 triệu KRW/năm**, vé máy bay hạng phổ thông một lượt đến Hàn.",
+          "Sinh hoạt phí là khoản gộp: **13,56 triệu KRW/năm** trong năm học tiếng và **14,4 triệu KRW/năm** khi vào chuyên ngành. Trong đó đã gồm tiền ở, bảo hiểm y tế, lệ phí thi TOPIK, trợ cấp tiếng Hàn và trợ cấp tốt nghiệp, nên bạn phải tự cân đối tiền nhà.",
+          "Học bổng kéo dài **5–7 năm**, gồm 1 năm tiếng và 4–6 năm đại học. Ai có TOPIK 5–6 được miễn hẳn năm tiếng và nhận trợ cấp tiếng Hàn ngay từ đầu."
+        ]
+      },
+      {
+        heading: "Hai đường nộp khác nhau thế nào?",
+        paragraphs: [
+          "Đường đại sứ quán nộp online và chọn tối đa **3 trường**, bắt buộc ít nhất một trường Type B (trường khu vực). Đường đại học do từng trường tự tuyển, bạn chỉ chọn **1 trường, 1 ngành**, và được nộp lại nếu trượt vòng 1 đại sứ quán.",
+          "Đường đại học có 100 suất UIC cho ngành khoa học – kỹ thuật gắn doanh nghiệp và 30 suất cao đẳng. Đường đại sứ quán chia theo chỉ tiêu quốc gia: Việt Nam có **1 suất general và 1 suất R-GKS** trong kỳ 2027.",
+          "Chọn cả 3 trường đều top đầu là cách tự loại mình, vì vòng 3 do chính các trường xét và trượt cả 3 là hết cơ hội trong kỳ đó."
+        ]
+      },
+      {
+        heading: "Những lỗi khiến hồ sơ GKS bị loại",
+        paragraphs: [
+          "Phần lớn hồ sơ trượt không phải vì học lực mà vì lỗi thủ tục. Kiểm tra danh sách dưới đây trước khi bấm nộp."
+        ],
+        items: [
+          "Nộp sau 18h ngày 30/9/2026 giờ Hàn Quốc: hệ thống đóng và không gia hạn.",
+          "Chọn trường hoặc ngành không có trong file University Information của kỳ 2027.",
+          "Không gửi bản gốc cho đại sứ quán sau khi qua vòng 1.",
+          "Bỏ học trong 3 tháng đầu sau khi nhập học: phải hoàn lại toàn bộ tiền đã nhận, gồm vé máy bay và sinh hoạt phí.",
+          "Xin đổi ngành sau khi trúng tuyển: đề án không cho phép."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Không có TOPIK hay IELTS thì có nộp được GKS-U không?",
+        a: "Được, hai chứng chỉ này không bắt buộc. Nhưng điểm ngoại ngữ được tính ở vòng xét năng lực: TOPIK 5 trở lên đạt 100% điểm ngôn ngữ, TOPIK 3 khoảng 80%, IELTS 6.0 khoảng 70%. Không có điểm nào thì bạn mất phần lớn điểm của mục này."
+      },
+      {
+        q: "Trượt vòng 1 đại sứ quán có còn cơ hội?",
+        a: "Có. Đường đại học nhận hồ sơ đến tháng 11/2026 theo lịch riêng của từng trường, và đề án cho phép người trượt vòng 1 đại sứ quán nộp lại. Cần kiểm tra hạn của trường trước khi kết quả vòng 1 được công bố."
+      },
+      {
+        q: "GKS-U có bắt buộc học 1 năm tiếng Hàn?",
+        a: "Không, nếu bạn đã có TOPIK 5 hoặc 6 khi nộp. Trường hợp đạt TOPIK 5–6 trong 6 tháng đầu của năm tiếng thì được miễn 6 tháng còn lại và vào chuyên ngành từ học kỳ tháng 9/2027."
+      }
+    ],
+    sources: [
+      {
+        title: "Study in Korea – 2027 GKS Undergraduate Application Guidelines (NIIED)",
+        url: "https://www.studyinkorea.go.kr/en/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4522"
+      },
+      {
+        title: "Study in Korea – 2027 GKS-U University Track notice",
+        url: "https://www.studyinkorea.go.kr/en/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4527"
+      },
+      {
+        title: "Study in Korea – GKS online application user guide",
+        url: "https://www.studyinkorea.go.kr/public/v3/download/gks_undergraduate_user_guide.pdf"
+      }
+    ]
+  },
+  {
+    slug: "gks-thac-si-tien-si-han-quoc",
+    category: "du-hoc",
+    title: "GKS thạc sĩ và tiến sĩ: điều kiện, quy trình 3 vòng và mức trợ cấp",
+    description: "GKS-G 2026 tuyển 2.000 suất, thạc sĩ học 3 năm, tiến sĩ 4 năm, sinh hoạt phí 16,56 triệu KRW/năm. Xem điều kiện tuổi, GPA, lịch nộp và cách chọn đường.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "GKS thạc sĩ – tiến sĩ là gì và có bao nhiêu suất?",
+        paragraphs: [
+          "GKS-G là học bổng toàn phần của Chính phủ Hàn cho bậc thạc sĩ và tiến sĩ. Kỳ 2026 tuyển **2.000 suất**, gồm 800 qua đại sứ quán và 1.200 qua trường. Thạc sĩ học **3 năm** (1 năm tiếng + 2 năm chuyên ngành), tiến sĩ **4 năm** (1 + 3). Đề án 2027 chưa công bố."
+        ]
+      },
+      {
+        heading: "Điều kiện về tuổi, bằng cấp và học lực",
+        paragraphs: [
+          "Bạn phải **dưới 40 tuổi**, tức sinh sau ngày 1/9/1986. Giảng viên đang công tác tại nước nhận viện trợ ODA được nới đến **dưới 45 tuổi**, sinh sau 1/9/1981.",
+          "Bậc thạc sĩ cần bằng cử nhân, bậc tiến sĩ cần bằng thạc sĩ. Học lực phải đạt **80/100**, top 20% của lớp, hoặc CGPA tối thiểu 2,64/4,0 – 2,80/4,3 – 2,91/4,5 – 3,23/5,0.",
+          "Bạn không đủ điều kiện nếu đã tốt nghiệp đại học Hàn Quốc, kể cả học online, hoặc từng nhận học bổng bậc học của một cơ quan chính phủ Hàn khác ngoài NIIED."
+        ]
+      },
+      {
+        heading: "Quy trình 3 vòng và mốc thời gian kỳ 2026",
+        paragraphs: [
+          "Đường đại sứ quán qua 3 vòng: đại sứ quán sơ tuyển, NIIED xét hồ sơ, rồi 3 trường bạn chọn xét lần cuối. Đường đại học chỉ có 2 vòng vì trường đã xét trước khi chuyển sang NIIED.",
+          "Kỳ 2026 mở cổng từ 11h ngày **12/2** đến 18h ngày **25/2/2026** giờ Hàn Quốc. Kết quả vòng 1 ngày 17/3, hồ sơ đến NIIED trước 1/4, kết quả vòng 2 đầu tháng 5, vòng 3 công bố trước 6/6."
+        ],
+        table: {
+          head: [
+            "Mốc",
+            "Thời gian (2026)"
+          ],
+          rows: [
+            [
+              "Nộp hồ sơ",
+              "12–25/2"
+            ],
+            [
+              "Kết quả vòng 1",
+              "17/3"
+            ],
+            [
+              "Hồ sơ đến NIIED",
+              "1/4"
+            ],
+            [
+              "Kết quả vòng 2",
+              "đầu tháng 5"
+            ],
+            [
+              "Kết quả vòng 3",
+              "6/6"
+            ],
+            [
+              "Chốt trường",
+              "12/6"
+            ],
+            [
+              "Kết quả cuối",
+              "cuối tháng 6"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Trợ cấp GKS-G 2026 gồm những gì?",
+        paragraphs: [
+          "Học phí được trả **tối đa 5 triệu KRW/năm**, phần vượt và phí nhập học do trường chịu. Năm học tiếng Hàn được cấp **5,2 triệu KRW**, chia làm 4 quý.",
+          "Sinh hoạt phí phụ thuộc giai đoạn: **14,4 triệu KRW/năm** trong năm tiếng, **16,56 triệu KRW/năm** khi học chuyên ngành, và **20,88 triệu KRW/năm** với chương trình nghiên cứu. Đây là khoản gộp gồm nhà ở, bảo hiểm, lệ phí TOPIK và trợ cấp tiếng Hàn."
+        ],
+        table: {
+          head: [
+            "Khoản",
+            "Mức 2026"
+          ],
+          rows: [
+            [
+              "Học phí",
+              "tối đa 5 triệu KRW/năm"
+            ],
+            [
+              "Học tiếng Hàn",
+              "5,2 triệu KRW/năm (4 quý)"
+            ],
+            [
+              "Vé máy bay",
+              "hạng phổ thông, theo thực chi"
+            ],
+            [
+              "Sinh hoạt phí năm tiếng",
+              "14,4 triệu KRW/năm"
+            ],
+            [
+              "Sinh hoạt phí chuyên ngành",
+              "16,56 triệu KRW/năm"
+            ],
+            [
+              "Sinh hoạt phí nghiên cứu",
+              "20,88 triệu KRW/năm"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Nên chọn đường đại sứ quán hay đường đại học?",
+        paragraphs: [
+          "Đường đại sứ quán có 800 suất nhưng chia theo quốc tịch, nên bạn cạnh tranh với ứng viên cùng nước. Đường đại học có 1.200 suất, trong đó 480 suất R-GKS, 403 suất R&D và 80 suất Global Network.",
+          "Đường đại học cho phép bạn liên hệ giáo sư và phòng sau đại học trước khi nộp; các suất R&D và Global Network do trường tự chọn theo tiêu chí riêng, không theo bảng điểm chung.",
+          "Bạn chỉ được nộp một đường. Nộp cả hai hoặc khai hai ngành trong cùng một hồ sơ đều bị loại."
+        ]
+      },
+      {
+        heading: "Những điểm dễ bị bỏ qua",
+        paragraphs: [
+          "Đề án GKS-G 2027 chưa được công bố, thường vào tháng 2 hằng năm. Các mốc phía trên là của kỳ 2026 để bạn căn lịch chuẩn bị trước."
+        ],
+        items: [
+          "TOPIK 5–6 được miễn năm tiếng; sinh viên học 100% bằng tiếng Anh và giảng viên ODA cũng có thể xin miễn.",
+          "Ứng viên Trung Quốc và Séc không được cấp vé khứ hồi theo thỏa thuận giữa hai chính phủ.",
+          "Bỏ học trong 3 tháng đầu sau khi nhập học phải hoàn lại toàn bộ tiền đã nhận.",
+          "Hồ sơ nghiên cứu không được cấp học phí và học phí tiếng Hàn, chỉ có sinh hoạt phí.",
+          "Chuyển sang trường khác sau khi trúng tuyển gần như không được chấp thuận."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Chưa có TOPIK có nộp được GKS-G không?",
+        a: "Được. Đề án cho phép nộp khi chưa có chứng chỉ TOPIK hợp lệ, nhưng điểm ngôn ngữ vẫn được tính khi xét và bạn phải đạt yêu cầu tiếng Hàn để vào năm học tiếng. Có TOPIK 3 trở lên là lợi thế rõ rệt."
+      },
+      {
+        q: "Đã học đại học ở Hàn Quốc có nộp GKS-G được không?",
+        a: "Không. Người đã tốt nghiệp hoặc dự kiến tốt nghiệp đại học Hàn Quốc, kể cả chương trình online, đều không đủ điều kiện. Quy định này áp dụng cho cả bậc thạc sĩ và tiến sĩ."
+      },
+      {
+        q: "Có được nộp cả đường đại sứ quán và đường đại học?",
+        a: "Không. Mỗi ứng viên chỉ được nộp một đường và một ngành trong một trường. Nộp trùng sẽ bị loại ở khâu kiểm tra hồ sơ."
+      }
+    ],
+    sources: [
+      {
+        title: "Study in Korea – 2026 GKS Graduate Application Guidelines (NIIED, bản 20/2/2026)",
+        url: "https://www.studyinkorea.go.kr/en/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4420"
+      },
+      {
+        title: "Study in Korea – GKS Notice board",
+        url: "https://www.studyinkorea.go.kr/ko/notice/scholarshipsList.do?boardSort=3"
+      }
+    ]
+  },
+  {
+    slug: "hoc-bong-cua-truong-han-quoc",
+    category: "du-hoc",
+    title: "Học bổng do trường Hàn Quốc cấp: KAIST, POSTECH, Yonsei, Korea University giảm bao nhiêu?",
+    description: "KAIST và POSTECH phủ 100% học phí cho sinh viên quốc tế, Yonsei UIC 100% tối đa 4 năm, Korea University từ 30% đến 100%. So sánh mức giảm và điều kiện.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Học bổng do trường Hàn Quốc cấp giảm được bao nhiêu?",
+        paragraphs: [
+          "Mức phổ biến là **30–100% học phí**, và trường top thường tự động xét khi bạn nộp hồ sơ. KAIST và POSTECH phủ **100% học phí** cho sinh viên quốc tế trúng tuyển; Yonsei UIC phủ 100% tối đa 4 năm; Korea University có các mức từ 30% đến 100%. Học phí trung bình 2026: **7,27 triệu KRW/năm**."
+        ]
+      },
+      {
+        heading: "KAIST và POSTECH: gần như miễn phí nếu vào được",
+        paragraphs: [
+          "Học bổng KAIST phủ **toàn bộ học phí 8 học kỳ**, cộng **350.000 KRW/tháng** sinh hoạt phí và bảo hiểm y tế. Không có đơn riêng: bạn chỉ cần tick ô KAIST Scholarship trong mục nguồn tài chính của hồ sơ tuyển sinh.",
+          "Điều kiện duy trì là giữ GPA **trên 2,7/4,3** sau năm nhất. Đây là ngưỡng khá mềm so với mặt bằng trường kỹ thuật, nhưng trượt là mất phần hỗ trợ của học kỳ đó.",
+          "POSTECH phủ 100% học phí tối đa 8 học kỳ cho **mọi** sinh viên quốc tế trúng tuyển, cộng **500.000 KRW/tháng** sinh hoạt phí và không yêu cầu GPA. Sinh viên có TOPIK 4 trở lên nhận thêm 300.000 KRW một lần, và hỗ trợ định cư ban đầu tối đa 2,5 triệu KRW."
+        ]
+      },
+      {
+        heading: "Yonsei và Korea University: giảm theo thành tích đầu vào và GPA từng kỳ",
+        paragraphs: [
+          "Sinh viên Yonsei UIC được xét học bổng tuyển sinh tự động, có thể phủ **100% học phí tối đa 4 năm**, với điều kiện duy trì GPA **3,0/4,3**. UIC cũng có các mức 100%, 50% và 1/3 học phí xét theo GPA học kỳ trước.",
+          "Korea University có Anam Global Scholarship phủ 100% trong 8 học kỳ cho thí sinh đứng đầu mỗi nhóm xét tuyển. Các mức theo học kỳ gồm Excellence A 100%, Excellence B 65% và High Achievers 50%.",
+          "Hai mức còn lại là Challenge A 30% cho sinh viên cải thiện điểm và Bright Futures 50% cho sinh viên khó khăn; hai mức này cần nộp đơn riêng. Mọi học bổng KU đều yêu cầu tối thiểu **12 tín chỉ** trong học kỳ được xét."
+        ],
+        table: {
+          head: [
+            "Trường",
+            "Học bổng",
+            "Mức giảm",
+            "Điều kiện giữ"
+          ],
+          rows: [
+            [
+              "KAIST",
+              "KAIST Scholarship",
+              "100% học phí + 350.000 KRW/tháng",
+              "GPA trên 2,7/4,3 sau năm nhất"
+            ],
+            [
+              "POSTECH",
+              "Basic / Jigok",
+              "100% học phí + 500.000 KRW/tháng",
+              "Theo tiêu chí duy trì của trường"
+            ],
+            [
+              "Yonsei UIC",
+              "Admissions Scholarship",
+              "100% tối đa 4 năm",
+              "GPA 3,0/4,3"
+            ],
+            [
+              "Korea University",
+              "Excellence A / B",
+              "100% / 65%",
+              "12 tín chỉ, xếp hạng GPA"
+            ],
+            [
+              "Korea University",
+              "High Achievers",
+              "50%",
+              "12 tín chỉ mỗi kỳ trong 2 kỳ"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Các trường khác có gì?",
+        paragraphs: [
+          "UNIST tặng 100% học phí cho **mọi** sinh viên quốc tế trong học kỳ đầu tiên. Từ học kỳ hai, mức hỗ trợ chuyển thành 100% hoặc 50% tùy kết quả học tập, với yêu cầu tối thiểu 12 tín chỉ.",
+          "Ewha Womans University có chương trình EGPP: 100% học phí gồm phí nhập học, ký túc xá và sinh hoạt phí, tối đa 8 học kỳ. Học bổng này xét theo tiềm năng lãnh đạo qua hồ sơ chứ không công bố ngưỡng điểm.",
+          "Các trường còn lại thường giảm 20–50% theo TOPIK hoặc GPA, nhưng phần lớn chỉ công bố sau khi bạn trúng tuyển. Hỏi phòng tuyển sinh quốc tế trước khi nộp để biết con số thật."
+        ]
+      },
+      {
+        heading: "Cách so sánh học bổng trường cho đúng",
+        paragraphs: [
+          "Đừng so phần trăm, hãy so **số tiền còn phải đóng**. Học phí Yonsei năm 2026 là **9,95 triệu KRW/năm**, so với 4,25 triệu ở trường quốc lập, nên giảm 50% ở Yonsei vẫn có thể đắt hơn giảm 30% ở trường công.",
+          "Hỏi rõ ba thứ trước khi chọn: học bổng có tự động gia hạn không, có cộng dồn với học bổng khác không, và có bắt buộc giữ số tín chỉ tối thiểu không.",
+          "Học bổng tuyển sinh thường chỉ chắc chắn cho học kỳ đầu. Từ học kỳ sau bạn chuyển sang diện xét GPA, nên đọc kỹ điều kiện gia hạn thay vì chỉ nhìn con số 100%."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Có phải nộp đơn học bổng riêng không?",
+        a: "Phần lớn là không. KAIST, POSTECH và học bổng tuyển sinh của Yonsei UIC được xét tự động cùng hồ sơ nhập học. Riêng Challenge A và Bright Futures của Korea University cần nộp đơn trên cổng KUPID trong thời hạn công bố."
+      },
+      {
+        q: "Học bổng 100% có đủ chi phí sinh hoạt không?",
+        a: "Không hẳn. KAIST hỗ trợ 350.000 KRW/tháng và POSTECH 500.000 KRW/tháng, trong khi ký túc xá và ăn uống ở Daejeon hay Pohang thường vượt mức này. Bạn vẫn cần khoảng vài trăm nghìn KRW mỗi tháng từ nguồn khác."
+      },
+      {
+        q: "Trường có yêu cầu TOPIK để cấp học bổng không?",
+        a: "Không bắt buộc với KAIST và POSTECH. POSTECH chỉ thưởng thêm 300.000 KRW một lần nếu bạn có TOPIK 4 trở lên. Nhiều trường khác dùng TOPIK làm tiêu chí xét giảm học phí, nên có chứng chỉ vẫn có lợi."
+      }
+    ],
+    sources: [
+      {
+        title: "KAIST – KAIST Scholarship for international undergraduates",
+        url: "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist"
+      },
+      {
+        title: "POSTECH – Types of scholarships and eligibility criteria",
+        url: "https://www.postech.ac.kr/eng/admission-aid/scholarship_types.do"
+      },
+      {
+        title: "Korea University GSC – Fall 2026 scholarships for international undergraduates",
+        url: "https://gsc.korea.ac.kr/gsc/DegreeUndergraduate/Notice/Notice.do?mode=view&articleNo=812960"
+      },
+      {
+        title: "Korea JoongAng Daily – Korean university tuition and scholarships in 2026",
+        url: "https://www.koreajoongangdaily.com/korea/at-korean-universities-higher-tuition-doesnt-always-translate-to-higher-spending-on-students/12917383"
+      }
+    ]
+  },
+  {
+    slug: "hoc-bong-quy-doanh-nghiep-han-quoc",
+    category: "du-hoc",
+    title: "Học bổng quỹ và doanh nghiệp Hàn Quốc: POSCO, Samsung, Hyundai có gì?",
+    description: "POSCO Global Scholarship toàn phần thạc sĩ/tiến sĩ, Samsung Global Hope phủ 100% học phí và 800.000 KRW/tháng, Hyundai CMK dành cho 8 nước ASEAN có Việt Nam.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Học bổng quỹ và doanh nghiệp Hàn Quốc có những chương trình nào?",
+        paragraphs: [
+          "Ba chương trình đáng theo nhất là **POSCO Global Scholarship** (toàn phần thạc sĩ/tiến sĩ, 19 suất năm 2026), **Samsung Global Hope** (100% học phí và 800.000 KRW/tháng cho bậc đại học) và **Hyundai Motor Chung Mong-Koo** (8 nước ASEAN, có Việt Nam). Suất rất ít: có chương trình mỗi trường chỉ được đề cử tối đa 4 người."
+        ]
+      },
+      {
+        heading: "POSCO Global Scholarship: toàn phần cho sau đại học",
+        paragraphs: [
+          "Quỹ POSCO TJ Park cấp **toàn bộ học phí và sinh hoạt phí hằng tháng** cho sinh viên quốc tế học thạc sĩ hoặc tiến sĩ tại Hàn Quốc. Năm 2026 quỹ chọn **19 học viên** sau 3 tháng xét tuyển và mở rộng từ châu Á ra **27 quốc gia**.",
+          "Chương trình chạy từ năm 2005, đã hỗ trợ **532 học viên** với tổng kinh phí khoảng **22,8 tỷ KRW**. Đây không phải cổng nộp mở quanh năm: thông báo thường xuất hiện trên trang của quỹ và bảng tin của từng trường.",
+          "Người đang nhận GKS không được nộp song song. Nếu bạn đã có GKS thì nên tìm học bổng bổ trợ nhỏ hơn thay vì cố nộp POSCO."
+        ]
+      },
+      {
+        heading: "Samsung Global Hope: 100% học phí cộng sinh hoạt phí",
+        paragraphs: [
+          "Quỹ Samsung Dream Scholarship cấp cho sinh viên đại học **miễn 100% học phí và 800.000 KRW/tháng**; bậc sau đại học nhận **tối đa 4,8 triệu KRW/học kỳ**, tùy các học bổng khác đang hưởng.",
+          "Điều kiện khá hẹp: quốc tịch thuộc danh sách ODA của OECD, có **TOPIK 2** trở lên, chưa từng học phổ thông ở Hàn, không phải người gốc Hàn và không nhận GKS.",
+          "Mỗi trường chỉ được đề cử tối đa **4 ứng viên** cho khoảng 2 suất, nên đây gần như là một cuộc thi nội bộ. Tại Đại học Quốc gia Seoul, hạn nộp cho kỳ thu 2026 là **8/7/2026**."
+        ]
+      },
+      {
+        heading: "Hyundai Motor Chung Mong-Koo: cửa hẹp cho Đông Nam Á",
+        paragraphs: [
+          "Quỹ Chung Mong-Koo tài trợ bậc thạc sĩ và tiến sĩ cho **8 nước ASEAN**: Việt Nam, Indonesia, Malaysia, Philippines, Thái Lan, Lào, Myanmar và Campuchia.",
+          "Ngành được ưu tiên gồm kinh doanh – kinh tế, công nghệ thuộc nhóm công nghiệp tương lai, tiếng Hàn – Hàn Quốc học và chính sách công. Đây là một trong số ít học bổng mà sinh viên Việt Nam có lợi thế vì quốc tịch nằm đúng danh sách."
+        ]
+      },
+      {
+        heading: "Vì sao học bổng doanh nghiệp khó và cách tăng cơ hội",
+        paragraphs: [
+          "Các quỹ doanh nghiệp không cấp theo kiểu ai đủ điểm thì được. Họ chọn theo quốc tịch, ngành học và khả năng tham gia vào mạng lưới của quỹ, nên một hồ sơ kể đúng câu chuyện quan trọng hơn bảng điểm cao."
+        ],
+        items: [
+          "Theo dõi bảng tin của phòng quan hệ quốc tế: thông báo thường chỉ đăng ở đó, không có trên trang chủ quỹ.",
+          "Có TOPIK 2 trở lên trước khi nộp; thiếu chứng chỉ này là không đủ điều kiện nộp Samsung Global Hope.",
+          "Xin thư giới thiệu từ giáo sư hướng dẫn hoặc trưởng khoa, nêu rõ kế hoạch nghiên cứu và đóng góp sau tốt nghiệp.",
+          "Chọn ngành khớp tiêu chí quỹ: STEM, chính sách công hoặc Hàn Quốc học.",
+          "Đừng nộp trùng GKS: cả POSCO và Samsung đều loại ứng viên đang nhận GKS."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Sinh viên năm hai có nộp được Samsung Global Hope không?",
+        a: "Được. Chương trình nhận cả sinh viên mới nhập học và sinh viên đang theo học ở bậc đại học, thạc sĩ, tiến sĩ hoặc liên thông. Điều kiện là bạn chưa học phổ thông tại Hàn và không thuộc diện bị loại trừ."
+      },
+      {
+        q: "Người Việt có nộp được POSCO Global Scholarship không?",
+        a: "Có. Năm 2026 quỹ mở rộng ra 27 quốc gia và học viên Việt Nam nằm trong nhóm được chọn. Điều kiện chính là đang hoặc sẽ học thạc sĩ, tiến sĩ tại một trường Hàn Quốc và không nhận GKS."
+      },
+      {
+        q: "Có được nhận đồng thời GKS và học bổng doanh nghiệp?",
+        a: "Không với hai chương trình trên. Cả POSCO Global Scholarship và Samsung Global Hope đều ghi rõ không áp dụng cho người đang nhận GKS. Nếu đã có GKS, hãy tìm các khoản hỗ trợ nhỏ của trường như trợ cấp nghiên cứu hoặc học bổng thành tích."
+      }
+    ],
+    sources: [
+      {
+        title: "POSCO TJ Park Foundation – 2026 POSCO Global Scholarship in Korea",
+        url: "https://www.postf.org/en/news/newsroom/5001047"
+      },
+      {
+        title: "POSCO TJ Park Foundation – POSCO Global Scholarship program",
+        url: "https://www.postf.org/en/asia"
+      },
+      {
+        title: "Seoul National University – Samsung Global Hope Scholarship, Fall 2026",
+        url: "https://naoe.snu.ac.kr/news/notice?md=v&bbsidx=21419"
+      },
+      {
+        title: "Hyundai Motor Chung Mong-Koo Foundation – scholarship programs",
+        url: "https://www.hyundai-cmkfoundation.org/en/com/plHr"
+      }
+    ]
+  },
+  {
+    slug: "giu-hoc-bong-gpa-han-quoc",
+    category: "du-hoc",
+    title: "Giữ học bổng ở Hàn Quốc: GPA bao nhiêu thì mất, cách tính GPA ra sao?",
+    description: "Ngưỡng giữ học bổng ở Hàn thường từ 2,7 đến 3,0 trên thang 4,3, kèm tối thiểu 12 tín chỉ. Xem cách tính GPA, bảng quy đổi và lý do bị cắt hẳn học bổng.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "GPA bao nhiêu thì mất học bổng ở Hàn Quốc?",
+        paragraphs: [
+          "Hàn Quốc không có thang GPA chung: GKS chấp nhận cả thang 4,0, 4,3, 4,5, 5,0 và thang 100. Ngưỡng giữ học bổng phổ biến là **2,7–3,0** trên thang 4,3, cộng tối thiểu **12 tín chỉ** mỗi học kỳ. Dưới ngưỡng của trường là mất suất, dù không bị đuổi học."
+        ]
+      },
+      {
+        heading: "GPA Hàn Quốc được tính thế nào?",
+        paragraphs: [
+          "Công thức là tổng của điểm môn nhân số tín chỉ, chia cho tổng tín chỉ. Ví dụ trên thang 4,5: môn 3 tín chỉ điểm A (4,0) được 12, môn 2 tín chỉ điểm B+ (3,5) được 7, tổng 19 chia 5 tín chỉ ra **3,8**.",
+          "Môn F vẫn nằm trong mẫu số và kéo điểm rất mạnh, nên một môn rớt có thể xóa thành tích cả học kỳ. Học lại chỉ thay điểm khi trường cho phép ghi đè; nếu không, cả hai lần đều xuất hiện trên bảng điểm.",
+          "Đừng lấy trung bình cộng các điểm môn. Môn 3 tín chỉ nặng gấp ba môn 1 tín chỉ, và cách tính sai này là lý do nhiều bạn tưởng mình vẫn đủ ngưỡng."
+        ]
+      },
+      {
+        heading: "Quy đổi giữa các thang điểm",
+        paragraphs: [
+          "Bảng quy đổi của GKS cho thấy mức **80/100** tương đương 2,64/4,0, 2,80/4,3 hoặc 2,91/4,5. Mức 85/100 tương đương khoảng 3,07/4,0 và 3,27/4,3.",
+          "Trường nhận bản quy đổi do trường cũ xác nhận, không nhận bảng tự làm. Nếu bảng điểm của bạn chỉ ghi thang 10 hoặc thang 100, hãy xin giấy xác nhận hệ thống điểm ngay từ đầu."
+        ],
+        table: {
+          head: [
+            "Thang 100",
+            "Thang 4,0",
+            "Thang 4,3",
+            "Thang 4,5",
+            "Thang 5,0"
+          ],
+          rows: [
+            [
+              "80",
+              "2,64–2,71",
+              "2,80–2,89",
+              "2,91–3,00",
+              "3,23–3,33"
+            ],
+            [
+              "85",
+              "3,07–3,14",
+              "3,27–3,36",
+              "3,41–3,50",
+              "3,79–3,89"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Ngưỡng giữ học bổng ở từng trường",
+        paragraphs: [
+          "Học bổng KAIST yêu cầu GPA **trên 2,7/4,3** sau năm nhất. Đây là ngưỡng thấp hơn nhiều so với đầu vào, nhưng vẫn đủ để loại những bạn bỏ học kỳ đầu.",
+          "Học bổng tuyển sinh của Yonsei UIC yêu cầu giữ **3,0/4,3**. Rơi dưới mức này là mất phần học bổng tuyển sinh, dù bạn vẫn có thể xin các mức theo học kỳ.",
+          "Korea University không công bố một ngưỡng chung cho mọi học bổng: Excellence A và B xét theo thứ hạng, nhưng mọi ứng viên phải có tối thiểu **12 tín chỉ**. POSTECH yêu cầu đáp ứng tiêu chí duy trì của trường, không đạt thì mất suất và có thể phải hoàn tiền."
+        ]
+      },
+      {
+        heading: "Khi nào học bổng bị cắt hẳn?",
+        paragraphs: [
+          "Với GKS, học bổng bị cắt khi học viên tích lũy đủ số cảnh báo học vụ hoặc tự rút khỏi chương trình. Đề án gọi đây là cancellation of scholarship và dùng nó làm điều kiện loại trừ cho các kỳ sau.",
+          "Bỏ học trong 3 tháng đầu sau khi nhập học thì phải hoàn lại toàn bộ tiền đã nhận, gồm vé máy bay, sinh hoạt phí và học phí. Sau 3 tháng, trường có thể thu hồi một phần tùy trường hợp.",
+          "Với học bổng trường, mức phạt tùy loại: học bổng xét theo học kỳ chỉ mất học kỳ đó, còn học bổng tuyển sinh nhiều năm do trường quyết định có gia hạn hay không."
+        ]
+      },
+      {
+        heading: "Cách giữ GPA khi học bằng tiếng Hàn",
+        paragraphs: [
+          "Học kỳ đầu nên lấy **12–15 tín chỉ**, đừng đăng ký 18 chỉ để cho kịp chương trình. Điểm thấp ở học kỳ đầu kéo GPA tích lũy và rất khó gỡ về sau."
+        ],
+        items: [
+          "Ưu tiên môn 3 tín chỉ ở học kỳ đầu vì chúng kéo GPA mạnh hơn môn 1 tín chỉ.",
+          "Giữ tối thiểu 12 tín chỉ mỗi học kỳ nếu học bổng của bạn xét theo học kỳ; ít hơn là mất suất dù điểm cao.",
+          "Hỏi giáo sư cách tính điểm ngay tuần đầu: tỷ lệ giữa kỳ, cuối kỳ và bài tập khác nhau rất nhiều giữa các môn.",
+          "Tính GPA của mình bằng đúng thang của trường, đừng quy đổi sang 4,0 rồi so với ngưỡng 4,3.",
+          "Nếu đã trượt một môn, hỏi phòng học vụ xem trường có cho học lại thay điểm hay chỉ ghi thêm."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "GPA thấp một học kỳ có mất học bổng vĩnh viễn không?",
+        a: "Tùy loại học bổng. Học bổng xét theo từng học kỳ sẽ được xét lại ở kỳ sau, nên bạn có thể lấy lại nếu điểm tăng. Học bổng tuyển sinh nhiều năm thì trường quyết định cắt phần còn lại hay chỉ cảnh cáo."
+      },
+      {
+        q: "Có bắt buộc đủ 12 tín chỉ mỗi học kỳ để giữ học bổng?",
+        a: "Nhiều học bổng yêu cầu mức này, ví dụ toàn bộ học bổng Korea University cho sinh viên quốc tế. KAIST và POSTECH tập trung vào GPA hơn là số tín chỉ, nhưng bạn vẫn phải đủ tín chỉ để không bị cảnh báo học vụ."
+      },
+      {
+        q: "Bảng quy đổi GPA của GKS dùng để làm gì?",
+        a: "Chỉ dùng cho hồ sơ đầu vào, để hội đồng so sánh bảng điểm từ các hệ thống khác nhau. Khi đã nhập học, GPA của bạn tính theo thang của trường và ngưỡng giữ học bổng cũng theo quy định của trường."
+      }
+    ],
+    sources: [
+      {
+        title: "Study in Korea – 2027 GKS-U guidelines, Appendix A: CGPA conversion table",
+        url: "https://www.studyinkorea.go.kr/en/plan/gksNoticeRead.do?bbsId=BBSMSTR_000000000461&nttId=4522"
+      },
+      {
+        title: "KAIST – KAIST Scholarship requirements",
+        url: "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist"
+      },
+      {
+        title: "Korea University GSC – Fall 2026 international undergraduate scholarships",
+        url: "https://gsc.korea.ac.kr/gsc/DegreeUndergraduate/Notice/Notice.do?mode=view&articleNo=812960"
+      },
+      {
+        title: "Korea JoongAng Daily – Yonsei UIC scholarship and GPA renewal rule",
+        url: "https://www.koreajoongangdaily.com/korea/beyond-gks-more-scholarships-for-international-students-in-korea/12890502"
+      }
+    ]
+  },
+  {
+    slug: "du-hoc-han-quoc-va-nhat-ban",
+    category: "du-hoc",
+    title: "Du học Hàn Quốc và Nhật Bản: nên chọn nước nào?",
+    description: "So sánh du học Hàn Quốc và Nhật Bản 2026: học phí trường công và tư, chi phí sinh hoạt, kỳ thi tiếng, visa và cơ hội việc làm để bạn chọn đúng nước ngay từ đầu.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Du học Hàn Quốc hay Nhật Bản: nên chọn nước nào?",
+        paragraphs: [
+          "Không có câu trả lời chung, nhưng có cách chọn nhanh. Nếu ngân sách hạn chế và bạn muốn vào một trường tư ở thành phố lớn, Hàn Quốc dễ thở hơn. Nếu bạn nhắm ngành kỹ thuật, muốn ở lại làm việc lâu dài và chấp nhận chi phí cao hơn, Nhật Bản đáng cân nhắc."
+        ]
+      },
+      {
+        heading: "Học phí: Hàn Quốc rẻ hơn rõ rệt ở nhóm trường tư",
+        paragraphs: [
+          "Theo số liệu trên Study in Korea, học phí đại học Hàn Quốc năm 2026 trung bình **4,27 triệu won/năm** ở trường công lập và **7,63 triệu won/năm** ở trường tư. Mức trung bình toàn hệ thống là 6,82 triệu won.",
+          "Ở Nhật, Đại học Quốc lập khoảng **820.000 yên cho năm đầu**, trường tư khoảng **1,3 triệu yên**; nhóm y dược cao hơn nhiều. Học viện tiếng Nhật dao động 610.000–1,9 triệu yên/năm.",
+          "Quy đổi thô, trường tư Hàn rẻ hơn trường tư Nhật khoảng một phần ba. Ngược lại học phí trường quốc lập hai nước khá sát nhau, nên đừng chọn nước chỉ vì một con số."
+        ],
+        table: {
+          head: [
+            "Khoản chi",
+            "Hàn Quốc",
+            "Nhật Bản"
+          ],
+          rows: [
+            [
+              "Học phí đại học công lập/năm",
+              "4,27 triệu won",
+              "~820.000 yên (năm đầu)"
+            ],
+            [
+              "Học phí đại học tư/năm",
+              "7,63 triệu won",
+              "~1,3 triệu yên (năm đầu)"
+            ],
+            [
+              "Sinh hoạt phí/tháng",
+              "750.000–1.000.000 won",
+              "~105.000 yên"
+            ],
+            [
+              "Làm thêm tối đa/tuần",
+              "30 giờ (đại học)",
+              "28 giờ"
+            ],
+            [
+              "Kỳ thi tiếng chính",
+              "TOPIK",
+              "JLPT, EJU"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Chi phí sinh hoạt: chênh nhau ít hơn bạn tưởng",
+        paragraphs: [
+          "Study in Korea ước tính sinh hoạt phí **750.000–1.000.000 won/tháng**, trong đó nhà ở 500.000–700.000 won và ăn uống 200.000–300.000 won.",
+          "Study in Japan đưa ra mức **105.000 yên/tháng** theo khảo sát JASSO 2023, chưa gồm học phí. Tiền thuê nhà trung bình cả nước là 41.000 yên, riêng Tokyo 57.000 yên.",
+          "Hai mức này tương đương nhau, nhưng Tokyo đắt hơn Seoul ở nhà ở. Nếu học ngoài vùng thủ đô, cả hai nước đều rẻ đi đáng kể."
+        ]
+      },
+      {
+        heading: "Tiếng: TOPIK dễ thở hơn JLPT ở mốc đầu",
+        paragraphs: [
+          "TOPIK chỉ có hai bài thi (TOPIK I và TOPIK II). **TOPIK II đạt 120/300 điểm là cấp 3**, 150 điểm là cấp 4 — đây là mốc phổ biến để vào đại học Hàn.",
+          "Nhật dùng JLPT với 5 cấp; N2 thường là yêu cầu tối thiểu để vào đại học hoặc xin việc. Du học đại học còn cần EJU — bài thi riêng cho du học sinh, không chỉ kiểm tra tiếng Nhật.",
+          "Nói cách khác, Hàn chỉ cần một kỳ thi tiếng, Nhật cần hai. Đổi lại, JLPT có giá trị quốc tế rộng hơn TOPIK."
+        ]
+      },
+      {
+        heading: "Visa: D-2 của Hàn, COE của Nhật",
+        paragraphs: [
+          "Hàn Quốc: trường gửi giấy nhập học, bạn nộp visa D-2 tại đại sứ quán hoặc trung tâm tiếp nhận visa. Với bậc đại học ở vùng thủ đô, sổ tiết kiệm cần **20 triệu won, gửi trước ít nhất 3 tháng**; địa phương là 16 triệu won.",
+          "Nhật Bản: trường xin **COE (Certificate of Eligibility)** trước, sau đó bạn mới nộp visa. Từ 1/7/2026, phí visa một lần nhập cảnh khoảng **15.000 yên**, gấp đôi mức cũ.",
+          "Về thủ tục, Nhật có thêm một bước trung gian là COE, còn Hàn gom hồ sơ về một đầu mối. Cả hai đều yêu cầu chứng minh tài chính và lịch sử học tập rõ ràng."
+        ]
+      },
+      {
+        heading: "Việc làm thêm và cơ hội ở lại sau tốt nghiệp",
+        paragraphs: [
+          "Du học sinh D-2 ở Hàn được làm thêm **30 giờ/tuần** với bậc đại học và 35 giờ với bậc sau đại học, theo Study in Korea. Sau tốt nghiệp bạn có thể chuyển sang D-10 rồi E-7 nếu có việc đúng chuyên ngành.",
+          "Ở Nhật, giới hạn là **28 giờ/tuần**. Khoảng 65% du học sinh tự túc đi làm thêm, thu nhập bình quân 81.000 yên/tháng — đủ phụ chi phí chứ không đủ sống.",
+          "Xét đường dài, Hàn dễ chuyển sang visa lao động hơn nếu bạn có tiếng Hàn, vì D-10 cho phép ở lại tìm việc. Nhật đòi N2 và thường đi qua giới thiệu của trường hoặc công ty."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Học phí nước nào rẻ hơn?",
+        a: "Trường tư Hàn Quốc rẻ hơn trường tư Nhật khoảng một phần ba (7,63 triệu won so với khoảng 1,3 triệu yên mỗi năm). Trường quốc lập hai nước gần tương đương, nên học phí chỉ là một phần của bài toán."
+      },
+      {
+        q: "Có cần biết tiếng trước khi sang không?",
+        a: "Có. Hàn cần TOPIK 3 cho phần lớn chương trình đại học tiếng Hàn, Nhật cần N2 kèm EJU. Nếu chưa đủ, bạn học dự bị tiếng trong nước hoặc học D-4 tại Hàn rồi chuyển D-2."
+      },
+      {
+        q: "Nước nào dễ ở lại làm việc hơn?",
+        a: "Hàn Quốc có lợi thế ở bước chuyển tiếp: D-2 sang D-10 để tìm việc, rồi E-7 khi có hợp đồng. Nhật yêu cầu N2 và tuyển dụng qua trường hoặc công ty giới thiệu, nên phụ thuộc nhiều vào mạng lưới của bạn."
+      }
+    ],
+    sources: [
+      {
+        title: "Study in Korea — Học phí các bậc học",
+        url: "https://www.studyinkorea.go.kr/ko/plan/abroadExpenses.do"
+      },
+      {
+        title: "Study in Japan — Học phí",
+        url: "https://www.studyinjapan.go.jp/en/planning/academic-fees"
+      },
+      {
+        title: "Study in Korea — Chi phí sinh hoạt",
+        url: "https://www.studyinkorea.go.kr/ko/life/livingExpense.do"
+      },
+      {
+        title: "Study in Japan — Chi phí sinh hoạt",
+        url: "https://www.studyinjapan.go.jp/en/life/cost-of-living"
+      }
+    ]
+  },
+  {
+    slug: "chuan-bi-du-hoc-han-quoc-bao-lau",
+    category: "du-hoc",
+    title: "Chuẩn bị du học Hàn Quốc mất bao lâu? Lộ trình 6–12 tháng",
+    description: "Chuẩn bị du học Hàn Quốc thường mất 6–12 tháng. Lộ trình theo từng mốc: chọn trường, thi TOPIK, chứng minh tài chính, xin visa D-2, đặt vé và nhập cảnh.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Chuẩn bị du học Hàn Quốc mất bao lâu?",
+        paragraphs: [
+          "Trung bình **6–12 tháng** tính từ lúc bắt đầu chọn trường đến ngày bay. Nếu bạn đã có TOPIK 3 và nhắm trường có lịch tuyển sớm, 6 tháng là đủ. Nếu phải học tiếng từ đầu hoặc chờ đợt tuyển tiếp theo, hãy tính 9–12 tháng."
+        ]
+      },
+      {
+        heading: "Mốc 1: 12–9 tháng trước — chọn trường và tính tiền",
+        paragraphs: [
+          "Bắt đầu bằng việc chọn 3–5 trường theo ngành, học phí và yêu cầu tiếng. Đây là lúc bạn cần biết mình sẽ chi bao nhiêu: học phí trường công trung bình **4,27 triệu won/năm**, trường tư **7,63 triệu won/năm**, cộng sinh hoạt 750.000–1.000.000 won/tháng.",
+          "Đừng chọn theo bảng xếp hạng trước rồi mới xem học phí. Thứ tự đúng là ngành → điều kiện tiếng → khả năng chi trả → vị trí."
+        ]
+      },
+      {
+        heading: "Mốc 2: 9–6 tháng — tiếng và giấy tờ",
+        paragraphs: [
+          "Đăng ký thi TOPIK sớm vì mỗi năm chỉ có vài đợt và chỗ tại Việt Nam kín nhanh. Mốc cần đạt là **TOPIK 3 (120/300 điểm)** cho phần lớn chương trình đại học tiếng Hàn.",
+          "Song song, đi công chứng bằng cấp, bảng điểm, giấy khai sinh và xin **apostille** hoặc hợp pháp hóa lãnh sự. Bản dịch phải công chứng; giấy tờ học lực thường chỉ được chấp nhận nếu xác nhận lãnh sự trong vòng 1 năm."
+        ]
+      },
+      {
+        heading: "Mốc 3: 6–3 tháng — nộp hồ sơ và chứng minh tài chính",
+        paragraphs: [
+          "Nộp hồ sơ theo đợt của trường, thường có hai mùa chính là kỳ tháng 3 và kỳ tháng 9. Hồ sơ gồm đơn, học bạ, thư giới thiệu, kế hoạch học tập và giấy tờ tài chính.",
+          "Đây là mốc dễ trượt nhất: với bậc đại học ở vùng thủ đô, sổ tiết kiệm cần **20 triệu won và phải gửi trước ít nhất 3 tháng** (địa phương 16 triệu won). Nếu bạn mở sổ muộn, lịch sẽ trượt thêm một kỳ."
+        ]
+      },
+      {
+        heading: "Mốc 4: 3–1 tháng — visa, vé và nhà ở",
+        paragraphs: [
+          "Khi có giấy nhập học, nộp visa D-2 tại đại sứ quán hoặc trung tâm tiếp nhận visa. Hồ sơ gồm hộ chiếu, ảnh, giấy nhập học, giấy tờ tài chính và **phiếu xét nghiệm lao phổi** do bệnh viện được chỉ định cấp.",
+          "Trong lúc chờ visa, đặt vé và đăng ký ký túc xá. Ký túc xá thường kín trước ngày nhập học vài tháng, nên nếu trượt bạn sẽ phải tìm phòng ngoài với tiền đặt cọc cao hơn."
+        ]
+      },
+      {
+        heading: "Mốc 5: tháng cuối và tuần đầu ở Hàn",
+        paragraphs: [
+          "Chuẩn bị hành lý, đổi một ít won, cài sẵn app bản đồ và mua bảo hiểm du lịch cho những ngày đầu. Giữ bản giấy của giấy nhập học và giấy tờ tài chính trong hành lý xách tay.",
+          "Sau khi nhập cảnh, bạn phải đăng ký **thẻ cư trú ARC trong vòng 90 ngày**, mở tài khoản ngân hàng và đăng ký môn học. Đừng để việc này sát hạn — lịch hẹn cư trú tại Seoul thường kín."
+        ],
+        table: {
+          head: [
+            "Thời điểm",
+            "Việc chính",
+            "Mốc kiểm tra"
+          ],
+          rows: [
+            [
+              "12–9 tháng trước",
+              "Chọn trường, tính ngân sách",
+              "Danh sách 3–5 trường"
+            ],
+            [
+              "9–6 tháng",
+              "Thi TOPIK, công chứng, apostille",
+              "TOPIK 3"
+            ],
+            [
+              "6–3 tháng",
+              "Nộp hồ sơ, mở sổ tiết kiệm",
+              "20 triệu won / 3 tháng"
+            ],
+            [
+              "3–1 tháng",
+              "Visa D-2, vé, nhà ở",
+              "Giấy nhập học + visa"
+            ],
+            [
+              "Tháng cuối",
+              "Bay, đăng ký ARC",
+              "ARC trong 90 ngày"
+            ]
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        q: "Có thể chuẩn bị trong 3 tháng không?",
+        a: "Rất khó. Riêng sổ tiết kiệm đã cần gửi trước 3 tháng, chưa kể thời gian xét hồ sơ và visa. Chỉ những bạn đã có TOPIK, đã có sổ tiết kiệm đủ và nộp đúng đợt tuyển mới kịp trong 3–4 tháng."
+      },
+      {
+        q: "Nên thi TOPIK trước hay nộp hồ sơ trước?",
+        a: "Thi TOPIK trước. Điểm tiếng quyết định trường và ngành bạn được nhận, và nhiều trường chỉ nhận hồ sơ khi đã có chứng chỉ. Có điểm rồi mới chọn đợt nộp sẽ ít phải làm lại."
+      },
+      {
+        q: "Trượt đợt tuyển thì sao?",
+        a: "Chuyển sang kỳ kế tiếp, thường cách 6 tháng. Dùng thời gian đó để nâng TOPIK lên một cấp hoặc bổ sung học bổng, vì hồ sơ nộp lại thường được đánh giá cao hơn nếu có tiến bộ rõ rệt."
+      }
+    ],
+    sources: [
+      {
+        title: "Đại sứ quán Hàn Quốc tại Việt Nam — Hồ sơ visa D-2, D-4",
+        url: "https://overseas.mofa.go.kr/vn-vi/brd/m_2156/view.do?seq=681710"
+      },
+      {
+        title: "Study in Korea — Học phí các bậc học",
+        url: "https://www.studyinkorea.go.kr/ko/plan/abroadExpenses.do"
+      },
+      {
+        title: "Study in Korea — Chi phí sinh hoạt",
+        url: "https://www.studyinkorea.go.kr/ko/life/livingExpense.do"
+      },
+      {
+        title: "Trường Đại học Yonsei — Học viện tiếng Hàn, lịch học kỳ",
+        url: "https://www.yskli.com/course.php?mid=K01_01"
+      }
+    ]
+  },
+  {
+    slug: "hanh-ly-sang-han-quoc",
+    category: "du-hoc",
+    title: "Hành lý sang Hàn Quốc: nên mang gì, đừng mang gì",
+    description: "Hành lý đi Hàn cho du học sinh: nên mang gì, đừng mang gì và quy định hải quan Hàn Quốc 2026 — mức miễn thuế 800 USD, đồ cấm, giấy tờ và cách khai báo.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Hành lý sang Hàn Quốc: nên mang gì, đừng mang gì?",
+        paragraphs: [
+          "Nguyên tắc ngắn: mang **giấy tờ, thuốc và quần áo cho mùa đầu tiên**, phần còn lại mua tại Hàn. Đừng mang thực phẩm tươi, thịt, hạt giống hay đồ sữa — hải quan Hàn chặn ở cửa khẩu và bạn có thể bị phạt ngay ngày đầu nhập cảnh."
+        ]
+      },
+      {
+        heading: "Nên mang: giấy tờ, thuốc, đồ dùng khó mua",
+        paragraphs: [
+          "Giấy tờ là thứ không thể thay: hộ chiếu, giấy nhập học, giấy tờ tài chính, bằng cấp công chứng, ảnh thẻ và bản sao. Mang cả bản giấy và bản scan trong điện thoại, để hai túi khác nhau.",
+          "Thuốc men nên mang đủ cho 1–2 tháng đầu, kèm đơn thuốc hoặc vỏ hộp. Thuốc có thành phần gây nghiện phải khai báo; nếu không chắc, hỏi trước khi bay thay vì mạo hiểm ở cửa hải quan.",
+          "Về đồ dùng, ổ cắm Hàn là loại **hai chân tròn (type C/F)** trong khi Việt Nam dùng chân dẹt, nên một adapter đa năng là món đáng mang. Quần áo nên gọn theo mùa bạn đến, vì đồ đông ở Hàn rẻ và phù hợp thời tiết hơn."
+        ],
+        items: [
+          "Hộ chiếu, giấy nhập học, giấy tờ tài chính (bản gốc + scan)",
+          "Bằng cấp, bảng điểm đã công chứng và apostille",
+          "Thuốc cá nhân kèm đơn, đủ dùng 1–2 tháng",
+          "Adapter chuyển ổ cắm, sạc dự phòng, cáp sạc",
+          "Một bộ áo dài hoặc trang phục truyền thống cho dịp lễ",
+          "Máy tính xách tay và ổ cứng — đắt hơn ở Hàn"
+        ]
+      },
+      {
+        heading: "Đừng mang: thực phẩm tươi và đồ dễ bị chặn",
+        paragraphs: [
+          "Hàn Quốc kiểm dịch chặt với **thịt, sản phẩm động vật, trái cây tươi, hạt giống và sản phẩm từ sữa**. Mì gói, bánh kẹo đóng gói công nghiệp thường qua được, nhưng khô cá, khô mực, trứng muối thì không.",
+          "Đừng mang quá nhiều mỹ phẩm, đồ gia dụng hay quần áo để bán lại. Ngoài chuyện thuế, số lượng lớn dễ bị coi là hàng kinh doanh và bị giữ lại.",
+          "Bản sao tài liệu không cần thiết, sách nặng và đồ trang trí dễ vỡ cũng nên bỏ lại. Ký gửi quá cân tốn tiền hơn mua mới tại Hàn."
+        ],
+        items: [
+          "Thịt, xúc xích, khô cá, khô mực, trứng muối",
+          "Trái cây tươi, rau củ, hạt giống, cây cảnh",
+          "Sữa, phô mai, bơ và sản phẩm từ sữa",
+          "Thuốc không có nhãn hoặc không rõ thành phần",
+          "Hàng số lượng lớn có dấu hiệu kinh doanh",
+          "Bình gas, pin lithium rời để trong hành lý ký gửi"
+        ]
+      },
+      {
+        heading: "Quy định hải quan: mức miễn thuế 800 USD",
+        paragraphs: [
+          "Theo Tổng cục Hải quan Hàn Quốc, hành khách được miễn thuế với hàng hoá trị giá tới **800 USD**, bao gồm cả đồ mua ở cửa hàng miễn thuế trong sân bay. Rượu và nước hoa được tính theo hạn mức riêng, ngoài mức 800 USD.",
+          "Mọi hành khách phải nộp **tờ khai hành lý cá nhân**. Nếu có hàng phải khai mà không khai, bạn đối diện mức phạt và có thể bị giữ hàng, nên hãy đi cồng \"có hàng cần khai\" thay vì cồng xanh.",
+          "Hàng cấm nhập gồm ấn phẩm, hình ảnh, tài liệu phương hại trật tự hiến pháp hoặc an ninh, thiết bị dùng để do thám, và tiền giả. Ngoài ra, hàng thuộc diện kiểm dịch nông lâm thuỷ sản phải khai riêng."
+        ]
+      },
+      {
+        heading: "Đóng gói: hành lý xách tay và ngày đầu tiên",
+        paragraphs: [
+          "Hành lý xách tay nên có: giấy tờ, thuốc, một bộ quần áo, sạc và pin dự phòng. Chất lỏng phải là chai nhỏ đựng trong túi trong suốt theo quy định an ninh sân bay; pin lithium không được ký gửi.",
+          "Ngày đầu ở Hàn, bạn chỉ cần mua 3 thứ: SIM, chăn và một nồi nhỏ. Daiso và các chợ sinh viên bán đủ, giá thấp hơn nhiều so với mang từ Việt Nam."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Được mang bao nhiêu tiền mặt sang Hàn?",
+        a: "Về phía Hàn, bạn phải khai hải quan khi mang lượng ngoại tệ vượt ngưỡng quy định, nên giữ tiền mặt ở mức vừa đủ cho 1–2 tháng và chuyển khoản phần lớn. Đổi một ít won trước khi bay để trả xe bus và ăn uống ngày đầu."
+      },
+      {
+        q: "Có được mang mì gói, cà phê, nước mắm không?",
+        a: "Mì gói và cà phê đóng gói công nghiệp thường được chấp nhận. Nước mắm và các loại mắm có nguồn gốc động vật dễ bị chặn vì thuộc diện kiểm dịch, nên đừng đặt vào hành lý ký gửi với số lượng lớn."
+      },
+      {
+        q: "Vali quá cân thì nên làm gì?",
+        a: "Cân tại nhà trước khi ra sân bay và bỏ những món mua được ở Hàn: móc treo, nồi, chăn, dầu gội. Phí quá cân thường cao hơn giá mua mới, và bạn còn phải tự mang chúng qua sân bay."
+      }
+    ],
+    sources: [
+      {
+        title: "Korea Customs Service — Hạn mức miễn thuế 800 USD",
+        url: "https://www.customs.go.kr/english/cm/cntnts/cntntsView.do?mi=8070&cntntsId=2744"
+      },
+      {
+        title: "Korea Customs Service — Hàng cấm nhập khẩu",
+        url: "https://www.customs.go.kr/english/cm/cntnts/cntntsView.do?mi=8035&cntntsId=2723"
+      },
+      {
+        title: "Korea Customs Service — Thủ tục cho hành khách",
+        url: "https://www.customs.go.kr/english/cm/cntnts/cntntsView.do?mi=8027&cntntsId=2715"
+      }
+    ]
+  },
+  {
+    slug: "tu-san-bay-incheon-vao-trung-tam-seoul",
+    category: "du-hoc",
+    title: "Từ sân bay Incheon vào trung tâm Seoul: AREX, bus hay taxi?",
+    description: "Từ sân bay Incheon vào trung tâm Seoul 2026: giá tàu AREX 13.000 won, bus limousine 17.000 won, taxi và thời gian từng lựa chọn để bạn chọn đúng cho ngày đầu.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Từ sân bay Incheon vào Seoul bằng gì?",
+        paragraphs: [
+          "Ba lựa chọn chính: **tàu AREX** (13.000 won, 43 phút tới Seoul Station), **bus limousine** (17.000 won, 60–90 phút tuỳ điểm) và **taxi** (đắt nhất, tiện nhất khi nhiều hành lý). Ngày đầu đi học, AREX là lựa chọn cân bằng nhất giữa giá và độ chắc chắn."
+        ]
+      },
+      {
+        heading: "AREX: nhanh nhất nếu bạn ở gần Seoul Station",
+        paragraphs: [
+          "Tàu express chạy thẳng không dừng, **13.000 won** cho người lớn, khoảng 43 phút từ Nhà ga 1 và 51 phút từ Nhà ga 2. Tàu thường (all-stop) dừng cả 14 ga, giá khoảng **4.750 won từ T1 và 5.350 won từ T2**, mất 59–66 phút.",
+          "Đánh đổi rõ ràng: trả thêm hơn 8.000 won để tiết kiệm khoảng 15–20 phút và có ghế ngồi cố định, khoang để vali. Tàu thường 5–10 phút một chuyến, tàu express 30–50 phút một chuyến.",
+          "Nếu nơi ở của bạn là Hongdae, Gongdeok hay Gimpo, đừng đi express tới Seoul Station rồi quay lại — tàu thường dừng đúng ga và rẻ hơn."
+        ],
+        table: {
+          head: [
+            "Phương tiện",
+            "Giá người lớn",
+            "Thời gian",
+            "Phù hợp khi"
+          ],
+          rows: [
+            [
+              "AREX Express",
+              "13.000 won",
+              "43 phút (T1), 51 phút (T2)",
+              "Ở gần Seoul Station, có vali to"
+            ],
+            [
+              "AREX All-stop",
+              "4.750–5.350 won",
+              "59–66 phút",
+              "Ở Hongdae, Gongdeok, Gimpo"
+            ],
+            [
+              "Bus limousine",
+              "17.000 won",
+              "60–90 phút",
+              "Ở Myeongdong, Dongdaemun"
+            ],
+            [
+              "Taxi",
+              "Cước mở cửa 4.800 won",
+              "Tuỳ giao thông",
+              "Đi nhóm, nhiều hành lý, đến đêm"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Bus limousine: một chuyến, không đổi tàu",
+        paragraphs: [
+          "Theo thông tin trên trang sân bay Incheon, vé bus vào Seoul là **17.000 won** cho tuyến thẳng và **16.000 won** cho tuyến qua Gimpo; trẻ em 6–13 tuổi 12.000 won. Bảng giá này cập nhật tháng 8/2024.",
+          "Điểm mạnh của bus là không phải kéo vali qua ga tàu điện ngầm. Tuyến 6001 phục vụ Myeongdong, Dongdaemun và Yongsan — đúng khu nhiều bạn thuê trọ.",
+          "Điểm yếu là thời gian phụ thuộc giao thông. Giờ cao điểm buổi tối, 60 phút có thể thành 90 phút."
+        ]
+      },
+      {
+        heading: "Taxi: đắt, nhưng đáng khi đi nhóm hoặc đến đêm",
+        paragraphs: [
+          "Cước mở cửa taxi thường tại sân bay là **4.800 won** (2026). Phụ thu ban đêm 20% áp dụng từ 22:00–23:00 và 02:00–04:00, mức 40% từ 23:00–02:00 — đây là khung giờ nhiều chuyến bay hạ cánh.",
+          "Với 2–3 người chia tiền, taxi có thể tương đương bus mà nhanh hơn nhiều. Đi một mình thì không nên, trừ khi tới nơi lúc nửa đêm và không còn tàu.",
+          "Chỉ bắt taxi ở quầy/bến chính thức trong sảnh đến. Sân bay cảnh báo nạn xe dù chèo kéo và thu quá giá, và bạn khó đòi lại tiền khi đã lên xe."
+        ]
+      },
+      {
+        heading: "Vài mốc giờ cần nhớ cho ngày hạ cánh",
+        paragraphs: [
+          "Tàu express từ sân bay chạy khoảng 05:24–22:48 tại T1. Nếu hạ cánh sau 22:00, khả năng cao bạn phải dùng bus đêm hoặc taxi.",
+          "Quầy làm thủ tục tại Seoul Station mở 05:20–19:00, chỉ dành cho khách đã mua vé express — hữu ích cho chuyến về, không phải chuyến đến.",
+          "Mua thẻ T-money ngay tại sân bay và nạp sẵn 20.000–30.000 won. Thẻ dùng được cho tàu thường, bus và cửa hàng tiện lợi."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Đi AREX hay bus rẻ hơn?",
+        a: "Tàu thường AREX rẻ nhất, khoảng 4.750–5.350 won. Bus limousine 17.000 won đắt hơn nhưng không phải đổi tàu và dừng gần khách sạn hơn, nên với người mới đến lần đầu thì chênh lệch đó đáng trả."
+      },
+      {
+        q: "Bay đêm thì đi được gì?",
+        a: "Tàu express dừng khoảng 22:48, nên sau giờ đó bạn còn bus đêm và taxi. Bus đêm rẻ hơn taxi nhiều nhưng chạy theo tuyến cố định, hãy kiểm tra tuyến có dừng gần chỗ ở không trước khi ra bến."
+      },
+      {
+        q: "Có cần đặt vé AREX trước không?",
+        a: "Không bắt buộc, nhưng tàu express có ghế cố định và chỉ 30–50 phút một chuyến, nên đặt trước vào mùa cao điểm sẽ tránh phải chờ chuyến sau. Tàu thường thì không cần đặt, quẹt thẻ là lên."
+      }
+    ],
+    sources: [
+      {
+        title: "Incheon Airport — Giá vé bus limousine vào Seoul",
+        url: "https://www.airport.kr/bbs/ap_en/937/138233/artclView.do?layout=unknown"
+      },
+      {
+        title: "Incheon Airport — Cước và phụ thu taxi",
+        url: "https://www.airport.kr/ap_en/1515/subview.do"
+      },
+      {
+        title: "Incheon Airport — Ga sân bay Seoul Station",
+        url: "https://www.airport.kr/ap_en/1420/subview.do"
+      },
+      {
+        title: "Hướng dẫn AREX Express và All-stop (9/2026)",
+        url: "https://lacha.co.kr/korea-guide/ko/arex-express-vs-all-stop-ticket"
+      }
+    ]
+  },
+  {
+    slug: "hoc-tieng-han-bao-lau-du-hoc",
+    category: "du-hoc",
+    title: "Học tiếng Hàn bao lâu để đủ TOPIK 3, 4 đi du học?",
+    description: "Học tiếng Hàn bao lâu để đủ TOPIK 3 hoặc 4 đi du học? Lộ trình thực tế theo số giờ học, các mốc 6–12 tháng và nên học ở Việt Nam hay sang Hàn Quốc học tiếng.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Học tiếng Hàn bao lâu để đủ TOPIK 3 đi du học?",
+        paragraphs: [
+          "Với người mới bắt đầu, **6–12 tháng** là khoảng thời gian thực tế để đạt TOPIK 3, tuỳ cường độ. Học 4 giờ/ngày theo giáo trình của trường đại học Hàn thường mất khoảng **7–8 tháng**; học 2 giờ/ngày buổi tối thì thường cần 12–18 tháng."
+        ]
+      },
+      {
+        heading: "TOPIK 3 và TOPIK 4 khác nhau ở đâu?",
+        paragraphs: [
+          "TOPIK II tính trên 300 điểm: **120 điểm là cấp 3**, **150 điểm là cấp 4**. Không có điểm tối thiểu từng phần, nên bạn có thể bù phần yếu bằng phần mạnh.",
+          "Cấp 3 đủ để vào phần lớn chương trình đại học tiếng Hàn và xin làm thêm hợp lệ. Cấp 4 là mốc an toàn hơn: nhiều trường top, ngành y dược và học bổng yêu cầu cấp 4, và bạn sẽ theo kịp bài giảng dễ hơn."
+        ]
+      },
+      {
+        heading: "Lộ trình theo giờ học, không theo cảm giác",
+        paragraphs: [
+          "Một học kỳ tiếng Hàn tại trường đại học Hàn thường là **10 tuần, 200 giờ**, học 4 giờ/ngày. Như vậy mỗi cấp tương đương 200 giờ lớp, và từ số 0 tới hết cấp 3 là khoảng **600 giờ** — tức 3 học kỳ, khoảng 7,5 tháng nếu học liên tục.",
+          "Ở Hàn, học phí một học kỳ như vậy tại Học viện tiếng Hàn Yonsei là **1.860.000 won** (2026), chưa gồm giáo trình. Cộng sinh hoạt 750.000–1.000.000 won/tháng, 3 học kỳ tiêu tốn khoảng 8–10 triệu won.",
+          "Ở Việt Nam, chi phí thấp hơn nhiều nhưng bạn phải tự tạo môi trường nói. Trung tâm tốt ở Hà Nội hoặc TP.HCM có thể đưa bạn tới TOPIK 3 trong 9–12 tháng với 3–4 buổi/tuần."
+        ],
+        table: {
+          head: [
+            "Cường độ",
+            "Giờ học/tuần",
+            "Thời gian tới TOPIK 3",
+            "Ghi chú"
+          ],
+          rows: [
+            [
+              "Toàn thời gian tại Hàn (D-4)",
+              "20 giờ",
+              "~7,5 tháng",
+              "3 học kỳ, 600 giờ"
+            ],
+            [
+              "Trung tâm tại Việt Nam",
+              "6–8 giờ",
+              "9–12 tháng",
+              "Rẻ hơn, cần tự luyện nói"
+            ],
+            [
+              "Tự học + gia sư",
+              "4–6 giờ",
+              "12–18 tháng",
+              "Dễ trượt mốc nếu không thi thử"
+            ],
+            [
+              "Đã có TOPIK 2",
+              "10–15 giờ",
+              "4–6 tháng",
+              "Chỉ cần luyện đề và viết"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Học ở Việt Nam hay sang Hàn học D-4?",
+        paragraphs: [
+          "Học tại Việt Nam rẻ và an toàn, nhưng thiếu môi trường nghe – nói. Nhiều bạn đạt TOPIK 3 ở nhà nhưng tháng đầu ở Hàn vẫn không hiểu giảng viên nói gì.",
+          "Học D-4 tại Hàn cho bạn 4 giờ/ngày tiếp xúc tiếng Hàn, được ở trong môi trường học thuật và làm quen trường trước khi chuyển D-2. Đổi lại, chi phí cao gấp nhiều lần và hồ sơ D-4 cần chứng minh tài chính **10 triệu won gửi 6 tháng** ở vùng thủ đô.",
+          "Lựa chọn hợp lý với đa số: học tới TOPIK 2 hoặc 3 ở Việt Nam, rồi sang Hàn một học kỳ D-4 để làm quen trước khi vào đại học."
+        ]
+      },
+      {
+        heading: "Ba sai lầm làm chậm lộ trình",
+        paragraphs: [
+          "Thứ nhất, học ngữ pháp mà không nói. TOPIK II có phần viết và nghe, nhưng phản xạ nói mới là thứ quyết định bạn sống được ở Hàn.",
+          "Thứ hai, không thi thử theo thời gian thực. Nhiều bạn làm đề rời rạc rồi vào phòng thi mới biết mình không kịp 70 phút cho phần đọc.",
+          "Thứ ba, đăng ký thi muộn. Mỗi năm chỉ có vài đợt và chỗ kín nhanh, nên hãy đặt mục tiêu thi sớm hơn kế hoạch một đợt để có lần thứ hai nếu cần."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Không biết gì có học được TOPIK 3 trong 6 tháng không?",
+        a: "Có, nhưng cần học toàn thời gian khoảng 20 giờ/tuần và có giáo trình bài bản. Với 4 giờ/ngày, 600 giờ lớp tương đương khoảng 7,5 tháng, nên 6 tháng là mốc khá căng và thường phải học thêm ngoài giờ."
+      },
+      {
+        q: "TOPIK 3 có đủ để xin học bổng không?",
+        a: "Đủ để được xét ở nhiều trường, nhưng học bổng cao thường yêu cầu TOPIK 4 trở lên. Nếu mục tiêu là giảm học phí, hãy đặt mốc cấp 4 thay vì dừng ở cấp 3."
+      },
+      {
+        q: "Nên thi TOPIK ở Việt Nam hay ở Hàn?",
+        a: "Thi ở đâu cũng được công nhận. Ở Việt Nam rẻ hơn và bạn chủ động được lịch; ở Hàn có nhiều đợt hơn và gần trường. Điều quan trọng là chứng chỉ còn hạn khi nộp hồ sơ."
+      }
+    ],
+    sources: [
+      {
+        title: "Học viện tiếng Hàn Yonsei — chương trình và học phí 2026",
+        url: "https://www.yskli.com/course.php?mid=K01_01"
+      },
+      {
+        title: "TOPIK — trang chính thức kỳ thi năng lực tiếng Hàn",
+        url: "https://www.topik.go.kr/"
+      },
+      {
+        title: "TOPIK — thang điểm từng cấp",
+        url: "https://topikiq.com/guide/topik-levels-scores"
+      },
+      {
+        title: "Đại sứ quán Hàn Quốc tại Việt Nam — hồ sơ D-4",
+        url: "https://overseas.mofa.go.kr/vn-vi/brd/m_2156/view.do?seq=681710"
+      }
+    ]
+  },
+  {
+    slug: "kaist-postech-du-hoc-sinh",
+    category: "du-hoc",
+    title: "KAIST và POSTECH: du học sinh được gì, mất gì?",
+    description: "KAIST và POSTECH miễn toàn bộ học phí cho sinh viên quốc tế trúng tuyển, kèm 350.000 KRW mỗi tháng. Điều kiện xét tuyển, học phí và đời sống năm 2026.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Du học sinh có dễ vào KAIST và POSTECH?",
+        paragraphs: [
+          "Không dễ, nhưng phần thưởng rất rõ. Cả hai trường **miễn toàn bộ học phí cho sinh viên quốc tế trúng tuyển**; học phí niêm yết 2026 của KAIST là 3.433.000 KRW mỗi học kỳ, cộng 350.000 KRW sinh hoạt phí mỗi tháng.",
+          "Cái khó nằm ở hồ sơ chứ không ở tiền: học bạ, thư giới thiệu, bài luận và đôi khi cả phỏng vấn. Cả hai trường tuyển rất ít, nên bạn nên chuẩn bị trước hạn ít nhất 9 tháng."
+        ]
+      },
+      {
+        heading: "Điều kiện và mốc thời gian",
+        paragraphs: [
+          "KAIST công bố hai đợt cho kỳ nhập học 2027: đợt sớm nộp 22/09–22/10/2026, đợt thường 10/11/2026–14/01/2027, theo giờ Hàn Quốc. Kết quả đợt thường có ngày 25/03/2027.",
+          "Hồ sơ nộp trực tuyến, gồm bảng điểm, thư giới thiệu và bài luận. **Phỏng vấn chỉ diễn ra nếu trường yêu cầu**, nên đừng chuẩn bị như một vòng bắt buộc.",
+          "POSTECH tổ chức tuyển sinh riêng, không dùng chung hồ sơ với KAIST. Bạn phải nộp hai bộ hồ sơ độc lập nếu muốn thử cả hai."
+        ]
+      },
+      {
+        heading: "Học phí và học bổng: con số thật",
+        paragraphs: [
+          "Bảng chi phí của KAIST ghi học phí 3.433.000 KRW/học kỳ, tức 6.866.000 KRW/năm. Bảo hiểm y tế quốc gia 76.390 KRW/tháng, ký túc xá 166.000 KRW/tháng cho phòng 2 người, ăn 5.000 KRW/bữa.",
+          "Học bổng KAIST phủ học phí 8 học kỳ và trả 350.000 KRW/tháng. Điều kiện duy trì là **GPA trên 2,7/4,3 sau năm nhất**, nên đây là thứ cần theo dõi ngay từ học kỳ đầu.",
+          "POSTECH cũng phủ toàn bộ học phí cho sinh viên quốc tế trúng tuyển, gia hạn tối đa 8 học kỳ nếu đạt tiêu chí của trường. Trang học bổng không công bố mức sinh hoạt phí cố định, nên đừng tính trước khoản này."
+        ],
+        table: {
+          head: [
+            "Khoản chi tại KAIST (2026)",
+            "Mức"
+          ],
+          rows: [
+            [
+              "Học phí mỗi học kỳ",
+              "3.433.000 KRW"
+            ],
+            [
+              "Bảo hiểm y tế",
+              "76.390 KRW/tháng"
+            ],
+            [
+              "Ký túc xá (2 người/phòng)",
+              "166.000 KRW/tháng"
+            ],
+            [
+              "Suất ăn căn tin",
+              "5.000 KRW/bữa"
+            ],
+            [
+              "Sinh hoạt phí học bổng",
+              "350.000 KRW/tháng"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Đời sống ở Daejeon và Pohang",
+        paragraphs: [
+          "KAIST nằm ở Daejeon, POSTECH ở Pohang. Cả hai là thành phố vừa, **chi phí thuê nhà ngoài thấp hơn Seoul** nhưng cơ hội làm thêm cũng ít hơn.",
+          "Năm nhất hầu như ai cũng ở ký túc xá vì rẻ và gần phòng lab. Sang năm hai, một phần sinh viên chuyển ra căn hộ gần campus.",
+          "Mùa đông ở Pohang lạnh và nhiều gió biển; Daejeon khô hơn nhưng đi Seoul thuận tiện. Cả hai đều không ồn ào như thủ đô."
+        ]
+      },
+      {
+        heading: "Ai nên chọn trường nào?",
+        paragraphs: [
+          "KAIST có danh mục ngành rộng hơn, mạnh về AI và bán dẫn. POSTECH nhỏ hơn, tập trung vào kỹ thuật và khoa học cơ bản, phù hợp nếu bạn thích lab chuyên sâu.",
+          "**Đừng chọn theo thứ hạng.** Hãy đọc danh sách giáo sư và đề tài, vì học bổng như nhau nhưng môi trường nghiên cứu thì rất khác."
+        ],
+        items: [
+          "Muốn nhiều lựa chọn ngành và thành phố lớn hơn: KAIST",
+          "Muốn campus nhỏ, mật độ nghiên cứu cao: POSTECH",
+          "Cần chắc chắn có học bổng từ năm nhất: cả hai, nhưng đọc kỹ điều kiện gia hạn"
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "KAIST có bắt buộc TOPIK không?",
+        a: "Trang tuyển sinh quốc tế của KAIST không đặt TOPIK làm điều kiện bắt buộc; hồ sơ học thuật và năng lực tiếng Anh là trọng tâm. Nếu bạn muốn học bằng tiếng Hàn, hãy hỏi trực tiếp văn phòng tuyển sinh trước khi nộp."
+      },
+      {
+        q: "Học bổng có bị cắt giữa chừng không?",
+        a: "Có thể. KAIST yêu cầu GPA trên 2,7/4,3 sau năm nhất; POSTECH có tiêu chí gia hạn riêng cho từng loại học bổng. Đọc kỹ điều kiện trước khi nhận."
+      },
+      {
+        q: "Có được làm thêm khi học KAIST hoặc POSTECH?",
+        a: "Sinh viên D-2 được làm thêm trong giới hạn giờ của luật xuất nhập cảnh, nhưng lịch lab ở hai trường này rất nặng. Đừng lập ngân sách dựa vào thu nhập làm thêm."
+      }
+    ],
+    sources: [
+      {
+        title: "KAIST – Cost of Attendance",
+        url: "https://admission.kaist.ac.kr/intl-undergraduate/support/coa"
+      },
+      {
+        title: "KAIST – KAIST Scholarship",
+        url: "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist"
+      },
+      {
+        title: "KAIST – Application Timeline",
+        url: "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline"
+      },
+      {
+        title: "POSTECH – Scholarship",
+        url: "https://www.postech.ac.kr/eng/admission-aid/scholarship_information.do"
+      }
+    ]
+  },
+  {
+    slug: "sky-truong-han-quoc-du-hoc-sinh",
+    category: "du-hoc",
+    title: "SKY với du học sinh: ngưỡng nào, học phí bao nhiêu?",
+    description: "SNU học phí 2026 chỉ 2,44 triệu KRW/học kỳ, Yonsei và Korea University 3,8–5,4 triệu. Ngưỡng TOPIK 3, học bổng và cơ hội thật sự của du học sinh Hàn Quốc.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "SKY có đắt như bạn nghĩ?",
+        paragraphs: [
+          "Không hẳn. SNU là trường công nên học phí 2026 chỉ 2.442.000 KRW/học kỳ với nhân văn và 2.998.000 KRW với kỹ thuật. Yonsei và Korea University là tư thục, học phí cao gần gấp đôi: khoảng 3,8–5,4 triệu KRW mỗi học kỳ.",
+          "Đổi lại, SKY có mạng lưới cựu sinh viên và quan hệ doanh nghiệp mà trường tỉnh không có. **Học phí chỉ là một phần của bài toán**, phần khó hơn là hồ sơ."
+        ]
+      },
+      {
+        heading: "Ngưỡng đầu vào: TOPIK 3 là mức tối thiểu",
+        paragraphs: [
+          "SNU yêu cầu TOPIK 3 trở lên hoặc chứng chỉ tiếng Anh tương đương. Yonsei cũng yêu cầu TOPIK 3, riêng Y khoa, Nha khoa, Dược và Điều dưỡng là TOPIK 5.",
+          "Korea University đặt mức tối thiểu là TOPIK 3. Nhưng **đạt ngưỡng không có nghĩa là trúng tuyển**: suất cho sinh viên quốc tế rất ít so với số hồ sơ.",
+          "Điểm học bạ, bài luận và hoạt động ngoại khóa quyết định phần lớn kết quả. Đừng nộp chỉ vì đã có TOPIK 3."
+        ]
+      },
+      {
+        heading: "Học phí 2026: bảng so sánh",
+        paragraphs: [
+          "Số dưới đây là học phí niêm yết một học kỳ, lấy từ bảng học phí chính thức 2026 của từng trường. Học kỳ đầu cao hơn vì có phí nhập học.",
+          "Lưu ý: **du học sinh có thể đóng biểu riêng cao hơn** biểu trong nước, và các trường tư thục tăng nhóm này mỗi năm. Hãy xin bảng học phí quốc tế trước khi lập ngân sách."
+        ],
+        table: {
+          head: [
+            "Trường",
+            "Ngành",
+            "Học kỳ 1",
+            "Từ học kỳ 2"
+          ],
+          rows: [
+            [
+              "SNU",
+              "Nhân văn",
+              "2.442.000",
+              "2.442.000"
+            ],
+            [
+              "SNU",
+              "Kỹ thuật",
+              "2.998.000",
+              "2.998.000"
+            ],
+            [
+              "Yonsei",
+              "Nhân văn",
+              "4.004.000",
+              "3.809.000"
+            ],
+            [
+              "Yonsei",
+              "Kỹ thuật",
+              "5.216.000",
+              "5.021.000"
+            ],
+            [
+              "Korea University",
+              "Nhân văn",
+              "4.059.000",
+              "3.846.000"
+            ],
+            [
+              "Korea University",
+              "Kỹ thuật",
+              "5.442.000",
+              "5.229.000"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Học bổng: cửa nào thật?",
+        paragraphs: [
+          "Cả ba trường đều có học bổng cho sinh viên quốc tế, xét theo TOPIK và điểm học tập. Mức phủ từ miễn một phần đến toàn phần, nên **đọc điều kiện gia hạn** thay vì chỉ nhìn năm đầu.",
+          "Học bổng GKS của chính phủ là đường khác, phủ cả sinh hoạt phí nhưng cạnh tranh hơn nhiều. Nếu không có GKS, hãy chuẩn bị tự túc ít nhất năm đầu."
+        ]
+      },
+      {
+        heading: "Cơ hội nào khác biệt thật?",
+        paragraphs: [
+          "Giá trị lớn nhất của SKY là **khả năng tiếp cận giáo sư, lab và kỳ thực tập**. Ba trường có quan hệ với các tập đoàn lớn, thứ mà trường tỉnh khó theo.",
+          "Nhưng nếu mục tiêu là ở lại làm kỹ thuật với chi phí thấp, một trường quốc lập tỉnh hợp lý hơn. **Đừng chọn SKY chỉ vì cái tên.**"
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "TOPIK 3 có đủ vào SKY?",
+        a: "Đủ để nộp, không đủ để chắc chắn. Hãy xem điểm chuẩn các năm trước của đúng ngành bạn chọn, vì mỗi ngành lấy một mức khác nhau."
+      },
+      {
+        q: "SNU rẻ hơn thì dễ hơn?",
+        a: "Không. Học phí thấp vì SNU là trường công lập, còn tỷ lệ chọi thuộc nhóm cao nhất Hàn Quốc."
+      },
+      {
+        q: "Nên học tiếng Hàn ở đâu trước khi vào SKY?",
+        a: "Học tại 어학당 của chính trường bạn nhắm tới giúp bạn quen campus và quy trình nộp hồ sơ, nhưng học phí ở Seoul cao hơn trường tỉnh."
+      }
+    ],
+    sources: [
+      {
+        title: "SNU – 2026학년도 제1학기 등록금 일람표",
+        url: "https://new.snu.ac.kr/webdata/uploads/kor/file/2026/02/2026_tuition.pdf"
+      },
+      {
+        title: "Yonsei – 2026학년도 학부 등록금 명세표",
+        url: "https://www.yonsei.ac.kr/sites/sc/down/2026_fee1.pdf"
+      },
+      {
+        title: "Korea University – 2026학년도 대학 등록금 일람표",
+        url: "https://www.korea.ac.kr/sites/ko/files/2026_Registration_fee(univ).pdf"
+      },
+      {
+        title: "SNU Admissions – FAQ",
+        url: "https://en.snu.ac.kr/admission/overview/faq/admission"
+      }
+    ]
+  },
+  {
+    slug: "dai-hoc-quoc-lap-tinh-han-quoc",
+    category: "du-hoc",
+    title: "Đại học quốc lập ở tỉnh: rẻ hơn bao nhiêu, đánh đổi gì?",
+    description: "Học phí Kangwon 2026 chỉ 1,71–2,31 triệu KRW/học kỳ; Chungnam và Jeonbuk đóng băng 18 năm. Ưu nhược điểm thật khi chọn đại học quốc lập ở các tỉnh Hàn Quốc.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Có nên học đại học quốc lập ở tỉnh?",
+        paragraphs: [
+          "Nên, nếu ưu tiên của bạn là chi phí. Học phí 2026 của Kangwon là 1.712.000 KRW/học kỳ với ngành nhân văn và 2.218.000 KRW với ngành kỹ thuật, chỉ khoảng một nửa so với mức của trường tư thục ở Seoul.",
+          "Đổi lại, bạn sẽ ít lớp tiếng Anh hơn, ít việc làm thêm hơn và mạng lưới tuyển dụng mỏng hơn. **Bằng cấp vẫn là bằng đại học 4 năm**, giá trị pháp lý không khác."
+        ]
+      },
+      {
+        heading: "Học phí 2026 tại vài trường",
+        paragraphs: [
+          "Kangwon giữ nguyên học phí năm thứ 17 liên tiếp. Mức mỗi học kỳ: nhân văn 1.712.000, tự nhiên 2.100.000, kỹ thuật 2.218.000, nghệ thuật 2.309.000 KRW.",
+          "Chungnam và Jeonbuk cũng đóng băng học phí 2026, năm thứ 18 liên tiếp. Con số theo ngành phải xem bảng của từng trường; **trung bình nhóm quốc lập là 4.265.841 KRW/năm** theo số liệu Study in Korea công bố, truy cập tháng 12/2026.",
+          "Đây là mức niêm yết cho sinh viên trong nước. Sinh viên quốc tế có thể bị áp biểu riêng, nên hỏi văn phòng quốc tế trước khi tính toán."
+        ],
+        table: {
+          head: [
+            "Nhóm ngành tại Kangwon (2026)",
+            "Học phí/học kỳ"
+          ],
+          rows: [
+            [
+              "Nhân văn – xã hội",
+              "1.712.000 KRW"
+            ],
+            [
+              "Khoa học tự nhiên",
+              "2.100.000 KRW"
+            ],
+            [
+              "Kỹ thuật",
+              "2.218.000 KRW"
+            ],
+            [
+              "Nghệ thuật – thể thao",
+              "2.309.000 KRW"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Chi phí sống ở tỉnh",
+        paragraphs: [
+          "Nhà ở là khoản chênh lớn nhất. Ký túc xá của trường rẻ hơn một phòng trọ ở Seoul, và bạn không phải đặt cọc hàng chục triệu won.",
+          "Ăn uống và đi lại cũng thấp hơn. **Nhưng đừng tính vào việc làm thêm ngay từ học kỳ đầu**, vì ở tỉnh số việc cho du học sinh rất ít.",
+          "Nếu không có học bổng, hãy chuẩn bị ngân sách cho 12 tháng đầu, gồm hai học kỳ học phí và sinh hoạt phí. Con số này thay đổi theo thành phố và theo việc bạn ở ký túc xá hay thuê ngoài."
+        ]
+      },
+      {
+        heading: "Ưu điểm",
+        paragraphs: [
+          "Điểm mạnh rõ nhất là chi phí và sự dễ chịu trong sinh hoạt. Campus rộng, ký túc xá dễ xin và giáo sư dễ gặp hơn ở trường lớn."
+        ],
+        items: [
+          "Học phí thấp, tăng chậm",
+          "Ký túc xá dễ xin, giá rẻ",
+          "Lớp nhỏ, giáo sư dễ tiếp cận",
+          "Cạnh tranh học bổng nội bộ thấp hơn"
+        ]
+      },
+      {
+        heading: "Nhược điểm",
+        paragraphs: [
+          "Điểm yếu nằm ở cơ hội. Ít lớp dạy bằng tiếng Anh, ít doanh nghiệp đến tuyển và khoảng cách địa lý làm bạn khó đi phỏng vấn ở Seoul."
+        ],
+        items: [
+          "Ít chương trình dạy bằng tiếng Anh",
+          "Việc làm thêm ít",
+          "Mạng lưới tuyển dụng mỏng",
+          "Đi lại xa nếu muốn về Seoul cuối tuần"
+        ]
+      },
+      {
+        heading: "Chọn tỉnh nào?",
+        paragraphs: [
+          "Kangwon có campus chính ở Chuncheon, gần Seoul nhất trong ba trường. Chungnam nằm ở Daejeon, Jeonbuk ở Jeonju.",
+          "**Đừng chọn theo tên tỉnh.** Hãy so ngành, giáo sư và học phí của đúng khoa bạn muốn, vì chênh lệch giữa các trường ở từng ngành hẹp là rất lớn."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Học phí trường quốc lập tỉnh có tăng không?",
+        a: "Ba trường trên đều đóng băng hoặc giảm học phí nhiều năm: Kangwon 17 năm, Chungnam và Jeonbuk 18 năm tính đến 2026. Không có gì bảo đảm điều này sẽ tiếp tục."
+      },
+      {
+        q: "Có học bổng cho du học sinh không?",
+        a: "Có. Mỗi trường có chương trình riêng, thường dựa trên TOPIK và điểm học tập, nên hãy hỏi văn phòng quốc tế trước khi nộp."
+      },
+      {
+        q: "Học ở tỉnh có khó xin việc làm thêm?",
+        a: "Khó hơn Seoul rõ rệt. Nếu bạn cần thu nhập, hãy chọn trường gần khu công nghiệp hoặc thành phố lớn như Daejeon."
+      }
+    ],
+    sources: [
+      {
+        title: "Pressian – 강원대학교, 2026학년도 등록금 17년째 동결",
+        url: "https://pressian.com/pages/articles/2026012112542472398"
+      },
+      {
+        title: "Study in Korea – Study Expenses in Korea",
+        url: "https://www.studyinkorea.go.kr/en/plan/abroadExpenses.do"
+      },
+      {
+        title: "충청뉴스 – 충남대, 2026학년도 등록금 동결",
+        url: "https://www.ccnnews.co.kr/news/articleView.html?idxno=399625"
+      },
+      {
+        title: "전라일보 – 전북대, 2026학년도 학부 등록금 동결",
+        url: "http://www.jeollailbo.com/news/articleView.html?idxno=789231"
+      }
+    ]
+  },
+  {
+    slug: "cao-dang-2-nam-han-quoc",
+    category: "du-hoc",
+    title: "Cao đẳng 2 năm ở Hàn Quốc: bằng gì, học phí bao nhiêu?",
+    description: "Cao đẳng nghề Hàn Quốc học 2–3 năm, học phí tư thục trung bình 6,1 triệu KRW/năm. Cách liên thông lên đại học 4 năm và ai nên chọn con đường cao đẳng này.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Cao đẳng 2 năm ở Hàn Quốc là gì?",
+        paragraphs: [
+          "Đó là 전문대학, cấp bằng 전문학사 sau 2 năm; một số ngành như điều dưỡng hay phục hồi chức năng học 3 năm. Học phí trung bình toàn quốc là 6.109.570 KRW/năm với trường tư và 1.884.132 KRW/năm với trường công.",
+          "Đây là đường hợp lý nếu bạn muốn học nghề, đi làm sớm hoặc dùng làm bàn đạp lên đại học 4 năm. Nó cũng phổ biến với người đã đi làm và muốn học lại một nghề."
+        ]
+      },
+      {
+        heading: "Bạn nhận được bằng gì?",
+        paragraphs: [
+          "Tốt nghiệp bạn có bằng 전문학사, tức bằng cao đẳng. **Đây không phải bằng đại học**, dù nhiều người vẫn gọi gộp là cao đẳng.",
+          "Sau đó có hai lối: chuyển tiếp lên năm 3 của trường đại học 4 năm, hoặc học 전공심화과정 2 năm tại chính trường cao đẳng để lấy bằng cử nhân. Cả hai lối đều cần thêm 2 năm học.",
+          "전공심화과정 được quy định trong Luật Giáo dục đại học và **cấp bằng tương đương bằng 4 năm**, nhưng chỉ mở ở một số ngành và một số trường. Nếu ngành bạn muốn không có chương trình này, hãy tính đến việc chuyển tiếp."
+        ]
+      },
+      {
+        heading: "Học phí so với đại học 4 năm",
+        paragraphs: [
+          "Cao đẳng tư thục không rẻ hơn đại học tư thục là bao, nhưng cao đẳng công lập rẻ hơn rất nhiều. Dưới đây là mức trung bình mỗi năm theo số liệu Study in Korea công bố, truy cập tháng 12/2026.",
+          "Con số này là trung bình toàn quốc, chưa gồm phí nhập học và bảo hiểm. **Ngành y tế và nghệ thuật thường cao hơn mức trung bình** đáng kể."
+        ],
+        table: {
+          head: [
+            "Loại trường",
+            "Học phí trung bình/năm"
+          ],
+          rows: [
+            [
+              "Cao đẳng công lập",
+              "1.884.132 KRW"
+            ],
+            [
+              "Cao đẳng tư thục",
+              "6.109.570 KRW"
+            ],
+            [
+              "Đại học 4 năm công lập",
+              "4.265.842 KRW"
+            ],
+            [
+              "Đại học 4 năm tư thục",
+              "7.625.336 KRW"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Liên thông lên đại học: chuẩn bị gì?",
+        paragraphs: [
+          "Mỗi trường đặt điều kiện riêng về số tín chỉ, GPA và TOPIK. **Không có chuẩn chung toàn quốc**, nên hỏi văn phòng đào tạo của trường đích ngay từ năm nhất.",
+          "Chuyển tiếp thường vào năm 3, không phải năm 1, nên bạn tiết kiệm 2 năm. Nhưng ngành đích phải gần với ngành đã học, nếu không bạn sẽ phải học lại nhiều môn. Hãy hỏi trường đích về số tín chỉ được chuyển đổi trước khi nộp."
+        ]
+      },
+      {
+        heading: "Ngành nào đáng học?",
+        paragraphs: [
+          "Nhóm ngành y tế và kỹ thuật thực hành có nhu cầu tuyển dụng ổn định nhất. Nhóm làm bếp, làm bánh và thiết kế phù hợp nếu bạn đã có tay nghề."
+        ],
+        items: [
+          "Điều dưỡng, phục hồi chức năng, vệ sinh răng miệng (3 năm)",
+          "Đầu bếp, làm bánh, pha chế",
+          "CNTT, thiết kế, sản xuất thông minh",
+          "Giáo dục mầm non"
+        ]
+      },
+      {
+        heading: "Ai phù hợp với con đường này?",
+        paragraphs: [
+          "Phù hợp nếu ngân sách hạn chế, bạn thích thực hành hơn lý thuyết và muốn đi làm trong 2–3 năm. Bạn cũng nên xác định rõ ngành trước khi nộp, vì đổi ngành sau năm nhất rất mất thời gian.",
+          "Không phù hợp nếu bạn nhắm nghiên cứu, học thạc sĩ ngay hoặc cần bằng đại học cho một số chứng chỉ hành nghề đặc thù. Với hai nhóm này, con đường đại học 4 năm vẫn phù hợp hơn."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Bằng cao đẳng có được công nhận ở Việt Nam?",
+        a: "Bằng do trường Hàn Quốc cấp, bạn cần làm thủ tục công nhận văn bằng tại Việt Nam nếu muốn dùng để học tiếp hoặc thi tuyển. Kiểm tra danh sách trường được công nhận trước khi nộp."
+      },
+      {
+        q: "Học cao đẳng có xin được visa D-2 không?",
+        a: "Có, chương trình cao đẳng dùng visa D-2-1. Thời hạn theo chương trình học và bạn phải gia hạn tại Hàn Quốc."
+      },
+      {
+        q: "Có thể vừa học vừa làm không?",
+        a: "Có, nhưng giới hạn giờ phụ thuộc trình độ tiếng Hàn và loại chương trình. Đừng tính thu nhập làm thêm vào kế hoạch tài chính năm đầu."
+      }
+    ],
+    sources: [
+      {
+        title: "Study in Korea – Study Expenses in Korea",
+        url: "https://www.studyinkorea.go.kr/en/plan/abroadExpenses.do"
+      },
+      {
+        title: "K-Study Times – Vietnamese students and Korean junior colleges",
+        url: "https://kstudytimes.kr/news/universities/2026/09/vietnam-korea-associate-degree-college-transfer-guide?lang=en"
+      },
+      {
+        title: "배화여자대학교 – 2026학년도 학사학위 전공심화과정 모집요강",
+        url: "https://ipsi.baewha.ac.kr/uploads/uploads/CONTENTS/site/enter/2026/02/20260202151513_u4rcj8H413Xjudn87K.pdf"
+      }
+    ]
+  },
+  {
+    slug: "truong-ngon-ngu-han-quoc-chon",
+    category: "du-hoc",
+    title: "Chọn trường ngôn ngữ Hàn Quốc: học phí và cách chọn",
+    description: "Học phí 어학당 2026 khoảng 1,5–1,9 triệu KRW mỗi kỳ 10 tuần. So sánh Yonsei và SNU, lịch học và tiêu chí chọn trường ngôn ngữ phù hợp nhất với mục tiêu của bạn.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Chọn trường ngôn ngữ: đừng chỉ nhìn học phí",
+        paragraphs: [
+          "Học phí một kỳ 10 tuần hiện dao động 1,5–1,9 triệu KRW: Yonsei 1.860.000 KRW, SNU 1.800.000 KRW buổi sáng và 1.650.000 KRW buổi chiều. Chênh lệch không lớn, nên **chọn theo mục tiêu và vị trí** quan trọng hơn.",
+          "Cùng số tiền đó, bạn có thể học lớp đông ở trung tâm Seoul hoặc lớp nhỏ hơn ở trường tỉnh. Điều quyết định là bạn cần gì sau khóa học."
+        ]
+      },
+      {
+        heading: "Học phí và lịch học 2026",
+        paragraphs: [
+          "Yonsei KLI thu 1.860.000 KRW/học kỳ và 120.000 KRW phí xét hồ sơ không hoàn lại. Mỗi kỳ 10 tuần, 200 giờ, 4 kỳ/năm, học 5 ngày/tuần.",
+          "SNU LEI có ba mức: buổi sáng 1.800.000, buổi chiều 1.650.000 và lớp nghiên cứu 1.450.000 KRW/học kỳ. **Buổi chiều rẻ hơn 150.000 KRW** nhưng kết thúc lúc 17:50, khó nhận ca làm buổi chiều.",
+          "Cả hai đều chia 6 cấp theo TOPIK. Yonsei ghi rõ lớp dưới 11 người có thể không mở."
+        ],
+        table: {
+          head: [
+            "Trường",
+            "Học phí/học kỳ",
+            "Ghi chú"
+          ],
+          rows: [
+            [
+              "Yonsei KLI",
+              "1.860.000 KRW",
+              "+120.000 KRW phí hồ sơ"
+            ],
+            [
+              "SNU LEI (sáng)",
+              "1.800.000 KRW",
+              ""
+            ],
+            [
+              "SNU LEI (chiều)",
+              "1.650.000 KRW",
+              ""
+            ],
+            [
+              "SNU LEI (nghiên cứu)",
+              "1.450.000 KRW",
+              ""
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Chọn theo mục tiêu",
+        paragraphs: [
+          "Nếu mục tiêu là vào đại học ở Seoul, học 어학당 của chính trường đó có lợi: bạn quen campus, giáo viên và quy trình nộp hồ sơ. Điều này quan trọng nếu bạn định nộp hồ sơ đại học ngay sau khóa học.",
+          "Nếu mục tiêu là lấy TOPIK nhanh với chi phí thấp, trường tỉnh rẻ hơn đáng kể. **Trung tâm tư nhân còn rẻ hơn nhưng không bảo lãnh được visa D-4.**"
+        ],
+        items: [
+          "Nhắm SKY: KLI Yonsei hoặc LEI SNU",
+          "Ngân sách thấp: 어학당 trường quốc lập tỉnh",
+          "Cần lớp nhỏ, lịch linh hoạt: trung tâm tư nhân (không có D-4)"
+        ]
+      },
+      {
+        heading: "Những điều ít người nói",
+        paragraphs: [
+          "Học phí có thể tăng giữa chừng. SNU LEI ghi rõ nếu tăng, sinh viên phải đóng thêm dù đã thanh toán, nên hãy tính dư 5–10%.",
+          "Các kỳ mùa xuân và mùa thu thường kín chỗ sớm, nhất là ở trường top. **Đừng chờ đến hạn cuối**, vì hệ thống đóng tự động và không nhận bổ sung.",
+          "Chuyển trường sau khi nhập học rất khó: SNU LEI ghi rõ không thể chuyển sang cơ sở khác sau khi hủy nhập học. Chọn sai là mất một kỳ."
+        ]
+      },
+      {
+        heading: "Quy trình đăng ký",
+        paragraphs: [
+          "Nộp online, tải ảnh thẻ, hộ chiếu và bằng tốt nghiệp THPT. Yonsei yêu cầu công chứng theo **quốc gia phát hành giấy tờ**, không phải theo quốc tịch của bạn.",
+          "Sau khi trúng tuyển, trường gửi giấy nhập học để bạn xin visa D-4. Giữ biên lai học phí và giấy tờ tài chính, vì hồ sơ visa sẽ cần."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Học 어학당 bao lâu thì lên được TOPIK 3?",
+        a: "Không có câu trả lời chung: mỗi cấp thường gắn với một kỳ 10 tuần, và tốc độ phụ thuộc điểm xuất phát của bạn."
+      },
+      {
+        q: "Có được chuyển từ D-4 sang D-2 không?",
+        a: "Được, nếu bạn trúng tuyển đại học hoặc cao đẳng. Bạn cần giấy nhập học và hồ sơ tài chính để đổi tư cách lưu trú tại Hàn Quốc."
+      },
+      {
+        q: "Nên chọn buổi sáng hay buổi chiều?",
+        a: "Buổi sáng đắt hơn 150.000 KRW mỗi kỳ ở SNU nhưng kết thúc lúc 13:00, còn nguyên buổi chiều để tự học hoặc đi làm."
+      }
+    ],
+    sources: [
+      {
+        title: "Yonsei KLI – Regular Program (2026 tuition)",
+        url: "https://www.yskli.com/course.php?mid=E01_01"
+      },
+      {
+        title: "SNU Language Education Institute – Registration",
+        url: "https://lei.snu.ac.kr/mobile/kr/klec/regular/admission.jsp"
+      },
+      {
+        title: "Yonsei KLI – 정규과정",
+        url: "http://www.yskli.com/course.php?mid=K01_01"
+      }
+    ]
+  },
+  {
+    slug: "doi-visa-d4-sang-d2",
+    category: "du-hoc",
+    title: "Đổi visa D-4 sang D-2: điều kiện, hồ sơ và thời điểm nộp",
+    description: "Đang học tiếng Hàn và đã có thư nhập học? Xem điều kiện, hồ sơ, lệ phí 135.000 won và thời điểm nộp khi đổi visa D-4 sang D-2 ngay tại Hàn Quốc đúng hạn.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Có đổi được D-4 sang D-2 ngay tại Hàn Quốc không?",
+        paragraphs: [
+          "Có. Nếu bạn đang ở visa D-4-1 và đã trúng tuyển một chương trình cấp bằng, bạn nộp đổi trạng thái cư trú tại cục xuất nhập cảnh nơi mình ở, không cần bay về Việt Nam xin lại visa. Điều kiện là D-4 còn hạn, có thư nhập học và chứng minh được tài chính cho năm học đầu."
+        ]
+      },
+      {
+        heading: "Điều kiện cần có trước khi nộp",
+        paragraphs: [
+          "Cục xuất nhập cảnh xét ba thứ: bạn có được nhận thật không, bạn có tiền học không, và bạn có học tiếng đàng hoàng không. **Thiếu một trong ba, hồ sơ sẽ bị treo hoặc trả về.**"
+        ],
+        items: [
+          "Còn thời hạn D-4 tại ngày nộp, chưa bị ghi nhận vi phạm xuất nhập cảnh.",
+          "Có thư nhập học (표준입학허가서) do trường cấp, thường chỉ có giá trị 3 tháng.",
+          "Chứng minh tài chính: sổ tiết kiệm hoặc xác nhận số dư mang tên bạn, có nguồn gốc rõ ràng.",
+          "Tỷ lệ đi học của khóa tiếng đạt mức trường và cục yêu cầu; dưới 80% thường bị hỏi giải trình.",
+          "Không đi làm thêm khi chưa có giấy cho phép của cục."
+        ]
+      },
+      {
+        heading: "Hồ sơ nộp đổi trạng thái",
+        paragraphs: [
+          "Danh sách dưới đây theo hướng dẫn của Phòng Đào tạo Sau đại học Đại học Yonsei cho sinh viên D-4 chuyển D-2. Mỗi trường có thể thêm bớt, nên hỏi phòng quốc tế trước khi đi."
+        ],
+        table: {
+          head: [
+            "Giấy tờ",
+            "Lưu ý"
+          ],
+          rows: [
+            [
+              "Đơn xin đổi trạng thái + ảnh 3,5 x 4,5 cm",
+              "Ảnh chụp trong 6 tháng, nền trắng"
+            ],
+            [
+              "Hộ chiếu và thẻ cư trú D-4",
+              "Nộp lại thẻ cũ, nhận thẻ mới"
+            ],
+            [
+              "Thư nhập học chuẩn",
+              "Còn trong 3 tháng kể từ ngày cấp"
+            ],
+            [
+              "Giấy xác nhận đang học và bảng điểm khóa tiếng",
+              "Trường có thể miễn nếu đã nhập dữ liệu lên FIMS"
+            ],
+            [
+              "Giấy chứng minh chỗ ở",
+              "Hợp đồng nhà, giấy xác nhận ký túc xá hoặc giấy cung cấp chỗ ở"
+            ],
+            [
+              "Lệ phí",
+              "135.000 won, đã gồm phí làm thẻ cư trú mới"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Nộp khi nào để không bị hở visa",
+        paragraphs: [
+          "Nộp trước ngày D-4 hết hạn và trước ngày khai giảng. Kinh nghiệm thực tế là **nộp sớm 1–2 tháng**, vì lịch hẹn trên HiKorea kín vào tháng 1–2 và tháng 7–8."
+        ],
+        items: [
+          "Thời gian xử lý tại Yonsei được ghi là 5–6 tuần, tính cả ngày lễ.",
+          "Trong lúc chờ, không được xuất cảnh Hàn Quốc.",
+          "Nếu D-4 hết hạn trước ngày nhập học quá xa, bạn có thể phải về nước xin D-2 tại đại sứ quán."
+        ]
+      },
+      {
+        heading: "Rủi ro hay gặp và cách tránh",
+        paragraphs: [
+          "Phần lớn hồ sơ bị trả không phải vì thiếu giấy mà vì thứ tự và thời điểm. **Đi học chuyên cần đến ngày cuối khóa tiếng** là cách rẻ nhất để không mất một học kỳ."
+        ],
+        items: [
+          "Đi học dưới 80% hoặc có môn F mà không có giải trình: nguy cơ bị từ chối.",
+          "Chuyển nhà mà không khai báo trong 14 ngày: bị phạt và làm chậm hồ sơ.",
+          "Số dư tài khoản tăng đột ngột ngay trước ngày nộp: bị yêu cầu giải trình nguồn tiền.",
+          "Đi làm không phép trên D-4: có thể bị cấm đổi sang D-2."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Đổi D-4 sang D-2 có phải về Việt Nam không?",
+        a: "Không, nếu bạn còn hạn D-4 và đã có thư nhập học. Bạn nộp tại cục xuất nhập cảnh nơi cư trú. Chỉ khi visa hết hạn trước ngày nhập học quá lâu thì mới phải về nước xin lại."
+      },
+      {
+        q: "Mất bao lâu để có kết quả?",
+        a: "Theo hướng dẫn của Đại học Yonsei, thời gian xử lý là 5–6 tuần kể từ ngày nộp, đã tính ngày lễ. Mùa cao điểm có thể lâu hơn, nên nộp sớm 1–2 tháng."
+      },
+      {
+        q: "Đang chờ kết quả có được ra nước ngoài không?",
+        a: "Không nên. Cả Yonsei và cục xuất nhập cảnh đều lưu ý không xuất cảnh cho đến khi hoàn tất, vì bạn đang không có thẻ cư trú hợp lệ để nhập cảnh lại."
+      }
+    ],
+    sources: [
+      {
+        title: "Yonsei University – Change of Visa Status for Foreign Students (D4→D2)",
+        url: "https://ghe.yonsei.ac.kr/graduate/board/notice.do?mode=download&articleNo=124554&attachNo=105610"
+      },
+      {
+        title: "KR Campus – D-4 to D-2 Visa Change in Korea (2026)",
+        url: "https://krcampus.net/guide/d4-to-d2"
+      },
+      {
+        title: "Đại sứ quán Hàn Quốc tại Việt Nam – Hướng dẫn sử dụng giấy chứng nhận cấp visa (2026)",
+        url: "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?seq=1343482"
+      }
+    ]
+  },
+  {
+    slug: "gia-han-visa-d2-han-quoc",
+    category: "du-hoc",
+    title: "Gia hạn visa D-2: nộp khi nào, giấy tờ, phí và lý do bị từ chối",
+    description: "Gia hạn visa D-2 mở từ 4 tháng trước ngày hết hạn, phí 50.000–60.000 won. Xem giấy tờ cần nộp, thời gian xử lý và 4 lỗi thường gặp khiến hồ sơ bị từ chối.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Được nộp gia hạn từ lúc nào?",
+        paragraphs: [
+          "Theo HiKorea, bạn được nộp gia hạn từ **4 tháng trước ngày hết hạn cho đến đúng ngày hết hạn**. Nộp muộn bị phạt; nộp sớm quá cũng không được nhận. Đặt lịch trên HiKorea trước, vì tháng 2 và tháng 8 luôn kín chỗ."
+        ]
+      },
+      {
+        heading: "Giấy tờ cần chuẩn bị",
+        paragraphs: [
+          "Danh sách dưới đây theo hướng dẫn của Trung tâm Quốc tế Đại học Inha, áp dụng cho sinh viên D-2 đại học và sau đại học. Trường khác có thể yêu cầu thêm."
+        ],
+        items: [
+          "Đơn xin gia hạn (không cần dán ảnh, trừ khi làm lại thẻ cư trú).",
+          "Hộ chiếu và thẻ cư trú.",
+          "Giấy xác nhận đang học.",
+          "Bảng điểm; nếu có từ hai môn F trở lên phải kèm bản giải trình.",
+          "Giấy xác nhận đã đóng học phí hoặc giấy chứng nhận học bổng.",
+          "Giấy chứng minh chỗ ở có địa chỉ, tên người thuê và thời hạn thuê."
+        ]
+      },
+      {
+        heading: "Phí và thời gian xử lý",
+        paragraphs: [
+          "Nộp trực tiếp tốn **60.000 won**, nộp online qua HiKorea tốn **50.000 won**. Đây là mức Đại học Inha ghi trên trang hướng dẫn hiện hành, sát với biểu phí của Bộ Tư pháp."
+        ],
+        table: {
+          head: [
+            "Hình thức",
+            "Phí",
+            "Thời gian"
+          ],
+          rows: [
+            [
+              "Trực tiếp tại cục",
+              "60.000 won",
+              "2–3 tuần"
+            ],
+            [
+              "Online trên HiKorea",
+              "50.000 won",
+              "2–3 tuần"
+            ],
+            [
+              "Làm lại thẻ cư trú",
+              "+30.000 won",
+              "Theo lịch hẹn"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Vì sao hồ sơ bị từ chối",
+        paragraphs: [
+          "Lý do phổ biến nhất không phải giấy tờ giả mà là **học lực và dòng tiền**. Cục đọc bảng điểm, tỷ lệ đi học và sao kê cùng lúc, nên một môn F hay một khoản tiền lạ đều đủ để hồ sơ bị giữ."
+        ],
+        items: [
+          "Điểm trung bình dưới 2.0 hoặc quá nhiều môn F mà không giải thích.",
+          "Số dư không đủ, hoặc tiền do người khác chuyển vào sát ngày nộp.",
+          "Vượt thời gian học chuẩn mà không có xác nhận của giáo sư hướng dẫn.",
+          "Nộp sau ngày hết hạn: bị phạt tối thiểu 100.000 won và có thể bị yêu cầu xuất cảnh."
+        ]
+      },
+      {
+        heading: "Cách chuẩn bị để không phải chạy lại",
+        paragraphs: [
+          "Một buổi sáng ở phòng quốc tế là đủ nếu bạn biết xin gì. **Xin giấy xác nhận đang học, bảng điểm và biên lai học phí cùng lúc**, rồi kiểm tra địa chỉ trên hợp đồng nhà khớp với địa chỉ đã khai báo."
+        ],
+        items: [
+          "Kiểm tra ngày hết hạn trên thẻ cư trú, không chỉ trên visa trong hộ chiếu.",
+          "Nộp online trước ngày hết hạn ít nhất 1 ngày, vì hệ thống đóng ngoài giờ hành chính.",
+          "Giữ 10.000.000 won trong tài khoản nếu bạn học vượt thời gian chuẩn, và đừng rút trước khi có kết quả."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Có được nộp gia hạn online không?",
+        a: "Có. HiKorea có mục gia hạn cho người nước ngoài đã đăng ký, phí 50.000 won, rẻ hơn 10.000 won so với nộp trực tiếp. Hệ thống chỉ nhận file ảnh hoặc PDF nhỏ, nên scan rõ trước."
+      },
+      {
+        q: "Nộp muộn một ngày có sao không?",
+        a: "Có. Nộp sau ngày hết hạn bị phạt tối thiểu 100.000 won theo Đại học Inha, và khoản phạt tăng theo số ngày. Nếu đã trễ, đi nộp ngay chứ đừng chờ."
+      },
+      {
+        q: "Đang chờ gia hạn có được về Việt Nam không?",
+        a: "Không nên. Inha ghi rõ không được rời Hàn Quốc trước khi xử lý xong, vì bạn chưa có thẻ cư trú mới và có thể bị chặn nhập cảnh khi quay lại."
+      }
+    ],
+    sources: [
+      {
+        title: "HiKorea – 체류기간연장 (gia hạn thời gian cư trú)",
+        url: "http://www.hikorea.go.kr/info/InfoDatail.pt?CAT_SEQ=181&PARENT_ID=140"
+      },
+      {
+        title: "Inha University – D-2 Visa (Student Visa) Extension",
+        url: "https://www.inha.ac.kr/bbs/eng/243/24967/artclView.do"
+      },
+      {
+        title: "GoKorea – Hướng dẫn gia hạn visa D-2 online",
+        url: "https://go-korea.com/huong-dan-gia-han-visa-d-2-online"
+      }
+    ]
+  },
+  {
+    slug: "kham-suc-khoe-visa-du-hoc-han",
+    category: "du-hoc",
+    title: "Khám sức khoẻ và xét nghiệm lao phổi cho visa du học Hàn Quốc",
+    description: "Visa D-2, D-4 bắt buộc phải có giấy xét nghiệm lao phổi do bệnh viện được chỉ định cấp, hiệu lực 3 tháng. Xem nơi khám, chi phí và giấy tờ liên quan cần biết.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Có bắt buộc khám sức khoẻ không?",
+        paragraphs: [
+          "Bắt buộc là **giấy xét nghiệm lao phổi**, không phải giấy khám sức khoẻ tổng quát. Đại sứ quán Hàn Quốc tại Việt Nam yêu cầu giấy này với visa dài hạn trên 90 ngày, phải do bệnh viện trong danh sách chỉ định cấp, và chỉ có hiệu lực 3 tháng."
+        ]
+      },
+      {
+        heading: "Hai loại giấy, đừng lẫn",
+        paragraphs: [
+          "Nhiều bạn mang giấy khám tổng quát đến nộp và bị trả hồ sơ. **Giấy khám tổng quát là yêu cầu của trường, còn giấy lao là yêu cầu của đại sứ quán.**"
+        ],
+        table: {
+          head: [
+            "Tiêu chí",
+            "Xét nghiệm lao",
+            "Khám sức khoẻ tổng quát"
+          ],
+          rows: [
+            [
+              "Dùng để",
+              "Xin visa dài hạn",
+              "Nộp trường, tùy trường"
+            ],
+            [
+              "Nơi khám",
+              "Chỉ bệnh viện được chỉ định",
+              "Bệnh viện bất kỳ"
+            ],
+            [
+              "Nội dung",
+              "Chụp X-quang phổi, có thể thêm xét nghiệm đờm",
+              "Khám theo mẫu của trường"
+            ],
+            [
+              "Hiệu lực",
+              "3 tháng",
+              "Thường 3–6 tháng"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Khám ở đâu",
+        paragraphs: [
+          "Danh sách bệnh viện do Đại sứ quán và các tổng lãnh sự quán công bố, chia theo khu vực nộp hồ sơ. Danh sách được cập nhật, nên gọi xác nhận trước khi đi."
+        ],
+        items: [
+          "Miền Bắc: Bệnh viện Phổi Trung ương, Hồng Ngọc Yên Ninh, Hanoi Family Medical Practice.",
+          "Miền Trung: Bệnh viện Phụ sản – Nhi Đà Nẵng, Bệnh viện Family Đà Nẵng.",
+          "Miền Nam: Trung tâm Y khoa Phước An, Bệnh viện Đại học Y Dược TP.HCM.",
+          "Chi phí tham khảo 120.000–500.000 đồng, tùy bệnh viện và có xét nghiệm đờm hay không."
+        ]
+      },
+      {
+        heading: "Hiệu lực và thời gian trả kết quả",
+        paragraphs: [
+          "Giấy lao có hiệu lực **3 tháng kể từ ngày cấp**, tính đến ngày nộp visa, không phải ngày bay. Vì vậy đừng đi khám quá sớm."
+        ],
+        items: [
+          "Kết quả thường có sau 3–5 ngày làm việc.",
+          "Xin 2–3 bản, song ngữ Việt – Anh, để dự phòng nộp trường.",
+          "Mang hộ chiếu và căn cước, một số bệnh viện đòi thêm ảnh thẻ.",
+          "Nếu X-quang có bất thường, bệnh viện sẽ chỉ định xét nghiệm đờm và thời gian lâu hơn."
+        ]
+      },
+      {
+        heading: "Sang Hàn rồi có phải khám lại không?",
+        paragraphs: [
+          "Không bắt buộc với mọi người, nhưng khi đổi trạng thái cư trú hoặc gia hạn, cục có thể yêu cầu giấy lao mới. Từ 2020, Hàn Quốc áp dụng yêu cầu này với công dân 35 nước có gánh nặng lao cao, trong đó có Việt Nam."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Giấy xét nghiệm lao dùng được bao lâu?",
+        a: "3 tháng kể từ ngày cấp, theo bảng hiệu lực giấy tờ của Đại sứ quán Hàn Quốc tại Việt Nam. Tính theo ngày nộp visa, nên khám trước khi nộp khoảng 2–4 tuần là hợp lý."
+      },
+      {
+        q: "Có được khám ở bệnh viện gần nhà không?",
+        a: "Không. Đại sứ quán chỉ nhận giấy của bệnh viện nằm trong danh sách chỉ định, đăng kèm trên trang của đại sứ quán. Bệnh viện ngoài danh sách thì giấy không có giá trị."
+      },
+      {
+        q: "Bị lao đã điều trị khỏi thì có xin được visa không?",
+        a: "Được, nếu giấy thể hiện tình trạng hiện tại không còn lao hoạt động. Hàn Quốc quản lý ca bệnh chứ không cấm tuyệt đối người từng mắc lao; ca kháng thuốc mới bị hạn chế cư trú."
+      }
+    ],
+    sources: [
+      {
+        title: "Đại sứ quán Hàn Quốc tại Việt Nam – Giấy tờ và hiệu lực giấy tờ visa (2026)",
+        url: "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?seq=1343482"
+      },
+      {
+        title: "Gate Future – Khám sức khoẻ du học Hàn Quốc 2026",
+        url: "https://gf.edu.vn/kham-suc-khoe-du-hoc-han-quoc"
+      },
+      {
+        title: "Soo House – The TB test that can delay a Korean student visa",
+        url: "https://landing.soohouse.app/blog/tuberculosis-test-student-visa-korea"
+      }
+    ]
+  },
+  {
+    slug: "ly-lich-tu-phap-du-hoc-han-quoc",
+    category: "du-hoc",
+    title: "Lý lịch tư pháp cho hồ sơ du học Hàn Quốc: có cần không, xin ở đâu",
+    description: "Visa du học D-2, D-4 thường không cần phiếu lý lịch tư pháp. Xem khi nào bắt buộc, xin phiếu số 2 ở đâu, lệ phí 200.000 đồng và cách hợp pháp hoá ra sao.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Du học Hàn Quốc có cần lý lịch tư pháp không?",
+        paragraphs: [
+          "Thường **không**. Danh sách hồ sơ D-2 và D-4 của Đại sứ quán Hàn Quốc tại Việt Nam chỉ gồm thư nhập học và giấy phép kinh doanh của trường, không có phiếu lý lịch tư pháp. Giấy này bắt buộc với diện kết hôn F-6 và một số diện lao động."
+        ]
+      },
+      {
+        heading: "Diện nào thật sự cần",
+        paragraphs: [
+          "Đừng làm trước rồi mới phát hiện không dùng đến. **Phiếu chỉ có hiệu lực 3 tháng**, nên chỉ làm khi giấy tờ của bạn nằm trong danh sách dưới đây."
+        ],
+        table: {
+          head: [
+            "Diện visa",
+            "Có cần phiếu không"
+          ],
+          rows: [
+            [
+              "Du học D-2, D-4",
+              "Không có trong danh sách"
+            ],
+            [
+              "Kết hôn F-6-1, nuôi con F-6-2",
+              "Có, bản gốc"
+            ],
+            [
+              "Lao động E-8, E-9, E-10, H-2",
+              "Có"
+            ],
+            [
+              "Du lịch, thăm thân C-3",
+              "Không"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Xin phiếu lý lịch tư pháp số 2 ở đâu",
+        paragraphs: [
+          "Bạn nộp tại công an tỉnh, thành phố nơi cư trú, hoặc nộp online qua Cổng dịch vụ công quốc gia. **Phí 200.000 đồng một lần một người, thời hạn 10 ngày** kể từ khi nhận hồ sơ hợp lệ."
+        ],
+        items: [
+          "Mang hộ chiếu, căn cước và giấy tờ chứng minh nơi cư trú.",
+          "Không dùng bản điện tử: từ 2026, đại sứ quán và KVAC chỉ nhận bản gốc có dấu đỏ và chữ ký tay.",
+          "Có án tích thì phải dịch công chứng sang tiếng Hàn hoặc tiếng Anh; không có án tích thì miễn dịch."
+        ]
+      },
+      {
+        heading: "Hợp pháp hoá hay chỉ cần apostille",
+        paragraphs: [
+          "Nếu nộp cho cơ quan Hàn Quốc, từ **11/09/2026** phiếu lý lịch tư pháp Việt Nam chỉ cần chứng nhận apostille của Bộ Ngoại giao Việt Nam, không phải hợp pháp hoá lãnh sự tại đại sứ quán Hàn Quốc nữa."
+        ],
+        items: [
+          "Apostille làm tại Bộ Ngoại giao hoặc cơ quan được uỷ quyền.",
+          "Giấy do Hàn Quốc cấp muốn dùng ở Việt Nam thì xin apostille qua cổng apostille.go.kr.",
+          "Luôn hỏi nơi nhận trước, vì yêu cầu có thể khác giữa đại sứ quán, KVAC và trường."
+        ]
+      },
+      {
+        heading: "Nếu bạn từng sống ở Hàn Quốc",
+        paragraphs: [
+          "Trường hợp này bạn cần giấy của cảnh sát Hàn Quốc, tên là 범죄·수사경력 회보서, không phải phiếu Việt Nam. **Xin qua Đại sứ quán Hàn Quốc tại Hà Nội hoặc Tổng Lãnh sự quán tại TP.HCM, miễn phí, khoảng 14 ngày làm việc.**"
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Xin visa du học có phải nộp lý lịch tư pháp không?",
+        a: "Theo danh sách hồ sơ của Đại sứ quán Hàn Quốc tại Việt Nam, D-2 và D-4 không yêu cầu phiếu lý lịch tư pháp. Bạn chỉ cần thư nhập học và giấy phép kinh doanh của trường."
+      },
+      {
+        q: "Phiếu lý lịch tư pháp có hiệu lực bao lâu?",
+        a: "Đại sứ quán chỉ nhận phiếu cấp trong vòng 3 tháng tính đến ngày nộp. Vì vậy đừng xin quá sớm, và nhớ rằng bản điện tử không được chấp nhận."
+      },
+      {
+        q: "Có án tích thì có xin được visa du học không?",
+        a: "Không có quy định cấm tuyệt đối, nhưng hồ sơ sẽ bị xét kỹ hơn và đại sứ quán có thể yêu cầu giải trình. Nếu giấy có án tích, bạn phải dịch công chứng và nộp kèm bản gốc."
+      }
+    ],
+    sources: [
+      {
+        title: "Tự Do – Lý lịch tư pháp Hàn Quốc: phiếu số 2 và giấy của cảnh sát Hàn",
+        url: "https://visahanquoc.com.vn/cam-nang/ly-lich-tu-phap-han-quoc"
+      },
+      {
+        title: "Đại sứ quán Hàn Quốc tại Việt Nam – Giấy tờ visa theo diện (2026)",
+        url: "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?seq=1343482"
+      },
+      {
+        title: "AZVLAW – Lệ phí xin cấp lý lịch tư pháp 2026",
+        url: "https://azvlaw.vn/le-phi-xin-cap-ly-lich-tu-phap"
+      }
+    ]
+  },
+  {
+    slug: "bao-lanh-tham-than-han-quoc",
+    category: "du-hoc",
+    title: "Bảo lãnh bố mẹ sang thăm du học sinh Hàn Quốc: visa nào, giấy tờ gì",
+    description: "Bố mẹ sang thăm du học sinh thường đi diện C-3-1, ở tối đa 90 ngày mỗi lần. Xem giấy tờ hai phía, lệ phí, thời gian xử lý và lưu ý khi mời bố mẹ sang thăm.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Bố mẹ sang thăm được bao lâu?",
+        paragraphs: [
+          "Diện phổ biến là **C-3-1 thăm thân ngắn hạn**: ở tối đa 90 ngày mỗi lần, visa một lần có hiệu lực 3 tháng. Bố mẹ của sinh viên thạc sĩ hoặc tiến sĩ có thể xét diện F-1-15, thời hạn do cục xuất nhập cảnh quyết định; vợ/chồng và con nhỏ đi theo diện F-3."
+        ]
+      },
+      {
+        heading: "Chọn đúng diện trước khi làm hồ sơ",
+        paragraphs: [
+          "Chọn sai diện là lý do phổ biến khiến hồ sơ bị trả. **C-3-1 dành cho chuyến thăm ngắn, không được làm việc**, nên đừng xin ở dài rồi trông vào việc gia hạn."
+        ],
+        table: {
+          head: [
+            "Diện",
+            "Ai đi được",
+            "Thời gian"
+          ],
+          rows: [
+            [
+              "C-3-1",
+              "Bố mẹ, người thân sang thăm",
+              "Tối đa 90 ngày mỗi lần"
+            ],
+            [
+              "F-1-15",
+              "Bố mẹ sinh viên thạc sĩ, tiến sĩ",
+              "Dài hạn, theo quyết định của cục"
+            ],
+            [
+              "F-3",
+              "Vợ/chồng, con chưa thành niên",
+              "Theo visa của người chính"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Giấy tờ phía bạn, người mời",
+        paragraphs: [
+          "Bạn là người mời, nên giấy tờ của bạn quyết định nửa hồ sơ. **Thư mời phải ghi rõ mục đích, thời gian và ai trả tiền**, và bạn nên cam kết bảo đảm việc về nước."
+        ],
+        items: [
+          "Thư mời bản gốc, có chữ ký, ghi rõ quan hệ và thời gian lưu trú.",
+          "Giấy xác nhận đang học và bảng điểm hoặc thẻ sinh viên.",
+          "Bản sao hộ chiếu và thẻ cư trú của bạn.",
+          "Giấy chứng minh chỗ ở: hợp đồng nhà hoặc giấy xác nhận ký túc xá.",
+          "Sao kê tài khoản nếu bạn đứng ra bảo lãnh chi phí."
+        ]
+      },
+      {
+        heading: "Giấy tờ phía bố mẹ",
+        paragraphs: [
+          "Phía Việt Nam chuẩn bị theo checklist của KVAC nơi nộp. **Giấy tờ chứng minh quan hệ là phần hay bị hỏi nhất**, nên dùng giấy khai sinh bản sao có tem của Bộ Tư pháp."
+        ],
+        items: [
+          "Hộ chiếu còn hạn ít nhất 6 tháng, căn cước bản gốc và bản photo.",
+          "Đơn xin visa theo mẫu, ảnh 3,5 x 4,5 cm nền trắng chụp trong 6 tháng.",
+          "Giấy khai sinh của bạn hoặc sổ hộ khẩu, kèm bản dịch công chứng nếu cần.",
+          "Chứng minh tài chính: sao kê 6 tháng, giấy xác nhận công việc hoặc đăng ký kinh doanh.",
+          "Giấy xác nhận cư trú CT07 nếu nộp khác nơi thường trú."
+        ]
+      },
+      {
+        heading: "Phí, thời gian và điều dễ mất visa",
+        paragraphs: [
+          "Lệ phí visa ngắn hạn là **30 USD một lần, 50 USD nhiều lần**, cộng phí tiếp nhận 390.000 đồng nếu nộp qua KVAC. Thời gian xét thường 10–17 ngày làm việc."
+        ],
+        items: [
+          "Không có dịch vụ xét nhanh, nên đừng sát ngày mới nộp.",
+          "Hộ chiếu bị giữ trong thời gian xét, đừng lên kế hoạch đi nước khác.",
+          "Ở quá 90 ngày hoặc đi làm bằng C-3-1 sẽ ảnh hưởng lần xin visa sau."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Bố mẹ có thể sang ở với tôi cả năm không?",
+        a: "Không với C-3-1, vì diện này chỉ cho ở tối đa 90 ngày mỗi lần. Nếu bạn học thạc sĩ hoặc tiến sĩ, xem diện F-1-15; còn lại nên tính các chuyến thăm ngắn lặp lại."
+      },
+      {
+        q: "Có cần thư mời của trường không?",
+        a: "Không bắt buộc. Thư mời của chính bạn, kèm giấy xác nhận đang học và thẻ cư trú, là đủ để chứng minh bạn đang học hợp pháp tại Hàn Quốc."
+      },
+      {
+        q: "Bao lâu thì có visa?",
+        a: "Khoảng 10–17 ngày làm việc tùy nơi nộp và diện hồ sơ, theo thời gian thẩm tra của đại sứ quán và tổng lãnh sự quán công bố năm 2026. Hồ sơ thiếu giấy sẽ bị gọi bổ sung và kéo dài."
+      }
+    ],
+    sources: [
+      {
+        title: "Tự Do – Visa thăm thân C-3-1: giấy tờ, phí, thời hạn",
+        url: "https://visahanquoc.com.vn/thi-thuc/tham-than"
+      },
+      {
+        title: "Đại sứ quán Hàn Quốc tại Việt Nam – Biểu phí và hiệu lực giấy tờ (2026)",
+        url: "https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?seq=1343482"
+      },
+      {
+        title: "K-Biz Visa – F-1 visiting and joining family visa",
+        url: "https://www.kbizvisa.com/visas/f-1"
+      }
+    ]
+  },
+  {
+    slug: "xin-phep-lam-them-han-quoc",
+    category: "du-hoc",
+    title: "Xin phép làm thêm ở Hàn Quốc: hồ sơ, nộp ở đâu, mất bao lâu",
+    description: "Bạn phải xin phép làm thêm (시간제취업허가) trước khi đi làm: hồ sơ gồm hợp đồng, giấy xác nhận của trường; nộp trên HiKorea, xử lý khoảng 10 ngày, lệ phí 0 won.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Phải xin phép trước, không được làm trước",
+        paragraphs: [
+          "Bạn phải được trường xác nhận và cơ quan xuất nhập cảnh cấp phép làm thêm **trước ngày làm việc đầu tiên**. Hồ sơ chính gồm hộ chiếu, thẻ cư trú, hợp đồng lao động và giấy xác nhận của trường. Nộp trên HiKorea hoặc tại văn phòng xuất nhập cảnh; lệ phí **0 won**, xử lý khoảng **10 ngày**."
+        ]
+      },
+      {
+        heading: "Hồ sơ cần chuẩn bị theo thứ tự",
+        paragraphs: [
+          "Thứ tự quan trọng hơn số lượng giấy tờ: bạn cần có việc làm trước, sau đó mới xin trường xác nhận. **Hợp đồng lao động phải ghi rõ địa điểm, công việc, thời hạn, mức lương và số giờ mỗi tuần**; thiếu một mục là hồ sơ có thể bị yêu cầu bổ sung.",
+          "Với D-4-1, bạn chỉ được nộp sau **6 tháng** kể từ ngày nhập cảnh hoặc ngày đổi tư cách cư trú. Sinh viên D-2 thường cần điểm trung bình học kỳ trước từ **2.0** trở lên theo thang điểm của trường."
+        ],
+        items: [
+          "Hộ chiếu và thẻ cư trú (외국인등록증) còn hiệu lực",
+          "Đơn xin phép hoạt động ngoài tư cách cư trú (통합신청서)",
+          "Giấy xác nhận làm thêm của du học sinh (외국인 유학생 시간제취업 확인서), có chữ ký của bộ phận phụ trách du học sinh",
+          "Hợp đồng lao động theo mẫu chuẩn, có chữ ký hai bên",
+          "Bảng điểm hoặc giấy xác nhận chuyên cần của học kỳ trước",
+          "Chứng chỉ TOPIK, KIIP hoặc Sejong nếu dùng để được tăng giờ",
+          "Bản sao giấy đăng ký kinh doanh của chủ tuyển dụng"
+        ]
+      },
+      {
+        heading: "Nộp ở đâu và thời gian xử lý",
+        paragraphs: [
+          "Thời gian **10 ngày** là mức thông thường, không phải cam kết; hồ sơ thiếu hoặc ngành nghề cần kiểm tra có thể kéo dài tới **2 tháng**. Trong lúc chờ, bạn **không được bắt đầu làm việc**, kể cả khi hợp đồng đã ghi ngày bắt đầu.",
+          "Lệ phí xin phép làm thêm cho D-2 và D-4-1 được miễn theo hướng dẫn của HiKorea. Nếu nộp trực tiếp, bạn nên đặt lịch trước trên HiKorea để tránh phải quay lại lần hai."
+        ],
+        table: {
+          head: [
+            "Cách nộp",
+            "Nơi nộp",
+            "Thời gian xử lý"
+          ],
+          rows: [
+            [
+              "Trực tuyến",
+              "HiKorea → 전자민원 → 체류자격 외 활동허가",
+              "Khoảng 10 ngày"
+            ],
+            [
+              "Trực tiếp",
+              "Văn phòng xuất nhập cảnh quản lý nơi ở, đặt lịch trước",
+              "Khoảng 10 ngày"
+            ],
+            [
+              "Trường hợp cần điều tra",
+              "Văn phòng xuất nhập cảnh",
+              "Tối đa 2 tháng"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Giấy phép dùng được bao lâu, đổi chỗ làm thì sao",
+        paragraphs: [
+          "Giấy phép gắn với **một địa điểm, một công việc và một khoảng thời gian cụ thể**, tối đa 1 năm và tối đa 2 nơi làm. Đổi chủ hoặc chuyển sang chi nhánh khác là phải xin phép lại trước khi đi làm.",
+          "Nhiều bạn tưởng giấy phép cũ vẫn còn giá trị nên sang quán mới làm luôn; đây là **lao động không phép** và có thể bị phạt tới **30 triệu won** hoặc bị trục xuất. Hãy giữ một bản giấy phép trong điện thoại để chủ tuyển kiểm tra."
+        ]
+      },
+      {
+        heading: "Những lỗi khiến hồ sơ bị chậm hoặc bị trả",
+        paragraphs: [
+          "Nếu hồ sơ bị trả, bạn thường chỉ cần bổ sung giấy tờ chứ không mất quyền nộp lại. Tuy nhiên **thời gian chờ vẫn tính vào kế hoạch của bạn**, nên hãy chuẩn bị trước khi ký hợp đồng."
+        ],
+        items: [
+          "Giấy đăng ký kinh doanh ghi 제조업 hoặc 건설업: hai ngành này bị hạn chế, dù bạn chỉ làm pha chế",
+          "Ghi ngày bắt đầu làm việc quá sát ngày nộp; nên đặt sau ít nhất 2 tuần",
+          "Làm quá số giờ đã được duyệt, kể cả làm thêm giờ tự nguyện",
+          "Không khai đủ nơi làm thứ hai; giờ làm được cộng dồn giữa các nơi",
+          "Có giấy xác nhận của trường nhưng thiếu chữ ký của người phụ trách"
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Tôi có thể làm thêm trong lúc chờ kết quả không?",
+        a: "Không. Bạn chỉ được bắt đầu sau khi nhận kết quả chấp thuận; làm trước bị coi là lao động không phép."
+      },
+      {
+        q: "Lệ phí xin phép làm thêm là bao nhiêu?",
+        a: "Với D-2 và D-4-1, lệ phí được miễn (0 won) theo hướng dẫn của HiKorea."
+      },
+      {
+        q: "Đổi quán làm thêm có phải xin lại không?",
+        a: "Có. Khi đổi chủ hoặc địa điểm, bạn phải xin giấy phép mới trước ngày làm việc đầu tiên ở nơi mới."
+      }
+    ],
+    sources: [
+      {
+        title: "HiKorea - 유학생(D-2) 및 어학연수생(D-4-1) 시간제취업 허가",
+        url: "https://www.hikorea.go.kr/cvlappl/cvlapplInfoR.pt?CAT_SEQ=2189"
+      },
+      {
+        title: "법제처 찾기 쉬운 생활법령 - 시간제 취업(아르바이트)",
+        url: "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getCurrentPagePdf.do?csmfldSeq=2853&itrfldNo=3&itritmNo=6&itrrlNo=1&lang=ko"
+      },
+      {
+        title: "Study in Korea - 외국인유학생 취업 가이드북 (PDF)",
+        url: "https://www.studyinkorea.go.kr/public/res/guide/employment_ko.pdf"
+      }
+    ]
+  },
+  {
+    slug: "gioi-han-gio-lam-theo-topik",
+    category: "du-hoc",
+    title: "Giới hạn giờ làm thêm theo TOPIK và bậc học năm 2026",
+    description: "Học đại học năm 1-2 cần TOPIK 3, năm 3-4 và sau đại học cần TOPIK 4 để được làm 25-30 giờ/tuần; chưa đủ chuẩn chỉ được 10-15 giờ/tuần, tùy vào bậc học.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Mức giờ phụ thuộc vào TOPIK, không chỉ vào bậc học",
+        paragraphs: [
+          "Với visa D-2, học đại học năm 1-2 cần **TOPIK 3**, năm 3-4 và sau đại học cần **TOPIK 4**. Đủ chuẩn, bạn được **25 giờ/tuần** (thạc sĩ, tiến sĩ 30 giờ) vào ngày thường; chưa đủ chỉ được **10 giờ/tuần** (sau đại học 15 giờ). Cuối tuần và ngày lễ không giới hạn nếu bạn thuộc diện đủ chuẩn."
+        ]
+      },
+      {
+        heading: "Bảng giờ chi tiết theo bậc học",
+        paragraphs: [
+          "Bảng dưới đây áp dụng cho năm **2026**. Cột **ưu tiên** áp dụng cho trường được công nhận (인증대학), sinh viên đạt điểm A học kỳ trước hoặc có TOPIK 5 trở lên. Mức này không tự động cộng vào giấy phép: con số trên giấy phép mới là mức bạn phải tuân theo."
+        ],
+        table: {
+          head: [
+            "Bậc học",
+            "Chuẩn tiếng Hàn",
+            "Chưa đủ chuẩn",
+            "Đủ chuẩn (ngày thường)",
+            "Ưu tiên (ngày thường)"
+          ],
+          rows: [
+            [
+              "D-4-1 học tiếng",
+              "TOPIK 2 / KIIP 2",
+              "10 giờ/tuần",
+              "20 giờ/tuần",
+              "25 giờ/tuần"
+            ],
+            [
+              "Cao đẳng (전문학사)",
+              "TOPIK 3 / KIIP 3",
+              "10 giờ/tuần",
+              "25 giờ/tuần",
+              "30 giờ/tuần"
+            ],
+            [
+              "Đại học năm 1-2",
+              "TOPIK 3 / KIIP 3",
+              "10 giờ/tuần",
+              "25 giờ/tuần",
+              "30 giờ/tuần"
+            ],
+            [
+              "Đại học năm 3-4",
+              "TOPIK 4 / KIIP 4",
+              "10 giờ/tuần",
+              "25 giờ/tuần",
+              "30 giờ/tuần"
+            ],
+            [
+              "Thạc sĩ, tiến sĩ",
+              "TOPIK 4 / KIIP 4",
+              "15 giờ/tuần",
+              "30 giờ/tuần",
+              "35 giờ/tuần"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Vì sao nơi ghi 20 giờ, nơi ghi 25 giờ",
+        paragraphs: [
+          "Bạn sẽ gặp cả hai con số vì quy định đã đổi từ **tháng 7/2023**: mức cơ bản của cao đẳng và đại học tăng từ 20 lên **25 giờ/tuần**. Các bài viết và biểu mẫu cũ vẫn còn 20 giờ, nên hãy đối chiếu với hướng dẫn mới nhất của trường.",
+          "Một số trường được công nhận ghi thẳng 30 giờ cho đại học và 35 giờ cho sau đại học vì đã cộng sẵn mức ưu tiên. Nếu trường bạn không thuộc diện đó, con số đúng là 25 và 30."
+        ]
+      },
+      {
+        heading: "Cuối tuần, ngày lễ và kỳ nghỉ",
+        paragraphs: [
+          "Với D-2 đủ chuẩn tiếng Hàn, giờ làm **thứ Bảy, Chủ nhật, ngày lễ và kỳ nghỉ không bị giới hạn** theo quy định xuất nhập cảnh. Điều này không có nghĩa là được làm bất kỳ việc gì: địa điểm, công việc và thời hạn vẫn phải nằm trong giấy phép.",
+          "D-4-1 **không** được hưởng quy tắc cuối tuần không giới hạn. Bạn phải giữ tổng giờ trong tuần, gồm cả thứ Bảy và Chủ nhật, không vượt mức 20 hoặc 10 giờ đã được duyệt.",
+          "Nếu làm hai nơi, giờ được **cộng dồn** để tính mức tuần, không tính riêng từng chỗ. Hãy khai cả hai nơi khi xin phép."
+        ]
+      },
+      {
+        heading: "Các trường hợp đặc biệt dễ tính sai",
+        paragraphs: [
+          "Khi rơi vào các trường hợp này, đừng tự suy ra từ bảng; hãy hỏi bộ phận du học sinh và gọi **1345** để xác nhận trước khi ký hợp đồng. Đừng giả định mức giờ cũ vẫn đúng nếu bạn vừa đổi bậc học hoặc chuyển trường."
+        ],
+        items: [
+          "Thạc sĩ, tiến sĩ đã học xong khóa học nhưng đang làm luận án: tối đa 30 giờ/tuần, không được hưởng quy tắc cuối tuần và kỳ nghỉ không giới hạn",
+          "Sinh viên chưa có TOPIK nhưng học chương trình tiếng Anh: có thể dùng TOEFL iBT 71, IELTS 5.5 hoặc CEFR B2 thay thế",
+          "Người học tiếng Hàn D-4-1: chỉ xin được sau 6 tháng, tính từ ngày nhập cảnh",
+          "Sinh viên bị kéo dài thời gian học vì thiếu tín chỉ: không thuộc diện được cấp phép làm thêm"
+        ]
+      },
+      {
+        heading: "Vượt giờ bị xử lý thế nào",
+        paragraphs: [
+          "Làm quá giờ trong giấy phép bị coi là hoạt động ngoài tư cách cư trú, kể cả khi bạn chỉ vượt vài giờ. Hình phạt có thể lên tới **3 năm tù hoặc 30 triệu won**, kèm nguy cơ bị hủy visa và ảnh hưởng lần xin D-10 sau này.",
+          "Chủ tuyển dụng cũng bị xử lý nếu thuê người không có giấy phép hoặc thuê quá giờ. Vì vậy hãy chủ động đưa giấy phép cho chủ xem và ghi đúng số giờ trong bảng chấm công."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "TOPIK 3 có làm được 25 giờ không?",
+        a: "Được, nếu bạn học năm 1-2 đại học hoặc cao đẳng. Năm 3-4 cần TOPIK 4."
+      },
+      {
+        q: "Kỳ nghỉ hè có được làm full-time không?",
+        a: "Với D-2 đủ chuẩn tiếng Hàn, quy định xuất nhập cảnh không đặt giới hạn giờ trong kỳ nghỉ; bạn vẫn phải làm đúng nơi và đúng công việc đã được duyệt."
+      },
+      {
+        q: "Làm hai quán mỗi nơi 15 giờ có sao không?",
+        a: "Có, vì tổng 30 giờ/tuần vượt mức 25 giờ của bậc đại học. Giờ làm được cộng dồn giữa các nơi."
+      }
+    ],
+    sources: [
+      {
+        title: "법제처 찾기 쉬운 생활법령 - 시간제 취업 허용 시간 (2026년 11월 기준)",
+        url: "https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getCurrentPagePdf.do?csmfldSeq=2853&itrfldNo=3&itritmNo=6&itrrlNo=1&lang=ko"
+      },
+      {
+        title: "Study in Korea - 외국인유학생 취업 가이드북 (PDF)",
+        url: "https://www.studyinkorea.go.kr/public/res/guide/employment_ko.pdf"
+      },
+      {
+        title: "동덕여자대학교 - 유학생 시간제 취업 허가 안내",
+        url: "https://intl2.dongduk.ac.kr/bbs/board6/332114"
+      },
+      {
+        title: "HiKorea - 시간제취업 허가 민원안내",
+        url: "https://www.hikorea.go.kr/cvlappl/cvlapplInfoR.pt?CAT_SEQ=2189"
+      }
+    ]
+  },
+  {
+    slug: "tim-viec-lam-them-han-quoc",
+    category: "du-hoc",
+    title: "Tìm việc làm thêm ở Hàn Quốc: kênh thật và lương tối thiểu 2026",
+    description: "Ba kênh tìm việc làm thêm thực tế là Albamon, Daangn Jobs và bảng tin của trường; lương tối thiểu năm 2026 là 10.320 won/giờ, tức 2.156.880 won/tháng.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Kênh nào có việc thật và lương bao nhiêu",
+        paragraphs: [
+          "Ba kênh thực tế nhất là **Albamon**, **Daangn Jobs** và bảng tin hoặc trung tâm hỗ trợ việc làm của trường. Lương tối thiểu áp dụng từ **1/1/2026** là **10.320 won/giờ**, tương đương **2.156.880 won/tháng** với 209 giờ. Dù tìm ở đâu, bạn vẫn phải xin phép làm thêm trước khi bắt đầu."
+        ]
+      },
+      {
+        heading: "Ba kênh nên thử trước",
+        paragraphs: [
+          "Đừng bỏ qua **việc trong trường**: thư viện, phòng lab, lễ tân ký túc xá thường trả đúng luật và linh hoạt với lịch học. Những việc này cũng ít khi yêu cầu tiếng Hàn ở mức cao."
+        ],
+        items: [
+          "**Albamon (알바몬)**: nhiều việc quán ăn, cafe, cửa hàng; lọc theo khu vực và mức lương theo giờ",
+          "**Daangn Jobs (당근알바)**: việc gần nhà, ca ngắn, tuyển gấp; phù hợp khi mới đến và chưa có kinh nghiệm",
+          "**Bảng tin trường và văn phòng du học sinh**: việc trong trường, trợ giảng, dịch thuật, sự kiện; ít bị lừa hơn tin đăng tự do",
+          "**Nhóm Facebook, KakaoTalk của người Việt**: nhanh nhưng nhiều tin trả tiền mặt, không hợp đồng"
+        ]
+      },
+      {
+        heading: "Lương tối thiểu 2026 và cách tính",
+        paragraphs: [
+          "Mức **10.320 won/giờ** áp dụng cho mọi ngành, không phân biệt quốc tịch hay loại hợp đồng. Nếu chủ trả thấp hơn, bạn có quyền từ chối và báo cho trung tâm lao động địa phương.",
+          "Ngoài lương giờ, người làm đủ **15 giờ/tuần** tại nơi có từ 5 nhân viên có thể được hưởng **주휴수당** (phụ cấp ngày nghỉ tuần). Khoản này tính thêm, không thay thế lương giờ."
+        ],
+        table: {
+          head: [
+            "Năm",
+            "Lương theo giờ",
+            "Lương tháng (209 giờ)"
+          ],
+          rows: [
+            [
+              "2026",
+              "10.320 won",
+              "2.156.880 won"
+            ],
+            [
+              "2027",
+              "10.700 won",
+              "2.236.300 won"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Đọc tin tuyển dụng để tránh bẫy",
+        paragraphs: [
+          "Một dấu hiệu đáng tin là chủ tuyển **hỏi lại giấy phép làm thêm** trước khi nhận. Người hiểu luật thường không muốn thuê lao động không giấy phép vì họ cũng bị phạt."
+        ],
+        items: [
+          "Tin ghi 월급 cao bất thường nhưng không ghi giờ: hỏi ngay tổng giờ mỗi tuần",
+          "Yêu cầu làm thử không lương: không đúng luật nếu bạn đã làm việc thực tế",
+          "Trả tiền mặt, không hợp đồng: bạn mất quyền khiếu nại và dễ bị coi là làm không phép",
+          "Việc giao hàng, xây dựng, sản xuất: phần lớn bị cấm với du học sinh",
+          "Quán quá xa nơi ở: hồ sơ có thể bị từ chối vì lý do khoảng cách"
+        ]
+      },
+      {
+        heading: "Từ tin đăng đến ngày đầu đi làm",
+        paragraphs: [
+          "Thời gian từ lúc nộp đến lúc có kết quả thường khoảng **10 ngày**, nên hãy chọn ngày bắt đầu cách ngày nộp ít nhất hai tuần. Nhiều chủ tuyển chấp nhận chờ nếu bạn nói rõ từ đầu."
+        ],
+        items: [
+          "Gọi hoặc nhắn tin, hỏi rõ giờ, lương, công việc và ngày bắt đầu",
+          "Xin địa chỉ và tên chủ để kiểm tra khoảng cách, ngành đăng ký kinh doanh",
+          "Ký hợp đồng lao động theo mẫu chuẩn, giữ một bản",
+          "Đưa hợp đồng cho bộ phận du học sinh xác nhận",
+          "Nộp hồ sơ trên HiKorea hoặc tại văn phòng xuất nhập cảnh",
+          "Chỉ bắt đầu sau khi nhận kết quả chấp thuận"
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Tôi chưa có TOPIK có tìm được việc không?",
+        a: "Có, nhưng nên chọn việc ít giao tiếp như phụ bếp, xếp hàng, dọn dẹp; bạn vẫn chỉ được làm 10 giờ/tuần nếu chưa đủ chuẩn tiếng Hàn."
+      },
+      {
+        q: "Lương 10.320 won là trước hay sau thuế?",
+        a: "Là lương gộp trước thuế. Thuế và bảo hiểm, nếu có, được trừ theo hợp đồng và quy định."
+      },
+      {
+        q: "Có được nhận lương tiền mặt không?",
+        a: "Có thể, nhưng bạn nên yêu cầu hợp đồng và bảng lương để chứng minh giờ làm, tránh tranh chấp."
+      }
+    ],
+    sources: [
+      {
+        title: "최저임금위원회 - 연도별 최저임금 결정현황",
+        url: "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+      },
+      {
+        title: "Albamon - 알바 구인구직",
+        url: "https://www.albamon.com/"
+      },
+      {
+        title: "당근알바 - 동네 단기 알바",
+        url: "https://jobs.daangn.com/"
+      },
+      {
+        title: "JOBPLOY - 2026년 외국인 유학생 시간제 취업 허가 가이드",
+        url: "https://www.jobploy.kr/ko/content/2026-international-student-part-time-work-permit-guide"
+      }
+    ]
+  },
+  {
+    slug: "thuc-tap-du-hoc-sinh-han-quoc",
+    category: "du-hoc",
+    title: "Thực tập khi du học Hàn Quốc có tính là làm thêm không?",
+    description: "Thực tập thuộc học kỳ thực tập chuẩn hoặc bắt buộc theo luật thì không cần xin phép làm thêm; thực tập ngoài chương trình vẫn phải xin phép và bị tính vào giờ.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Khi nào thực tập không bị tính là làm thêm",
+        paragraphs: [
+          "Nếu thực tập là **현장실습 bắt buộc theo luật** hoặc thuộc **học kỳ thực tập chuẩn (표준현장실습학기제)** của Bộ Giáo dục, bạn **không cần xin phép làm thêm** và không bị tính vào hạn 25 giờ. Thực tập ngoài chương trình, có lương, vẫn phải xin phép như một việc làm thêm bình thường."
+        ]
+      },
+      {
+        heading: "Ba loại thực tập, ba cách xử lý",
+        paragraphs: [
+          "Ranh giới nằm ở **hợp đồng và tín chỉ**, không nằm ở tên gọi. Cùng một công ty, nếu trường ký hợp đồng thực tập và cấp tín chỉ thì là học phần; nếu bạn tự nộp đơn và nhận lương theo giờ thì là việc làm thêm."
+        ],
+        table: {
+          head: [
+            "Loại thực tập",
+            "Ví dụ",
+            "Cần xin phép?",
+            "Tính vào giờ làm thêm?"
+          ],
+          rows: [
+            [
+              "Bắt buộc theo luật hoặc học kỳ thực tập chuẩn",
+              "Thực tập tốt nghiệp có tín chỉ, trường ký hợp đồng với doanh nghiệp",
+              "Không",
+              "Không"
+            ],
+            [
+              "Thực tập chuyên ngành trong kỳ nghỉ",
+              "Thực tập tại công ty đúng ngành vào hè hoặc đông",
+              "Có",
+              "Có, theo giấy phép"
+            ],
+            [
+              "Việc làm thêm ngoài chương trình",
+              "Làm quán cafe, cửa hàng, văn phòng",
+              "Có",
+              "Có"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Học kỳ thực tập chuẩn là gì",
+        paragraphs: [
+          "Đây là chương trình thực tập **có tín chỉ, theo gói học kỳ**, được trường tổ chức theo quy định của Bộ Giáo dục. Sinh viên quốc tế tham gia được hưởng điều kiện như sinh viên Hàn Quốc, không phải xin giấy phép làm thêm riêng.",
+          "Điều kiện quan trọng là **trường phải đứng tên**: có hợp đồng giữa trường và doanh nghiệp, có người phụ trách, có báo cáo và đánh giá. Nếu bạn tự tìm công ty rồi xin trường công nhận sau, hãy hỏi văn phòng du học sinh xem có được xếp vào diện này không."
+        ]
+      },
+      {
+        heading: "Thực tập có lương và chuyển sang việc chính thức",
+        paragraphs: [
+          "Thực tập có lương vẫn có thể không cần giấy phép làm thêm nếu nằm trong học kỳ thực tập chuẩn. Tuy nhiên, **mức trả và cách trả phải ghi trong hợp đồng thực tập**, không phải hợp đồng lao động theo giờ.",
+          "Nếu công ty muốn giữ bạn làm chính thức sau tốt nghiệp, bạn không được tiếp tục làm bằng visa D-2. Cần chuyển sang **D-10** để tìm việc hoặc **E-7** nếu đã có hợp đồng, và chỉ bắt đầu làm khi visa mới được cấp.",
+          "Thực tập trong kỳ nghỉ tại doanh nghiệp đúng chuyên ngành được phép từ **tháng 7/2023**, nhưng vẫn cần giấy phép làm thêm và phải nằm trong thời gian cư trú còn hiệu lực. Nếu công ty không ký hợp đồng thực tập với trường, hãy xin phép như việc làm thêm bình thường."
+        ]
+      },
+      {
+        heading: "Giấy tờ trường thường yêu cầu",
+        paragraphs: [
+          "Hãy giữ **bản scan hợp đồng và bảng chấm công** cho đến khi kết thúc chương trình. Khi xin D-10 hoặc E-7, kinh nghiệm thực tập đúng chuyên ngành là phần được hỏi nhiều nhất."
+        ],
+        items: [
+          "Đơn đăng ký học phần thực tập, có xác nhận của khoa",
+          "Hợp đồng thực tập giữa trường và doanh nghiệp, ghi rõ thời gian, công việc, người hướng dẫn",
+          "Giấy xác nhận đăng ký kinh doanh của doanh nghiệp",
+          "Bảo hiểm tai nạn hoặc bảo hiểm thực tập theo yêu cầu của trường",
+          "Báo cáo tuần và báo cáo kết thúc thực tập"
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Thực tập không lương có phải xin phép không?",
+        a: "Nếu là học phần bắt buộc hoặc học kỳ thực tập chuẩn, không. Nếu bạn tự làm ngoài chương trình, vẫn cần giấy phép làm thêm dù không nhận lương."
+      },
+      {
+        q: "Thực tập có được tính vào 25 giờ/tuần không?",
+        a: "Thực tập thuộc học kỳ chuẩn thì không tính. Thực tập ngoài chương trình được tính như giờ làm thêm và phải nằm trong hạn cho phép."
+      },
+      {
+        q: "Có được ở lại công ty thực tập làm việc luôn không?",
+        a: "Không với visa D-2. Bạn phải đổi sang D-10 hoặc E-7 trước ngày làm việc chính thức đầu tiên."
+      }
+    ],
+    sources: [
+      {
+        title: "법무부 - 유학생 비자제도 개선 보도자료 (현장실습 허가 면제)",
+        url: "https://www.moj.go.kr/bbs/moj/182/455427/download.do"
+      },
+      {
+        title: "Study in Korea - 외국인유학생 취업 가이드북 (PDF)",
+        url: "https://www.studyinkorea.go.kr/public/res/guide/employment_ko.pdf"
+      },
+      {
+        title: "HiKorea - 시간제취업 허가 민원안내",
+        url: "https://www.hikorea.go.kr/cvlappl/cvlapplInfoR.pt?CAT_SEQ=2189"
+      }
+    ]
+  },
+  {
+    slug: "viec-lam-sau-tot-nghiep-d10",
+    category: "du-hoc",
+    title: "Visa D-10 sau tốt nghiệp: điều kiện, thời hạn và đường sang E-7",
+    description: "D-10 cho bạn ở lại tìm việc 1 năm mỗi lần, tối đa 3 năm; cần bằng đại học và công việc thuộc E-1 đến E-7, sau đó bạn phải đổi sang E-7 trước ngày đi làm.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "D-10 là gì và dùng được bao lâu",
+        paragraphs: [
+          "D-10 là visa **tìm việc sau tốt nghiệp**, cho phép bạn ở lại Hàn Quốc để dự tuyển vào các vị trí thuộc **E-1 đến E-7**. Từ **29/10/2025**, mỗi lần cấp được **1 năm** và tổng thời gian tối đa là **3 năm**, thay cho mức 6 tháng và 2 năm trước đây."
+        ]
+      },
+      {
+        heading: "Điều kiện xin D-10",
+        paragraphs: [
+          "Hồ sơ thường gồm hộ chiếu, thẻ cư trú, bằng tốt nghiệp, bảng điểm, kế hoạch tìm việc và giấy tờ chứng minh tài chính. **Nộp trước khi visa D-2 hết hạn**, tốt nhất là từ 1-2 tháng trước ngày tốt nghiệp dự kiến."
+        ],
+        items: [
+          "Có bằng cao đẳng trở lên, bao gồm bằng do trường Hàn Quốc cấp",
+          "Công việc muốn ứng tuyển thuộc nhóm E-1 đến E-7 và phù hợp với chuyên ngành",
+          "Điểm tối thiểu 60/190, trong đó điểm cơ bản phải đạt 20, trừ các trường hợp được miễn",
+          "Miễn chấm điểm: tốt nghiệp trường Hàn Quốc trong vòng 3 năm và có TOPIK 4 trở lên",
+          "Chứng minh khả năng tài chính trong thời gian tìm việc"
+        ]
+      },
+      {
+        heading: "Thay đổi từ 29/10/2025",
+        paragraphs: [
+          "Thay đổi giúp bạn có thêm thời gian tìm việc mà không phải gia hạn quá nhiều lần. Tuy nhiên **không phải ai cũng được 3 năm**: thời hạn thực tế phụ thuộc vào điểm, loại bằng và lịch sử cư trú, nên hãy đọc kỹ kết quả cấp phép."
+        ],
+        table: {
+          head: [
+            "Nội dung",
+            "Trước 29/10/2025",
+            "Từ 29/10/2025"
+          ],
+          rows: [
+            [
+              "Thời hạn mỗi lần cấp",
+              "6 tháng",
+              "1 năm"
+            ],
+            [
+              "Tổng thời gian tối đa",
+              "2 năm",
+              "3 năm"
+            ],
+            [
+              "Thực tập tại một công ty",
+              "Tối đa 6 tháng",
+              "Tối đa 1 năm"
+            ],
+            [
+              "Tổng thời gian thực tập",
+              "Tối đa 1 năm",
+              "Không giới hạn cộng dồn"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Được làm gì khi còn D-10",
+        paragraphs: [
+          "Nếu nhận được việc, bạn phải **đổi sang E-7 trước ngày làm việc đầu tiên**. Làm việc khi còn D-10 bị coi là làm việc không phép, dù công ty đã đồng ý nhận bạn."
+        ],
+        items: [
+          "Dự tuyển, phỏng vấn, tham gia hội chợ việc làm",
+          "Thực tập tại doanh nghiệp trong thời hạn được ghi trên visa",
+          "Học thêm khóa kỹ năng hoặc ôn TOPIK",
+          "**Không** được ký hợp đồng lao động chính thức và đi làm",
+          "**Không** được tự mở cửa hàng hoặc kinh doanh kiếm lời"
+        ]
+      },
+      {
+        heading: "Chuyển sang E-7: điều kiện thực tế",
+        paragraphs: [
+          "E-7 là visa làm việc theo hợp đồng, yêu cầu **công việc đúng chuyên ngành** và **công ty bảo lãnh**. Với E-7-1, bạn cần bằng đại học phù hợp cộng ít nhất **1 năm kinh nghiệm**, hoặc bằng thạc sĩ trở lên; sinh viên tốt nghiệp trường Hàn Quốc có thể được miễn yêu cầu kinh nghiệm trong một số trường hợp.",
+          "Mức lương cơ bản tối thiểu cho E-7-1 năm **2026** là **31.120.000 won/năm**. Con số này chỉ tính lương cơ bản và phụ cấp cố định, không gồm tiền ăn, đi lại hay thưởng.",
+          "Hồ sơ cần hợp đồng lao động, bằng tốt nghiệp đã hợp pháp hóa, giấy đăng ký kinh doanh của công ty, báo cáo tài chính và tờ khai thuế. Thời gian xử lý thường vài tuần, nên hãy chuẩn bị trước khi D-10 hết hạn."
+        ]
+      },
+      {
+        heading: "Chuẩn bị từ khi còn đi học",
+        paragraphs: [
+          "Đừng chờ đến ngày tốt nghiệp mới làm hồ sơ. **Càng sớm có D-10, bạn càng có thời gian phỏng vấn**, và khoảng trống visa là lỗi khó sửa nhất khi xin việc."
+        ],
+        items: [
+          "Thi TOPIK 4 trước năm cuối; đây là điều kiện miễn điểm phổ biến nhất",
+          "Làm thực tập đúng chuyên ngành để có kinh nghiệm ghi trong CV",
+          "Lưu bảng điểm, giấy xác nhận thực tập và thư giới thiệu của giáo sư",
+          "Theo dõi hạn visa D-2 và nộp D-10 trước khi hết hạn ít nhất 1 tháng"
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Tốt nghiệp cao đẳng có xin D-10 được không?",
+        a: "Được. Bằng cao đẳng hoặc đại học do trường Hàn Quốc cấp đều đủ điều kiện học vấn."
+      },
+      {
+        q: "D-10 có được làm thêm không?",
+        a: "D-10 không phải visa làm việc, nên bạn không được ký hợp đồng chính thức. Việc làm thêm chỉ được phép khi cơ quan xuất nhập cảnh cấp phép riêng, hãy hỏi 1345 trước."
+      },
+      {
+        q: "Có việc rồi mới xin E-7 được không?",
+        a: "Bạn cần có hợp đồng lao động trước, sau đó công ty và bạn nộp hồ sơ đổi sang E-7. Không được đi làm trước khi E-7 được cấp."
+      }
+    ],
+    sources: [
+      {
+        title: "KBS World - 외국인 유학생 구직(D-10) 비자 제도 개선, 체류 3년으로 확대",
+        url: "https://world.kbs.co.kr/service/contents_view.htm?lang=k&menu_cate=lifestyle&id=&board_seq=463139"
+      },
+      {
+        title: "Study in Korea - 외국인유학생 취업 가이드북 (PDF)",
+        url: "https://www.studyinkorea.go.kr/public/res/guide/employment_ko.pdf"
+      },
+      {
+        title: "법무부 - 2026년 특정활동(E-7) 체류자격 임금요건 기준 공고",
+        url: "https://www.moj.go.kr/bbs/moj/184/601893/artclView.do"
+      },
+      {
+        title: "Seoulstart - D-10 구직비자 가이드 (2025년 10월 개정 반영)",
+        url: "https://seoulstart.com/ko/guides/d-10-visa-guide"
+      }
+    ]
+  },
+  {
+    slug: "doi-visa-e7-sau-tot-nghiep",
+    category: "du-hoc",
+    title: "Đổi visa E-7 sau tốt nghiệp: điều kiện, ngành nghề, hồ sơ 2026",
+    description: "Từ D-2 hay D-10 sang E-7 sau tốt nghiệp: cần hợp đồng đúng mã nghề, lương từ 31,12 triệu won/năm (2026), bằng cấp khớp và hồ sơ công ty đầy đủ và chuẩn.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Trả lời ngắn: đổi được, nhưng không tự động",
+        paragraphs: [
+          "Bạn có thể đổi từ D-2 hoặc D-10 sang E-7 ngay tại Hàn Quốc nếu có hợp đồng đúng mã nghề, bằng cấp phù hợp và lương tối thiểu **31,12 triệu won/năm** cho diện E-7-1 (2026). Visa không tự chuyển khi tốt nghiệp: phải nộp hồ sơ trước khi thẻ cư trú hết hạn."
+        ]
+      },
+      {
+        heading: "E-7 xét cả bạn lẫn công ty",
+        paragraphs: [
+          "E-7 là visa làm việc theo **mã nghề cụ thể**, không phải giấy phép làm mọi việc. Cơ quan xuất nhập cảnh xét hai phía: hồ sơ của bạn (bằng cấp, kinh nghiệm, hợp đồng) và năng lực của công ty (tình trạng kinh doanh, thuế, tỉ lệ nhân sự Hàn Quốc).",
+          "Danh mục nghề chia thành nhóm quản lý, chuyên môn, nhân viên văn phòng, dịch vụ, nông lâm ngư và kỹ thuật sản xuất. **Chức danh trên hợp đồng không quan trọng bằng mô tả công việc** — chọn sai mã nghề là lý do bị trả hồ sơ phổ biến nhất."
+        ],
+        items: [
+          "Nhóm chuyên môn E-7-1: kỹ sư, lập trình, thiết kế, marketing, phiên dịch, nghiên cứu.",
+          "Nhóm bán chuyên E-7-2 và kỹ thuật E-7-3: đầu bếp chuyên môn, hàn, cơ khí, sửa chữa.",
+          "Nhóm tay nghề E-7-4: lao động kỹ thuật chuyển từ E-9/E-10, xét theo điểm."
+        ]
+      },
+      {
+        heading: "Điều kiện bằng cấp: ba con đường",
+        paragraphs: [
+          "Về nguyên tắc bạn cần bằng đại học **cùng ngành** với công việc và thêm 1 năm kinh nghiệm, hoặc 5 năm kinh nghiệm nếu không có bằng. Tuy nhiên sinh viên tốt nghiệp đại học Hàn Quốc được hưởng ngoại lệ quan trọng.",
+          "Cụ thể: tốt nghiệp đại học 4 năm tại Hàn được miễn yêu cầu 1 năm kinh nghiệm và **không bắt buộc ngành phải khớp**; tốt nghiệp cao đẳng phải làm đúng ngành đã học nhưng cũng được miễn kinh nghiệm. Đây là lý do nhiều bạn chuyển ngành vẫn xin được E-7."
+        ],
+        items: [
+          "Bằng thạc sĩ trở lên đúng ngành: đủ điều kiện, không cần kinh nghiệm.",
+          "Bằng đại học đúng ngành + 1 năm kinh nghiệm sau khi có bằng.",
+          "5 năm kinh nghiệm đúng lĩnh vực, không cần bằng.",
+          "Tốt nghiệp ĐH Hàn: miễn 1 năm kinh nghiệm, miễn yêu cầu khớp ngành."
+        ]
+      },
+      {
+        heading: "Mức lương tối thiểu theo loại E-7 năm 2026",
+        paragraphs: [
+          "Bộ Tư pháp công bố mức sàn lương theo từng diện (Công báo 2025-406). Hợp đồng thấp hơn mức này sẽ bị từ chối, kể cả khi công ty và bằng cấp đều hợp lệ."
+        ],
+        table: {
+          head: [
+            "Diện visa",
+            "Mức lương tối thiểu/năm (2026)"
+          ],
+          rows: [
+            [
+              "E-7-1 Chuyên môn",
+              "31,12 triệu won"
+            ],
+            [
+              "E-7-2 Bán chuyên môn",
+              "25,89 triệu won"
+            ],
+            [
+              "E-7-3 Kỹ thuật phổ thông",
+              "25,89 triệu won"
+            ],
+            [
+              "E-7-4 Tay nghề",
+              "26,00 triệu won"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Hồ sơ và thứ tự nộp",
+        paragraphs: [
+          "Bạn nộp tại văn phòng xuất nhập cảnh quản lý nơi ở, **trước ngày hết hạn thẻ cư trú**. Nếu đang ở D-10 và đã có hợp đồng, bạn đổi tư cách lưu trú trong nước, không cần bay về Việt Nam."
+        ],
+        items: [
+          "Giấy tờ công ty: đăng ký kinh doanh, sổ đăng ký pháp nhân, chứng nhận thuế, danh sách nhân sự tham gia bảo hiểm.",
+          "Giấy tờ cá nhân: hộ chiếu, thẻ cư trú, bằng và bảng điểm (có apostille/hợp pháp hóa nếu cần).",
+          "Hồ sơ việc làm: hợp đồng lao động, mô tả công việc chi tiết, giải trình lý do cần tuyển người nước ngoài.",
+          "Mẫu đơn đổi tư cách lưu trú và lệ phí theo quy định tại thời điểm nộp."
+        ]
+      },
+      {
+        heading: "Lỗi thường gặp khiến hồ sơ bị trả lại",
+        paragraphs: [
+          "Ba lỗi lặp lại nhiều nhất: **mã nghề không khớp mô tả công việc**, công ty có dưới 5 nhân viên Hàn Quốc và chủ yếu phục vụ thị trường nội địa, và mức lương trên hợp đồng không đạt sàn. Ngoài ra, nghề thuộc diện bảo hộ việc làm trong nước chỉ được dùng người nước ngoài tối đa **20%** tổng nhân sự Hàn Quốc, riêng ngành công nghiệp tiên tiến có thể lên 50% nếu được cơ quan chức năng giới thiệu.",
+          "Một điểm mới cần theo dõi: Bộ Tư pháp đã công bố kế hoạch visa **E-7-M** dành cho sinh viên tốt nghiệp cao đẳng kỹ thuật trong nước, nhằm giữ chân lao động đã học và thích nghi tại Hàn. Chính sách có thể thay đổi theo năm, nên kiểm tra lại với trung tâm 1345 hoặc HiKorea trước khi nộp."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Tôi đang ở D-10, có được đi làm ngay khi ký hợp đồng không?",
+        a: "Không. Bạn chỉ được làm việc sau khi được cấp E-7 hoặc có xác nhận đủ điều kiện. Làm việc trước khi đổi tư cách lưu trú là vi phạm Luật Xuất nhập cảnh và có thể ảnh hưởng lần gia hạn sau."
+      },
+      {
+        q: "Tốt nghiệp ngành khác với công việc có xin E-7 được không?",
+        a: "Được, nếu bạn tốt nghiệp đại học 4 năm tại Hàn Quốc: quy định miễn yêu cầu khớp ngành và miễn 1 năm kinh nghiệm, với điều kiện chứng minh được nhu cầu tuyển dụng. Cao đẳng vẫn phải làm đúng ngành."
+      },
+      {
+        q: "Mức lương 31,12 triệu won là lương cứng hay gồm phụ cấp?",
+        a: "Đây là mức lương năm tối thiểu ghi trong hợp đồng để xét visa. Khi chuẩn bị hồ sơ, bạn nên tách rõ lương cơ bản, phụ cấp và thưởng, vì cơ quan xét duyệt có thể chỉ tính các khoản cố định."
+      }
+    ],
+    sources: [
+      {
+        title: "Bộ Tư pháp Hàn Quốc – Công báo 2025-406 về mức lương E-7 năm 2026",
+        url: "https://www.immigration.go.kr/bbs/moj/184/488811/download.do"
+      },
+      {
+        title: "Study in Korea (NIIED) – Hệ thống việc làm cho người nước ngoài",
+        url: "https://www.studyinkorea.go.kr/en/work/aboutForeignerEmploymentSystem.do"
+      },
+      {
+        title: "Korea.net – Hạn ngạch visa lao động kỹ năng năm 2025",
+        url: "https://www.korea.net/NewsFocus/policies/view?articleId=264464"
+      },
+      {
+        title: "Gaon – Chuyển từ D-10 sang E-7 (cập nhật 11/2026)",
+        url: "https://gaonkoreavisa.com/blog/d10-to-e7-enquiry"
+      }
+    ]
+  },
+  {
+    slug: "diem-f2-7-du-hoc-sinh",
+    category: "du-hoc",
+    title: "Điểm F-2-7 cho du học sinh: bảng điểm, mốc 80 và lộ trình",
+    description: "F-2-7 cần 80/170 điểm và đúng nhóm ứng viên. Xem bảng điểm tuổi, học vấn, tiếng Hàn, thu nhập và lộ trình thực tế từ du học sinh D-2 sang visa cư trú dài hạn.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Trả lời ngắn: 80 điểm, nhưng điểm chưa đủ",
+        paragraphs: [
+          "F-2-7 yêu cầu **80/170 điểm** theo bảng điểm của Bộ Tư pháp. Nhưng điểm chỉ là một điều kiện: bạn phải thuộc một trong năm nhóm ứng viên, như nhóm chuyên môn có 3 năm cư trú (miễn nếu thu nhập năm trước từ 40 triệu won) hoặc nhóm nhân tài du học có bằng thạc sĩ tại Hàn."
+        ]
+      },
+      {
+        heading: "Bảng điểm F-2-7 đang áp dụng",
+        paragraphs: [
+          "Bốn mục chính cộng lại tối đa 130 điểm, cộng thêm tối đa 40 điểm ưu tiên và trừ tối đa 70 điểm nếu có vi phạm. Bảng dưới đây theo Công báo 2025-408 của Bộ Tư pháp, hiệu lực từ 24/10/2025.",
+          "Lưu ý: **tuổi 25–29 được điểm cao nhất (25)**, không phải nhóm trẻ nhất. Sau 40 tuổi, điểm tuổi giảm mạnh nên thu nhập và học vấn phải gánh tổng điểm."
+        ],
+        table: {
+          head: [
+            "Mục",
+            "Điểm tối đa",
+            "Cách tính"
+          ],
+          rows: [
+            [
+              "Tuổi",
+              "25",
+              "Theo ngày sinh trên hộ chiếu tại ngày nộp"
+            ],
+            [
+              "Học vấn",
+              "25",
+              "Thạc sĩ khoa học/kỹ thuật 20, thạc sĩ khác 17"
+            ],
+            [
+              "Tiếng Hàn",
+              "20",
+              "TOPIK 5–6 hoặc KIIP 5 được 20 điểm"
+            ],
+            [
+              "Thu nhập năm",
+              "60",
+              "Theo giấy xác nhận thu nhập của cơ quan thuế"
+            ],
+            [
+              "Điểm ưu tiên",
+              "+40",
+              "KIIP 5, trường top, bằng tại Hàn, tình nguyện"
+            ],
+            [
+              "Điểm trừ",
+              "-70",
+              "Vi phạm xuất nhập cảnh hoặc án phạt"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Thu nhập là mục nặng nhất",
+        paragraphs: [
+          "Thu nhập chiếm 60/130 điểm thường, tức gần một nửa tổng điểm nền. Điểm được tính trên **giấy xác nhận thu nhập chịu thuế** của năm gần nhất, không phải mức lương ghi trong hợp đồng, nên phụ cấp không chịu thuế sẽ không được tính."
+        ],
+        table: {
+          head: [
+            "Thu nhập năm",
+            "Điểm"
+          ],
+          rows: [
+            [
+              "Từ 100 triệu won",
+              "60"
+            ],
+            [
+              "90–99 triệu won",
+              "58"
+            ],
+            [
+              "80–89 triệu won",
+              "56"
+            ],
+            [
+              "70–79 triệu won",
+              "53"
+            ],
+            [
+              "60–69 triệu won",
+              "50"
+            ],
+            [
+              "50–59 triệu won",
+              "45"
+            ],
+            [
+              "40–49 triệu won",
+              "40"
+            ],
+            [
+              "30–39 triệu won",
+              "30"
+            ],
+            [
+              "Từ lương tối thiểu đến dưới 30 triệu",
+              "10"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Điểm cộng, điểm trừ và mốc thời hạn",
+        paragraphs: [
+          "Điểm cộng đáng chú ý nhất với du học sinh là **KIIP 5: 10 điểm**, cộng thêm 20 điểm tiếng Hàn ở mục chính, tức tổng cộng 30 điểm liên quan tiếng Hàn — nhiều hơn TOPIK 6 (tối đa 20). Bằng thạc sĩ tại Hàn được cộng 7 điểm, bằng đại học 5 điểm; trường trong top 500 QS hoặc top 200 THE được cộng cao hơn (thạc sĩ 20, đại học 15).",
+          "Điểm trừ có thể xóa sạch lợi thế: vi phạm xuất nhập cảnh bị phạt từ 3 triệu won trở lên trừ 30 điểm, án phạt hình sự từ 3 triệu won trở lên trừ 40 điểm. Một số vi phạm là lý do loại trực tiếp, không phải trừ điểm."
+        ]
+      },
+      {
+        heading: "Lộ trình từ du học sinh",
+        paragraphs: [
+          "Con đường phổ biến là D-2 → D-10 → E-7 → F-2-7. Với người có bằng thạc sĩ tại Hàn, nhóm “nhân tài du học” cho phép nộp F-2-7 trong vòng **5 năm** kể từ ngày nhận bằng, miễn là đã có việc làm thuộc diện E-1 đến E-7.",
+          "Ba ví dụ dưới đây cho thấy khoảng cách giữa đậu và trượt thường chỉ vài điểm."
+        ],
+        table: {
+          head: [
+            "Hồ sơ",
+            "Tuổi",
+            "Học vấn",
+            "Tiếng Hàn",
+            "Thu nhập",
+            "Tổng"
+          ],
+          rows: [
+            [
+              "32 tuổi, cử nhân khác ngành, TOPIK 4, 45 triệu won",
+              "23",
+              "15",
+              "15",
+              "40",
+              "93"
+            ],
+            [
+              "29 tuổi, cử nhân kỹ thuật, KIIP 5, 38 triệu won",
+              "25",
+              "17",
+              "20 (+10)",
+              "30",
+              "102"
+            ],
+            [
+              "26 tuổi, thạc sĩ kỹ thuật tại Hàn, TOPIK 5, 32 triệu won",
+              "25",
+              "20 (+7)",
+              "20",
+              "30",
+              "102"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Chi phí và thời hạn được cấp",
+        paragraphs: [
+          "Mức điểm quyết định thời hạn cư trú: 80–109 điểm được 1 năm, 110–119 điểm được 2 năm, 120–129 điểm được 3 năm, từ 130 điểm hoặc thu nhập từ 50 triệu won được 5 năm. Lệ phí đổi tư cách lưu trú là **100.000 won**, gia hạn 60.000 won, giảm 20% khi nộp trực tuyến.",
+          "F-2-7 không gắn với một công ty: bạn đổi việc mà không phải xin lại visa, và thời gian giữ F-2-7 được tính vào điều kiện xin thường trú F-5 sau này."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Du học sinh vừa tốt nghiệp đại học có xin F-2-7 ngay được không?",
+        a: "Thường không. Nhóm chuyên môn cần 3 năm cư trú hợp pháp, hoặc thu nhập năm trước từ 40 triệu won để miễn. Cách nhanh hơn là làm E-7, tích lũy một năm thu nhập rồi tính điểm, hoặc học thạc sĩ để vào nhóm nhân tài du học."
+      },
+      {
+        q: "F-2-7 có bắt buộc phải có TOPIK không?",
+        a: "Không bắt buộc, nhưng thiếu tiếng Hàn bạn mất tới 20 điểm ở mục chính. Nếu tổng điểm vẫn từ 80 nhờ thu nhập cao, bạn có thể nộp mà không có TOPIK."
+      },
+      {
+        q: "Điểm F-2-7 có bị xét lại khi gia hạn không?",
+        a: "Có. Khi gia hạn, cơ quan xuất nhập cảnh tính lại điểm và dùng mức điểm để quyết định thời hạn cấp, nên thu nhập giảm có thể làm thời hạn ngắn lại."
+      }
+    ],
+    sources: [
+      {
+        title: "Seoul Start – Bảng điểm F-2-7 theo Công báo 2025-408",
+        url: "https://seoulstart.com/guides/f-2-7-points-system-guide"
+      },
+      {
+        title: "VISAS KOREA – Cách tính điểm và lệ phí F-2-7",
+        url: "https://www.visaskorea.com/en-blog-f2-7-points-visa"
+      },
+      {
+        title: "Immikorea – Năm nhóm ứng viên F-2-7",
+        url: "https://immikorea.com/f-2-7"
+      },
+      {
+        title: "Study in Korea – Thông tin việc làm cho du học sinh",
+        url: "https://www.studyinkorea.go.kr/en/work/aboutForeignerEmploymentSystem.do"
+      }
+    ]
+  },
+  {
+    slug: "luong-khoi-diem-han-quoc",
+    category: "du-hoc",
+    title: "Lương khởi điểm ở Hàn Quốc cho người mới tốt nghiệp",
+    description: "Lương khởi điểm ở Hàn cho người mới tốt nghiệp theo ngành và quy mô: sàn E-7 31,12 triệu won/năm, doanh nghiệp vừa 30–36 triệu, tập đoàn lớn 45–60 triệu won.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Trả lời ngắn: sàn 31,12 triệu won, thực tế 30–60 triệu",
+        paragraphs: [
+          "Người nước ngoài mới tốt nghiệp làm diện E-7-1 phải có hợp đồng tối thiểu **31,12 triệu won/năm** (2026). Thực tế, doanh nghiệp vừa và nhỏ trả quanh 30–36 triệu, còn tập đoàn lớn và ngành bán dẫn, IT trả 45–60 triệu. Lương tối thiểu toàn thị trường là 10.320 won/giờ, tương đương 2.156.880 won/tháng."
+        ]
+      },
+      {
+        heading: "Theo quy mô doanh nghiệp",
+        paragraphs: [
+          "Khảo sát của Liên đoàn Doanh nghiệp Hàn Quốc (KEF), công bố tháng 1/2025 với dữ liệu lương năm 2023, cho thấy khoảng cách lớn giữa doanh nghiệp lớn và nhỏ. Đây là con số của **lao động Hàn Quốc mới tốt nghiệp**, dùng làm mốc so sánh cho người nước ngoài.",
+          "Với người nước ngoài, mức sàn E-7 cao hơn lương khởi điểm của doanh nghiệp dưới 5 người, nên phần lớn việc làm hợp lệ nằm ở nhóm 30 triệu won trở lên."
+        ],
+        table: {
+          head: [
+            "Quy mô doanh nghiệp",
+            "Lương khởi điểm bình quân/năm"
+          ],
+          rows: [
+            [
+              "Toàn bộ doanh nghiệp",
+              "36,75 triệu won"
+            ],
+            [
+              "Từ 300 nhân viên",
+              "50,01 triệu won"
+            ],
+            [
+              "Dưới 300 nhân viên",
+              "32,38 triệu won"
+            ],
+            [
+              "30–299 nhân viên",
+              "35,95 triệu won"
+            ],
+            [
+              "5–29 nhân viên",
+              "30,70 triệu won"
+            ],
+            [
+              "Dưới 5 nhân viên",
+              "27,31 triệu won"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Theo ngành và loại hình công ty",
+        paragraphs: [
+          "Chênh lệch theo ngành chủ yếu đến từ việc ngành đó có tập đoàn lớn hay không. Bán dẫn và IT dẫn đầu; sản xuất ô tô, điện tử ở nhóm sau; dịch vụ, khách sạn, bán lẻ thường sát sàn lương tối thiểu.",
+          "Bảng dưới đây là lương khởi điểm ước tính năm 2026 tại các công ty lớn, theo dữ liệu thị trường tuyển dụng. Đây là mức dành cho vị trí tuyển mới, chưa gồm thưởng hiệu suất."
+        ],
+        table: {
+          head: [
+            "Công ty/ngành",
+            "Lương khởi điểm/năm"
+          ],
+          rows: [
+            [
+              "SK Hynix (bán dẫn)",
+              "60–65 triệu won"
+            ],
+            [
+              "Samsung Electronics DS (bán dẫn)",
+              "55–62 triệu won"
+            ],
+            [
+              "Naver, Kakao (IT)",
+              "50–60 triệu won"
+            ],
+            [
+              "Hyundai Motor (ô tô)",
+              "48–55 triệu won"
+            ],
+            [
+              "LG Electronics (điện tử)",
+              "45–52 triệu won"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Vì sao cùng tấm bằng mà lương khác nhau",
+        paragraphs: [
+          "Bốn yếu tố quyết định: **quy mô công ty**, mã nghề E-7 (một số nghề có mức sàn riêng), ngành có được ưu đãi hay không, và tiếng Hàn. Cùng một vị trí marketing, người có TOPIK 5 thường được trả cao hơn người chỉ giao tiếp tiếng Anh ở doanh nghiệp nội địa.",
+          "Một yếu tố ít được nói tới: chi phí tuyển dụng và thời gian xin visa khiến nhiều công ty nhỏ trả thấp nhưng bù bằng giờ làm linh hoạt hoặc hỗ trợ nhà ở. Hãy tính tổng gói thu nhập, không chỉ lương cơ bản."
+        ]
+      },
+      {
+        heading: "Cách đọc một offer lương Hàn Quốc",
+        paragraphs: [
+          "Lương công bố ở Hàn thường là lương **gross** trước thuế và bảo hiểm. Thực nhận thấp hơn, và mức chênh tăng theo thu nhập. Khi so sánh hai offer, bạn cần quy về cùng một cách tính.",
+          "Ba câu hỏi nên hỏi nhà tuyển dụng: lương cơ bản là bao nhiêu, phụ cấp nào cố định, thưởng Tết và thưởng hiệu suất được tính thế nào. Với visa E-7, mức lương cơ bản còn quyết định việc gia hạn và điểm F-2-7 sau này (mốc miễn 3 năm là 40 triệu won)."
+        ],
+        items: [
+          "Kiểm tra lương năm có đạt sàn E-7 cho đúng diện visa của bạn.",
+          "Hỏi rõ phụ cấp ăn ở, đi lại có chịu thuế hay không.",
+          "Xác nhận thưởng có nằm trong thu nhập dùng để xét visa hay không.",
+          "So sánh thực nhận sau khi trừ bảo hiểm và thuế, không so gross."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Người nước ngoài mới tốt nghiệp có được trả thấp hơn mức sàn E-7 không?",
+        a: "Không, nếu làm diện E-7-1. Hợp đồng dưới 31,12 triệu won/năm sẽ không được chấp thuận. Mức sàn thấp hơn áp dụng cho E-7-2, E-7-3 (25,89 triệu) và E-7-4 (26 triệu)."
+      },
+      {
+        q: "Lương 30 triệu won/năm có đủ sống ở Seoul không?",
+        a: "Đủ ở mức tiết kiệm: khoảng 2,5 triệu won/tháng trước thuế, sau khi trừ bảo hiểm và thuế còn thấp hơn. Nếu thuê nhà riêng, bạn nên tính thêm tiền đặt cọc và phí quản lý, vì hai khoản này thường không có trong quảng cáo lương."
+      },
+      {
+        q: "Có bằng thạc sĩ thì lương khởi điểm có cao hơn không?",
+        a: "Không có quy định nào buộc công ty trả cao hơn cho người có thạc sĩ. Lợi thế nằm ở vị trí chuyên môn sâu, khả năng vào diện E-7 và điểm F-2-7, chứ không phải bảng lương tự động."
+      }
+    ],
+    sources: [
+      {
+        title: "Bộ Tư pháp – Công báo 2025-406 về mức lương E-7 năm 2026",
+        url: "https://www.immigration.go.kr/bbs/moj/184/488811/download.do"
+      },
+      {
+        title: "EBN News – Khảo sát lương khởi điểm đại học của KEF (1/2025)",
+        url: "https://www.ebn.co.kr/news/articleView.html?idxno=1648356"
+      },
+      {
+        title: "Ủy ban Lương tối thiểu Hàn Quốc – Bảng lương tối thiểu 2026",
+        url: "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+      },
+      {
+        title: "Seoul Window – Lương khởi điểm tại các tập đoàn lớn năm 2026",
+        url: "https://www.seoulwindow.com/en/guides/how-much-koreans-earn-2026"
+      }
+    ]
+  },
+  {
+    slug: "cong-ty-han-tuyen-nguoi-nuoc-ngoai",
+    category: "du-hoc",
+    title: "Doanh nghiệp Hàn tuyển người nước ngoài: kênh, tiếng Hàn, lưu ý",
+    description: "Doanh nghiệp Hàn tuyển người nước ngoài qua kênh nào, cần chứng chỉ tiếng Hàn gì và lưu ý gì về mã nghề, hạn ngạch 20%? Kinh nghiệm thực tế dành cho bạn.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Trả lời ngắn: bốn kênh, một điều kiện pháp lý",
+        paragraphs: [
+          "Doanh nghiệp Hàn tuyển người nước ngoài chủ yếu qua **K-Work, cổng Work24, hội chợ việc làm của trường và giới thiệu nội bộ**. Chứng chỉ tiếng Hàn không bắt buộc theo luật, nhưng TOPIK 3–5 là điều kiện thực tế. Nghề thuộc diện bảo hộ việc làm trong nước chỉ được dùng tối đa 20% nhân sự Hàn Quốc."
+        ]
+      },
+      {
+        heading: "Doanh nghiệp nào đang thật sự cần",
+        paragraphs: [
+          "Khảo sát của Liên đoàn Doanh nghiệp Nhỏ và Vừa Hàn Quốc (KBIZ) tháng 9/2025 trên 503 doanh nghiệp có thuê lao động nước ngoài cho thấy **93,8% đang có nhân sự nước ngoài**, 98,2% dự định giữ hoặc tăng số lượng, và 55,5% dự định tuyển thêm trong ba năm tới.",
+          "Nghĩa là cơ hội lớn nhất không nằm ở tập đoàn lớn, mà ở doanh nghiệp sản xuất, chế biến và dịch vụ quy mô vừa tại các tỉnh. Đổi lại, mức lương và mức độ ổn định thường thấp hơn."
+        ]
+      },
+      {
+        heading: "Bốn kênh tuyển thực tế",
+        paragraphs: [
+          "Bạn nên dùng song song ít nhất hai kênh: một kênh chính thức để hồ sơ có kiểm chứng, một kênh trực tiếp để tăng tốc độ phản hồi."
+        ],
+        table: {
+          head: [
+            "Kênh",
+            "Phù hợp với",
+            "Lưu ý"
+          ],
+          rows: [
+            [
+              "K-Work (Bộ Doanh nghiệp nhỏ và vừa)",
+              "Sinh viên quốc tế tìm việc tại Hàn",
+              "Cổng riêng cho du học sinh, nhiều tin SME"
+            ],
+            [
+              "Work24 (고용24)",
+              "Việc làm toàn thời gian, có kiểm tra visa",
+              "Tin ghi rõ yêu cầu TOPIK và loại visa"
+            ],
+            [
+              "Hội chợ việc làm du học sinh",
+              "Sinh viên năm cuối, mới tốt nghiệp",
+              "Tổ chức theo mùa tại Seoul, Busan và các tỉnh"
+            ],
+            [
+              "Giới thiệu nội bộ, giáo sư, cựu sinh viên",
+              "Mọi vị trí",
+              "Tỉ lệ đậu cao nhất nhưng cần thời gian xây quan hệ"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Tiếng Hàn: bao nhiêu là đủ",
+        paragraphs: [
+          "Không có luật nào bắt buộc TOPIK để xin E-7. Nhưng nhà tuyển dụng cần bạn làm việc được với đồng nghiệp Hàn, nên **TOPIK 3 là mức tối thiểu để làm việc trong môi trường sản xuất**, TOPIK 4–5 cho văn phòng, bán hàng, chăm sóc khách hàng.",
+          "Nếu mục tiêu là ở lại lâu dài, KIIP 5 đáng đầu tư hơn: vừa đủ giao tiếp công việc, vừa được 20 điểm tiếng Hàn và 10 điểm cộng khi xin F-2-7. Với công ty IT hoặc công ty có khách quốc tế, tiếng Anh tốt có thể bù một phần tiếng Hàn, nhưng hiếm khi bù hoàn toàn."
+        ]
+      },
+      {
+        heading: "Lưu ý pháp lý khi nhận việc",
+        paragraphs: [
+          "Ba điểm dễ mất tiền và mất visa: làm việc khi chưa có E-7, nhận việc ở công ty không đủ điều kiện bảo lãnh, và đổi việc mà không xin phép. Hợp đồng lao động phải khớp với mã nghề đã được duyệt; đổi nhiệm vụ sang việc khác có thể bị coi là làm sai mục đích lưu trú.",
+          "Ngoài ra, công ty dưới 5 nhân viên Hàn Quốc và chủ yếu phục vụ thị trường nội địa bị hạn chế tuyển E-7. Công ty phải không có nợ thuế và không đang bị cấm mời lao động nước ngoài."
+        ]
+      },
+      {
+        heading: "Cách tăng cơ hội được gọi phỏng vấn",
+        paragraphs: [
+          "Hồ sơ của ứng viên nước ngoài thường bị loại ở vòng lọc tự động vì thiếu thông tin, không phải vì thiếu năng lực. Viết CV bằng tiếng Hàn, ghi rõ loại visa và ngày hết hạn, và mô tả kinh nghiệm bằng động từ giống mô tả công việc trong tin tuyển dụng."
+        ],
+        items: [
+          "Ghi rõ visa hiện tại, quyền làm việc và thời hạn còn lại ngay đầu CV.",
+          "Đưa ra 2–3 kết quả định lượng thay vì liệt kê nhiệm vụ.",
+          "Nêu tên trường, chuyên ngành và TOPIK/KIIP — nhà tuyển dụng Hàn lọc theo các mốc này.",
+          "Chuẩn bị một bản giải trình ngắn về mã nghề để gửi kèm khi vào vòng trong."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Không có TOPIK thì có xin được việc ở công ty Hàn không?",
+        a: "Có, chủ yếu ở công ty IT, startup hoặc công ty có khách hàng quốc tế, nơi tiếng Anh là ngôn ngữ làm việc. Tuy nhiên phạm vi công việc hẹp hơn và mức lương thường thấp hơn so với ứng viên có TOPIK 4 trở lên."
+      },
+      {
+        q: "Công ty nhỏ có được bảo lãnh visa E-7 không?",
+        a: "Được, nhưng bị hạn chế nếu dưới 5 nhân viên Hàn Quốc và chủ yếu phục vụ thị trường nội địa. Ngoài ra công ty phải không nợ thuế và không bị cấm tuyển lao động nước ngoài."
+      },
+      {
+        q: "Đang ở D-10, nhận việc rồi mới xin visa có được không?",
+        a: "Không nên. Bạn phải được cấp E-7 trước khi bắt đầu làm việc. Làm trước khi đổi tư cách lưu trú có thể bị phạt và ảnh hưởng đến lần xin visa sau."
+      }
+    ],
+    sources: [
+      {
+        title: "Korea.net – Khảo sát KBIZ: 94% doanh nghiệp vừa và nhỏ có lao động nước ngoài",
+        url: "https://www.korea.net/NewsFocus/Society/view?articleId=279247"
+      },
+      {
+        title: "Korea.net – 42,5% du học sinh chỉ muốn làm việc tại Hàn Quốc",
+        url: "https://www.korea.net/NewsFocus/Society/view?articleId=264414"
+      },
+      {
+        title: "Study in Korea – Điều kiện và thủ tục chuyển sang E-7",
+        url: "https://www.studyinkorea.go.kr/en/work/aboutForeignerEmploymentSystem.do"
+      },
+      {
+        title: "Work24 – Cổng thông tin việc làm của Bộ Lao động",
+        url: "https://www.work24.go.kr/"
+      }
+    ]
+  },
+  {
+    slug: "hoc-thac-si-o-han-quoc",
+    category: "du-hoc",
+    title: "Có nên học thạc sĩ ở Hàn Quốc sau đại học?",
+    description: "Học thạc sĩ ở Hàn Quốc sau đại học: 2 năm, học phí 8–30 triệu won nếu tự túc, GKS trả toàn bộ học phí và 1 triệu won/tháng. Có đáng học không, hay đi làm?",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Trả lời ngắn: đáng nếu bạn muốn ở lại lâu dài",
+        paragraphs: [
+          "Thạc sĩ tại Hàn đáng học nếu bạn muốn **ở lại lâu dài**: vào nhóm “nhân tài du học” của F-2-7, điểm học vấn 20 thay vì 17, cộng 7 điểm vì bằng tại Hàn, miễn yêu cầu ngành khớp khi xin E-7. Nếu muốn đi làm ngay, hai năm là khoản đầu tư đắt so với D-10 rồi E-7."
+        ]
+      },
+      {
+        heading: "Chi phí thật của hai năm",
+        paragraphs: [
+          "Học phí cao học Hàn Quốc tính theo học kỳ, và chương trình thạc sĩ thường kéo dài 4 học kỳ. Bảng dưới đây là học phí **một học kỳ** của trường đại học tổng hợp năm 2025, theo dữ liệu công khai của các trường.",
+          "Mức chênh giữa quốc lập và tư thục rất lớn: cùng ngành kỹ thuật, trường quốc lập có thể chỉ 3 triệu won/học kỳ trong khi trường tư thục top đầu lên tới hơn 7 triệu won."
+        ],
+        table: {
+          head: [
+            "Loại trường",
+            "Học phí 1 học kỳ",
+            "Tổng 4 học kỳ"
+          ],
+          rows: [
+            [
+              "Quốc lập, ngành xã hội",
+              "2,0–2,7 triệu won",
+              "8–11 triệu won"
+            ],
+            [
+              "Quốc lập, ngành kỹ thuật",
+              "2,6–3,5 triệu won",
+              "10–14 triệu won"
+            ],
+            [
+              "Tư thục, ngành xã hội",
+              "4,0–5,6 triệu won",
+              "16–22 triệu won"
+            ],
+            [
+              "Tư thục, ngành kỹ thuật",
+              "5,2–7,4 triệu won",
+              "21–30 triệu won"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Thời gian và cấu trúc chương trình",
+        paragraphs: [
+          "Thạc sĩ tại Hàn thường **2 năm, 4 học kỳ**, gồm môn học và luận văn. Một số chương trình chuyên nghiệp hoặc liên kết doanh nghiệp rút ngắn còn 1,5 năm, nhưng không phổ biến.",
+          "Nếu chưa có TOPIK 4, bạn sẽ cần thêm 6 tháng đến 1 năm học tiếng Hàn trước khi vào chương trình. Cộng lại, tổng thời gian từ lúc bắt đầu đến khi nhận bằng có thể là 2,5–3 năm — thời gian bạn không có thu nhập full-time."
+        ]
+      },
+      {
+        heading: "Học bổng GKS-G: gần như trọn gói",
+        paragraphs: [
+          "Global Korea Scholarship do NIIED quản lý là con đường thực tế nhất để học thạc sĩ mà không phải trả học phí. Theo hướng dẫn 2026, học bổng trả **toàn bộ học phí tới 5 triệu won/học kỳ**, sinh hoạt phí **1 triệu won/tháng**, vé máy bay khứ hồi, bảo hiểm 20.000 won/tháng và một năm học tiếng Hàn.",
+          "Ngoài ra sinh viên cao học nhận thêm phụ cấp nghiên cứu 210.000 won/tháng (ngành xã hội) hoặc 240.000 won/tháng (khoa học), và khoản hỗ trợ in luận văn 500.000–800.000 won. Điều kiện cơ bản: dưới 40 tuổi, không có quốc tịch Hàn, GPA từ 2,64/4,0 hoặc 80% hoặc top 20% lớp."
+        ]
+      },
+      {
+        heading: "Giá trị thực tế: visa, điểm, lương",
+        paragraphs: [
+          "Giá trị rõ nhất là đường visa. Nhóm “nhân tài du học” cho phép người có bằng thạc sĩ tại Hàn xin F-2-7 trong vòng **5 năm** kể từ ngày nhận bằng, chỉ cần có việc làm thuộc diện E-1 đến E-7. Về điểm số, thạc sĩ kỹ thuật được 20 điểm học vấn (cử nhân 17), cộng 7 điểm vì bằng tại Hàn; nếu trường nằm trong top 500 QS hoặc top 200 THE, mức cộng là 20.",
+          "Về lương, không có quy định nào buộc doanh nghiệp trả cao hơn cho người có thạc sĩ. Lợi thế nằm ở vị trí chuyên môn, phòng R&D và khả năng thăng tiến, không phải bảng lương tự động."
+        ]
+      },
+      {
+        heading: "Nên hay không nên",
+        paragraphs: [
+          "Nên học nếu: bạn có học bổng GKS hoặc trợ cấp phòng lab, muốn làm R&D, hoặc cần một con đường ổn định để ở lại Hàn mà không phụ thuộc vào một công ty bảo lãnh.",
+          "Không nên nếu: bạn đã có việc E-7 tốt, chỉ muốn tăng lương ngay, hoặc phải vay tiền để trả học phí tư thục mà không có kế hoạch ở lại. Trong trường hợp đó, một năm đi làm đem lại thu nhập và điểm F-2-7 nhanh hơn."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Học thạc sĩ ở Hàn có bắt buộc phải biết tiếng Hàn không?",
+        a: "Không, có nhiều chương trình giảng dạy hoàn toàn bằng tiếng Anh, đặc biệt ở ngành kỹ thuật và khoa học. Tuy nhiên tiếng Hàn vẫn cần cho sinh hoạt, thực tập và tìm việc sau khi tốt nghiệp."
+      },
+      {
+        q: "Học thạc sĩ xong có được ở lại làm việc không?",
+        a: "Có. Bạn có thể chuyển sang D-10 để tìm việc, hoặc xin E-7 khi có hợp đồng. Nếu có bằng thạc sĩ tại Hàn và tìm được việc thuộc diện E-1 đến E-7 trong vòng 5 năm, bạn thuộc nhóm nhân tài du học của F-2-7."
+      },
+      {
+        q: "GKS có yêu cầu kinh nghiệm làm việc không?",
+        a: "Không. Điều kiện chính là đã có bằng cử nhân, dưới 40 tuổi, GPA đạt mức tối thiểu và không có quốc tịch Hàn. Kinh nghiệm làm việc là điểm cộng khi xét hồ sơ, không phải điều kiện bắt buộc."
+      }
+    ],
+    sources: [
+      {
+        title: "Study in Korea – Hướng dẫn nộp GKS-G 2026 (PDF)",
+        url: "https://www.studyinkorea.go.kr/public/v3/download/gks_graduate_user_guide.pdf"
+      },
+      {
+        title: "Seoul Start – Quyền lợi và điều kiện học bổng GKS 2026",
+        url: "https://seoulstart.com/guides/gks-scholarship-guide"
+      },
+      {
+        title: "Trung tâm Nghiên cứu Giáo dục Đại học – Học phí cao học 2025 theo học kỳ",
+        url: "http://khei.re.kr/post/3232"
+      },
+      {
+        title: "Etoday – Mặt bằng học phí đại học 2025–2026",
+        url: "https://www.etoday.co.kr/news/view/2562262"
+      }
+    ]
+  },
+  {
+    slug: "chi-phi-sinh-hoat-seoul-va-tinh",
+    category: "du-hoc",
+    title: "Chi phí sinh hoạt ở Seoul và tỉnh: chênh nhau bao nhiêu?",
+    description: "Cùng một lối sống, Seoul tốn hơn Daejeon khoảng 250.000 won/tháng, gần như toàn bộ đến từ tiền nhà. Bảng giá thuê nhà, ăn uống và đi lại cập nhật tháng 12/2026.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Seoul đắt hơn tỉnh bao nhiêu?",
+        paragraphs: [
+          "Seoul đắt hơn tỉnh chủ yếu vì **tiền nhà**, không phải vì bữa ăn hay vé tàu. Theo Numbeo tháng 12/2026, căn một phòng ngủ ở trung tâm Seoul giá 1.281.250 won/tháng, ở Daejeon 500.000 won. Vé tàu điện chênh 50 won, bữa ăn chênh 1.500 won. Cùng lối sống, bạn chênh khoảng **250.000–300.000 won/tháng**."
+        ]
+      },
+      {
+        heading: "Bảng giá thuê và chi phí lẻ",
+        paragraphs: [
+          "Số dưới đây là giá trung bình người dùng báo về Numbeo, cập nhật tháng 12/2026. Đây là giá thuê nguyên căn hộ, cao hơn phòng trọ sinh viên, nhưng dùng để so sánh giữa hai nơi là hợp lý.",
+          "Thực tế gần với sinh viên hơn: khảo sát của 다방 công bố tháng 8/2026 cho thấy phòng 33 m² quanh 10 trường đại học lớn ở Seoul có giá thuê trung bình **625.000 won**, phí quản lý **84.000 won**, cộng lại 709.000 won/tháng, tính theo mức đặt cọc 10 triệu won."
+        ],
+        table: {
+          head: [
+            "Khoản",
+            "Seoul",
+            "Daejeon"
+          ],
+          rows: [
+            [
+              "Căn 1 phòng ngủ, trung tâm (won/tháng)",
+              "1.281.250",
+              "500.000"
+            ],
+            [
+              "Bữa ăn bình dân ở quán",
+              "12.000",
+              "10.500"
+            ],
+            [
+              "Vé tàu điện một lượt",
+              "1.550",
+              "1.500"
+            ],
+            [
+              "Điện, nước, rác cho 85 m²",
+              "258.032",
+              "240.000"
+            ],
+            [
+              "Taxi, giá mở cửa",
+              "4.800",
+              "4.650"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Tiền đặt cọc mới là rào cản thật",
+        paragraphs: [
+          "Ở Hàn, thuê nhà không chỉ trả tiền tháng. Bạn phải đặt cọc trước, và khảo sát của 다방 tính giá thuê theo mức cọc **10 triệu won** cho phòng trọ sinh viên; căn hộ nguyên căn cao hơn nhiều. Khoản này được trả lại khi hết hợp đồng nhưng phải có sẵn ngay từ đầu.",
+          "Với ngân sách ban đầu eo hẹp, ký túc xá của trường là cách tránh khoản cọc này. Đổi lại bạn bị giới hạn giờ giấc và thường phải ở ghép 2–4 người."
+        ]
+      },
+      {
+        heading: "Ăn uống và đi lại chênh không đáng kể",
+        paragraphs: [
+          "Bữa ăn bình dân ở Seoul 12.000 won, Daejeon 10.500 won, Busan 10.000 won. Nếu tự nấu, chênh lệch gần như bằng không vì giá nguyên liệu ở siêu thị toàn quốc tương đương nhau.",
+          "Đi lại: vé tàu điện Seoul 1.550 won, Daejeon 1.500 won. Một tháng 44 lượt, bạn tốn 68.200 won ở Seoul và 66.000 won ở Daejeon. Chênh 2.200 won, không đáng để đổi chỗ ở."
+        ]
+      },
+      {
+        heading: "Ngân sách thực tế cho một tháng",
+        paragraphs: [
+          "Bảng dưới là ước tính của HaechiVN từ các mức giá đã dẫn: thuê phòng ngoài, sáng và tối tự nấu, trưa ăn căng tin trường, đi tàu điện 2 lượt/ngày trong 22 ngày.",
+          "Mức thoải mái hơn — ăn ngoài 2 bữa/ngày, thuê phòng tốt hơn — rơi vào khoảng **1,6 triệu won** ở Seoul và **1,2 triệu won** ở Daejeon."
+        ],
+        table: {
+          head: [
+            "Khoản",
+            "Seoul",
+            "Daejeon"
+          ],
+          rows: [
+            [
+              "Nhà ở (thuê ngoài)",
+              "709.000",
+              "500.000"
+            ],
+            [
+              "Ăn uống",
+              "300.000",
+              "270.000"
+            ],
+            [
+              "Đi lại (44 lượt)",
+              "68.200",
+              "66.000"
+            ],
+            [
+              "Điện, nước, mạng",
+              "120.000",
+              "110.000"
+            ],
+            [
+              "Tổng",
+              "1.197.200",
+              "946.000"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Vậy nên học ở đâu?",
+        paragraphs: [
+          "Nếu học bổng và ngành học ngang nhau, học ở tỉnh tiết kiệm khoảng **3 triệu won/năm** tiền nhà. Số đó gần đủ một học kỳ học phí ở trường công lập.",
+          "Đổi lại, Seoul có nhiều việc làm thêm hơn, nhiều buổi tuyển dụng hơn và cộng đồng người Việt dày hơn. Bạn nên tính cả thu nhập làm thêm, không chỉ chi phí.",
+          "Một lộ trình nhiều bạn chọn: học năm nhất ở tỉnh cho quen, năm 3 chuyển lên Seoul nếu ngành có học phần trao đổi hoặc thực tập."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Sống ở Seoul một tháng cần bao nhiêu tiền?",
+        a: "Khoảng 1,2 triệu won nếu tiết kiệm: phòng trọ 709.000 won, ăn 300.000 won, đi lại 68.200 won, điện nước mạng 120.000 won. Mức thoải mái hơn khoảng 1,6 triệu won."
+      },
+      {
+        q: "Ở tỉnh có rẻ hơn thật không?",
+        a: "Có, chênh chủ yếu ở tiền nhà: Daejeon 500.000 won cho căn một phòng ngủ so với 1.281.250 won ở trung tâm Seoul. Ăn uống và đi lại gần như bằng nhau."
+      },
+      {
+        q: "Có nên ở ký túc xá?",
+        a: "Nên, nếu bạn mới sang và chưa có 10 triệu won đặt cọc. Ký túc xá thường gồm điện nước, không cần cọc, nhưng giới hạn giờ giấc và thường phải ở ghép."
+      }
+    ],
+    sources: [
+      {
+        title: "Numbeo – Cost of Living in Seoul (12/2026)",
+        url: "https://www.numbeo.com/cost-of-living/in/Seoul"
+      },
+      {
+        title: "Numbeo – Cost of Living in Daejeon (12/2026)",
+        url: "https://www.numbeo.com/cost-of-living/in/Daejeon"
+      },
+      {
+        title: "서울경제 – 서울 주요 대학가 원룸 평균 월세 62만원 (8/2026)",
+        url: "https://www.sedaily.com/article/20078078"
+      },
+      {
+        title: "Study in Korea (NIIED) – Living Costs and Expenses",
+        url: "https://www.studyinkorea.go.kr/en_US/life/livingExpense.do"
+      }
+    ]
+  },
+  {
+    slug: "an-uong-tiet-kiem-han-quoc",
+    category: "du-hoc",
+    title: "Ăn uống tiết kiệm ở Hàn Quốc: 200.000 won/tháng có đủ?",
+    description: "Sinh viên quốc tế chi 200.000–300.000 won/tháng cho ăn uống nếu tự nấu. Giá thực phẩm, cơm căng tin, 도시락 편의점 và cách chia ngân sách ăn uống theo 3 mức rõ ràng.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Một tháng ăn uống hết bao nhiêu?",
+        paragraphs: [
+          "Theo Study in Korea (NIIED), sinh viên quốc tế chi **200.000–300.000 won/tháng** cho ăn uống, và một bữa ở căng tin trường giá 5.000–15.000 won. Con số này chỉ đúng nếu bạn tự nấu phần lớn các bữa: ăn ngoài 2 bữa/ngày ở mức 12.000 won đã tốn 720.000 won/tháng, gấp hơn hai lần."
+        ]
+      },
+      {
+        heading: "Giá nguyên liệu thực tế",
+        paragraphs: [
+          "Giá dưới đây là trung bình tại Seoul, Numbeo cập nhật 12/2026. Ở tỉnh, rau và thịt rẻ hơn một chút; đồ nhập khẩu thì tương đương.",
+          "Một kg ức gà 15.195 won chia được 5–6 bữa. Một kg gạo 5.608 won nấu được khoảng 10 bát. Đây là hai món giữ chi phí mỗi bữa quanh 3.000 won."
+        ],
+        table: {
+          head: [
+            "Mặt hàng",
+            "Giá (won)"
+          ],
+          rows: [
+            [
+              "Gạo trắng, 1 kg",
+              "5.608"
+            ],
+            [
+              "Trứng, 12 quả",
+              "4.895"
+            ],
+            [
+              "Ức gà, 1 kg",
+              "15.195"
+            ],
+            [
+              "Thịt bò, 1 kg",
+              "45.467"
+            ],
+            [
+              "Sữa, 1 lít",
+              "2.858"
+            ],
+            [
+              "Bánh mì trắng, 500 g",
+              "4.170"
+            ],
+            [
+              "Hành tây, 1 kg",
+              "3.239"
+            ],
+            [
+              "Khoai tây, 1 kg",
+              "4.516"
+            ],
+            [
+              "Chuối, 1 kg",
+              "3.937"
+            ],
+            [
+              "Cà chua, 1 kg",
+              "6.714"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Bốn cách ăn, bốn mức giá",
+        paragraphs: [
+          "Bảng dưới quy ra tiền/tháng cho 30 ngày, dùng giá đã dẫn ở trên: bữa tự nấu 2.000–3.500 won, căng tin 5.000–15.000 won, 도시락 편의점 4.300 won, quán bình dân 12.000 won.",
+          "Điểm đáng chú ý: ăn 편의점 ba bữa rẻ hơn ăn ngoài nhưng đắt hơn tự nấu, và thiếu rau. Còn căng tin trường tiện chứ không rẻ."
+        ],
+        table: {
+          head: [
+            "Cách ăn",
+            "Tiền/ngày",
+            "Tiền/tháng"
+          ],
+          rows: [
+            [
+              "Tự nấu cả 3 bữa",
+              "6.000–10.500",
+              "180.000–315.000"
+            ],
+            [
+              "2 bữa tự nấu + 1 bữa căng tin",
+              "9.000–22.000",
+              "270.000–660.000"
+            ],
+            [
+              "3 bữa ở 편의점",
+              "7.600",
+              "228.000"
+            ],
+            [
+              "3 bữa ăn ngoài",
+              "36.000",
+              "1.080.000"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Bếp ký túc: nấu được gì?",
+        paragraphs: [
+          "Nhiều ký túc xá cấm bếp gas nhưng cho bếp điện, nồi cơm điện và lò vi sóng ở khu chung. Trước khi mua đồ, bạn hỏi ban quản lý danh sách thiết bị được phép — mang nồi từ Việt Nam sang mà bị cấm thì chỉ thêm hành lý.",
+          "Bộ tối thiểu gồm nồi cơm điện nhỏ, một chảo, một nồi, thớt, dao và hộp đựng cơm, mua ở Daiso hoặc chợ đầu mối. Chỉ cần nấu 2 bữa/ngày là bạn đã tiết kiệm hơn tiền mua bộ đồ này trong vài tuần."
+        ]
+      },
+      {
+        heading: "Ngân sách theo ba mức",
+        paragraphs: [
+          "**Mức tiết kiệm — khoảng 250.000 won:** tự nấu gần hết, mua thịt và rau ở chợ, ăn trưa căng tin khi có món rẻ.",
+          "**Mức vừa — khoảng 350.000 won:** tự nấu 2 bữa, ăn ngoài 2–3 lần/tuần, cà phê 1–2 lần.",
+          "**Mức thoải mái — khoảng 500.000 won:** ăn ngoài 1 bữa/ngày, không cần tính giá từng món. Đây vẫn rẻ hơn mức 720.000 won nếu ăn ngoài cả ngày."
+        ]
+      },
+      {
+        heading: "Năm mẹo giảm tiền ăn",
+        paragraphs: [
+          "Những mẹo dưới đây không cần mua sắm gì thêm, chỉ cần đổi thói quen mua và nấu."
+        ],
+        items: [
+          "**천원의 아침밥:** từ 2026, khoảng 200 trường tham gia bữa sáng 1.000 won cho sinh viên, phần còn lại do nhà nước và trường bù.",
+          "**Giờ vàng của 편의점:** khuyến mãi 1+1, 2+1 thường áp cho sữa, mì và snack; hàng gần hạn giảm giá mạnh vào buổi tối.",
+          "**Mua theo kg ở chợ:** thịt, rau, trứng rẻ hơn siêu thị, nhưng phải đi buổi sáng vì chợ đóng cửa đầu giờ chiều.",
+          "**Nấu một lần, ăn hai bữa:** nấu cơm và thịt đủ cho 2–3 phần, để tủ lạnh, hôm sau hâm lại.",
+          "**Đừng bỏ bữa để tiết kiệm:** tiền thuốc và thời gian nghỉ ốm tốn hơn số tiền tiết kiệm được."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "200.000 won/tháng có đủ ăn không?",
+        a: "Đủ nếu bạn tự nấu gần như toàn bộ và mua nguyên liệu ở chợ. Mức này tương đương khoảng 6.700 won/ngày, tức 2–3 bữa tự nấu."
+      },
+      {
+        q: "Ăn ở căng tin trường có rẻ hơn tự nấu?",
+        a: "Không hẳn. Căng tin 5.000–15.000 won/bữa, còn một bữa tự nấu khoảng 2.000–3.500 won. Căng tin tiện hơn, không rẻ hơn."
+      },
+      {
+        q: "Có nên ăn 편의점 mỗi ngày?",
+        a: "Chỉ khi bận. Ba bữa 편의점 khoảng 7.600 won/ngày, rẻ hơn ăn ngoài nhưng thiếu rau và thường nhiều muối."
+      }
+    ],
+    sources: [
+      {
+        title: "Study in Korea (NIIED) – Living Costs and Expenses",
+        url: "https://www.studyinkorea.go.kr/en_US/life/livingExpense.do"
+      },
+      {
+        title: "Numbeo – Cost of Living in Seoul, mục Markets (12/2026)",
+        url: "https://www.numbeo.com/cost-of-living/in/Seoul"
+      },
+      {
+        title: "뉴데일리 – 편의점 도시락·참가격 외식 물가 (6/2026)",
+        url: "https://biz.newdaily.co.kr/site/data/html/2026/06/22/2026062200053.html"
+      },
+      {
+        title: "대한급식신문 – 천원의 아침밥, 200개 대학으로 확대 (4/2026)",
+        url: "http://www.fsnews.co.kr/news/articleView.html?idxno=55752"
+      }
+    ]
+  },
+  {
+    slug: "the-tmoney-giao-thong-han-quoc",
+    category: "du-hoc",
+    title: "Thẻ T-money và giá đi lại ở Hàn 2026: vé tàu, taxi, mẹo tiết kiệm",
+    description: "Thẻ T-money giá 3.000 won, vé tàu điện 1.550 won từ 28/6/2025, taxi mở cửa 4.800 won. Bảng giá đầy đủ và mẹo tiết kiệm chi phí đi lại cho du học sinh.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Đi lại ở Hàn tốn bao nhiêu?",
+        paragraphs: [
+          "Một thẻ T-money trống giá khoảng **3.000 won**, vé tàu điện một lượt **1.550 won** (từ 28/6/2025), xe buýt 1.500 won. Đi 2 lượt/ngày trong 22 ngày, bạn tốn 68.200 won — khoảng 1,3 triệu đồng. Đây là giá vùng thủ đô, áp dụng cho Seoul, Gyeonggi, Incheon và các tuyến Korail."
+        ]
+      },
+      {
+        heading: "Bảng giá phương tiện",
+        paragraphs: [
+          "Giá dưới đây là giá niêm yết tại Seoul, cập nhật tháng 12/2026. Vé tháng lấy từ Numbeo; các mức còn lại theo thông báo của thành phố và nhà vận hành."
+        ],
+        table: {
+          head: [
+            "Loại",
+            "Giá (won)"
+          ],
+          rows: [
+            [
+              "Thẻ T-money trống",
+              "3.000"
+            ],
+            [
+              "Tàu điện, trả bằng thẻ",
+              "1.550"
+            ],
+            [
+              "Tàu điện, vé giấy",
+              "1.650"
+            ],
+            [
+              "Xe buýt thường",
+              "1.500"
+            ],
+            [
+              "Xe buýt làng",
+              "1.200"
+            ],
+            [
+              "Vé tháng tham khảo",
+              "63.500"
+            ],
+            [
+              "Taxi, giá mở cửa (1,6 km đầu)",
+              "4.800"
+            ],
+            [
+              "Taxi, mỗi km tiếp theo",
+              "800"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Mua, nạp và hoàn thẻ",
+        paragraphs: [
+          "Mua ở 편의점 (GS25, CU, 7-Eleven, Emart24) hoặc máy bán vé trong ga tàu. Nạp bằng tiền mặt tại quầy hoặc máy nạp, mỗi lần tối thiểu 1.000 won.",
+          "Thẻ dùng được toàn quốc và không có hạn sử dụng. Trước khi về nước, bạn có thể hoàn số dư còn lại; giữ lại thẻ cũng không sao vì lần sau sang vẫn dùng tiếp."
+        ]
+      },
+      {
+        heading: "Ba lỗi làm bạn trả thêm tiền",
+        paragraphs: [
+          "Phần lớn khoản trả thêm không đến từ giá vé mà từ cách đi. Ba lỗi dưới đây gặp nhiều nhất với sinh viên mới sang."
+        ],
+        items: [
+          "**Không quẹt thẻ khi xuống tàu:** hệ thống không biết bạn xuống ở đâu, nên lần sau thẻ bị tính như một lượt mới và bạn mất quyền chuyển tuyến.",
+          "**Mua vé giấy:** đắt hơn 100 won mỗi lượt và không được giảm giá khi chuyển tuyến.",
+          "**Đi quá 10 km:** giá cơ bản chỉ tính cho 10 km đầu, mỗi chặng thêm cộng 100 won."
+        ]
+      },
+      {
+        heading: "Taxi và ứng dụng gọi xe",
+        paragraphs: [
+          "Taxi Seoul mở cửa **4.800 won** cho 1,6 km đầu, mỗi km sau khoảng **800 won**, và có phụ phí ban đêm từ 22:00 đến 04:00. Đi một mình thì taxi đắt hơn tàu điện vài lần, nên chỉ dùng khi đi nhóm hoặc có việc gấp.",
+          "Ứng dụng phổ biến là **Kakao T**, ngoài ra có UT và TABA. Kakao T gọi được cả taxi thường lẫn taxi thương hiệu; với taxi thương hiệu, giá được hiển thị trước khi bạn xác nhận."
+        ]
+      },
+      {
+        heading: "Cách giảm tiền đi lại",
+        paragraphs: [
+          "**K-패스:** hoàn 20% cho người từ 35 tuổi, 30% cho người 19–34 tuổi, 53,3% cho hộ thu nhập thấp, với điều kiện đi ít nhất 15 lượt/tháng. Tiền hoàn về vào tháng sau.",
+          "**Đi bộ và xe đạp công cộng:** 따릉이 có trạm khắp Seoul; chặng dưới 2 km thường nhanh hơn đi tàu vì không phải xuống ga.",
+          "**Tránh taxi sau 22:00:** phụ phí ban đêm cộng vào giá mở cửa, nên chuyến ngắn cũng đắt hơn rõ rệt so với ban ngày."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Thẻ T-money giá bao nhiêu?",
+        a: "Khoảng 3.000 won cho thẻ trống, chưa gồm tiền nạp. Thẻ in hình nhân vật hoặc bản giới hạn đắt hơn."
+      },
+      {
+        q: "Một tháng đi tàu điện hết bao nhiêu?",
+        a: "Đi 2 lượt/ngày, 22 ngày/tháng là 68.200 won. Nếu mua vé tháng, mức tham khảo trên Numbeo là 63.500 won."
+      },
+      {
+        q: "Taxi ở Seoul có đắt không?",
+        a: "Mở cửa 4.800 won cho 1,6 km, sau đó khoảng 800 won/km, cộng phụ phí 22:00–04:00. Đi một mình thì đắt hơn tàu điện vài lần."
+      }
+    ],
+    sources: [
+      {
+        title: "한겨레 – 수도권 지하철 기본요금 1.550원 (6/2025)",
+        url: "https://www.hani.co.kr/arti/society/society_general/1205148.html"
+      },
+      {
+        title: "T-money Blog – Hướng dẫn thẻ giao thông cho người nước ngoài",
+        url: "https://blog.tmoney.co.kr/결제를-간편하게/티머니-카드/한국-도착-후-대중교통-이것만-알면-돼요-외국인-교/"
+      },
+      {
+        title: "Numbeo – Cost of Living in Seoul, mục Transportation (12/2026)",
+        url: "https://www.numbeo.com/cost-of-living/in/Seoul"
+      },
+      {
+        title: "카드고릴라 – K-패스·기후동행패스 환급 정리 (2026)",
+        url: "https://www.card-gorilla.com/contents/detail/4301"
+      }
+    ]
+  },
+  {
+    slug: "gui-tien-ve-viet-nam-tu-han",
+    category: "du-hoc",
+    title: "Gửi tiền về Việt Nam từ Hàn: phí, tỉ giá và giới hạn pháp lý",
+    description: "Gửi tiền từ Hàn về Việt Nam: KB Quick Send phí 5.000 won, tỉ giá tham khảo 1 won = 19,34 đồng, người nước ngoài không có chứng từ bị giới hạn 50.000 USD/năm.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Gửi tiền về Việt Nam bằng cách nào?",
+        paragraphs: [
+          "Có hai cách phổ biến: chuyển khoản qua ngân hàng Hàn, hoặc dùng dịch vụ chuyển tiền quốc tế. Với vài trăm nghìn won mỗi lần, **KB Quick Send** là lựa chọn rẻ nhất trong hệ thống ngân hàng: phí cố định **5.000 won**, tiền đến trong ngày hoặc hôm sau, hỗ trợ Việt Nam.",
+          "Tỉ giá tham khảo ngày 8/12/2026 là **1 won = 19,34 đồng** theo Wise. Tỉ giá đổi liên tục, bạn nên xem lại ngay trước khi bấm gửi thay vì tin vào con số trong bài này."
+        ]
+      },
+      {
+        heading: "So sánh phí các kênh",
+        paragraphs: [
+          "Bảng dưới dùng biểu phí KB công bố tháng 1/2026. Chuyển khoản thường tính phí theo bậc số tiền cộng điện phí cố định, nên gửi một lần lớn rẻ hơn nhiều lần nhỏ.",
+          "Dịch vụ chuyển tiền quốc tế không công bố một mức phí chung vì phụ thuộc số tiền và tỉ giá tại thời điểm gửi. Bạn phải so tổng số tiền người nhận thực lĩnh, không so mỗi phí."
+        ],
+        table: {
+          head: [
+            "Kênh",
+            "Phí",
+            "Thời gian"
+          ],
+          rows: [
+            [
+              "KB Quick Send",
+              "5.000 won",
+              "Trong ngày – 1 ngày làm việc"
+            ],
+            [
+              "KB chuyển thường, dưới 500 USD",
+              "5.000 + 8.000 = 13.000 won",
+              "1–3 ngày"
+            ],
+            [
+              "KB chuyển thường, trên 10.000 USD",
+              "25.000 + 8.000 = 33.000 won",
+              "1–3 ngày"
+            ],
+            [
+              "Dịch vụ chuyển tiền quốc tế",
+              "Theo bảng giá riêng + chênh tỉ giá",
+              "Vài phút – 1 ngày"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Giới hạn pháp lý bạn phải biết",
+        paragraphs: [
+          "Với người nước ngoài cư trú tại Hàn, nếu không có chứng từ thu nhập, mức gửi tối đa là **50.000 USD/năm**. Hạn mức này tính gộp cả tiền gửi về nước, tiền nạp vào tài khoản ngoại tệ của bạn và tiền quẹt thẻ ở nước ngoài.",
+          "Nếu có chứng từ — hợp đồng lao động, bảng lương, giấy xác nhận học bổng — bạn gửi được theo đúng số đã chứng minh, không bị chặn ở 50.000 USD. Người Hàn Quốc không cần chứng từ thì được 100.000 USD/năm.",
+          "Tuyệt đối không chia nhỏ để lách hạn mức. Cơ quan quản lý coi đó là hành vi chia nhỏ giao dịch và xử lý hình sự; đã có trường hợp bị xử vì chia hàng nghìn lệnh nhỏ."
+        ]
+      },
+      {
+        heading: "Phí ẩn: tỉ giá mới là chỗ mất tiền",
+        paragraphs: [
+          "Ngân hàng thường không gọi chênh tỉ giá là phí, nhưng đó là khoản lớn nhất. Cùng 1.000.000 won, chênh 1% tỉ giá là 10.000 won — gấp đôi phí chuyển của KB Quick Send.",
+          "Ngân hàng nhận ở Việt Nam cũng có thể trừ thêm phí. Bạn hỏi trước ngân hàng thụ hưởng xem có miễn phí nhận không, và chọn chi nhánh có dịch vụ kiều hối thay vì chuyển vào tài khoản thường."
+        ]
+      },
+      {
+        heading: "Chuyển tiền khi bạn còn đang học",
+        paragraphs: [
+          "Học bổng và tiền làm thêm là hai nguồn hợp pháp. Giữ lại hợp đồng lao động, phiếu lương và giấy xác nhận học bổng — ngân hàng có thể hỏi khi số tiền lớn.",
+          "Nếu bố mẹ gửi tiền sang rồi bạn gửi lại, hãy nói rõ nguồn gốc khi giao dịch. Chuyển qua lại nhiều lần với cùng một người dễ khiến giao dịch bị kiểm tra lâu hơn."
+        ]
+      },
+      {
+        heading: "Checklist trước khi bấm gửi",
+        paragraphs: [
+          "Năm bước dưới đây mất vài phút nhưng thường tiết kiệm được cả trăm nghìn won mỗi năm."
+        ],
+        items: [
+          "**So tỉ giá ngân hàng với tỉ giá giữa thị trường:** chênh quá 1,5% thì tìm kênh khác.",
+          "**Gộp nhiều lần nhỏ thành một lần lớn:** phí cố định, gửi 3 lần tốn gấp ba.",
+          "**Kiểm tra tên và số tài khoản người nhận:** sai một ký tự là mất thêm phí sửa hoặc mất tiền.",
+          "**Lưu biên lai và mã giao dịch** cho đến khi người nhận báo đã có tiền.",
+          "**Tránh gửi sát cuối tuần hoặc ngày lễ Hàn Quốc:** tiền có thể treo đến thứ Hai."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Gửi 1 triệu won về Việt Nam mất bao nhiêu?",
+        a: "Với KB Quick Send, phí 5.000 won. Người nhận được khoảng 19,3 triệu đồng theo tỉ giá 1 won = 19,34 đồng, trừ phí ngân hàng Việt Nam nếu có."
+      },
+      {
+        q: "Người nước ngoài được gửi tối đa bao nhiêu?",
+        a: "50.000 USD/năm nếu không có chứng từ thu nhập; có chứng từ thì gửi theo đúng thu nhập đã chứng minh. Không được chia nhỏ để lách hạn mức."
+      },
+      {
+        q: "Có nên dùng dịch vụ chuyển tiền thay ngân hàng?",
+        a: "Nên so cả phí và tỉ giá. Với khoản nhỏ, phí cố định 5.000 won của KB Quick Send thường khó đánh bại; với khoản lớn, chênh tỉ giá quan trọng hơn phí."
+      }
+    ],
+    sources: [
+      {
+        title: "KB의 생각 – 해외송금 수수료 (1/2026)",
+        url: "https://kbthink.com/fx/overseas-remittance-fees.html"
+      },
+      {
+        title: "KB의 생각 – 유학생, 영주권자, 비거주자 해외송금 한도",
+        url: "https://kbthink.com/fx/overseas-remittance-limit.html"
+      },
+      {
+        title: "Wise – Tỉ giá KRW/VND ngày 8/12/2026",
+        url: "https://wise.com/us/currency-converter/krw-to-vnd-rate"
+      }
+    ]
+  },
+  {
+    slug: "vay-hoac-tra-gop-hoc-phi-du-hoc-han",
+    category: "du-hoc",
+    title: "Vay và trả góp học phí du học Hàn: kênh nào thật, rủi ro gì?",
+    description: "Du học sinh khó vay ngân hàng Hàn: phổ biến là trả góp học phí 2–4 đợt tại trường, vay tối đa 3 triệu won ở Gwangju Bank, hoặc vay BIDV lãi 7–13%/năm.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Có vay được học phí ở Hàn không?",
+        paragraphs: [
+          "Được, nhưng ít lựa chọn hơn bạn tưởng. Ngân hàng Hàn hầu như không cho du học sinh vay học phí vì bạn không có lịch sử tín dụng và thu nhập ổn định. Ba kênh thật sự tồn tại: **trả góp trong trường**, **khoản vay nhỏ cho du học sinh**, và **vay từ ngân hàng Việt Nam**.",
+          "Trả góp trong trường là kênh phổ biến nhất và không tốn lãi. Hai kênh còn lại đều cần giấy tờ và có rủi ro riêng, nên đọc kỹ trước khi ký."
+        ]
+      },
+      {
+        heading: "Trả góp học phí tại trường",
+        paragraphs: [
+          "Nhiều trường chia học phí thành **2–4 đợt** trong học kỳ, đăng ký online trước khi hết hạn. Ví dụ Đại học Quốc gia Jeonbuk (JBNU) mở đăng ký vào tháng 2 cho học kỳ 1, cho chọn chia 2 hoặc 4 lần.",
+          "Không phải trường nào cũng cho du học sinh trả góp. Một số trường ghi rõ trong thông báo là sinh viên quốc tế không được đăng ký, nên bạn phải đọc thông báo của chính trường mình chứ không nghe theo kinh nghiệm của trường khác.",
+          "Rủi ro: trượt một đợt là mất quyền trả góp và phải đóng phần còn lại ngay; chậm quá hạn có thể bị xử lý thôi học vì chưa đăng ký."
+        ]
+      },
+      {
+        heading: "Vay tại ngân hàng Hàn",
+        paragraphs: [
+          "Sản phẩm dành riêng cho du học sinh rất ít. **Gwangju Bank TOGETHER 유학생신용대출** là khoản vay tín dụng đầu tiên thuộc loại này: hạn mức **1–3 triệu won**, thời hạn tối thiểu 3 tháng, dành cho du học sinh 12 quốc gia trong đó có Việt Nam.",
+          "Số tiền này đủ trả một phần học phí hoặc vài tháng sinh hoạt, không đủ cho cả năm. Đổi lại hồ sơ đơn giản, nộp qua ứng dụng ngân hàng và không cần thế chấp."
+        ],
+        table: {
+          head: [
+            "Kênh",
+            "Hạn mức",
+            "Thời hạn / lãi suất",
+            "Điều kiện chính"
+          ],
+          rows: [
+            [
+              "Trả góp tại trường",
+              "Toàn bộ học phí kỳ đó",
+              "2–4 đợt, không lãi",
+              "Đăng ký đúng hạn; có trường không cho du học sinh"
+            ],
+            [
+              "Gwangju Bank TOGETHER",
+              "1–3 triệu won",
+              "Tối thiểu 3 tháng",
+              "Du học sinh 12 nước, đang theo học tại trường Hàn"
+            ],
+            [
+              "Vay du học tại Việt Nam (BIDV)",
+              "Tối đa 100% chi phí",
+              "Tới 10 năm, 7–13%/năm",
+              "Có tài sản đảm bảo"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Vay từ Việt Nam",
+        paragraphs: [
+          "Ngân hàng Việt Nam cho vay du học với hạn mức tối đa **100% tổng chi phí**, kỳ hạn tới **10 năm**, lãi suất tham khảo **7–13%/năm** theo công bố của BIDV năm 2026. Điều kiện bắt buộc là có tài sản đảm bảo như nhà đất hoặc sổ tiết kiệm.",
+          "Khoản vay tính bằng đồng và bố mẹ trả bằng đồng. Nếu tỉ giá won giảm, số tiền bạn gửi về quy ra đồng ít đi, trong khi nợ vẫn tính bằng đồng — đó là rủi ro tỉ giá thường bị bỏ qua."
+        ]
+      },
+      {
+        heading: "Rủi ro cần biết trước khi ký",
+        paragraphs: [
+          "Không có khoản vay nào rẻ hơn học bổng. Trước khi vay, hãy thử xin miễn giảm của trường và các quỹ học bổng, vì đó là tiền không phải trả lại."
+        ],
+        items: [
+          "**Mất quyền trả góp giữa kỳ:** một đợt chậm là toàn bộ phần còn lại đến hạn ngay.",
+          "**Ảnh hưởng gia hạn visa:** gia hạn D-2 cần giấy xác nhận đã đóng học phí; trả góp chưa xong thì chưa có giấy.",
+          "**Lãi suất thả nổi:** vay ở Việt Nam thường cố định năm đầu, sau đó theo lãi huy động cộng biên độ.",
+          "**Vay nóng và dịch vụ làm hồ sơ:** lãi rất cao, giấy tờ giả là vi phạm pháp luật và có thể bị từ chối visa.",
+          "**Không có lịch sử tín dụng:** vay nhỏ ở Hàn và trả đúng hạn giúp bạn xây hồ sơ cho các khoản sau."
+        ]
+      },
+      {
+        heading: "Nên chọn kênh nào?",
+        paragraphs: [
+          "Thứ tự thực tế: xin học bổng và miễn giảm của trường trước, rồi đăng ký trả góp, rồi mới vay. Mỗi bậc đều giảm số tiền phải trả lãi.",
+          "Nếu buộc phải vay, vay ở Việt Nam có tài sản đảm bảo thường rẻ hơn vay tiêu dùng ở Hàn, nhưng chỉ nên vay phần học phí, không vay cho sinh hoạt.",
+          "Trước khi ký, tính tổng số tiền phải trả cuối cùng chứ không chỉ lãi suất năm đầu. Một khoản 7%/năm trả góp đều trong 10 năm tốn thêm gần 40% khoản vay ban đầu."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Du học sinh có được vay học phí ở Hàn không?",
+        a: "Có nhưng hạn chế. Khoản vay du học sinh phổ biến nhất là TOGETHER của Gwangju Bank, tối đa 3 triệu won. Phần lớn học phí vẫn phải trả bằng tiền của gia đình hoặc vay từ Việt Nam."
+      },
+      {
+        q: "Trả góp học phí có mất lãi không?",
+        a: "Không, trường không tính lãi. Nhưng bạn phải đăng ký đúng hạn và không được trượt đợt nào, nếu không phần còn lại đến hạn ngay."
+      },
+      {
+        q: "Vay BIDV cần gì?",
+        a: "Tài sản đảm bảo như nhà đất hoặc sổ tiết kiệm, hồ sơ nhập học và chứng minh chi phí. Hạn mức tối đa 100% chi phí, kỳ hạn tới 10 năm, lãi suất tham khảo 7–13%/năm."
+      }
+    ],
+    sources: [
+      {
+        title: "BIDV – Vay tiền ngân hàng du học (2026)",
+        url: "https://bidv.com.vn/bidv/bidv-blog/tin-dung/hinh-thuc-vay-tien-ngan-hang"
+      },
+      {
+        title: "아시아경제 – 광주은행 TOGETHER유학생신용대출 (7/2025)",
+        url: "https://www.asiae.co.kr/article/2025070211263618183"
+      },
+      {
+        title: "전북대학교 – 2026학년도 1학기 등록금 분할납부 안내",
+        url: "https://csai.jbnu.ac.kr/bbs/csai/4929/380476/artclView.do?layout=unknown"
+      },
+      {
+        title: "서원대학교 – 2026학년도 2학기 등록금 분할납부 안내",
+        url: "https://www.seowon.ac.kr/bbs/webtoon/990/93862/artclView.do?layout=unknown"
+      }
+    ]
+  },
+  {
+    slug: "kham-benh-o-han-quoc-du-hoc-sinh",
+    category: "du-hoc",
+    title: "Đi khám bệnh ở Hàn Quốc: chọn 의원 hay bệnh viện, đặt lịch và chi phí",
+    description: "Đi khám ở Hàn Quốc: bệnh nhẹ vào 의원 không cần hẹn, bệnh viện lớn cần giấy giới thiệu. Xem mức đồng chi trả 30–60% và các câu tiếng Hàn cần biết trước khi đi.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Đi khám bệnh ở Hàn Quốc: nên vào đâu trước?",
+        paragraphs: [
+          "Với bệnh thường như cảm, đau họng hay đau bụng, bạn nên đến **의원** (phòng khám tư) gần nhà. Những nơi này khám nhanh, thường không cần hẹn trước và bạn chỉ trả khoảng 30% viện phí. Bệnh viện lớn để dành cho ca nặng hoặc khi cần xét nghiệm chuyên sâu."
+        ]
+      },
+      {
+        heading: "의원, 병원 và bệnh viện lớn khác nhau thế nào?",
+        paragraphs: [
+          "**의원** là phòng khám một hoặc vài chuyên khoa, chủ yếu khám ngoại trú. **병원** có giường nội trú và nhiều khoa hơn, còn **종합병원** phải có ít nhất 100 giường và 7 chuyên khoa trở lên theo Luật Y tế, nên xử lý được ca phức tạp hơn.",
+          "Trên cùng là **상급종합병원** (bệnh viện tuyến ba), nơi điều trị bệnh nặng. Muốn khám ở đây, bạn nên xin **진료의뢰서** (giấy giới thiệu) từ phòng khám hoặc bệnh viện tuyến dưới. Tự đến mà không có giấy giới thiệu, bạn vẫn được khám nhưng phải trả toàn bộ phí khám ban đầu và phần đồng chi trả cao hơn."
+        ],
+        table: {
+          head: [
+            "Loại cơ sở",
+            "Phù hợp với",
+            "Bạn trả (ngoại trú, có bảo hiểm, 2025)"
+          ],
+          rows: [
+            [
+              "의원 (phòng khám)",
+              "Cảm, đau họng, đau bụng, tái khám",
+              "30%"
+            ],
+            [
+              "병원",
+              "Bệnh cần nội trú hoặc nhiều chuyên khoa",
+              "40%"
+            ],
+            [
+              "종합병원",
+              "Bệnh nặng, cần xét nghiệm và chuyên gia",
+              "50%"
+            ],
+            [
+              "상급종합병원",
+              "Bệnh hiểm nghèo, ca phức tạp",
+              "100% phí khám + 60% phần còn lại"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Đặt lịch và các bước đi khám",
+        paragraphs: [
+          "Phòng khám nhỏ thường nhận khách đến trực tiếp. Bạn lấy số ở quầy, điền **문진표** (phiếu thông tin bệnh) rồi chờ gọi tên. Nếu muốn chắc chắn, hãy gọi điện trước hoặc đặt qua Naver Map, KakaoTalk khi phòng khám có hỗ trợ.",
+          "Khi vào phòng, bạn nói triệu chứng bằng tiếng Hàn đơn giản hoặc mở ứng dụng dịch. Bác sĩ khám, kê **처방전** (đơn thuốc), bạn ra quầy **수납** thanh toán rồi sang nhà thuốc bên cạnh lấy thuốc."
+        ],
+        items: [
+          "Đau đầu — 머리가 아파요",
+          "Sốt — 열이 있어요",
+          "Ho — 기침이 나요",
+          "Đau bụng — 배가 아파요",
+          "Tôi dị ứng thuốc — 약 알레르기가 있어요",
+          "Có nói tiếng Anh không? — 영어 할 수 있어요?"
+        ]
+      },
+      {
+        heading: "Chi phí khám: bạn trả bao nhiêu?",
+        paragraphs: [
+          "Theo biểu phí của bảo hiểm y tế quốc gia năm 2025, bạn trả **30%** viện phí ở 의원, **40%** ở 병원, **50%** ở 종합병원. Ở 상급종합병원, phí khám ban đầu do bạn trả 100%, phần điều trị còn lại trả 60%. Thuốc mua theo đơn ở nhà thuốc cũng có mức đồng chi trả 30%.",
+          "Không phải mọi khoản đều được bảo hiểm trả. Các dịch vụ **비급여** như thẩm mỹ, kính, niềng răng, phòng bệnh cao cấp hay một số xét nghiệm tự chọn bạn phải trả đủ. Hãy hỏi trước “이거 보험 되나요?” (khoản này có bảo hiểm không) nếu bạn muốn biết chắc.",
+          "Người không có bảo hiểm trả 100% hóa đơn, nên một ca nhẹ cũng có thể thành khoản lớn. Trong nhóm người nước ngoài gặp khó khăn kinh tế, **36,2%** nói đã bỏ khám vì viện phí theo khảo sát công bố năm 2026, vì vậy đừng để giấy tờ bảo hiểm bị gián đoạn."
+        ]
+      },
+      {
+        heading: "Không nói được tiếng Hàn thì làm sao?",
+        paragraphs: [
+          "Bệnh viện lớn thường có **국제진료센터** (trung tâm khám cho người nước ngoài) với nhân viên nói tiếng Anh. Bạn có thể gọi **1345** để hỏi thông tin bằng tiếng Việt trước khi đi, hoặc nhờ văn phòng quốc tế của trường giới thiệu phòng khám quen sinh viên.",
+          "Trong trường, **trung tâm y tế** thường khám miễn phí hoặc rất rẻ cho sinh viên, có điều dưỡng và đôi khi có bác sĩ. Đây là lựa chọn đầu tiên cho cảm nhẹ, xin giấy nghỉ ốm hoặc tiêm phòng; nếu cần chuyên khoa, họ sẽ chỉ bạn nơi phù hợp.",
+          "Mang theo **thẻ cư trú ARC** và thẻ bảo hiểm nếu có. Ở quầy tiếp nhận, câu cần thiết là “예약했어요” (tôi đã đặt lịch) hoặc “처음 왔어요” (lần đầu đến)."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Không có bảo hiểm y tế thì một lần khám tốn bao nhiêu?",
+        a: "Bạn trả toàn bộ hóa đơn theo giá của cơ sở, nên con số thay đổi rất nhiều giữa phòng khám nhỏ và bệnh viện lớn. Cách an toàn là hỏi giá trước ở quầy, chọn 의원 cho bệnh nhẹ và hoàn tất đăng ký bảo hiểm càng sớm càng tốt. Đừng dựa vào con số nghe trên mạng vì mỗi bệnh viện báo giá khác nhau."
+      },
+      {
+        q: "Đi khám có cần đặt lịch trước không?",
+        a: "Phòng khám nhỏ thường nhận khách trực tiếp, nhưng đặt trước giúp bạn không phải chờ lâu. Bệnh viện và tuyến ba gần như luôn cần lịch hẹn, và một số khoa yêu cầu giấy giới thiệu. Gọi điện hoặc kiểm tra trên Naver Map trước khi đi là cách nhanh nhất."
+      },
+      {
+        q: "Tôi có thể dùng bảo hiểm của trường thay bảo hiểm quốc gia không?",
+        a: "Không. Bảo hiểm tai nạn của trường chỉ chi trả một phần và không thay thế bảo hiểm y tế quốc gia bắt buộc. Khi đi khám, bệnh viện tra theo số ARC và áp quyền lợi bảo hiểm quốc gia; bảo hiểm tư nhân nếu có thì bạn ứng tiền rồi làm hồ sơ hoàn sau."
+      }
+    ],
+    sources: [
+      {
+        title: "국민건강보험 급여의 범위 및 비용부담 (NHIS)",
+        url: "https://www.nhis.or.kr/static/html/wbma/c/wbmac0103.html"
+      },
+      {
+        title: "우리 건강 지키는 의료이용 리플릿 2025 (NHIS)",
+        url: "https://www.nhis.or.kr/renewal_popup/poster/20250319_poster_page_1.html"
+      },
+      {
+        title: "GUIDEBOOK for International Students (NIIED, Study in Korea)",
+        url: "https://cdn.studyinkorea.go.kr/public/res/guide/guideBook_en.pdf"
+      },
+      {
+        title: "유학생 22% 경제난… 체류 외국인 가장 큰 고충은 ‘병원비’ (경향신문, 2026)",
+        url: "https://www.khan.co.kr/article/202603101513001"
+      }
+    ]
+  },
+  {
+    slug: "muc-dong-bao-hiem-y-te-nhis-sinh-vien",
+    category: "du-hoc",
+    title: "Mức đóng bảo hiểm y tế NHIS cho du học sinh: công thức, giảm trừ và cách đóng",
+    description: "Du học sinh D-2, D-4 đóng 79.320 KRW/tháng năm 2026, bằng 50% mức bình quân 158.630 KRW. Xem công thức, điều kiện giảm trừ và cách đóng đúng hạn trong năm 2026.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Du học sinh đóng bảo hiểm y tế bao nhiêu một tháng?",
+        paragraphs: [
+          "Năm 2026, du học sinh D-2 và D-4 đóng **79.320 KRW/tháng**, bằng 50% mức bình quân 158.630 KRW của người nước ngoài. Khoản này đã gồm bảo hiểm y tế và chăm sóc dài hạn, được ghi nhận khi bạn hoàn tất đăng ký người nước ngoài và đóng trước ngày 25 hàng tháng."
+        ]
+      },
+      {
+        heading: "Công thức tính mức đóng",
+        paragraphs: [
+          "Người nước ngoài cư trú dài hạn được tính như người Hàn: **thu nhập tháng × 7,19%** cộng **điểm tài sản × 211,5 KRW** (mức năm 2026). Nếu kết quả thấp hơn mức bình quân, NHIS áp mức bình quân thay vì số tính được.",
+          "Với du học sinh gần như không có thu nhập và tài sản ở Hàn, mức áp thực tế là bình quân. Năm 2026, bình quân của người nước ngoài là **158.630 KRW**, gồm 140.210 KRW bảo hiểm y tế và 18.420 KRW chăm sóc dài hạn. Sau giảm trừ 50%, còn **79.320 KRW**.",
+          "Con số này tăng nhẹ so với 76.390 KRW của năm 2025. Mức đóng được công bố theo năm, nên hóa đơn tháng 1 có thể khác tháng 12 của năm trước; hãy kiểm tra trên giấy báo mới thay vì dùng số cũ."
+        ],
+        table: {
+          head: [
+            "Thành phần",
+            "Mức năm 2026"
+          ],
+          rows: [
+            [
+              "Tỷ lệ đóng bảo hiểm y tế",
+              "7,19%"
+            ],
+            [
+              "Tỷ lệ chăm sóc dài hạn",
+              "0,9448%"
+            ],
+            [
+              "Giá một điểm tài sản",
+              "211,5 KRW"
+            ],
+            [
+              "Bình quân người nước ngoài",
+              "158.630 KRW/tháng"
+            ],
+            [
+              "Du học sinh D-2, D-4 sau giảm 50%",
+              "79.320 KRW/tháng"
+            ],
+            [
+              "Mức năm 2025",
+              "76.390 KRW/tháng"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Ai được giảm 50%?",
+        paragraphs: [
+          "Diện **D-2** (du học), **D-4** (học tiếng), du học sinh là người Hàn ở nước ngoài và F-4 du học được giảm 50%. Diện D-6 (tôn giáo) và G-1-6 được giảm 30%.",
+          "Điều kiện đi kèm là thu nhập tháng **300.000 KRW trở xuống** và cơ sở tính thuế tài sản **135 triệu KRW trở xuống**. NHIS áp dụng tự động theo mã cư trú, nhưng nếu hồ sơ chưa khớp, bạn vẫn có thể bị tính đủ.",
+          "Nếu hóa đơn tháng đầu cao hơn 79.320 KRW, đừng đoán. Hãy đến chi nhánh NHIS hoặc gọi **033-811-2000** để kiểm tra trước khi đóng, vì một sai sót nhỏ có thể bị truy thu về sau."
+        ]
+      },
+      {
+        heading: "Đóng thế nào và trễ hạn thì sao?",
+        paragraphs: [
+          "Hóa đơn được gửi về địa chỉ bạn khai với NHIS. Bạn đóng **trước ngày 25** hàng tháng cho kỳ tháng sau bằng trích nợ tự động, tài khoản ảo, ngân hàng, thanh toán điện tử, thẻ tại chi nhánh hoặc cổng thu.",
+          "Nên đăng ký **자동이체** (trích nợ tự động) và **환급사전계좌** (tài khoản nhận hoàn) để không quên và nhận lại tiền nếu có. Khi đổi nhà, cập nhật địa chỉ với NHIS và trường để hóa đơn không bị thất lạc.",
+          "Trễ hạn không chỉ làm gián đoạn quyền lợi khám mà còn ảnh hưởng giấy tờ cư trú. NHIS ghi rõ nợ phí có thể khiến việc gia hạn visa bị hạn chế, và khoản đã đóng không được hoàn khi bạn về nước."
+        ]
+      },
+      {
+        heading: "Kiểm tra, khiếu nại và lúc về nước",
+        paragraphs: [
+          "Bạn có thể xem mức đóng và lịch sử thanh toán trên ứng dụng **The건강보험** hoặc website NHIS. Nếu thấy sai, gọi **1577-1000** (bấm số 7 để gặp tư vấn nước ngoài) hoặc **033-811-2000** cho tiếng Việt.",
+          "Trước khi về nước hẳn, hãy thông báo cho NHIS và giữ lại biên lai, giấy xác nhận. Bảo hiểm không hoàn phí đã đóng, nhưng giấy tờ này cần cho việc chốt sổ và tránh bị truy thu sau này.",
+          "Khi quay lại Hàn học tiếp, bạn sẽ được ghi nhận lại theo thẻ cư trú mới. Đừng để khoảng trống quá dài mà không kiểm tra, vì quyền lợi chỉ tính từ khi bạn được ghi nhận lại."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Mức 79.320 KRW đã bao gồm bảo hiểm chăm sóc dài hạn chưa?",
+        a: "Có. Con số các trường thông báo là tổng mức đóng hàng tháng, gồm bảo hiểm y tế và bảo hiểm chăm sóc dài hạn. Nếu hóa đơn tách hai dòng, tổng cộng vẫn là số bạn phải trả, nên hãy cộng lại trước khi so sánh."
+      },
+      {
+        q: "Đi làm thêm có làm mất mức giảm 50% không?",
+        a: "Điều kiện giảm là thu nhập tháng 300.000 KRW trở xuống và tài sản chịu thuế 135 triệu KRW trở xuống. Nếu thu nhập của bạn vượt mức này và được ghi nhận, khoản giảm có thể bị điều chỉnh. Hỏi NHIS trước khi nhận việc có thu nhập cao hơn."
+      },
+      {
+        q: "Không đóng bảo hiểm có bị chặn gia hạn visa không?",
+        a: "Có thể. NHIS nêu rõ nợ phí dẫn đến hạn chế quyền lợi khám và hạn chế gia hạn visa. Trước khi nộp hồ sơ gia hạn, hãy kiểm tra và thanh toán hết nợ, vì cơ quan xuất nhập cảnh kiểm tra khoản này."
+      }
+    ],
+    sources: [
+      {
+        title: "보험료 부과 및 납부 — 외국인·재외국민 건강보험 (NHIS)",
+        url: "https://www.nhis.or.kr/nhis/policy/wbhada02500m01.do"
+      },
+      {
+        title: "2026년도 보험료율 인상 안내 (NHIS)",
+        url: "https://edi.nhis.or.kr/portal/images/popup/20251204_pop01longdesc.html"
+      },
+      {
+        title: "Fall 2026 NHIS Guide for International Students (Korea University)",
+        url: "https://gsc.korea.ac.kr/gsc/DegreeUndergraduate/Notice/Notice.do?articleNo=811976&mode=view"
+      },
+      {
+        title: "재외국민 및 외국인 지역보험료 부과기준 (NHIS)",
+        url: "https://www.nhis.or.kr/static/html/wbma/b/wbmab0103.html"
+      }
+    ]
+  },
+  {
+    slug: "suc-khoe-tinh-than-du-hoc-sinh",
+    category: "du-hoc",
+    title: "Sức khoẻ tinh thần khi du học Hàn: tư vấn trong trường và đường dây nóng",
+    description: "Căng thẳng, mất ngủ, cô đơn khi du học là chuyện thường gặp. Trường có tư vấn miễn phí; 109 và trung tâm dành cho người nước ngoài hỗ trợ khi bạn cần.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Khi tinh thần đi xuống, bạn nên tìm ai?",
+        paragraphs: [
+          "Khi tinh thần đi xuống, bạn không cần tự xoay xở một mình. Hầu hết trường có **trung tâm tư vấn tâm lý miễn phí**, thường phục vụ cả sinh viên quốc tế; bạn có thể đặt lịch qua website hoặc email. Nếu khủng hoảng, gọi **109** hoặc đến trung tâm dành cho người nước ngoài."
+        ]
+      },
+      {
+        heading: "Đâu là dấu hiệu cần tìm giúp?",
+        paragraphs: [
+          "Nhớ nhà, buồn và mệt trong vài tuần đầu là phản ứng thường gặp khi đổi môi trường. Điều đáng chú ý là khi những cảm giác này **kéo dài trên hai tuần** và bắt đầu ảnh hưởng đến việc học, giấc ngủ hoặc quan hệ với người khác.",
+          "Các dấu hiệu nên tìm hỗ trợ: mất ngủ hoặc ngủ quá nhiều, ăn uống thay đổi rõ, mất hứng thú với việc từng thích, không thể tập trung, lo lắng kéo dài, hoặc thu mình khỏi bạn bè. Có ý nghĩ làm hại bản thân là dấu hiệu cần giúp **ngay lập tức**, không chờ đợi.",
+          "Đây không phải là chuyện ý chí hay yếu đuối. Cũng như sốt hay đau dạ dày, sức khoẻ tinh thần có thể cần được khám và điều trị; càng nói ra sớm, bạn càng ít phải chịu đựng một mình."
+        ]
+      },
+      {
+        heading: "Tư vấn trong trường: miễn phí và bảo mật",
+        paragraphs: [
+          "Hầu hết đại học Hàn có **학생상담센터** (trung tâm tư vấn sinh viên) với chuyên viên tâm lý. Buổi đầu thường là nói chuyện để hiểu vấn đề, sau đó hai bên chọn mục tiêu và số buổi; thông tin được bảo mật và không ghi vào học bạ.",
+          "Ví dụ, Trung tâm Đời sống và Văn hoá Campus của Đại học Quốc gia Seoul có dịch vụ tư vấn cho sinh viên quốc tế, điện thoại **02-880-9535~8**. Các trường khác cũng có đầu mối tương tự trong mục Student Support trên website trường.",
+          "Nếu vấn đề vượt quá phạm vi tư vấn, trung tâm có thể giới thiệu bạn đến **정신건강의학과** (khoa tâm thần kinh) ở bệnh viện. Đi khám chuyên khoa không có nghĩa là bạn bị bệnh nặng; đó là bước chăm sóc tiếp theo khi cần."
+        ]
+      },
+      {
+        heading: "Đường dây nóng và trung tâm ngoài trường",
+        paragraphs: [
+          "**109** là số tư vấn khủng hoảng của Bộ Y tế và Phúc lợi, miễn phí và có thể kết nối với cơ quan cấp cứu khi cần. Nếu bạn đang ở tình trạng nguy hiểm, gọi **119** để được đưa đến bệnh viện.",
+          "Tại Seoul, **Trung tâm Người nước ngoài Seoul** có chương trình tư vấn tâm lý 1:1 miễn phí, 5 buổi, bằng tiếng Hàn, tiếng Anh hoặc tiếng Trung. Chương trình năm 2026 nhận đăng ký từ tháng 2 đến tháng 10, đăng ký trực tiếp tại 40 Dosin-ro, Yeongdeungpo-gu; điện thoại **02-2229-4900**.",
+          "Tổng đài **1345** cung cấp thông tin sinh hoạt bằng tiếng Việt, gồm cả địa chỉ cơ sở y tế và thủ tục. Bạn cũng có thể hỏi văn phòng quốc tế của trường về danh sách bác sĩ hoặc chuyên viên nói tiếng Anh gần campus."
+        ]
+      },
+      {
+        heading: "Nói thế nào để được giúp?",
+        paragraphs: [
+          "Bạn không cần kể hết mọi chuyện trong lần đầu. Hãy bắt đầu bằng ba điều: bạn đang cảm thấy gì, chuyện đó kéo dài bao lâu, và nó ảnh hưởng đến sinh hoạt nào. Viết ra giấy trước nếu bạn sợ quên hoặc ngại nói."
+        ],
+        items: [
+          "Tôi ngủ không được — 요즘 잠을 못 자요",
+          "Tôi rất lo lắng — 너무 불안해요",
+          "Tôi muốn được tư vấn — 상담받고 싶어요",
+          "Tôi cần gặp bác sĩ — 의사 선생님을 만나고 싶어요",
+          "Bạn có thể nói tiếng Anh không? — 영어 할 수 있어요?"
+        ]
+      },
+      {
+        heading: "Chăm sóc bản thân mỗi ngày",
+        paragraphs: [
+          "Ngủ đúng giờ, ăn đủ bữa và vận động nhẹ mỗi ngày giúp tâm trạng ổn định hơn. Giữ liên lạc với gia đình và một người bạn tin cậy, kể cả khi bạn chỉ muốn im lặng; sự kết nối đều đặn quan trọng hơn những cuộc gọi dài.",
+          "Tham gia câu lạc bộ hoặc nhóm sinh viên quốc tế để có người cùng trải nghiệm. Nếu bạn thấy mình đang tránh tất cả các hoạt động, đó là lúc nên đặt lịch tư vấn thay vì chờ “ổn hơn rồi tính”.",
+          "Đừng tự mua thuốc ngủ hoặc dùng rượu để dễ ngủ. Những cách này che triệu chứng tạm thời và có thể làm vấn đề nặng hơn; hãy để bác sĩ hoặc dược sĩ tư vấn."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Tư vấn tâm lý trong trường có tốn tiền không?",
+        a: "Phần lớn trường cung cấp miễn phí cho sinh viên đang theo học, thường giới hạn số buổi mỗi học kỳ. Bạn nên hỏi rõ số buổi, thời lượng và có phiên dịch hay không ngay khi đặt lịch. Dịch vụ ngoài trường và khám chuyên khoa có thể thu phí."
+      },
+      {
+        q: "Gọi 109 có nói tiếng Việt được không?",
+        a: "Nếu bạn chưa đủ tiếng Hàn để gọi 109, hãy nhờ bạn cùng phòng hoặc văn phòng quốc tế gọi cùng. Với tư vấn bằng tiếng Anh, Trung tâm Người nước ngoài Seoul là lựa chọn phù hợp hơn. Nếu đang nguy hiểm, gọi 119 trước."
+      },
+      {
+        q: "Đi khám tâm lý có ảnh hưởng đến visa không?",
+        a: "Không. Hồ sơ khám và tư vấn là thông tin y tế được bảo mật, không tự động gửi cho trường hay cơ quan xuất nhập cảnh. Việc đi khám không phải lý do để từ chối gia hạn visa; điều ảnh hưởng visa là nợ bảo hiểm hoặc vi phạm cư trú."
+      }
+    ],
+    sources: [
+      {
+        title: "분산된 자살예방 상담전화, 1월 1일부터 ‘109’로 통합 운영 (보건복지부)",
+        url: "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1479607"
+      },
+      {
+        title: "서울외국인주민센터 무료 심리상담 프로그램 안내 (2026)",
+        url: "https://global.seoul.go.kr/hmpg/sinf/cnew/cnot/bordContDetail.do?bbs_no=12&pst_no=4B3705113F930144E063C0A8A0238A31"
+      },
+      {
+        title: "Counseling Services for Bilingual/International Students (SNU CCLC)",
+        url: "https://cls.snu.ac.kr/notice?mod=document&uid=73749"
+      },
+      {
+        title: "국가정신건강정보포털 (보건복지부 국립정신건강센터)",
+        url: "https://www.mentalhealth.go.kr"
+      }
+    ]
+  },
+  {
+    slug: "cap-cuu-va-goi-119-han-quoc",
+    category: "du-hoc",
+    title: "Gọi cấp cứu 119 ở Hàn Quốc: cách gọi, xe cứu thương và chi phí",
+    description: "Xe cứu thương 119 miễn phí trên toàn Hàn Quốc. Cách gọi, nói gì, khi nào gọi 119 thay vì tự đến viện và chi phí cấp cứu bạn cần biết trước khi thật sự cần.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Gọi 119 khi nào và có mất tiền không?",
+        paragraphs: [
+          "Gọi **119** khi tính mạng bị đe doạ hoặc bạn cần xe cứu thương. Xe của lực lượng cứu hoả **miễn phí trên toàn Hàn Quốc**, không tính theo quãng đường; viện phí sau đó mới là khoản bạn phải trả theo bảo hiểm. Khi gọi, nói rõ địa chỉ và tình trạng người bệnh."
+        ]
+      },
+      {
+        heading: "Khi nào nên gọi 119?",
+        paragraphs: [
+          "Gọi ngay khi có **đau ngực, khó thở, ngất, co giật, chảy máu nhiều, chấn thương nặng** hoặc tai nạn giao thông. Ngộ độc, bỏng nặng, đuối nước và các ca có nguy cơ tử vong cũng thuộc nhóm này.",
+          "Không dùng 119 cho cảm nhẹ, tái khám định kỳ hay để “đi viện cho nhanh”. Xe cấp cứu được điều từ trạm gần nhất và có thể đang cần cho ca khác; một cuộc gọi không cần thiết có thể làm chậm người thật sự nguy kịch.",
+          "Nếu bạn không chắc mình có cần cấp cứu hay không, hãy gọi. Tổng đài sẽ hỏi triệu chứng và quyết định có cử xe hay hướng dẫn bạn đến cơ sở phù hợp."
+        ]
+      },
+      {
+        heading: "Cách gọi và những gì cần nói",
+        paragraphs: [
+          "Bấm **119**, nói “구급차” (xe cứu thương) hoặc “응급환자” (bệnh nhân cấp cứu). Địa chỉ cần có tên đường, số nhà, tầng và một điểm dễ nhận ra; nếu ở trong trường, nói tên toà nhà và cổng gần nhất."
+        ],
+        items: [
+          "Không thở được — 숨을 못 쉬어요",
+          "Đau ngực — 가슴이 아파요",
+          "Chảy máu nhiều — 피가 많이 나요",
+          "Bất tỉnh — 의식이 없어요",
+          "Tôi bị tai nạn — 사고가 났어요",
+          "Xin hãy giúp tôi — 도와주세요"
+        ]
+      },
+      {
+        heading: "Xe 119 và xe cứu thương tư",
+        paragraphs: [
+          "Nghe hướng dẫn sơ cứu của tổng đài và **không cúp máy** cho đến khi được yêu cầu. Nếu có người xung quanh, đưa điện thoại cho họ khi họ nói tiếng Hàn tốt hơn; đồng thời cử người xuống đón xe.",
+          "Bạn có thể gửi vị trí qua ứng dụng **119신고** nếu không biết địa chỉ chính xác. Ứng dụng cũng cho phép gọi mà không cần nói nhiều, phù hợp khi bạn đang hoảng hoặc không đủ tiếng Hàn."
+        ],
+        table: {
+          head: [
+            "Tiêu chí",
+            "Xe 119",
+            "Xe tư/bệnh viện"
+          ],
+          rows: [
+            [
+              "Chi phí",
+              "Miễn phí",
+              "Thu phí theo quãng đường và dịch vụ"
+            ],
+            [
+              "Chọn bệnh viện",
+              "Bệnh viện gần nhất có khả năng xử lý",
+              "Có thể chọn theo yêu cầu"
+            ],
+            [
+              "Khi nào dùng",
+              "Cấp cứu, nguy hiểm tính mạng",
+              "Chuyển viện có kế hoạch, dịch vụ riêng"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Chi phí sau khi vào viện",
+        paragraphs: [
+          "Xe miễn phí không có nghĩa là cả ca cấp cứu miễn phí. Có bảo hiểm, bạn trả **20%** viện phí nội trú và **30–60%** ngoại trú tuỳ tuyến; dịch vụ ngoài danh mục như phòng đơn, vật tư đặc biệt có thể phải trả đủ.",
+          "Giữ **hóa đơn và giấy ra viện** để đối chiếu với bảo hiểm hoặc công ty bảo hiểm tư nhân. Nếu bệnh viện yêu cầu đặt cọc, hỏi rõ khoản nào được bảo hiểm trả và khoản nào không trước khi ký.",
+          "Nếu bạn không có bảo hiểm, chi phí cấp cứu có thể rất cao. Đây là lý do nên duy trì bảo hiểm y tế quốc gia liên tục, kể cả trong học kỳ bạn không đi khám."
+        ]
+      },
+      {
+        heading: "Chuẩn bị trước để không mất thời gian",
+        paragraphs: [
+          "Lưu **119**, địa chỉ nhà bằng tiếng Hàn, tên thuốc đang dùng, dị ứng và người liên hệ khẩn cấp trong điện thoại. Một tờ giấy trong ví cũng hữu ích nếu điện thoại hết pin.",
+          "Dạy bạn cùng phòng hoặc người thân cách gọi 119 và nói tên bạn. Khi sang Hàn, hãy kiểm tra bệnh viện gần nhất có khoa cấp cứu và lưu địa chỉ; đừng chờ đến lúc cần mới tìm.",
+          "Một số khu vực như Chungnam, Chungbuk và Incheon có phiên dịch ba bên khi gọi 119, nhưng không phải toàn quốc. Đừng dựa hoàn toàn vào dịch vụ này; hãy chuẩn bị địa chỉ viết sẵn và nhờ người xung quanh."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Xe cứu thương 119 có thật sự miễn phí không?",
+        a: "Có. Theo 119.go.kr, xe của lực lượng cứu hoả miễn phí trên toàn quốc, không tính khoảng cách hay số người. Xe tư và xe do bệnh viện vận hành thì thu phí, nên hãy phân biệt rõ khi gọi."
+      },
+      {
+        q: "119 có đưa tôi đến bệnh viện tôi chọn không?",
+        a: "Không theo yêu cầu cá nhân. Xe sẽ đến cơ sở gần nhất có khả năng xử lý tình trạng của bạn, vì mục tiêu là giành thời gian. Nếu bạn muốn đến bệnh viện cụ thể, hãy tự di chuyển hoặc dùng xe tư khi tình trạng cho phép."
+      },
+      {
+        q: "Tôi không nói được tiếng Hàn thì gọi 119 thế nào?",
+        a: "Nói “English” hoặc tên ngôn ngữ của bạn, và cố gắng nói địa chỉ chậm rãi. Nếu có người xung quanh nói tiếng Hàn, đưa máy cho họ; ứng dụng 119신고 giúp gửi vị trí nên tổng đài vẫn tìm được bạn. Ở một số khu vực, tổng đài có thể kết nối phiên dịch ba bên."
+      }
+    ],
+    sources: [
+      {
+        title: "소방상식 — 구급환자를 이송하면 요금을 받나요? (119 안전신고센터)",
+        url: "https://www.119.go.kr/Center119/sense01.do"
+      },
+      {
+        title: "GUIDEBOOK for International Students — Medical System (NIIED)",
+        url: "https://cdn.studyinkorea.go.kr/public/res/guide/guideBook_en.pdf"
+      },
+      {
+        title: "국민건강보험 급여의 범위 및 비용부담 (NHIS)",
+        url: "https://www.nhis.or.kr/static/html/wbma/c/wbmac0103.html"
+      },
+      {
+        title: "위급한 외국인들 살린 119···통역사 ‘24시간 재능기부’ 덕 (경향신문)",
+        url: "https://www.khan.co.kr/article/202111281037001"
+      }
+    ]
+  },
+  {
+    slug: "nha-thuoc-mua-thuoc-han-quoc",
+    category: "du-hoc",
+    title: "Nhà thuốc và mua thuốc ở Hàn Quốc: đơn thuốc, thuốc cảm và dược sĩ",
+    description: "Ở Hàn, thuốc kê đơn phải có 처방전 từ bác sĩ; thuốc cảm bán tại nhà thuốc, một số loại ở cửa hàng tiện lợi. Cách đọc đơn và hỏi dược sĩ cho thật đúng cách.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Mua thuốc ở Hàn Quốc: cần đơn hay không?",
+        paragraphs: [
+          "Ở Hàn, **약국** (nhà thuốc) bán thuốc không kê đơn và pha thuốc theo đơn. Muốn mua kháng sinh hoặc thuốc điều trị bệnh mạn tính, bạn phải có **đơn của bác sĩ**; thuốc cảm, giảm đau, tiêu hoá thường có sẵn và dược sĩ sẽ tư vấn trực tiếp."
+        ]
+      },
+      {
+        heading: "Ba nhóm thuốc bạn sẽ gặp",
+        paragraphs: [
+          "**전문의약품** là thuốc kê đơn, chỉ bán khi có 처방전: kháng sinh, thuốc huyết áp, thuốc ngủ, thuốc chống trầm cảm. **일반의약품** là thuốc không kê đơn, mua tại nhà thuốc với sự tư vấn của dược sĩ.",
+          "**안전상비의약품** là danh mục hẹp được phép bán ở cửa hàng tiện lợi, gồm giảm đau hạ sốt, thuốc cảm, thuốc tiêu hoá và một số loại dán. Danh mục này do Cơ quan An toàn Thực phẩm và Dược phẩm Hàn Quốc (MFDS) quy định, không thay thế việc khám bệnh.",
+          "Không dùng kháng sinh còn thừa từ lần trước, không mua thuốc qua mạng không rõ nguồn và không uống thuốc của người khác. Những thói quen này che triệu chứng và có thể gây kháng thuốc hoặc phản ứng nặng."
+        ]
+      },
+      {
+        heading: "Từ phòng khám đến nhà thuốc",
+        paragraphs: [
+          "Bác sĩ kê **처방전** ghi tên thuốc, hàm lượng, số lần dùng mỗi ngày và số ngày. Bạn mang đơn đến nhà thuốc, thường nằm ngay cạnh phòng khám; dược sĩ pha thuốc, dán nhãn và giải thích cách dùng.",
+          "Với thuốc theo đơn, bạn trả **30%** giá thuốc (mức năm 2025); phần còn lại bảo hiểm thanh toán. Thuốc mua tự do bạn trả đủ, nên hãy hỏi giá trước nếu ngân sách eo hẹp."
+        ],
+        items: [
+          "Đơn thuốc — 처방전",
+          "Uống thế nào? — 이 약 어떻게 먹어요?",
+          "Ngày mấy lần? — 하루 몇 번이에요?",
+          "Sau khi ăn? — 식후에 먹어요?",
+          "Có gây buồn ngủ không? — 졸려요?",
+          "Tôi đang dùng thuốc này — 이 약을 먹고 있어요"
+        ]
+      },
+      {
+        heading: "Đọc đơn thuốc và hộp thuốc",
+        paragraphs: [
+          "Trên đơn, **1일 3회** là ba lần một ngày, **식후 30분** là 30 phút sau ăn, **7일분** là thuốc dùng trong 7 ngày. Nếu có chữ **아침/점심/저녁**, đó là sáng, trưa, tối; đừng đoán theo thói quen ở nhà.",
+          "Trên hộp thuốc, **효능·효과** là công dụng, **용법·용량** là cách dùng và liều, **주의사항** là lưu ý, **유효기간** là hạn dùng. Ảnh chụp hoặc bản dịch có thể giúp, nhưng hãy nhờ dược sĩ xác nhận trước khi uống.",
+          "Thuốc cảm thường chứa acetaminophen; uống thêm thuốc giảm đau cùng hoạt chất có thể vượt liều. Hãy cho dược sĩ xem tất cả thuốc bạn đang dùng, kể cả thực phẩm chức năng và thuốc mang từ Việt Nam."
+        ]
+      },
+      {
+        heading: "Khi nào quay lại bác sĩ?",
+        paragraphs: [
+          "Sốt kéo dài hơn ba ngày, đau tăng dù đã uống thuốc, khó thở, phát ban, vàng da hoặc tiêu chảy có máu là những dấu hiệu cần khám lại. Đừng tiếp tục tự mua thuốc khi triệu chứng không đỡ sau 3–5 ngày.",
+          "Nếu bạn bị dị ứng như nổi mề đay, sưng môi hoặc khó thở sau khi uống thuốc, hãy ngừng thuốc và đến cơ sở y tế ngay. Mang theo vỏ thuốc hoặc đơn để bác sĩ biết bạn đã dùng gì.",
+          "Khi đi khám lần sau, mang theo đơn cũ và danh sách thuốc đang dùng. Điều này giúp tránh kê trùng hoạt chất và giúp bác sĩ hiểu vì sao lần trước không hiệu quả."
+        ]
+      },
+      {
+        heading: "Tìm nhà thuốc và giờ mở cửa",
+        paragraphs: [
+          "Nhà thuốc có biển **약** màu xanh hoặc chữ 약국; tìm trên Naver Map với từ khoá “약국” và xem giờ mở cửa. Nhiều nơi đóng cửa trưa và nghỉ chủ nhật, nhưng một số nhà thuốc trong bệnh viện hoặc khu đông người mở muộn hơn.",
+          "Cửa hàng tiện lợi chỉ bán danh mục **안전상비의약품**, thường là thuốc giảm đau, cảm, tiêu hoá và dán. Nếu triệu chứng không rõ hoặc bạn đang mang thai, đang dùng thuốc khác, hãy đến nhà thuốc thay vì tự chọn.",
+          "Giữ hóa đơn mua thuốc nếu bạn cần gửi công ty bảo hiểm tư nhân. Với bảo hiểm quốc gia, nhà thuốc đã trừ phần được chi trả ngay tại quầy, nên bạn chỉ trả phần của mình."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Mua kháng sinh không có đơn được không?",
+        a: "Không. Kháng sinh là thuốc kê đơn, nhà thuốc không được bán nếu bạn không có 처방전. Nếu bạn còn thuốc thừa, đừng tự dùng lại vì liều và loại vi khuẩn có thể khác; hãy đi khám để được kê đơn phù hợp."
+      },
+      {
+        q: "Thuốc cảm mua ở đâu?",
+        a: "Bạn có thể mua thuốc cảm không kê đơn tại 약국 và hỏi dược sĩ về triệu chứng. Một số loại nằm trong danh mục 안전상비의약품 được bán ở cửa hàng tiện lợi, nhưng chỉ dùng cho triệu chứng nhẹ và trong thời gian ngắn."
+      },
+      {
+        q: "Thuốc theo đơn có được bảo hiểm trả không?",
+        a: "Có, với thuốc nằm trong danh mục được chi trả, bạn trả khoảng 30% giá thuốc theo đơn. Thuốc ngoài danh mục hoặc thuốc mua tự do bạn trả đủ. Hỏi dược sĩ “보험 되나요?” nếu bạn muốn biết trước."
+      }
+    ],
+    sources: [
+      {
+        title: "일반의약품 개요 (식품의약품안전처 의약품안전나라)",
+        url: "https://nedrug.mfds.go.kr/cntnts/35"
+      },
+      {
+        title: "안전상비의약품 목록 (식품의약품안전처)",
+        url: "https://nedrug.mfds.go.kr/pbp/CCBCA01/getList"
+      },
+      {
+        title: "국민건강보험 급여의 범위 및 비용부담 — 약국 본인부담 30% (NHIS)",
+        url: "https://www.nhis.or.kr/static/html/wbma/c/wbmac0103.html"
+      }
+    ]
+  },
+  {
+    slug: "dang-ky-mon-hoc-han-quoc",
+    category: "du-hoc",
+    title: "Đăng ký môn học ở đại học Hàn Quốc: cách chọn, giành chỗ và tín chỉ",
+    description: "Đăng ký môn ở đại học Hàn gồm ba vòng: giỏ hàng, đăng ký theo năm học và tuần chỉnh sửa. Đây là giới hạn tín chỉ, khung giờ và mẹo giành chỗ bạn cần biết trước.",
+    date: "2026-12-07",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Đăng ký môn ở Hàn có khó không?",
+        paragraphs: [
+          "Đăng ký môn (수강신청) ở đại học Hàn không phải một ngày mà là ba vòng: giỏ hàng, đăng ký chính thức theo năm học và tuần chỉnh sửa. Bạn không thắng bằng may mắn mà bằng việc biết trước giới hạn tín chỉ, khung giờ của năm mình và danh sách môn bắt buộc."
+        ]
+      },
+      {
+        heading: "Ba vòng, đừng bỏ vòng nào",
+        paragraphs: [
+          "Vòng đầu là **예비수강신청**, hiểu như giỏ hàng: bạn xếp môn vào trước, không tranh chỉ tiêu. Nếu số người xếp ít hơn sức chứa, trường xác nhận luôn; Đại học Quốc gia Jeonbuk (JBNU) nêu ví dụ lớp 60 chỗ có 45 người trong giỏ thì tất cả được xác nhận.",
+          "Vòng hai là **본 수강신청**, chia khung giờ theo năm để server không sập. Kỳ 1 năm 2025 của Đại học Quốc gia Chungnam (CNU): năm 4 đăng ký ngày 5/2 lúc 9:30–11:30, năm 3 cùng ngày 15:00–17:00, năm 2 và năm 1 ngày 6/2, toàn trường 7–11/2.",
+          "Vòng ba là **정정기간**, thường tuần đầu học kỳ; CNU mở 4–10/3/2025 để thêm hoặc hủy môn. Lớp không đủ người sẽ bị 폐강, nên đừng xếp lịch chỉ dựa vào một lớp duy nhất."
+        ]
+      },
+      {
+        heading: "Tín chỉ: con số phải biết trước khi bấm",
+        paragraphs: [
+          "JBNU quy định trần **18 tín chỉ** mỗi kỳ; học kỳ trước đạt 4.0 trở lên được cộng 3, thành 21. Mức tối thiểu là 6 tín chỉ, riêng từ học kỳ 8 là 1; đăng ký dưới mức này bị coi là không học và bị 제적.",
+          "Sinh viên quốc tế có thể bị siết chặt hơn: JBNU giới hạn **12 tín chỉ** với người có TOPIK 3 trở xuống. Trường khác có thể áp mức khác, nên đọc 학칙 của mình thay vì nghe bạn bè.",
+          "Một giới hạn ít người để ý: môn e-learning quay sẵn bị tính theo tỷ lệ. Đại học Hanyang giới hạn loại môn này ở **30% tín chỉ**, và từ học kỳ 2 năm 2025 sinh viên đại học chỉ được đăng ký 1 môn mỗi kỳ."
+        ]
+      },
+      {
+        heading: "Chọn môn: đọc trước khi bấm",
+        paragraphs: [
+          "Trong 수강편람, mỗi lớp có **강의계획서**: cách tính điểm, bài tập, tỷ lệ điểm danh, thi giữa kỳ và cuối kỳ. Đọc 5 phút ở đây tiết kiệm 15 tuần.",
+          "Đừng xếp hai lớp trùng giờ: CNU ghi rõ lớp trùng thời khóa biểu sẽ bị hủy. Cũng đừng quên môn bắt buộc của khoa và môn điều kiện tốt nghiệp, vì chúng thường chỉ mở một lần mỗi năm.",
+          "Nếu phải học lại, CNU chỉ cho 재수강 môn **C+ trở xuống**, và điểm cao nhất nhận được là **A0**. Tính toán này quan trọng hơn việc cố lấy thêm một môn tự chọn."
+        ]
+      },
+      {
+        heading: "Tuần đầu và những cái bẫy",
+        paragraphs: [
+          "Thời khóa biểu có thể đổi giảng viên, phòng học sau khi bạn đăng ký; CNU nhắc kiểm tra lại trước ngày học. Hãy chụp màn hình xác nhận đăng ký để có bằng chứng nếu hệ thống sai.",
+          "Muốn hủy môn, làm trước mốc **1/4 thời gian học**; JBNU quy định sau mốc này không được hủy. Bỏ qua hạn này thường đồng nghĩa với một điểm F trong GPA.",
+          "Nếu lớp đầy, vào đúng giờ mở đăng ký, thử lại trong 정정기간 và hỏi văn phòng khoa. Đừng tự ý học một lớp không có tên mình."
+        ],
+        table: {
+          head: [
+            "Vòng",
+            "Thời gian (CNU, kỳ 1 2025)",
+            "Việc cần làm"
+          ],
+          rows: [
+            [
+              "Giỏ hàng (예비수강신청)",
+              "31/1–3/2",
+              "Xếp môn, xem lớp nào được xác nhận"
+            ],
+            [
+              "Đăng ký chính thức",
+              "5–11/2, chia theo năm",
+              "Bấm đúng khung giờ của năm mình"
+            ],
+            [
+              "Chỉnh sửa",
+              "4–10/3",
+              "Thêm, hủy, đổi lớp bị 폐강"
+            ]
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        q: "Đăng ký quá 18 tín chỉ được không?",
+        a: "Được nếu trường cho phép và bạn đủ điều kiện. JBNU cộng 3 tín chỉ cho người có GPA kỳ trước từ 4.0; CNU cho tối đa 21 tín chỉ với người từ 3.75. Mức cụ thể nằm trong 학칙 từng trường."
+      },
+      {
+        q: "Sinh viên quốc tế có bị giới hạn tín chỉ không?",
+        a: "Có, tùy trường và tùy TOPIK. JBNU giới hạn 12 tín chỉ mỗi kỳ với sinh viên có TOPIK 3 trở xuống; người đạt TOPIK 4 thường học theo mức chung."
+      },
+      {
+        q: "Trượt môn có phải học lại không?",
+        a: "Không bắt buộc, nhưng điểm F nằm trong GPA. Nếu học lại, CNU chỉ nhận môn C+ trở xuống và điểm tối đa là A0, nên hãy cân nhắc học kỳ hè."
+      }
+    ],
+    sources: [
+      {
+        title: "Đại học Quốc gia Jeonbuk – Quy định đăng ký môn và giới hạn tín chỉ",
+        url: "https://www.jbnu.ac.kr/web/academic/class/sub01.do"
+      },
+      {
+        title: "Đại học Quốc gia Chungnam – Kế hoạch đăng ký môn kỳ 1 năm 2025 (PDF)",
+        url: "https://plus.cnu.ac.kr/Upl/_board/sub07_0702/sub07_0702_0_1737510425.pdf"
+      },
+      {
+        title: "Đại học Quốc gia Jeonbuk – Khoa Sinh học, giới hạn tín chỉ sinh viên quốc tế",
+        url: "https://bio.jbnu.ac.kr/bio/36392/subview.do"
+      },
+      {
+        title: "Đại học Hanyang – Giới hạn môn e-learning của sinh viên quốc tế",
+        url: "https://oia.hanyang.ac.kr/notice/1811512"
+      }
+    ]
+  },
+  {
+    slug: "cach-tinh-diem-gpa-han-quoc",
+    category: "du-hoc",
+    title: "Cách tính GPA ở đại học Hàn Quốc: thang 4.5, xếp loại và học bổng",
+    description: "GPA Hàn tính bằng bình quân gia quyền: điểm chữ nhân số tín chỉ rồi chia tổng tín chỉ. Đây là công thức, cách quy đổi thang 4.5 và ngưỡng học bổng thực tế.",
+    date: "2026-12-07",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "GPA ở Hàn tính thế nào?",
+        paragraphs: [
+          "GPA Hàn là bình quân gia quyền, không phải trung bình cộng điểm chữ. Mỗi môn lấy hệ số (A+ = 4.5, A0 = 4.0, B+ = 3.5…) nhân với số tín chỉ, cộng tất cả rồi chia tổng tín chỉ. Thang 4.5 là phổ biến nhất, nhưng có trường dùng 4.3."
+        ]
+      },
+      {
+        heading: "Công thức và một ví dụ cụ thể",
+        paragraphs: [
+          "Đại học Myongji (MJU) ghi công thức: **tổng (số tín chỉ × hệ số điểm) chia cho tổng tín chỉ đăng ký**, làm tròn đến chữ số thập phân thứ hai; môn P/N không được tính.",
+          "Giả sử bạn có A+ môn 3 tín chỉ, B+ môn 3 tín chỉ và A0 môn 2 tín chỉ. Tổng điểm là 13,5 + 10,5 + 8 = 32; chia cho 8 tín chỉ, GPA là **4,00**.",
+          "Một môn 1 tín chỉ vì thế ít ảnh hưởng hơn môn 3 tín chỉ. Đây là lý do điểm trượt môn chuyên ngành nặng hơn điểm kém một môn tự chọn."
+        ]
+      },
+      {
+        heading: "4.5 và 4.3: đừng quy đổi bằng phép nhân",
+        paragraphs: [
+          "Thang 4.5 không có A−: A+ 4.5, A0 4.0, B+ 3.5, B0 3.0, C+ 2.5, C0 2.0, D+ 1.5, D0 1.0, F 0. Thang 4.3 có A− 3.7 và A+ chỉ 4.3.",
+          "Đại học Yonsei dùng thang 4.3 và đặt ngưỡng cảnh cáo học vụ ở **1,75/4,3**. Nhìn con số 1,75 rồi so với thang 4.5 sẽ hiểu sai mức độ nghiêm trọng.",
+          "Khi nộp học bổng hay chuyển trường, hãy xin bảng quy đổi của trường thay vì tự nhân chia, vì mỗi trường có bảng riêng."
+        ]
+      },
+      {
+        heading: "Học bổng được xét từ GPA như thế nào",
+        paragraphs: [
+          "Đại học Konkuk công bố tiêu chuẩn học bổng cho sinh viên quốc tế kỳ 2 năm 2026: tối thiểu **3,0 GPA** và **12 tín chỉ** trong kỳ trước.",
+          "Nhưng mức thực tế cao hơn nhiều vì xét theo thứ hạng. Suất miễn **100% học phí** lấy từ 4,18 (phi kỹ thuật), 4,16 (kỹ thuật) và 4,50 (khối quốc tế); suất 60% từ 3,90/3,78/4,20; suất 30% từ 3,69/3,50/4,07.",
+          "Ngưỡng thay đổi mỗi kỳ theo chất lượng sinh viên, nên con số trên là tham chiếu, không phải hợp đồng."
+        ]
+      },
+      {
+        heading: "Cách kéo GPA mà không học thêm môn",
+        paragraphs: [
+          "Ưu tiên học lại môn đã trượt: thay một điểm F bằng A0 kéo GPA mạnh hơn thêm một môn B+. Ở CNU, học lại chỉ áp dụng cho môn C+ trở xuống và bị chặn trần A0.",
+          "Hiểu cách chấm của lớp: MJU chấm **tương đối**, A+ tối đa 20% và nhóm A+ đến A0 tối đa 40%, nên lớp đông thường cạnh tranh hơn lớp nhỏ.",
+          "Đừng bỏ điểm danh: MJU quy định vắng quá 1/5 số buổi là F, và 3 lần muộn tính như 1 lần vắng."
+        ],
+        table: {
+          head: [
+            "Điểm chữ",
+            "Hệ số thang 4.5",
+            "Hệ số thang 4.3"
+          ],
+          rows: [
+            [
+              "A+",
+              "4,5",
+              "4,3"
+            ],
+            [
+              "A0",
+              "4,0",
+              "4,0"
+            ],
+            [
+              "A−",
+              "—",
+              "3,7"
+            ],
+            [
+              "B+",
+              "3,5",
+              "3,3"
+            ],
+            [
+              "B0",
+              "3,0",
+              "3,0"
+            ],
+            [
+              "C+",
+              "2,5",
+              "2,3"
+            ],
+            [
+              "C0",
+              "2,0",
+              "2,0"
+            ],
+            [
+              "D+",
+              "1,5",
+              "1,3"
+            ],
+            [
+              "D0",
+              "1,0",
+              "1,0"
+            ],
+            [
+              "F",
+              "0",
+              "0"
+            ]
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        q: "GPA 3,5/4,5 có cao không?",
+        a: "Ở mức khá nhưng chưa đủ học bổng toàn phần. Trong kỳ 2 năm 2026, Konkuk lấy suất 100% học phí từ 4,16–4,50 tùy khối; mức 3,50 nằm ở nhóm 30% của khối kỹ thuật."
+      },
+      {
+        q: "Điểm F có xóa khỏi GPA không?",
+        a: "Không xóa khỏi lịch sử, nhưng có thể học lại để thay điểm. CNU giới hạn học lại ở môn C+ trở xuống và điểm mới tối đa là A0."
+      },
+      {
+        q: "Môn P/F có tính vào GPA không?",
+        a: "Không. MJU ghi rõ môn P/N bị loại khỏi công thức GPA, nên chúng không kéo điểm lên hay xuống."
+      }
+    ],
+    sources: [
+      {
+        title: "Đại học Myongji – Cách tính điểm và xếp hạng GPA",
+        url: "https://www.mju.ac.kr/mjukr/12045/subview.do"
+      },
+      {
+        title: "Đại học Konkuk – Tiêu chuẩn học bổng sinh viên quốc tế kỳ 2 năm 2026",
+        url: "https://www.konkuk.ac.kr/bbs/ciss/1486/1201615/artclView.do"
+      },
+      {
+        title: "Đại học Yonsei – Cảnh cáo học vụ và xếp loại tốt nghiệp",
+        url: "https://www.yonsei.ac.kr/sc/278/subview.do"
+      },
+      {
+        title: "Đại học Quốc gia Chungnam – Quy định học lại và giới hạn tín chỉ (PDF)",
+        url: "https://plus.cnu.ac.kr/Upl/_board/sub07_0702/sub07_0702_0_1737510425.pdf"
+      }
+    ]
+  },
+  {
+    slug: "nghi-hoc-tam-thoi-han-quoc",
+    category: "du-hoc",
+    title: "Nghỉ học tạm thời (휴학) khi đang D-2: điều kiện, thời hạn và visa",
+    description: "Đang D-2 mà xin nghỉ học tạm thời, bạn phải xuất cảnh trong 15 ngày vì visa mất hiệu lực. Đây là điều kiện, thời hạn nghỉ và cách quay lại Hàn học tiếp.",
+    date: "2026-12-07",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Nghỉ học tạm thời khi đang D-2: chuyện gì xảy ra?",
+        paragraphs: [
+          "Khi đang D-2 mà xin **휴학**, trường duyệt xong thì visa mất hiệu lực và bạn phải xuất cảnh trong **15 ngày**. Đây không phải thủ tục nội bộ: ngày trường xử lý là ngày đồng hồ bắt đầu, và ở lại sau đó là quá hạn."
+        ]
+      },
+      {
+        heading: "Điều kiện và thời điểm xin",
+        paragraphs: [
+          "Đại học Konkuk quy định: nếu đã đóng học phí, bạn phải xin trước khi **thi giữa kỳ** bắt đầu; nếu chưa đóng, trước hạn 10/3 (kỳ 1) hoặc 10/9 (kỳ 2). Học phí đã đóng được bảo lưu, quay lại không phải trả lần hai.",
+          "Thời hạn nghỉ là **1 năm**; sau 6 tháng đã có thể xin quay lại. Muốn nghỉ tiếp phải nộp đơn gia hạn, không tự động; hết hạn mà không làm gì sẽ bị 제적.",
+          "Với sinh viên nhập học từ 2024, Konkuk giới hạn tổng thời gian nghỉ vì việc riêng ở **6 học kỳ** (4 học kỳ với người chuyển tiếp)."
+        ]
+      },
+      {
+        heading: "Visa: 15 ngày, không có ngoại lệ tự động",
+        paragraphs: [
+          "Konkuk ghi rõ: trong thời gian 휴학 bạn **không được cư trú tại Hàn**, và D-2 hết hiệu lực kể từ ngày khoa xử lý. Xuất cảnh trong 15 ngày là nghĩa vụ, không phải lời khuyên.",
+          "Muốn học lại, bạn xin **표준입학허가서** mới từ trường rồi xin visa mới ở đại sứ quán; không gia hạn visa cũ tại chỗ. Vì vậy hãy xin giấy tờ trước khi bay, đừng để sát ngày nhập học.",
+          "Nếu có lý do đặc biệt, hỏi 출입국 trước khi hết hạn; đừng tự ý ở lại vì nghĩ mình sẽ xin được gia hạn."
+        ]
+      },
+      {
+        heading: "Bệnh hoặc tai nạn: có thể được xét",
+        paragraphs: [
+          "Cẩm nang du học của Study in Korea nêu rõ: nghỉ vì lý do cá nhân hoặc thiếu tín chỉ **không được gia hạn D-2**, nhưng bệnh tật, tai nạn có thể được xem xét cho giữ tư cách.",
+          "Đây là ngoại lệ có điều kiện, không phải quyền. Thường bạn cần giấy bệnh viện, giải trình bằng tiếng Hàn và nộp cho cả trường lẫn 출입국 trước khi hết hạn cư trú.",
+          "Đừng tự nghỉ rồi mới đi xin; trình tự ngược lại thường bị từ chối."
+        ]
+      },
+      {
+        heading: "Checklist trước khi bay",
+        paragraphs: [
+          "Xác nhận trạng thái 휴학 trên cổng thông tin, in giấy xác nhận, trả phòng ký túc và thanh lý hợp đồng nhà, tạm dừng bảo hiểm và tài khoản ngân hàng.",
+          "Đặt vé trong **15 ngày** ngay khi biết ngày trường xử lý, vì đồng hồ chạy từ ngày đó chứ không phải ngày bạn nhận email.",
+          "Trước khi về, hỏi văn phòng quốc tế danh sách giấy tờ cho lần quay lại: bảng điểm, xác nhận nghỉ, giấy chuẩn nhập học và thời hạn nộp."
+        ],
+        table: {
+          head: [
+            "Bước",
+            "Mốc thời gian",
+            "Ghi chú"
+          ],
+          rows: [
+            [
+              "Trường duyệt 휴학",
+              "Ngày 0",
+              "D-2 bắt đầu mất hiệu lực"
+            ],
+            [
+              "Xuất cảnh",
+              "Trong 15 ngày",
+              "Ở lại là quá hạn"
+            ],
+            [
+              "Xin visa mới",
+              "Trước ngày nhập học",
+              "Cần 표준입학허가서 mới"
+            ]
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        q: "Nghỉ học có được ở lại Hàn không?",
+        a: "Không theo diện thông thường. Konkuk ghi rõ người đang 휴학 không được cư trú tại Hàn và phải xuất cảnh trong 15 ngày; D-2 hết hiệu lực từ ngày trường xử lý."
+      },
+      {
+        q: "Nghỉ một học kỳ có mất visa không?",
+        a: "Có. D-2 gắn với việc đang học; nghỉ là mất hiệu lực, kể cả chỉ một kỳ. Muốn quay lại bạn xin visa mới, không gia hạn visa cũ."
+      },
+      {
+        q: "Bị bệnh thì có được ở lại không?",
+        a: "Có thể được xem xét, nhưng không tự động. Cẩm nang Study in Korea nêu bệnh tật, tai nạn là ngoại lệ với việc gia hạn D-2; bạn phải có giấy tờ y tế và hỏi 출입국 trước."
+      }
+    ],
+    sources: [
+      {
+        title: "Đại học Konkuk – Quy định nghỉ học tạm thời và visa D-2",
+        url: "https://www.konkuk.ac.kr/ciss/18332/subview.do"
+      },
+      {
+        title: "Study in Korea – Cẩm nang du học sinh 2021 (PDF)",
+        url: "https://cdn.studyinkorea.go.kr/public/res/guide/guideBook_ko.pdf"
+      },
+      {
+        title: "Hi Korea – Thông tin cư trú diện học tập (D-2)",
+        url: "https://www.hikorea.go.kr/info/InfoDatail.pt?CAT_SEQ=525&PARENT_ID=1275"
+      }
+    ]
+  },
+  {
+    slug: "canh-bao-hoc-vu-han-quoc",
+    category: "du-hoc",
+    title: "Bị cảnh cáo học vụ (학사경고) ở Hàn: có mất visa không và cách gỡ",
+    description: "Bị cảnh cáo học vụ (학사경고) không làm mất visa ngay, nhưng 3 lần có thể bị 제적. Đây là ngưỡng từng trường, ảnh hưởng khi gia hạn D-2 và cách gỡ điểm thực tế.",
+    date: "2026-12-07",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Bị cảnh cáo học vụ có mất visa không?",
+        paragraphs: [
+          "**Không ngay lập tức.** 학사경고 là cảnh báo của trường khi GPA học kỳ dưới ngưỡng, và bản thân nó không hủy D-2. Nhưng 3 lần cảnh cáo dẫn đến 제적, lúc đó tư cách lưu trú mới mất; mỗi lần cảnh cáo cũng làm hồ sơ gia hạn visa xấu đi."
+        ]
+      },
+      {
+        heading: "Ngưỡng cảnh cáo không giống nhau",
+        paragraphs: [
+          "Cẩm nang du học của Study in Korea ghi ngưỡng phổ biến là **1,5–2,0 trên thang 4,5**, tùy trường và tùy năm; 3 lần tích lũy thì bị 제적.",
+          "Ví dụ Yonsei: cảnh cáo khi GPA học kỳ dưới **1,75/4,3**. Vì thang khác, đừng so trực tiếp với 1,75/4,5.",
+          "Đây là ngưỡng tham chiếu, không phải chuẩn chung: mỗi trường có thể cộng thêm điều kiện riêng, nên hãy đọc đúng 학칙 của mình."
+        ]
+      },
+      {
+        heading: "Hậu quả ngay trong học kỳ sau",
+        paragraphs: [
+          "Yonsei yêu cầu sinh viên bị cảnh cáo phải được **cố vấn hoặc khoa tư vấn** và nộp giấy xác nhận thì mới được đăng ký môn kỳ tiếp theo.",
+          "JBNU cắt **3 tín chỉ** trần đăng ký của người bị cảnh cáo ở kỳ sau; CNU cũng cắt 3 tín chỉ nếu sinh viên không hoàn thành chương trình do hiệu trưởng quy định.",
+          "Học bổng cũng dễ mất: Konkuk yêu cầu tối thiểu 3,0 GPA và 12 tín chỉ mỗi kỳ, nên một kỳ sa sút là đủ mất suất."
+        ]
+      },
+      {
+        heading: "Visa: khi nào thực sự nguy hiểm",
+        paragraphs: [
+          "Gia hạn D-2 xét **học lực trung bình C (2,0)** trở lên. Cẩm nang nêu người có GPA dưới D (1,0) bị xét kỹ, và cảnh cáo học vụ được ghi là có thể gây bất lợi khi gia hạn.",
+          "Nếu bị 제적 vì 3 lần cảnh cáo, bạn mất tư cách lưu trú và phải rời Hàn hoặc đổi diện; đây là lúc visa mất thật.",
+          "Một lần cảnh cáo hiếm khi đủ để từ chối gia hạn, nhưng đừng để thành hai rồi ba."
+        ]
+      },
+      {
+        heading: "Cách gỡ điểm và thoát cảnh cáo",
+        paragraphs: [
+          "Xem điểm ngay khi công bố và xin phúc khảo trong thời hạn; lỗi nhập điểm xảy ra thật và sửa được.",
+          "Học lại môn C+ trở xuống để thay điểm, nhưng nhớ trần **A0** ở CNU. Một môn 3 tín chỉ từ F lên A0 kéo GPA hơn một môn mới điểm B+.",
+          "Kỳ sau giảm tải, dùng 계절학기 để trả nợ môn, và gặp cố vấn trước khi chọn lớp. Nếu hoàn cảnh là bệnh tật hay gia đình, xin hỗ trợ trước khi điểm sụp.",
+          "Đừng giấu cảnh cáo với văn phòng quốc tế: họ là người xử lý gia hạn visa cho bạn."
+        ],
+        table: {
+          head: [
+            "Nguồn",
+            "Ngưỡng cảnh cáo",
+            "Hậu quả"
+          ],
+          rows: [
+            [
+              "Cẩm nang Study in Korea",
+              "1,5–2,0 / 4,5",
+              "3 lần → 제적, bất lợi khi gia hạn visa"
+            ],
+            [
+              "Yonsei",
+              "1,75 / 4,3",
+              "3 lần → 제적, phải tư vấn trước khi đăng ký"
+            ],
+            [
+              "JBNU",
+              "Theo 학칙 của trường",
+              "Giảm 3 tín chỉ trần đăng ký kỳ sau"
+            ]
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        q: "Một lần bị cảnh cáo có mất visa không?",
+        a: "Không. Cảnh cáo là biện pháp học vụ, không phải quyết định xuất nhập cảnh. Rủi ro nằm ở lần gia hạn D-2 tiếp theo và ở việc tích lũy đến 3 lần."
+      },
+      {
+        q: "Ba lần cảnh cáo thì sao?",
+        a: "Bị 제적 theo quy định phổ biến. Khi đó bạn mất tư cách lưu trú và phải xuất cảnh hoặc đổi diện."
+      },
+      {
+        q: "Có xóa được cảnh cáo không?",
+        a: "Không xóa khỏi hồ sơ, nhưng GPA học kỳ sau được tính riêng. Ở Yonsei, người bị 제적 vì điểm phải chờ 2 năm mới được xin học lại."
+      }
+    ],
+    sources: [
+      {
+        title: "Đại học Yonsei – Quy định cảnh cáo học vụ và xếp loại",
+        url: "https://www.yonsei.ac.kr/sc/278/subview.do"
+      },
+      {
+        title: "Study in Korea – Cẩm nang du học sinh 2021 (PDF)",
+        url: "https://cdn.studyinkorea.go.kr/public/res/guide/guideBook_ko.pdf"
+      },
+      {
+        title: "Đại học Quốc gia Jeonbuk – Giới hạn tín chỉ với sinh viên bị cảnh cáo",
+        url: "https://bio.jbnu.ac.kr/bio/36392/subview.do"
+      },
+      {
+        title: "Đại học Konkuk – Tiêu chuẩn học bổng sinh viên quốc tế kỳ 2 năm 2026",
+        url: "https://www.konkuk.ac.kr/bbs/ciss/1486/1201615/artclView.do"
+      }
+    ]
+  },
+  {
+    slug: "luan-van-thac-si-han-quoc",
+    category: "du-hoc",
+    title: "Làm luận văn thạc sĩ ở Hàn Quốc: quy trình, tiếng Hàn, thời gian, bảo vệ",
+    description: "Thạc sĩ Hàn thường 2 năm, 24 tín chỉ và bảo vệ trước hội đồng ít nhất 3 người. Đây là điều kiện, quy trình, yêu cầu TOPIK 4 và các mốc thời gian thực tế.",
+    date: "2026-12-07",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Làm luận văn thạc sĩ ở Hàn: bức tranh tổng thể",
+        paragraphs: [
+          "Chương trình thạc sĩ Hàn thường **2 năm**, khoảng **24 tín chỉ**, cộng kỳ thi ngoại ngữ, thi tổng hợp và luận văn bảo vệ trước hội đồng **ít nhất 3 người**. Sinh viên quốc tế thường phải nộp **TOPIK 4** trước khi được đăng ký bảo vệ."
+        ]
+      },
+      {
+        heading: "Điều kiện được đăng ký bảo vệ",
+        paragraphs: [
+          "Đại học Ngoại ngữ Hankuk (HUFS) liệt kê: đăng ký từ **học kỳ 4**, đủ tín chỉ, đỗ 외국어시험 và 종합시험, hoàn thành 논문지도 I, và với sinh viên quốc tế là TOPIK 4 trở lên.",
+          "Mốc thời gian: đăng ký vào đầu tháng 3 và tháng 9; bảo vệ trong tháng 4–6 hoặc 10–12; nộp kết quả tháng 6/12; nộp file luận văn tháng 7/1.",
+          "Đây là lịch của một trường cụ thể, nhưng cấu trúc học kỳ tương tự ở phần lớn đại học Hàn."
+        ]
+      },
+      {
+        heading: "Quy trình từ ngày nhận giáo viên hướng dẫn",
+        paragraphs: [
+          "Bước đầu là chọn **지도교수** vào đầu kỳ 3 hoặc sớm hơn, rồi làm đề cương và bảo vệ đề cương (제안심사). Sau đó là các học phần 논문지도 I, II trong 1–2 kỳ.",
+          "Khi đủ điều kiện, bạn nộp đơn 학위청구논문, trường lập hội đồng, bạn bảo vệ, sửa theo góp ý, chạy kiểm tra đạo văn và nộp bản cuối cho thư viện.",
+          "HUFS còn yêu cầu **chứng nhận hoàn thành giáo dục nghiên cứu đạo đức** và bản xác nhận kiểm tra trùng lặp Turnitin; thiếu một giấy là hồ sơ bị trả."
+        ]
+      },
+      {
+        heading: "Tiếng Hàn: TOPIK 4 có đủ?",
+        paragraphs: [
+          "TOPIK 4 là ngưỡng phổ biến để được nộp luận văn, nhưng đó là ngưỡng hành chính, không phải năng lực viết học thuật. Đọc tài liệu và viết từng chương bằng tiếng Hàn là việc khác.",
+          "Nhiều khoa vẫn yêu cầu luận văn viết bằng tiếng Hàn dù chương trình giảng bằng tiếng Anh. Hỏi khoa về ngôn ngữ nộp **trước khi** chọn đề tài, đừng phát hiện ở kỳ cuối.",
+          "Cách thực tế: đọc 2–3 luận văn thạc sĩ cùng khoa, bắt chước cấu trúc và từ vựng; xin giáo viên hướng dẫn sửa từng chương thay vì viết một mạch."
+        ]
+      },
+      {
+        heading: "Thời gian, chi phí và cú trượt tốt nghiệp",
+        paragraphs: [
+          "Kế hoạch chuẩn là 4 học kỳ. Nếu chưa xong, HUFS cho **đăng ký nghiên cứu (연구등록)** để giữ tư cách thay vì đóng học phí cả kỳ.",
+          "Đừng quên gia hạn D-2 trước khi hết hạn; giấy xác nhận đang làm luận văn là một trong các giấy tờ chứng minh đang học.",
+          "Chi phí in, kiểm tra đạo văn và đi lại bảo vệ là nhỏ nhưng thật; hỏi khoa trước để không bị động."
+        ],
+        table: {
+          head: [
+            "Mốc",
+            "Thời gian (HUFS)",
+            "Việc cần làm"
+          ],
+          rows: [
+            [
+              "Chọn giáo viên hướng dẫn",
+              "Đầu kỳ 3",
+              "Thống nhất đề tài"
+            ],
+            [
+              "Đăng ký bảo vệ",
+              "Đầu tháng 3 / 9",
+              "Đủ tín chỉ, thi, 논문지도 I, TOPIK 4"
+            ],
+            [
+              "Bảo vệ",
+              "Tháng 4–6 / 10–12",
+              "Hội đồng chấm và góp ý"
+            ],
+            [
+              "Nộp bản cuối",
+              "Tháng 7 / 1",
+              "File PDF, kiểm tra đạo văn, bản in"
+            ]
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        q: "Có bắt buộc TOPIK 4 không?",
+        a: "Với sinh viên quốc tế ở nhiều trường, có. HUFS yêu cầu TOPIK 4 trở lên khi đăng ký 학위청구논문; trường khác có thể nhận chứng chỉ tiếng Anh thay thế, nên hỏi khoa."
+      },
+      {
+        q: "Có được viết luận văn bằng tiếng Anh không?",
+        a: "Tùy khoa và tùy chương trình. Nhiều khoa kỹ thuật, khoa học cho viết tiếng Anh; khoa xã hội thường yêu cầu tiếng Hàn. Xác nhận với khoa trước khi chọn đề tài."
+      },
+      {
+        q: "Chậm tốt nghiệp có mất visa không?",
+        a: "Không nếu bạn còn đăng ký học phần hoặc nghiên cứu và gia hạn D-2 đúng hạn. Hết hạn cư trú mà chưa gia hạn mới là vấn đề."
+      }
+    ],
+    sources: [
+      {
+        title: "Đại học Ngoại ngữ Hankuk – Quy trình và điều kiện nộp luận văn thạc sĩ",
+        url: "https://dep.hufs.ac.kr/gra/6528/subview.do"
+      },
+      {
+        title: "Study in Korea – Cẩm nang du học sinh 2021 (PDF)",
+        url: "https://cdn.studyinkorea.go.kr/public/res/guide/guideBook_ko.pdf"
+      },
+      {
+        title: "Hi Korea – Thông tin cư trú diện học tập (D-2)",
+        url: "https://www.hikorea.go.kr/info/InfoDatail.pt?CAT_SEQ=525&PARENT_ID=1275"
+      }
+    ]
+  },
+  {
+    slug: "van-hoa-hoc-duong-han-quoc",
+    category: "du-hoc",
+    title: "Văn hoá đại học Hàn Quốc: 선후배, 팀플, 회식 và cách nói với giáo sư",
+    description: "Văn hoá đại học Hàn Quốc xoay quanh quan hệ 선후배, bài tập nhóm 팀플, bữa ăn tập thể 회식 và cách nói kính ngữ với giáo sư. Đây là những gì bạn sẽ gặp thực tế.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Văn hoá đại học Hàn Quốc gồm những gì?",
+        paragraphs: [
+          "Ba thứ chi phối mọi ngày học: **quan hệ trên dưới theo tuổi** (선후배), **bài tập nhóm** (팀플) và **sinh hoạt tập thể** (회식, MT). Giáo sư được xưng kính ngữ, lớp học cạnh tranh, nhiều môn chấm theo thang tương đối. Hiểu ba trục này là hiểu vì sao bạn cùng lớp hành xử như vậy."
+        ]
+      },
+      {
+        heading: "선후배: người học trước là người có quyền",
+        paragraphs: [
+          "Trong một lớp, **năm nhập học quyết định thứ bậc**, không phải tuổi. Người vào trường trước là 선배 (tiền bối), bạn là 후배 (hậu bối). Người Hàn dùng tuổi để chọn cách nói, và trong trường thì ghép thêm năm học: cùng tuổi nhưng vào trước vẫn là 선배님.",
+          "Sunbae có nghĩa vụ thực tế: chỉ cách đăng ký môn, cho lại đề cũ, giới thiệu câu lạc bộ, đôi khi bao bữa đầu tiên. Hoobae đáp lại bằng cách chào trước, rót rượu bằng hai tay, nhắn tin lễ phép và không gọi thẳng tên. Đây là **trao đổi hai chiều**, không phải bắt nạt; nhưng nếu bạn chỉ nhận mà không đáp lễ, quan hệ nguội rất nhanh.",
+          "Lần đầu gặp, gọi **“선배님”** là an toàn nhất. Đừng dùng “씨” cho người hơn tuổi và đừng gọi tên trống."
+        ]
+      },
+      {
+        heading: "팀플: làm nhóm là môn học, không phải việc phụ",
+        paragraphs: [
+          "팀플 (team project) chiếm tỷ trọng lớn trong nhiều môn, đặc biệt môn chuyên ngành và lớp tiếng Anh. Nhóm thường vài người, có trưởng nhóm, họp qua KakaoTalk và chia phần theo đầu việc. Điểm nhóm có thể bị **điều chỉnh theo đóng góp cá nhân** qua phiếu đánh giá nội bộ.",
+          "Rào cản lớn nhất với du học sinh là ngôn ngữ và cách ra quyết định. Sinh viên Hàn thường bàn rất nhanh bằng tiếng Hàn rồi mới hỏi ý bạn, và câu “không sao đâu” đôi khi chỉ là phép lịch sự. Korea Herald từng ghi lại cảnh sinh viên quốc tế bị yêu cầu làm lại slide nhiều lần mà không được giải thích vì sao.",
+          "Ba việc giữ bạn khỏi bị bỏ rơi: nhận **một phần việc rõ ràng** ngay buổi họp đầu, gửi cập nhật bằng văn bản vào nhóm chat, và nói thẳng khi không hiểu. Im lặng bị đọc là không đóng góp."
+        ]
+      },
+      {
+        heading: "회식 và MT: uống là chuyện của người uống",
+        paragraphs: [
+          "회식 là bữa ăn tập thể sau giờ học, thường có rượu. Với người Hàn, ăn cùng nhau là cách **hạ thứ bậc xuống** và nói chuyện thật hơn; Korea.net mô tả hoesik như nghi thức biến đồng nghiệp thành người nhà. Ở trường, biến thể của nó là OT và MT.",
+          "MT (Membership Training) là chuyến đi **1-3 ngày** đầu năm học, thường vào tháng 4, để năm nhất làm quen khoá và câu lạc bộ. Bạn sẽ ngủ tập thể, chơi trò chơi, ăn tối cùng nhau. Không bắt buộc, nhưng đây là chỗ quan hệ lớp hình thành nhanh nhất.",
+          "Bạn có quyền từ chối rượu. Câu an toàn: “저는 술을 못 마셔요” (mình không uống được rượu), rồi nâng ly nước. Nếu bị ép, đổi chỗ hoặc về sớm; không ai tử tế lại bắt bạn uống đến mức mất kiểm soát."
+        ]
+      },
+      {
+        heading: "Nói chuyện với giáo sư: ngắn, lễ phép, có mã sinh viên",
+        paragraphs: [
+          "Giáo sư luôn là **교수님**, xưng “저” và dùng đuôi **-습니다/-요**. Đừng mở đầu bằng “안녕하세요” rồi vào thẳng yêu cầu; nêu môn, mã sinh viên, vấn đề và điều bạn đã thử.",
+          "Email nên có tiêu đề rõ: “[과목명] 질문 있습니다 – Hong Gildong 20261234”. Nội dung ngắn gọn, đính kèm file đúng tên. Nếu cần gặp, xin giờ trong office hours thay vì gõ cửa phòng. Giáo sư Hàn trả lời chậm hơn bạn nghĩ, nên hỏi trước deadline ít nhất một tuần.",
+          "Trong lớp, ngắt lời giáo sư là lỗi nặng. Giơ tay, đợi đến lượt, và nếu muốn phản biện thì mở bằng “교수님, 제가 이해한 바로는…” thay vì “아니요”."
+        ]
+      },
+      {
+        heading: "Tuần đầu nên làm gì?",
+        paragraphs: [
+          "Bốn việc nhỏ dưới đây tiết kiệm cho bạn cả học kỳ. Đừng đợi đến khi có bài tập mới bắt đầu làm quen."
+        ],
+        items: [
+          "Đi orientation khoa và ghi lại tên giáo sư, trợ giảng, lớp trưởng.",
+          "Vào nhóm chat lớp và nhóm chat khoá; thông báo thi cử thường chỉ đăng ở đó.",
+          "Kiểm tra lịch thi giữa kỳ ngay khi có syllabus, đừng đặt vé về Việt Nam quanh tuần thi.",
+          "Chọn một câu lạc bộ nhỏ để có người quen trước khi kỳ thi tới."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Sinh viên Hàn có phân biệt đối xử với du học sinh không?",
+        a: "Có trường hợp bị bỏ ngoài nhóm, nhưng phần lớn đến từ rào cản ngôn ngữ và cách làm việc nhóm, không phải ác ý. Cách xử lý thực tế là nhận việc rõ ràng, cập nhật bằng văn bản và nhờ giáo sư can thiệp nếu nhóm trưởng không phân việc."
+      },
+      {
+        q: "Không uống rượu có bị tách khỏi lớp không?",
+        a: "Không, nếu bạn vẫn đi và vẫn nói chuyện. Nói thẳng “저는 술을 못 마셔요” ngay từ đầu, nâng ly nước thay rượu, và ở lại đến khi bữa ăn kết thúc. Người Hàn khó chịu với người từ chối mà không giải thích hơn là người không uống."
+      },
+      {
+        q: "Có bắt buộc tham gia MT không?",
+        a: "Không bắt buộc. MT là hoạt động tự nguyện của khoa hoặc câu lạc bộ, có thu phí. Nếu bỏ, bạn mất một cơ hội quen khoá, nhưng không ảnh hưởng điểm hay tư cách sinh viên."
+      }
+    ],
+    sources: [
+      {
+        title: "Korea.net: 4 int'l college students give their takes on life in Korea (2025)",
+        url: "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=266579"
+      },
+      {
+        title: "Korea.net: It's hoesik time",
+        url: "https://www.korea.net/NewsFocus/People/view?articleId=121988"
+      },
+      {
+        title: "The Korea Herald: Foreign students face challenges away from home",
+        url: "https://www.koreaherald.com/article/10359191"
+      },
+      {
+        title: "Wikipedia: Membership Training in Korea",
+        url: "https://en.wikipedia.org/wiki/Membership_Training_in_Korea"
+      }
+    ]
+  },
+  {
+    slug: "phep-lich-su-o-han-quoc-du-hoc-sinh",
+    category: "du-hoc",
+    title: "Phép lịch sự ở Hàn Quốc: xưng hô, cúi chào và khi nào được dùng 반말",
+    description: "Ở Hàn Quốc, mặc định dùng kính ngữ 존댓말, cúi chào người hơn tuổi, gọi bằng chức danh kèm 님 và chỉ chuyển sang 반말 khi được người lớn tuổi cho phép khi giao tiếp.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Phép lịch sự tối thiểu ở Hàn Quốc là gì?",
+        paragraphs: [
+          "Mặc định **존댓말** với mọi người chưa thân, **cúi đầu** khi chào người hơn tuổi hoặc giáo sư, gọi bằng **chức danh + 님**, và chỉ dùng **반말** khi đối phương nói “말 놓으세요”. Một chút lịch sự đúng chỗ tiết kiệm cho bạn rất nhiều hiểu lầm về sau."
+        ]
+      },
+      {
+        heading: "Xưng hô: đừng gọi tên trống",
+        paragraphs: [
+          "Tiếng Việt cho phép gọi tên, tiếng Hàn thì không. Với người hơn tuổi, dùng **선배님, 교수님, 사장님, 부장님**; với người lạ lớn tuổi hơn nhiều, “아저씨/아주머니” nghe thân mật nhưng có thể bị coi là suồng, an toàn hơn là “저기요” khi gọi phục vụ.",
+          "“씨” thường chỉ dùng cho người ngang hàng hoặc thấp hơn, và thường không đứng một mình với tên. “너” gần như cấm với người hơn tuổi. Còn 형/누나/오빠/언니 chỉ dùng sau khi hai người đã thống nhất, nếu không sẽ bị coi là vượt tuyến.",
+          "Một ngoại lệ dễ chịu: người Hàn thường gọi bạn là “학생” hoặc tên kèm 씨 khi chưa biết tuổi. Bạn có thể đáp lại bằng “선생님” với người lạ trung tuổi, nhưng trong trường đại học thì phải là 교수님."
+        ]
+      },
+      {
+        heading: "Cúi chào: cúi bao nhiêu là đủ",
+        paragraphs: [
+          "Chào giáo sư hay người lớn: cúi **thấp và chậm**, hai tay để trước bụng, mắt nhìn xuống. Chào bạn bè: gật đầu nhẹ là đủ, cúi sâu trông kỳ. Khi bước vào phòng họp, lớp học hay nhà người khác, chào một lần rồi mới đi tiếp.",
+          "Trên điện thoại, “여보세요” là đủ; gặp trực tiếp mới cần cúi. Nếu đang ngồi mà người lớn tuổi bước vào, đứng dậy là phép lịch sự mặc định, trừ khi đang trong rạp hay trên xe.",
+          "Đừng cúi gập người 90 độ với bạn cùng tuổi: người Hàn đọc đó là sự xa cách hoặc mỉa mai, không phải kính trọng. Cúi nhẹ, nhìn thẳng và mỉm cười là đủ."
+        ]
+      },
+      {
+        heading: "반말: chỉ khi được mời",
+        paragraphs: [
+          "Người Hàn chuyển sang 반말 theo **tuổi và quan hệ**, không theo cảm giác thân thiết của bạn. Câu mời chuẩn là “우리 말 놓을까요?” hoặc “편하게 말씀하세요”. Người lớn tuổi hơn phải là người đề nghị trước; bạn không tự hạ giọng.",
+          "Cùng tuổi (동갑) cũng không tự động dùng 반말. Nếu chưa chắc, cứ 존댓말; người Hàn đánh giá cao người nước ngoài nói kính ngữ hơi quá còn hơn nói suồng.",
+          "Đừng dùng 반말 với giáo sư, nhân viên trường, người bán hàng, tài xế hay bất kỳ ai hơn tuổi. Đây là lỗi người ta nhớ lâu nhất."
+        ]
+      },
+      {
+        heading: "Tuổi Hàn Quốc đã đổi từ 2023",
+        paragraphs: [
+          "Từ **28/6/2023**, Hàn Quốc dùng tuổi quốc tế trong giấy tờ và hợp đồng, nên “tuổi Hàn” hơn 1-2 tuổi chỉ còn trong đời sống thường ngày. Vẫn hỏi tuổi khi mới quen là bình thường, vì nó quyết định cách xưng hô.",
+          "Khi được hỏi, trả lời thẳng: “저는 2004년생이에요” (mình sinh năm 2004). Đừng hỏi tuổi người hơn tuổi trước mặt đông người, và đừng đoán tuổi qua ngoại hình.",
+          "Bảng dưới đây tổng hợp các cách gọi an toàn nhất cho những tình huống bạn gặp hằng ngày. Khi phân vân, cứ chọn cách lịch sự hơn."
+        ],
+        table: {
+          head: [
+            "Tình huống",
+            "Nên gọi",
+            "Ghi chú"
+          ],
+          rows: [
+            [
+              "Giáo sư",
+              "교수님",
+              "Luôn kính ngữ, kể cả khi giáo sư trẻ"
+            ],
+            [
+              "Anh/chị khoá trên",
+              "선배님",
+              "Kể cả cùng tuổi"
+            ],
+            [
+              "Bạn cùng lớp đã thân",
+              "Tên + 씨 hoặc 반말",
+              "Sau khi cả hai thống nhất"
+            ],
+            [
+              "Người lạ gọi phục vụ",
+              "저기요",
+              "Đừng “아저씨” với người trẻ"
+            ],
+            [
+              "Sếp, quản lý",
+              "사장님, 부장님",
+              "Chức danh + 님"
+            ],
+            [
+              "Em khoá dưới",
+              "후배, tên",
+              "Gọi tên được, nhưng vẫn lịch sự"
+            ]
+          ]
+        }
+      }
+    ],
+    faq: [
+      {
+        q: "Gọi giáo sư đại học là “선생님” được không?",
+        a: "Không sai về ngữ pháp nhưng thiếu chính xác. Ở đại học Hàn, giảng viên được gọi là 교수님; 선생님 dành cho giáo viên phổ thông hoặc người hướng dẫn trong trung tâm. Dùng 교수님 trong email, trong lớp và khi giới thiệu."
+      },
+      {
+        q: "Nói sai kính ngữ có bị đánh giá xấu không?",
+        a: "Đừng lo lỗi ngữ pháp; người Hàn nhớ cách bạn xưng hô hơn. Sai đuôi câu không sao, nhưng gọi tên trống hoặc dùng 반말 với người hơn tuổi mới là lỗi nặng. Khi không chắc, dùng 존댓말."
+      },
+      {
+        q: "Bao lâu thì được dùng 반말 với bạn Hàn?",
+        a: "Không có mốc thời gian. Người Hàn thường mất vài tháng mới đề nghị “말 놓자”, và họ đề nghị trước. Nếu bạn thân thiết mà họ vẫn dùng 존댓말, cứ giữ 존댓말; đừng tự chuyển trước."
+      }
+    ],
+    sources: [
+      {
+        title: "Korea.net: 4 key points to remember when learning Korean",
+        url: "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=209368"
+      },
+      {
+        title: "Korea.net: Koreans to get 1-2 years younger under revised age system (2023)",
+        url: "https://www.korea.net/NewsFocus/policies/view?articleId=234677"
+      },
+      {
+        title: "Practice Korean: When to use honorifics",
+        url: "https://practice-korean.com/grammar/when-use-honorifics"
+      }
+    ]
+  },
+  {
+    slug: "ket-ban-voi-nguoi-han-quoc",
+    category: "du-hoc",
+    title: "Kết bạn với người Hàn Quốc: bốn kênh hiệu quả và lỗi hay gặp",
+    description: "Kết bạn với người Hàn khó vì rào cản ngôn ngữ và thói quen chơi theo nhóm. Câu lạc bộ, buddy, trao đổi ngôn ngữ và lớp học là bốn kênh hiệu quả và bền nhất.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Kết bạn với người Hàn có khó không?",
+        paragraphs: [
+          "Khó hơn bạn nghĩ, nhưng không phải vì người Hàn lạnh nhạt. Họ **lịch sự và giữ khoảng cách** với người mới, chơi theo nhóm đã hình thành từ lâu, và ngại nói tiếng Anh. Cái bạn cần là **gặp lại cùng một người nhiều lần** trong một hoạt động có lý do tồn tại."
+        ]
+      },
+      {
+        heading: "Vì sao khó: ba rào cản thật",
+        paragraphs: [
+          "Rào cản đầu tiên là ngôn ngữ. Khi bạn nói tiếng Hàn chậm, người Hàn có xu hướng chuyển sang tiếng Anh hoặc rút khỏi cuộc nói chuyện; nhiều du học sinh kể lại đúng trải nghiệm này với Korea Herald.",
+          "Rào cản thứ hai là nhóm bạn đã kín. Người Hàn thường giữ nhóm bạn cũ từ trước đại học và chỉ mở rộng chậm. Trong bài tập nhóm, sinh viên quốc tế dễ bị giao phần trình bày rồi bị sửa đi sửa lại mà không được giải thích.",
+          "Rào cản thứ ba là cách nói gián tiếp. Korea.net dẫn lời một sinh viên Nga: ở Hàn, nếu không thích điều gì, người ta không nói thẳng. Vì vậy “để mình xem đã” thường có nghĩa là không, và bạn cần đọc im lặng, không chỉ đọc câu trả lời."
+        ]
+      },
+      {
+        heading: "Bốn kênh hiệu quả nhất",
+        paragraphs: [
+          "Chọn kênh có **hoạt động lặp lại hằng tuần**, không phải kênh có nhiều người Hàn nhất. Bốn kênh dưới đây giữ bạn gặp cùng một nhóm đủ lâu để thành quen."
+        ],
+        items: [
+          "**동아리 (câu lạc bộ)** — nhóm nhỏ, có sinh hoạt cố định, có tiền bối chỉ dẫn. Đây là kênh nhanh nhất nhưng cần cam kết vài tháng.",
+          "**Buddy hoặc mentor program** — trường ghép bạn với sinh viên Hàn. SNU Buddy nổi tiếng với Buddy Matching; Yonsei có Mentors Club từ năm 2002.",
+          "**Trao đổi ngôn ngữ** — một người Hàn muốn học tiếng Việt, bạn muốn học tiếng Hàn. Hiệu quả nếu có lịch cố định, không hiệu quả nếu chỉ nhắn tin.",
+          "**Lớp học và CLB quốc tế** — lớp tiếng Hàn, lớp chuyên ngành có bài tập nhóm, hoặc hội sinh viên Việt Nam tại trường."
+        ]
+      },
+      {
+        heading: "Trao đổi ngôn ngữ: đừng biến đối phương thành gia sư miễn phí",
+        paragraphs: [
+          "Một buổi chuẩn nên chia **30-60 phút tiếng Hàn, 30-60 phút tiếng Việt**, có chủ đề chuẩn bị trước. Đừng để buổi nào cũng biến thành bạn hỏi ngữ pháp và họ trả lời.",
+          "Sửa lỗi cho nhau nhưng đừng sửa từng câu; chọn 3-5 lỗi lặp lại rồi ghi ra giấy. Kết thúc bằng việc ăn uống hoặc đi bộ, vì quan hệ Hàn hình thành trong lúc ăn chứ không trong lớp.",
+          "Nếu bạn chỉ muốn luyện miễn phí, hãy nói rõ ngay từ đầu. Người Hàn coi trọng sự cân bằng; một bên nhận mãi sẽ bị cắt liên lạc."
+        ]
+      },
+      {
+        heading: "Sáu lỗi thường gặp",
+        paragraphs: [
+          "Những lỗi này không phải vô lễ, nhưng đủ để bạn bị xếp vào nhóm “khó thân”. Phần lớn đến từ việc áp kinh nghiệm ở nhà lên người Hàn."
+        ],
+        items: [
+          "Chỉ chơi với người Việt trong giờ nghỉ, rồi than không có bạn Hàn.",
+          "Kỳ vọng tình bạn giống phim Hàn: thân ngay sau một lần gặp.",
+          "Hỏi tuổi, lương, điểm số ngay lần đầu, trước khi đủ thân.",
+          "Từ chối lời mời ba lần liên tiếp; người Hàn hiểu đó là bạn không muốn chơi.",
+          "Nhắn tin mãi không trả lời, hoặc trả lời sau hai ngày mà không giải thích.",
+          "Không nhận ra tín hiệu gián tiếp và tiếp tục thuyết phục khi họ đã nói “khó quá”."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Người Hàn có thích người nước ngoài nói tiếng Hàn không?",
+        a: "Có, kể cả khi bạn nói sai. Điều họ khó chịu là người nước ngoài sống nhiều năm mà không thử nói tiếng Hàn. Một câu chào, một câu cảm ơn đúng ngữ cảnh đã tạo thiện cảm hơn là nói tiếng Anh trôi chảy."
+      },
+      {
+        q: "Có nên rủ người Hàn đi ăn riêng không?",
+        a: "Nên, nhưng rủ theo nhóm trước. Người Hàn thấy an toàn hơn khi đi 3-4 người, sau vài lần mới đi riêng. Chọn quán bạn biết giá và món, đừng để họ phải chọn hộ."
+      },
+      {
+        q: "Mất bao lâu mới thành bạn thân với người Hàn?",
+        a: "Thường vài tháng, tính bằng số lần gặp chứ không bằng số tin nhắn. Người Hàn gọi ai đó là “친한 친구” sau khi đã ăn uống, đi chơi và trải qua ít nhất một việc khó cùng nhau."
+      }
+    ],
+    sources: [
+      {
+        title: "SNU Office of Global Affairs: Student Organizations",
+        url: "https://oga.snu.ac.kr/isss/campus-life/student-organizations"
+      },
+      {
+        title: "The Korea Herald: Foreign students face challenges away from home",
+        url: "https://www.koreaherald.com/article/10359191"
+      },
+      {
+        title: "Korea.net: 4 int'l college students give their takes on life in Korea (2025)",
+        url: "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=266579"
+      },
+      {
+        title: "Yonsei Global Service Center: Student Clubs",
+        url: "https://gosc.yonsei.ac.kr/gosc/programs/club.do"
+      }
+    ]
+  },
+  {
+    slug: "cau-lac-bo-truong-han-quoc",
+    category: "du-hoc",
+    title: "Câu lạc bộ trong trường Hàn Quốc: loại nào, cách tham gia, lợi ích thật",
+    description: "Câu lạc bộ đại học Hàn Quốc (동아리) tuyển thành viên đầu mỗi học kỳ tại club fair, gồm CLB chuyên ngành, thể thao, nghệ thuật và CLB riêng cho du học sinh.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "동아리 là gì và có bắt buộc không?",
+        paragraphs: [
+          "동아리 là câu lạc bộ sinh viên, **không bắt buộc** nhưng là trục chính của đời sống đại học Hàn. Trường tổ chức **club fair** đầu mỗi học kỳ để các CLB tuyển thành viên. Tham gia một CLB là cách nhanh nhất để có tiếng Hàn và một nhóm bạn cố định."
+        ]
+      },
+      {
+        heading: "Các loại câu lạc bộ",
+        paragraphs: [
+          "Mỗi trường có rất nhiều CLB, chia theo nhóm. Yonsei liệt kê sáu nhóm chính: biểu diễn, hoạt động xã hội, tôn giáo, nghệ thuật sáng tạo, thể thao, học thuật và văn hoá.",
+          "Đừng chỉ nhìn tên CLB. Cùng là “học thuật” nhưng có CLB họp mỗi tuần và có CLB chỉ hoạt động một lần mỗi học kỳ; hỏi thẳng tần suất sinh hoạt trước khi đóng phí."
+        ],
+        table: {
+          head: [
+            "Nhóm CLB",
+            "Ví dụ",
+            "Phù hợp với"
+          ],
+          rows: [
+            [
+              "Chuyên ngành, học thuật",
+              "CLB kinh tế, lập trình, luật",
+              "Người muốn học thêm ngoài lớp"
+            ],
+            [
+              "Thể thao",
+              "Bóng đá, leo núi, judo, bơi",
+              "Người muốn vận động và có bạn nhanh"
+            ],
+            [
+              "Nghệ thuật, biểu diễn",
+              "Ban nhạc, nhảy, hợp xướng, nhiếp ảnh",
+              "Người có sở thích sẵn"
+            ],
+            [
+              "Tôn giáo, tình nguyện",
+              "CLB Phật giáo, Công giáo, tình nguyện",
+              "Người muốn hoạt động cộng đồng"
+            ],
+            [
+              "Quốc tế, du học sinh",
+              "Mentors Club, Yonsei Global, SNU Buddy",
+              "Du học sinh mới, tiếng Hàn còn yếu"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Cách tham gia: club fair, đơn, phỏng vấn",
+        paragraphs: [
+          "Cửa chính là **club fair** đầu học kỳ, thường ở sân trường hoặc hội trường sinh viên. Bạn đi từng bàn, để lại số điện thoại, rồi được mời đến buổi giới thiệu. Một số CLB lớn tuyển qua đơn online và phỏng vấn ngắn.",
+          "CLB lớn thường yêu cầu **cam kết ít nhất hai học kỳ**; Yonsei ghi rõ điều này với các CLB chuyên ngành. Nếu bạn chỉ trao đổi một kỳ, chọn CLB dưới văn phòng quốc tế hoặc CLB du học sinh.",
+          "Có phí hội viên, dùng cho ăn uống và hoạt động. Hỏi rõ trước khi nộp; đừng coi khoản này là bắt buộc ở mọi CLB."
+        ]
+      },
+      {
+        heading: "Lợi ích thật và cái giá phải trả",
+        paragraphs: [
+          "Lợi ích rõ nhất là **tiếng Hàn hội thoại**: bạn nghe cùng một nhóm nói mỗi tuần, học từ lóng và cách nói đùa mà lớp học không dạy. Thứ hai là mạng lưới: tiền bối trong CLB thường chỉ cách chọn môn, xin thực tập, tìm nhà.",
+          "Cái giá là thời gian. Một CLB biểu diễn có thể chiếm 2-3 buổi tối mỗi tuần, đúng vào mùa thi. Chọn **một, tối đa hai CLB**, và nói rõ lịch của bạn ngay từ đầu.",
+          "Đừng tham gia chỉ để ghi vào CV. Người phỏng vấn Hàn hỏi bạn đã làm gì trong CLB, không hỏi bạn thuộc bao nhiêu CLB."
+        ]
+      },
+      {
+        heading: "CLB dành riêng cho du học sinh",
+        paragraphs: [
+          "Hầu hết trường lớn đều có tổ chức riêng cho sinh viên quốc tế. SNU có SISA (thành lập tháng 3/2007), SNU Buddy chuyên ghép đôi sinh viên Hàn với sinh viên quốc tế, và ISO đại diện sinh viên các nước.",
+          "Yonsei có Mentors Club (từ 2002) và Yonsei Global (từ 2003) dưới văn phòng quốc tế; ngoài ra có hội sinh viên Việt Nam VSAY. Đây là điểm vào dễ nhất nếu tiếng Hàn của bạn chưa đủ để thi tuyển vào CLB chuyên ngành.",
+          "Điểm yếu của CLB du học sinh là bạn dễ ở trong “ốc đảo” tiếng Anh. Dùng nó làm bàn đạp trong một học kỳ, rồi chuyển sang một CLB Hàn."
+        ]
+      },
+      {
+        heading: "Mẹo để không bị rơi lại",
+        paragraphs: [
+          "CLB tan rã vì thành viên im lặng, không vì thiếu người giỏi. Năm việc dưới đây giữ bạn ở lại nhóm sau khi hết tuần đầu hào hứng."
+        ],
+        items: [
+          "Đến đều trong 4 tuần đầu; đây là giai đoạn nhóm hình thành thói quen.",
+          "Nhận một việc nhỏ như điểm danh, chụp ảnh, giữ nhóm chat.",
+          "Học 20 từ vựng chuyên ngành của CLB trước buổi họp thứ hai.",
+          "Đi ăn sau buổi sinh hoạt; đó là lúc quan hệ thật hình thành.",
+          "Nếu bận, báo trước thay vì biến mất."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Không giỏi tiếng Hàn có vào được CLB không?",
+        a: "Được, với CLB thể thao, tình nguyện và CLB du học sinh. CLB biểu diễn hoặc học thuật thường phỏng vấn bằng tiếng Hàn và cần bạn theo được buổi họp. Cách thực tế là vào CLB du học sinh một kỳ, học tiếng, rồi chuyển."
+      },
+      {
+        q: "Tham gia CLB có mất phí không?",
+        a: "Phần lớn có phí hội viên, cộng thêm tiền ăn uống trong các buổi sinh hoạt. Hỏi rõ mức phí và lịch sinh hoạt trước khi đóng tiền; CLB tốt luôn trả lời được hai câu này."
+      },
+      {
+        q: "CLB có ảnh hưởng đến điểm số không?",
+        a: "Không tính vào GPA. Nhưng CLB tiêu tốn thời gian đúng vào tuần thi, nên nếu học kỳ đầu bạn còn yếu tiếng Hàn, hãy chọn CLB nhẹ hoặc chờ đến học kỳ hai."
+      }
+    ],
+    sources: [
+      {
+        title: "Yonsei Global Service Center: Student Clubs",
+        url: "https://gosc.yonsei.ac.kr/gosc/programs/club.do"
+      },
+      {
+        title: "SNU Office of Global Affairs: Student Organizations",
+        url: "https://oga.snu.ac.kr/isss/campus-life/student-organizations"
+      },
+      {
+        title: "Wikipedia: Student and university culture in South Korea",
+        url: "https://en.wikipedia.org/wiki/Student_and_university_culture_in_South_Korea"
+      }
+    ]
+  },
+  {
+    slug: "thi-giua-ky-o-han-quoc",
+    category: "du-hoc",
+    title: "Thi giữa kỳ ở Hàn Quốc: lịch, hình thức và cách ôn theo thang điểm",
+    description: "Thi giữa kỳ thường vào tuần 7-8, cuối kỳ tuần 15-16. Hình thức gồm trắc nghiệm, tự luận, thuyết trình; điểm nhiều môn tính tương đối trên thang 4.5 hoặc 4.3.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Thi giữa kỳ và cuối kỳ ở Hàn diễn ra thế nào?",
+        paragraphs: [
+          "Thi giữa kỳ thường rơi vào **tuần 7-8** của học kỳ 16 tuần, thi cuối kỳ ở **tuần 15-16**. Hình thức tuỳ môn: trắc nghiệm, tự luận, thuyết trình hoặc bài tập lớn. Điểm nhiều môn tính theo **thang tương đối**, nên thứ hạng trong lớp quan trọng ngang điểm tuyệt đối."
+        ]
+      },
+      {
+        heading: "Lịch thi: nhìn vào tuần 8 và tuần 16",
+        paragraphs: [
+          "Học kỳ 2 năm 2026 của Đại học Hàn Quốc (KU) khai giảng 1/9, thi giữa kỳ **20-26/10**, thi cuối kỳ **14-18/12**, kết thúc học kỳ ngày 18/12 đúng tuần thứ 16. Đây là khung thời gian điển hình của đại học Hàn, không phải ngoại lệ.",
+          "Lịch từng môn do giảng viên công bố trong syllabus, có môn thi sớm hơn hoặc thi tại lớp. Đừng đặt vé về Việt Nam quanh tuần 7-8 và tuần 15-16; vé rẻ mua sớm thường đúng vào mùa thi.",
+          "Trước mỗi kỳ thi, thư viện và các quán học 24/7 chật kín. Sinh viên Hàn thường bắt đầu ôn tập trung **khoảng hai tuần trước ngày thi**, đúng như sinh viên quốc tế kể lại với Korea.net."
+        ]
+      },
+      {
+        heading: "Bốn hình thức thi phổ biến",
+        paragraphs: [
+          "Không phải môn nào cũng thi viết. Hỏi giảng viên từ tuần đầu để biết mình đang chuẩn bị cho cái gì."
+        ],
+        items: [
+          "**객관식 (trắc nghiệm)** — môn đại cương, lớp đông; điểm chia đều, sai một câu mất một phần.",
+          "**서술형 (tự luận)** — môn chuyên ngành; viết theo luận điểm, dẫn lý thuyết trong bài giảng, không học thuộc lòng.",
+          "**발표/과제 (thuyết trình, bài tập lớn)** — thay cho hoặc cộng vào bài thi; chấm theo tiêu chí phát trước.",
+          "**Open-book hoặc thi miệng** — ít gặp nhưng có ở lớp thảo luận và lớp ngoại ngữ; thi miệng thường vài phút mỗi người."
+        ]
+      },
+      {
+        heading: "Thang điểm 4.5, không phải 4.0",
+        paragraphs: [
+          "Đại học Hàn Quốc (KU) dùng thang **4.5** với A+ = 4.50, còn Yonsei dùng thang **4.3** với A+ = 4.3. Vì vậy cùng một điểm GPA, quy đổi sang hệ 4.0 sẽ khác nhau; đừng so sánh trực tiếp giữa hai trường.",
+          "Phần lớn môn đại cương chấm **tương đối**: tại KU, A+ và A cộng lại tối đa 35% lớp, A đến B tối đa 70%, và ít nhất 30% lớp nhận C trở xuống. Nghĩa là điểm của bạn phụ thuộc vào điểm của người ngồi cạnh.",
+          "Có môn chấm tuyệt đối, thường là lớp nhỏ hoặc lớp tiếng Anh. Syllabus ghi rõ môn nào tương đối, môn nào tuyệt đối; đây là thông tin quan trọng hơn tên môn.",
+          "Cảnh báo học vụ: KU gửi cảnh báo khi GPA học kỳ dưới **1.75**, và ba học kỳ liên tiếp bị cảnh báo thì bị xoá khỏi danh sách sinh viên. Hướng dẫn du học của Study in Korea ghi ngưỡng phổ biến là 1.5-2.0 trên 4.5 tuỳ trường."
+        ],
+        table: {
+          head: [
+            "Hạng mục",
+            "Đại học Hàn Quốc (KU)",
+            "Yonsei"
+          ],
+          rows: [
+            [
+              "Thang điểm",
+              "4.5",
+              "4.3"
+            ],
+            [
+              "Điểm A+",
+              "4.50",
+              "4.3"
+            ],
+            [
+              "Tỷ lệ A+/A tối đa (môn đại cương)",
+              "35%",
+              "—"
+            ],
+            [
+              "Ngưỡng cảnh báo học vụ",
+              "GPA dưới 1.75",
+              "—"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Cách ôn trong 10 ngày cuối",
+        paragraphs: [
+          "Bắt đầu từ **syllabus và bài giảng**, không phải từ sách. Giảng viên Hàn thường ra đề trong phạm vi đã nhấn mạnh trên lớp; ghi chú của bạn chính là đề cương ôn.",
+          "Xin **족보** (đề thi cũ) từ tiền bối trong câu lạc bộ hoặc nhóm chat khoá. Đừng học thuộc đáp án; dùng đề cũ để biết dạng câu và phân bổ thời gian.",
+          "Học nhóm 3-4 người, mỗi người dạy lại một chương. Cách này hiệu quả với môn tự luận vì buộc bạn nói ra lập luận. Và ngủ đủ; bài thi viết dài không tha cho người thức trắng."
+        ]
+      },
+      {
+        heading: "Sai lầm làm mất điểm oan",
+        paragraphs: [
+          "Những lỗi này phổ biến hơn bạn tưởng, và đều sửa được từ tuần đầu. Danh sách dưới là thứ nên kiểm tra trước mỗi kỳ thi."
+        ],
+        items: [
+          "Không đọc syllabus nên không biết bài thi chiếm bao nhiêu phần trăm.",
+          "Nghỉ quá số buổi cho phép; nhiều môn trừ điểm chuyên cần trước khi chấm bài.",
+          "Nộp bài muộn vài phút vì hệ thống đóng đúng giờ.",
+          "Chép nguyên văn tài liệu mà không ghi nguồn, bị tính là đạo văn.",
+          "Không hỏi giảng viên phạm vi ôn tập, dù office hours mở cho cả lớp."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Thi giữa kỳ có bắt buộc không?",
+        a: "Tuỳ môn. Phần lớn môn đại cương có thi giữa kỳ, nhưng có môn chỉ thi cuối kỳ hoặc thay bằng bài tập lớn. Syllabus là nguồn duy nhất đúng; đừng nghe theo khoá trước vì giảng viên có thể đổi cách chấm."
+      },
+      {
+        q: "Điểm A+ ở đại học Hàn khó đến mức nào?",
+        a: "Khó vì trần tương đối, không vì đề quá khó. Tại KU, A+ và A cộng lại tối đa 35% lớp môn đại cương, nên bạn phải nằm trong nhóm dẫn đầu. Lớp nhỏ hoặc môn chấm tuyệt đối dễ thở hơn."
+      },
+      {
+        q: "Được mang tài liệu vào phòng thi không?",
+        a: "Chỉ khi syllabus ghi open-book. Mặc định là không, kể cả một tờ ghi chú. Nếu không rõ, hỏi giảng viên trước một tuần; mang tài liệu vào phòng thi không được phép là lỗi nghiêm trọng nhất trong danh sách."
+      }
+    ],
+    sources: [
+      {
+        title: "Korea University: 2026-2 undergraduate academic schedule",
+        url: "https://info.korea.edu/en_info/guide/under_schedule.do"
+      },
+      {
+        title: "Korea University: Grades overview (4.5 scale, relative evaluation)",
+        url: "https://registrar.korea.edu/eduinfo_en/info/grade_overview.do"
+      },
+      {
+        title: "Yonsei University: Grading System (4.3 scale)",
+        url: "https://yonsei.ac.kr/en_sc/2274/subview.do"
+      },
+      {
+        title: "Korea.net: 4 int'l college students give their takes on life in Korea (2025)",
+        url: "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=266579"
+      }
+    ]
   }
 
 ];
