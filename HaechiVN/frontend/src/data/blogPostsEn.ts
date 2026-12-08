@@ -1783,6 +1783,327 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEn> = {
       }
     ]
   },
+  "thi-cu-han-quoc-va-ai": {
+    "title": "Korea's 2026 CSAT: 111 cheating cases and a minister's exit",
+    "description": "Korea's 2026 수능 (CSAT) logged 111 device violations, smart glasses included, and the minister resigned. What happened, and what TOPIK sitters should know.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Korea's 2026 university entrance exam, the **수능** (CSAT), held on **19/11/2026**, recorded **111 cases of electronic-device rule violations**. That is an unprecedented number, and most were not caught by invigilators' eyes but by a nationwide emergency alert system.",
+          "The fallout was political: **Education Minister Choi Kyo-jin (최교진) resigned on 22/11**, taking responsibility for not being ready for a wave of cheating with AI devices."
+        ]
+      },
+      {
+        "heading": "How were the 111 violations found?",
+        "paragraphs": [
+          "The figures, published on 20/11, are broken down by detection method, and the notable part is that most cases surfaced through an **emergency text message** sent to every phone in the exam area, forcing any connected device to emit sound."
+        ],
+        "table": {
+          "head": [
+            "Detection method",
+            "Cases",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Nationwide emergency text message",
+              "54",
+              "Sent in three waves during exam hours"
+            ],
+            [
+              "Wi-Fi scanning and other measures",
+              "52",
+              "Not every device gives itself away"
+            ],
+            [
+              "Caught in the act",
+              "5",
+              "Smart glasses, tiny cameras, wireless earbuds"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Why are smart glasses so hard to block?",
+        "paragraphs": [
+          "Since October 2026, the Ministry of Education and the 평가원 (KICE) have issued guidance **banning smart glasses** from exam rooms, plus training material for invigilators on spotting devices. Invigilators are told to check candidates' **glasses frames** and even their **shirt buttons**.",
+          "But today's smart glasses look almost identical to ordinary glasses, and pinhole cameras and bone-conduction earbuds can be hidden in hair or under a collar. A pair of glasses with a camera and a network connection is enough to send the paper out and receive answers back within seconds — faster than any traditional form of cheating."
+        ]
+      },
+      {
+        "heading": "Pressure from two earlier cases",
+        "paragraphs": [
+          "On **15/11**, the top scorer in the tax accounting exam admitted to cheating. That case is the main reason public opinion demanded device screening be extended to every national exam, not just the 수능.",
+          "Days later, a top scorer in the LEET (law school admission test) was suspected of using AI, promised a livestream to rebut the claim, and was then found to have died. The story moved the debate over AI in exams from a technical question to one about ethics and the psychological pressure on candidates."
+        ]
+      },
+      {
+        "heading": "What does this mean for TOPIK test-takers?",
+        "paragraphs": [
+          "TOPIK is not a national entrance exam, but its rules on prohibited items are already strict: bringing an electronic device into the test room can get you **banned from the exam for up to 5 years**. Korea's general direction after November 2026 is tighter screening at every exam with legal weight."
+        ],
+        "items": [
+          "**Leave your phone where instructed** before you enter the room, even if it is switched off.",
+          "**No smartwatch, camera glasses or wireless earbuds** — even the tiny ones.",
+          "**Read the notice from your test operator** (IIG Vietnam for candidates in Vietnam, NIIED for candidates in Korea).",
+          "**Remember that TOPIK moves to AI** for item writing and scoring from 2029, so device rules will keep changing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are 111 violations a lot?",
+        "a": "Very many compared with previous years, and more importantly the **detection method**: most came from emergency messages rather than invigilators spotting them, so the real number could be higher."
+      },
+      {
+        "q": "Is a phone that is switched off still a problem in the exam room?",
+        "a": "Yes. The rule counts **carrying the device**, not whether it is on. At TOPIK, bringing an electronic device can mean a ban of up to 5 years."
+      },
+      {
+        "q": "Did the minister's resignation cancel the exam?",
+        "a": "No. The 수능 was completed on 19/11 and scores were released on schedule. The resignation was about responsibility for preparation, not the exam result."
+      }
+    ]
+  },
+  "topik-cau-noi-du-hoc-viec-lam": {
+    "title": "TOPIK is not just a test: visas, scholarships and jobs in Korea",
+    "description": "TOPIK level 4 is becoming a key threshold: a visa plan that waives proof of funds, up to 3 years of job-seeking time, university scholarships and E-7-4 points.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Most Korean learners think of TOPIK as something you fill into an application. But in Korea a TOPIK level is **administrative currency**: it converts into paperwork, residence time and even tuition money. The latest news from October 2026 shows the trend strengthening."
+        ]
+      },
+      {
+        "heading": "The 2026 visa plan: TOPIK 4급 waives proof of funds",
+        "paragraphs": [
+          "On **7/10/2026**, Korea's Ministry of Justice announced a study-abroad visa reform plan built around **strict screening up front, flexible management afterwards**. The headline for Vietnamese applicants: students with **TOPIK 4급** or a completed **KIIP level 4** would be **exempt from submitting proof of funds** when applying for a study visa.",
+          "The plan also proposes splitting post-graduation job-seeking time (the **D-10** visa) by Korean proficiency, up to **3 years**, and revising part-time work rules for students. To be clear: this is **a plan in rollout**, with many items still awaiting detailed guidance — not a rule that applies from today."
+        ]
+      },
+      {
+        "heading": "Which TOPIK level is good for what?",
+        "paragraphs": [
+          "Higher is not automatically better for everything; each threshold opens a different set of rights. The table below covers the levels most often used in study and work applications."
+        ],
+        "table": {
+          "head": [
+            "Level",
+            "Used for"
+          ],
+          "rows": [
+            [
+              "**TOPIK 2급**",
+              "Minimum requirement for admission at many schools (varies by school)"
+            ],
+            [
+              "**TOPIK 3급**",
+              "Studying a degree in Korean at most universities; some university scholarships"
+            ],
+            [
+              "**TOPIK 4급**",
+              "The threshold in the new visa plan: no proof of funds; bigger university scholarships; many master's programmes"
+            ],
+            [
+              "**TOPIK 5-6급**",
+              "Full or partial university scholarships, teaching assistantships, office jobs"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How does TOPIK open up scholarships?",
+        "paragraphs": [
+          "The **GKS** government scholarship does not require TOPIK at application, but **university scholarships** almost always scale with TOPIK level: each level adds a tuition discount, and many schools keep that rate in later terms if your grades hold.",
+          "So the cheapest strategy for a beginner is to **reach level 4 before applying**, rather than applying with level 3 and paying full tuition in the first year."
+        ]
+      },
+      {
+        "heading": "How does TOPIK open up jobs?",
+        "paragraphs": [
+          "For skilled-worker visas, **E-7-4** uses a points system in which **Korean proficiency is one scoring item** alongside age, experience and skill. For graduates, D-10 is the job-seeking window, and the new plan is considering extending it for people with better Korean.",
+          "One threshold few people notice: **KIIP level 4** (the social integration programme) is treated as equivalent to TOPIK 4급 in many policies, and for people planning to settle long term it also adds points."
+        ]
+      },
+      {
+        "heading": "A realistic path to level 4",
+        "paragraphs": [
+          "TOPIK II scores the total of three sections — listening, reading and writing; **level 4 is 150/300**. From zero, a learner putting in 1-1.5 hours a day consistently usually needs **6-9 months**; someone who already has level 2 gets there much faster."
+        ],
+        "items": [
+          "**Vocabulary and grammar**: build to around 3,000 words plus intermediate grammar, reviewed with spaced-repetition cards.",
+          "**Listening and reading**: practise real past papers by sitting, fixing what you get wrong instead of grinding through everything.",
+          "**Writing**: questions 51-54 are where marks are most easily lost; practise hitting the required length first, then the content.",
+          "**Test calendar**: 2026 has 6 PBT sittings, 6 IBT sittings and 3 말하기 (speaking) sittings; pick one and count backwards to plan your study."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I not get a study visa without TOPIK level 4?",
+        "a": "You can. The proof-of-funds exemption is only **a proposed option** for people with TOPIK 4급; everyone else still submits financial documents as now."
+      },
+      {
+        "q": "Can TOPIK level 3 get a university scholarship?",
+        "a": "Yes, but the discount is usually smaller than at level 4 and depends on the school. Many schools set scholarships by level table, so one level can mean tens of percent of tuition."
+      },
+      {
+        "q": "How is IBT different from PBT?",
+        "a": "PBT is paper-based at a test centre, IBT is computer-based. The content and score scale are the same; IBT has more sittings but a different fee and fewer test centres."
+      }
+    ]
+  },
+  "k-pop-va-ai-bai-hat-dung-nhat": {
+    "title": "An AI-made song tops Inkigayo: what K-pop is arguing about",
+    "description": "An AI track took first place on SBS's Inkigayo chart. The show responded, artists spoke out, and the fight is over copyright, training data and chart rules.",
+    "sections": [
+      {
+        "paragraphs": [
+          "In early December 2026, a track made with **generative AI** took **first place** on the chart of **Inkigayo**, SBS's music show. The song is **The Adult I Dreamed Of**, under the artist name **MEOMURU**.",
+          "Inkigayo's production team then issued a statement: the chart counts only songs **officially released on domestic streaming platforms**, and they **are not in a position to exclude a specific song**."
+        ]
+      },
+      {
+        "heading": "Why did fans react so strongly?",
+        "paragraphs": [
+          "The reason is not hatred of AI but **inconsistent standards**. Viewers pointed out that **film OSTs** have been excluded from the chart race before, while an AI song was not. To fans, that means the rules are being applied case by case."
+        ]
+      },
+      {
+        "heading": "What do real artists say?",
+        "paragraphs": [
+          "**Kim Jae-jung**, a former member of TVXQ!, reacted sharply on social media: he said he felt **for the people who really sweat and work on stage**, and asked whether Korea needs to hand a Nobel Prize to a machine.",
+          "It is not the first time Korean artists have spoken out about AI. But it is the first time an AI song has topped a chart **run by a broadcaster** — the level that year-end awards and advertising contracts depend on."
+        ]
+      },
+      {
+        "heading": "The three real arguments underneath",
+        "paragraphs": [
+          "Setting emotion aside, there are three technical questions Korea has no answer to:"
+        ],
+        "items": [
+          "**Training data**: whose voices and recordings the AI learned from, and whether permission was given.",
+          "**Copyright**: who the author of an AI-made song is, and who collects the royalties.",
+          "**Chart standards**: if the only criterion is official release, an AI song is no different from a human one, and every chart will have to redefine itself."
+        ]
+      },
+      {
+        "heading": "How should Korean learners read this story?",
+        "paragraphs": [
+          "This is good Korean reading practice because the vocabulary repeats and sits in the intermediate-to-advanced band that shows up in TOPIK II:"
+        ],
+        "table": {
+          "head": [
+            "Korean",
+            "Meaning",
+            "Commonly seen in"
+          ],
+          "rows": [
+            [
+              "**인공지능**",
+              "artificial intelligence (AI)",
+              "social-affairs reading"
+            ],
+            [
+              "**작곡**",
+              "composing music",
+              "culture, entertainment"
+            ],
+            [
+              "**표절**",
+              "plagiarism",
+              "debate, law"
+            ],
+            [
+              "**논란**",
+              "controversy",
+              "news reports"
+            ],
+            [
+              "**저작권**",
+              "copyright",
+              "economy, law"
+            ]
+          ]
+        }
+      }
+    ],
+    "faq": [
+      {
+        "q": "Was the AI song disqualified?",
+        "a": "No. Inkigayo kept the result and explained that the chart is based on official releases on domestic platforms, and that the production team does not exclude individual songs."
+      },
+      {
+        "q": "Is AI music generation against copyright law in Korea?",
+        "a": "There is no settled answer. The open question is whether **training data** may be used at all, and who holds rights to an AI-generated recording."
+      },
+      {
+        "q": "Is learning Korean through entertainment news effective?",
+        "a": "Yes, if you pick pieces with repeated vocabulary. Entertainment news uses short sentences and plenty of emotion and Sino-Korean words, which is close to TOPIK II reading."
+      }
+    ]
+  },
+  "song-o-han-quoc-quan-su-dan-so-ung-xu": {
+    "title": "Korea: military service, an ageing population and etiquette",
+    "description": "Korea is tightening military service as its population shrinks, ageing fast, and visitors keep tripping over etiquette rules. Three stories, one root cause.",
+    "sections": [
+      {
+        "paragraphs": [
+          "Three stories that looked unrelated in November 2026 all point to the same place: **Korea is short of people**. Short of people, so military service standards tighten; short of people, so the population ages fast; short of people, so public etiquette becomes a point of friction with visitors."
+        ]
+      },
+      {
+        "heading": "Military service: who serves, and why is it tightening?",
+        "paragraphs": [
+          "Male Korean citizens aged **18 to 35** must complete military service; the length depends on the branch, commonly **around 18 months in the army**, longer in the navy and air force. Foreign nationals and international students are not covered.",
+          "What is changing is the **health standard**. Because the birth rate has fallen, fewer men reach conscription age each year, so the government has **lowered the fitness bar** and **narrowed the grounds for exemption** to keep numbers up. The result is that people with clear health problems can still be called up, and that is a major point of public controversy."
+        ]
+      },
+      {
+        "heading": "An ageing population: the same root as military service",
+        "paragraphs": [
+          "Korea's birth rate is among the lowest in the world. The consequences reach beyond the military into everything to do with labour: schools close, hospitals and care homes are short of staff, and foreign workers become a labour source Korea cannot ignore.",
+          "That is why visa policies for students and skilled workers were loosened in 2026: not because Korea became more easygoing, but because it **needs people to stay and work**."
+        ]
+      },
+      {
+        "heading": "Travelling in Korea: the rules people trip over",
+        "paragraphs": [
+          "In mid-November, a group of foreign visitors was processed after **taking photos inside a public bathhouse** in Busan. Police checked passports and devices and found the photos inside the bathing area. The case stirred debate because the visitors said they did not know the rule, while the Korean side treats it as a serious privacy matter.",
+          "These are the most practical rules; read them once and you avoid almost all the trouble:"
+        ],
+        "items": [
+          "**A 목욕탕 (public bath) is not a 찜질방 (jjimjilbang)**: the bathing area is where you wear **nothing** and **phones and cameras are absolutely not allowed**; the jjimjilbang is the uniformed area where phones are fine.",
+          "**Do not photograph strangers** in any bathing area, changing room or toilet. In Korea this can be a criminal matter, not just a telling-off.",
+          "**Do not tip** in restaurants, taxis or hotels; leaving extra money can be read as forgetting it.",
+          "**Keep quiet on the subway**: use earphones for music, no speakerphone, no loud talking.",
+          "**Sort your rubbish** into the right bags on the right days; many districts fine heavily for getting it wrong.",
+          "**Tattoos may get you refused** at some bathhouses, pools and gyms — not national law, but that venue's own rule."
+        ]
+      },
+      {
+        "heading": "What should Vietnamese residents in Korea remember?",
+        "paragraphs": [
+          "For students and workers, three documents decide most of daily life: the **resident card (ARC)**, the **employment contract or admission letter**, and the **Korean proficiency certificate**. Without the third, everything else gets harder: no long-term visa change, no scholarship, not enough points for the skilled-worker route.",
+          "And the “etiquette” above is not a small thing: it is the most common reason a trip or a semester turns unpleasant, when a few minutes of reading beforehand could have avoided it."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do Vietnamese students have to do Korean military service?",
+        "a": "No. Korean military service applies only to **Korean citizens**, including some dual nationals. Foreign international students are not covered."
+      },
+      {
+        "q": "Can you take a phone into a jjimjilbang?",
+        "a": "Yes, in the **jjimjilbang** area (uniforms, shared lounge). But not in the **bathing area** inside it: no phone, no camera, no clothes."
+      },
+      {
+        "q": "Why is Korea tightening military service?",
+        "a": "Because the number of men reaching conscription age falls with the birth rate. The government lowered fitness standards and narrowed exemptions to keep numbers up, which is fuelling debate about fairness."
+      }
+    ]
+  },
 };
 
 export const blogPostEnBySlug = (slug: string): BlogPostEn | undefined => BLOG_POSTS_EN[slug];
