@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogShell } from "../../../components/BlogShell";
 import { BlogToc, type TocItem } from "../../../components/BlogToc";
+import { BlogShare } from "../../../components/BlogShare";
 import { BLOG_POSTS, blogPostBySlug, formatBlogDate, plainText, type BlogPost } from "../../../data/blogPosts";
 import "../../topik/topik-apple.css";
 import { blogFont } from "../fonts";
@@ -173,6 +174,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div className="mt-10">
                   <Link href={post.cta?.href ?? "/flashcards"} className="ta-btn ta-btn-primary">{post.cta?.label ?? "Bắt đầu học"}</Link>
                 </div>
+                <BlogShare url={`${SITE}/blog/${post.slug}`} />
               </div>
               {/* div, không dùng aside: globals.css tô nền trắng + màu link cho mọi aside (luật của sidebar app). */}
               <div className="blog-toc">

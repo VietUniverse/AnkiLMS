@@ -1,0 +1,79 @@
+"use client";
+
+import { useState } from "react";
+import { Check, Link2, MessageCircle } from "lucide-react";
+
+// lucide-react bản này không có icon Facebook: vẽ tay chữ "f" cho đúng nhận diện.
+const FacebookIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden fill="currentColor">
+    <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.29-.04-1.28-.12-2.43-.12-2.4 0-4.05 1.47-4.05 4.16V9.9H7.5V13h2.72v8h3.28z" />
+  </svg>
+);
+
+/** Ba nút chia sẻ bài blog: sao chép link, Facebook, Messenger. */
+export function BlogShare({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async (): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // Không có quyền clipboard (http, hoặc trang chưa được focus): dùng cách cũ qua textarea ẩn.
+      const el = document.createElement("textarea");
+      el.value = url;
+      el.setAttribute("readonly", "");
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(el);
+      if (!ok) {
+        window.prompt("Sao chép link bài viết:", url);
+        return false;
+      }
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+    return true;
+  };
+
+  const openWindow = (href: string) => window.open(href, "_blank", "noopener,noreferrer,width=680,height=600");
+
+  const shareMessenger = async () => {
+    // Desktop không có link share Messenger dùng được nếu không có app_id của Facebook:
+    // điện thoại mở app qua scheme, máy tính thì copy link rồi mở Messenger để dán.
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      window.location.href = `fb-messenger://share/?link=${encodeURIComponent(url)}`;
+      return;
+    }
+    await copy();
+    openWindow("https://www.messenger.com/");
+  };
+
+  const btn =
+    "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--ta-border)] px-3.5 py-2 text-[13px] font-semibold text-[var(--ta-muted)] transition-colors hover:border-[var(--ta-accent)] hover:text-[var(--ta-accent)]";
+
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-2">
+      <span className="text-[13px] font-semibold text-[var(--ta-muted)]">Chia sẻ bài viết</span>
+      <button type="button" onClick={() => void copy()} className={btn} aria-label="Sao chép link bài viết">
+        {copied ? <Check className="h-4 w-4" aria-hidden /> : <Link2 className="h-4 w-4" aria-hidden />}
+        {copied ? "Đã sao chép" : "Sao chép link"}
+      </button>
+      <button type="button" onClick={shareMessenger} className={btn} aria-label="Chia sẻ qua Messenger">
+        <MessageCircle className="h-4 w-4" aria-hidden />
+        Messenger
+      </button>
+      <button
+        type="button"
+        onClick={() => openWindow(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`)}
+        className={btn}
+        aria-label="Chia sẻ lên Facebook"
+      >
+        <FacebookIcon />
+        Facebook
+      </button>
+    </div>
+  );
+}
