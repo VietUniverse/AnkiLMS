@@ -1,34 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { useCallback } from "react";
 import { AppShell } from "../../components/AppShell";
 import { ClassroomModule } from "../../components/ClassroomModule";
 import { useApp } from "../../contexts/AppProvider";
-import type { UserProfile } from "../../lib/apiClient";
-
-const DEMO_TEACHER: UserProfile = {
-  id: "u-teacher",
-  email: "hana@haechivn.com",
-  name: "Cô Hana",
-  streak: 12,
-  xp: 4820,
-  gems: 120,
-  level: 9,
-  role: "teacher",
-};
-
 /** Màn hình lớp học dùng chung cho /classes và /classes/<mã lớp>. */
 export function ClassesScreen() {
   const { currentUser, isAuthReady } = useApp();
   const router = useRouter();
   const pathname = usePathname();
-  const demoMode = useSearchParams().get("demo") === "1";
-  // ?demo=1 phải luôn dùng dữ liệu mẫu, kể cả khi đang có phiên đăng nhập thật.
-  const viewer = demoMode ? DEMO_TEACHER : currentUser;
-
   // /classes/B79FB08A → "B79FB08A"; /classes → undefined
   const segments = (pathname || "").split("/").filter(Boolean);
   const initialCode = segments[0] === "classes" && segments[1] ? decodeURIComponent(segments[1]) : undefined;
@@ -59,10 +42,9 @@ export function ClassesScreen() {
 
   return (
     <AppShell>
-      {viewer ? (
+      {currentUser ? (
         <ClassroomModule
-          currentUser={viewer}
-          demo={demoMode}
+          currentUser={currentUser}
           onBack={goBack}
           initialClassCode={initialCode}
           onSelectedClassChange={handleSelectedClassChange}
@@ -87,9 +69,6 @@ export function ClassesScreen() {
             <p className="text-sm font-bold text-white">Đăng nhập để xem và tham gia lớp học</p>
             <p className="mt-1 text-xs text-slate-400">Nếu bạn được mời qua link, hãy mở lại link đó sau khi đăng nhập.</p>
             <Link href="/login" className="btn-duo btn-duo-primary mt-4 inline-block px-5 py-3 text-xs">Đăng nhập</Link>
-            <Link href="/classes?demo=1" className="mt-3 block text-xs font-bold text-sky-300 underline-offset-4 hover:text-white hover:underline">
-              Xem giao diện với dữ liệu mẫu
-            </Link>
           </div>
         </>
       )}

@@ -289,94 +289,8 @@ export interface DiscoverClass {
   createdAt: string;
 }
 
-const DEMO_MEMBERS: ClassMember[] = [
-  { id: "u-teacher", name: "Cô Hana", email: "hana@haechivn.com", role: "owner", status: "approved", joinedAt: "2026-10-01", xp: 4820, streak: 12, completedAssignments: [] },
-  { id: "u-student", name: "Minh Anh", email: "minh@haechivn.com", role: "student", status: "approved", joinedAt: "2026-10-05", xp: 1960, streak: 7, completedAssignments: ["a1"] },
-  { id: "u-s2", name: "Jiwoo Park", email: "jiwoo@haechivn.com", role: "student", status: "approved", joinedAt: "2026-10-06", xp: 3400, streak: 15, completedAssignments: ["a1"] },
-  { id: "u-s3", name: "Bảo Trân", email: "baotran@haechivn.com", role: "student", status: "approved", joinedAt: "2026-10-07", xp: 1220, streak: 3, completedAssignments: [] },
-  { id: "u-p1", name: "Lan Chi", email: "lanchi@haechivn.com", role: "student", status: "pending", joinedAt: "2026-11-18", xp: 0, streak: 0, completedAssignments: [] },
-];
-
-export const DEMO_CLASSES: Classroom[] = [
-  {
-    id: "c1",
-    code: "HAECHI-T1",
-    name: "TOPIK I · Nền tảng",
-    description: "Lớp luyện từ vựng và mẫu câu nền tảng cho học viên mới, mỗi tuần một bộ thẻ Anki.",
-    visibility: "private",
-    ownerId: "u-teacher",
-    ownerName: "Cô Hana",
-    createdAt: "01/10/2026",
-    members: DEMO_MEMBERS,
-    assignments: [
-      {
-        id: "a1",
-        title: "Tuần 1 · 200 từ vựng cơ bản",
-        deckName: "Tiếng Hàn Tổng Hợp 1 · Bài 1",
-        dueDate: "2026-11-25",
-        assignedBy: "Cô Hana",
-        totalCards: 200,
-        progress: [
-          { studentId: "u-student", studentName: "Minh Anh", reviewedCards: 200, totalCards: 200, correctCards: 176, lastStudiedAt: "2026-11-18", completed: true },
-          { studentId: "u-s2", studentName: "Jiwoo Park", reviewedCards: 184, totalCards: 200, correctCards: 170, lastStudiedAt: "2026-11-18", completed: true },
-          { studentId: "u-s3", studentName: "Bảo Trân", reviewedCards: 96, totalCards: 200, correctCards: 81, lastStudiedAt: "2026-11-17", completed: false },
-        ],
-        deckCards: [
-          { id: 1, korean: "가족", meaning: "gia đình", pronunciation: "gajok" },
-          { id: 2, korean: "학교", meaning: "trường học", pronunciation: "hakgyo" },
-          { id: 3, korean: "친구", meaning: "bạn bè", pronunciation: "chingu" },
-          { id: 4, korean: "시간", meaning: "thời gian", pronunciation: "sigan" },
-          { id: 5, korean: "아침", meaning: "buổi sáng", pronunciation: "achim" },
-          { id: 6, korean: "습관", meaning: "thói quen", pronunciation: "seupgwan" },
-          { id: 7, korean: "이야기", meaning: "câu chuyện", pronunciation: "iyagi" },
-          { id: 8, korean: "준비하다", meaning: "chuẩn bị", pronunciation: "junbihada" },
-        ],
-      },
-      {
-        id: "a2",
-        title: "Tuần 2 · Ngữ pháp & mẫu câu",
-        deckName: "TOPIK I · Bài 2",
-        dueDate: "2026-12-02",
-        assignedBy: "Cô Hana",
-        totalCards: 140,
-        assignedUserIds: ["u-student"],
-        progress: [
-          { studentId: "u-student", studentName: "Minh Anh", reviewedCards: 42, totalCards: 140, correctCards: 33, lastStudiedAt: "2026-11-19", completed: false },
-          { studentId: "u-s2", studentName: "Jiwoo Park", reviewedCards: 120, totalCards: 140, correctCards: 104, lastStudiedAt: "2026-11-18", completed: false },
-          { studentId: "u-s3", studentName: "Bảo Trân", reviewedCards: 12, totalCards: 140, correctCards: 9, lastStudiedAt: "2026-11-16", completed: false },
-        ],
-        deckCards: [
-          { id: 1, korean: "만나다", meaning: "gặp gỡ", pronunciation: "mannada" },
-          { id: 2, korean: "기다리다", meaning: "chờ đợi", pronunciation: "gidarida" },
-          { id: 3, korean: "좋아하다", meaning: "thích", pronunciation: "joahada" },
-          { id: 4, korean: "배우다", meaning: "học", pronunciation: "baeuda" },
-          { id: 5, korean: "연습하다", meaning: "luyện tập", pronunciation: "yeonseuphada" },
-          { id: 6, korean: "천천히", meaning: "chậm rãi", pronunciation: "cheoncheonhi" },
-        ],
-      },
-    ],
-  },
-  {
-    id: "c2",
-    code: "HANA-TOI",
-    name: "Giao tiếp hằng ngày",
-    description: "Bộ thẻ hội thoại thực tế cho người đi làm, học 15 phút mỗi ngày trong mục Từ vựng.",
-    visibility: "public",
-    ownerId: "u-teacher",
-    ownerName: "Cô Hana",
-    createdAt: "12/10/2026",
-    members: DEMO_MEMBERS,
-    assignments: [
-      { id: "a3", title: "Chào hỏi & giới thiệu bản thân", deckName: "Giao tiếp · Bài 1", dueDate: "2026-11-28", assignedBy: "Cô Hana", totalCards: 150, completed: true, reviewedCards: 150, correctCards: 138, lastStudiedAt: "2026-11-18", progress: [] },
-      { id: "a4", title: "Mua sắm & gọi món", deckName: "Giao tiếp · Bài 2", dueDate: "2026-12-05", assignedBy: "Cô Hana", totalCards: 120, assignedUserIds: ["u-student", "u-s2"], completed: false, reviewedCards: 48, correctCards: 39, lastStudiedAt: "2026-11-19", progress: [] },
-    ],
-  },
-];
-
 interface ClassroomModuleProps {
   currentUser: UserProfile | null;
-  /** Dùng dữ liệu mẫu thay vì gọi API — để xem trước giao diện khi chưa có backend. */
-  demo?: boolean;
   /** Báo danh sách lớp hiện tại (để mục lớp mở biết người học đã vào lớp nào). */
   onClassesChange?: (classIds: string[]) => void;
   /** Mở sẵn lớp này khi hiện module (nút "Vào học" của lớp mở). */
@@ -393,7 +307,7 @@ interface ClassroomModuleProps {
   assignEditId?: string | null;
 }
 
-export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, demo = false, onClassesChange, initialClassId = null, initialClassCode = null, onSelectedClassChange, onBack, assignPage = false, assignEditId = null }) => {
+export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, onClassesChange, initialClassId = null, initialClassCode = null, onSelectedClassChange, onBack, assignPage = false, assignEditId = null }) => {
   const { handleOpenAuth, userDecks } = useApp();
   const isAdmin = currentUser?.role === "admin";
   // Tạo lớp chỉ dành cho VIP (API cũng chặn); người khác thấy nút có khoá, bấm thì hiện hộp giải thích.
@@ -686,13 +600,6 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
   // Classes are shared server-side so teachers and learners see the same state.
   useEffect(() => {
     let active = true;
-    if (demo) {
-      setClasses(DEMO_CLASSES);
-      setDiscoverClasses([]);
-      setLoading(false);
-      setDiscoverLoading(false);
-      return () => { active = false; };
-    }
     if (!currentUser) {
       setClasses([]);
       setDiscoverClasses([]);
@@ -717,7 +624,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       if (active) setDiscoverLoading(false);
     });
     return () => { active = false; };
-  }, [currentUser?.id, demo]);
+  }, [currentUser?.id]);
 
   const runClassAction = async (payload: Record<string, unknown>) => {
     try {
@@ -941,7 +848,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
     setAssignDeckActive(-1);
   };
 
-  // Giữ query hiện tại (?demo=1) khi đổi route.
+  // Giữ query hiện tại khi đổi route.
   const currentSearch = () => (typeof window === "undefined" ? "" : window.location.search);
 
   // Mở form giao/sửa bài: chỉ đổi URL bằng history.pushState (Next đồng bộ usePathname),
@@ -1277,19 +1184,19 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
 
   const selectedClass = classes.find((c) => c.id === selectedClassId);
 
-  // Tab Xếp hạng: tải số liệu theo khoảng thời gian (bản demo dùng số liệu có sẵn trong lớp mẫu).
+  // Tab Xếp hạng: tải số liệu theo khoảng thời gian.
   useEffect(() => {
-    if (activeTab !== "leaderboard" || !selectedClassId || demo) return;
+    if (activeTab !== "leaderboard" || !selectedClassId) return;
     let cancelled = false;
     ApiClient.getClassLeaderboard(selectedClassId, lbPeriod)
       .then((data) => { if (!cancelled) { setLbData(data); setLbError(null); } })
       .catch((error) => { if (!cancelled) setLbError(error instanceof Error ? error.message : "Không tải được bảng xếp hạng."); });
     return () => { cancelled = true; };
-  }, [activeTab, selectedClassId, lbPeriod, demo]);
+  }, [activeTab, selectedClassId, lbPeriod]);
 
-  // Bảng Tiến độ: tải số thẻ Mới/Ôn hôm nay của từng học viên (chỉ giáo viên, không có ở bản demo).
+  // Bảng Tiến độ: tải số thẻ Mới/Ôn hôm nay của từng học viên (chỉ giáo viên).
   useEffect(() => {
-    if (!progressAssignmentId || !selectedClassId || demo) return;
+    if (!progressAssignmentId || !selectedClassId) return;
     let cancelled = false;
     ApiClient.getClassAssignmentToday(selectedClassId, progressAssignmentId)
       .then((data) => { if (!cancelled) setProgressToday(data); })
@@ -1300,10 +1207,10 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       setProgressTodayError(null);
       setProgressSubdeck("");
     };
-  }, [progressAssignmentId, selectedClassId, demo]);
+  }, [progressAssignmentId, selectedClassId]);
 
   useEffect(() => {
-    if (!studentProgressId || !selectedClassId || demo) return;
+    if (!studentProgressId || !selectedClassId) return;
     let cancelled = false;
     ApiClient.getClassStudentProgress(selectedClassId, studentProgressId)
       .then((data) => { if (!cancelled) setStudentStats(data); })
@@ -1314,11 +1221,11 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       setStudentStatsError(null);
       setStudentAsgId(null);
     };
-  }, [studentProgressId, selectedClassId, demo]);
+  }, [studentProgressId, selectedClassId]);
 
   // Mở một bài trong hộp học viên: tải lịch sử ôn 7 ngày và từ hay quên.
   useEffect(() => {
-    if (!studentProgressId || !studentAsgId || !selectedClassId || demo) return;
+    if (!studentProgressId || !studentAsgId || !selectedClassId) return;
     let cancelled = false;
     ApiClient.getClassStudentDetail(selectedClassId, studentProgressId, studentAsgId)
       .then((data) => { if (!cancelled) setStudentDetail(data); })
@@ -1328,7 +1235,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
       setStudentDetail(null);
       setStudentDetailError(null);
     };
-  }, [studentProgressId, studentAsgId, selectedClassId, demo]);
+  }, [studentProgressId, studentAsgId, selectedClassId]);
 
   // Deep link /classes/<mã lớp>: mở đúng lớp sau khi danh sách tải xong (một lần).
   const appliedInitialCodeRef = useRef(false);
@@ -1950,7 +1857,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
 
             {activeTab === "leaderboard" && (() => {
               type Row = { userId: string; name: string; newCards: number | null; reviewCards: number | null; completed: number; memory: number | null };
-              const rows: Row[] = demo || !lbData
+              const rows: Row[] = !lbData
                 ? rankedStudents.map((m) => ({ userId: m.id, name: m.name, newCards: null, reviewCards: null, completed: m.completedAssignments?.length || 0, memory: memberMemoryByStudent.get(m.id) ?? null }))
                 : lbData.students;
               const valueOf = (r: Row) => (lbMetric === "memory" ? r.memory : r[lbMetric]) ?? -1;
@@ -1977,15 +1884,13 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="text-sm font-black text-slate-900 dark:text-white">Xếp hạng</h2>
-                  {!demo && (
-                    <div className="flex rounded-xl bg-slate-100 p-1 dark:bg-white/5" role="tablist" aria-label="Khoảng thời gian">
+                  <div className="flex rounded-xl bg-slate-100 p-1 dark:bg-white/5" role="tablist" aria-label="Khoảng thời gian">
                       {([["today", "Hôm nay"], ["week", "7 ngày"], ["all", "Tất cả"]] as const).map(([key, label]) => (
                         <button key={key} type="button" role="tab" aria-selected={lbPeriod === key} onClick={() => setLbPeriod(key)} className={segBtn(lbPeriod === key)}>
                           {label}
                         </button>
                       ))}
-                    </div>
-                  )}
+                  </div>
                 </div>
 
                 <div className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="tablist" aria-label="Xếp theo">
@@ -2487,7 +2392,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                     {rows.filter((r) => r.completed).length}/{rows.length} bài xong
                     {studentStats ? <> · còn {sum.unseen} chưa học · <span className="text-amber-700 dark:text-amber-400">{sum.due} đến hạn</span></>
                       : studentStatsError ? <span className="text-rose-600"> · {studentStatsError}</span>
-                        : demo ? " · không có ở bản mẫu" : " · đang tải…"}
+                        : " · đang tải…"}
                   </p>
                 </div>
                 <button
@@ -2537,7 +2442,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                               {studentDetailError ? (
                                 <p className="text-xs font-bold text-rose-600">{studentDetailError}</p>
                               ) : !studentDetail ? (
-                                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{demo ? "Không có ở bản mẫu" : "Đang tải…"}</p>
+                                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{"Đang tải…"}</p>
                               ) : (
                                 <>
                                   <div>
@@ -2662,7 +2567,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, d
                       ? <>{studiedToday}/{progressRows.length} học viên đã học · <span className="font-bold text-srs-new-strong dark:text-srs-new-soft">{todayTotals.newCards} mới</span> · <span className="font-bold text-rose-600 dark:text-rose-400">{todayTotals.reviewCards} ôn</span></>
                       : progressTodayError
                         ? <span className="text-rose-600">{progressTodayError}</span>
-                        : demo ? "Không có ở bản mẫu" : "Đang tải…"}
+                        : "Đang tải…"}
                   </p>
                 </div>
                 {subdecks.length > 1 && (
