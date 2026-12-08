@@ -1,7 +1,7 @@
 // Self-check: `node scripts/check-study-queue.mjs` — thứ tự Review/Typing và hạn mức từ mới đếm theo từ.
 import assert from "node:assert/strict";
 import { buildStudyQueue, learnAheadCards, sessionProgress } from "../src/lib/studyQueue.ts";
-import { buildAssignedTree, deckPathOf, filterTree, findNodeById } from "../src/lib/vocabCards.ts";
+import { buildAssignedTree, deckPathOf, filterTree, findNodeById, lessonLabel } from "../src/lib/vocabCards.ts";
 
 const now = new Date("2026-11-25T07:00:00Z");
 const card = (id, extra = {}) => ({ id, word: `w${id}`, meaning: `m${id}`, deckName: "d", ...extra });
@@ -121,6 +121,14 @@ const shape = (n) => `${n.title}${n.groupOnly ? "*" : ""}(${n.cards.length})${n.
 assert.equal(atree.map(shape).join(" "), "THTH1*(4)[Bài 1(2)[Từ vựng(1),Ngữ pháp(1)],Bài 2(2)] Bài 4(0)");
 assert.equal(atree[0].children[0].id, "assignment-a1");
 assert.equal(atree[0].children[0].children[0].assignment.id, "a1");
+// Hai kiểu tên bộ của cùng một quyển gom chung một nhóm theo tiêu đề bài tập.
+const btree = buildAssignedTree(
+  [{ ...asgItem("b5", "Tiếng Hàn Tổng Hợp 1 · Bài 05 (Trọn bài)"), title: "Quyển 1 · Bài 05" }, { ...asgItem("b7", "Quyển 1 · Bài 07"), title: "Quyển 1 · Bài 07" }],
+  {},
+);
+assert.equal(btree.map(shape).join(" "), "Quyển 1*(0)[Bài 05(0),Bài 07(0)]");
+assert.equal(lessonLabel("Quyển 1 · Bài 07"), "Quyển 1 > Bài 7");
+assert.equal(lessonLabel("Quyển 01::Bài 10"), "Quyển 1 > Bài 10");
 
 console.log("ok: study queue counts new words per word and orders Review before Typing");
 // Không cần gõ: chỉ còn thẻ Review, kể cả thẻ Typing đang đến hạn.

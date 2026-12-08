@@ -54,7 +54,7 @@ interface VocabularySRSModuleProps {
 import type { AssignedDeckClassJson, AssignedDeckItem, AssignmentPayload, DeckTreeNode, VocabularyCard } from "../lib/vocabCards";
 import { SentenceStudyCard } from "./SentenceStudyCard";
 import { sentenceAnswerKey, sentenceAnswers } from "../lib/sentenceCard";
-import { findNodeById, filterTree, assignmentCardsOf, buildAssignedTree, deckPathOf, stateKeyOf, checkWritingVariantMatch, isCardAWritingCard, cardStateFor, formatNextReview, extractImageSrc, extractAudioSrc, cleanHtmlText, TYPING_PUNCTUATION, stripTypingPunctuation, cleanTextOnly, toSlug, posTone, posOfCard } from "../lib/vocabCards";
+import { lessonLabel, findNodeById, filterTree, assignmentCardsOf, buildAssignedTree, deckPathOf, stateKeyOf, checkWritingVariantMatch, isCardAWritingCard, cardStateFor, formatNextReview, extractImageSrc, extractAudioSrc, cleanHtmlText, TYPING_PUNCTUATION, stripTypingPunctuation, cleanTextOnly, toSlug, posTone, posOfCard } from "../lib/vocabCards";
 export type { VocabularyCard, DeckTreeNode } from "../lib/vocabCards";
 
 const DICT_PANEL_WIDTH_KEY = "haechi.dictionaryPanelWidth";
@@ -1403,7 +1403,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const lockedBy = assignment?.lockedBy;
     const openNode = () => {
       if (node.groupOnly) toggleGroup(node.id);
-      else if (lockedBy) setLimitNotice(`Hoàn thành "${lockedBy}" trước để mở bài này.`);
+      else if (lockedBy) setLimitNotice(`Hoàn thành "${lessonLabel(lockedBy)}" trước để mở bài này.`);
       else if (assignment) void openAssignedDeck(assignment, node);
       else startStudy(node.id, node.title, node.cards);
     };
@@ -1429,7 +1429,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
           }}
           className={`group relative overflow-hidden flex items-center justify-between cursor-pointer hover:bg-stone-100/70 dark:hover:bg-stone-800/50 transition-colors ${indentClass}`}
           aria-disabled={lockedBy ? true : undefined}
-          title={lockedBy ? `Mở sau khi xong "${lockedBy}"` : isAssignmentRoot ? `Bài tập: ${assignment!.title}` : node.groupOnly ? undefined : stats.newCount + stats.reviewCount === 0 ? "Không có thẻ đến hạn hôm nay" : `Bấm để học ${node.cards.length} từ trong ${node.title}`}
+          title={lockedBy ? `Mở sau khi xong "${lessonLabel(lockedBy)}"` : isAssignmentRoot ? `Bài tập: ${lessonLabel(assignment!.title)}` : node.groupOnly ? undefined : stats.newCount + stats.reviewCount === 0 ? "Không có thẻ đến hạn hôm nay" : `Bấm để học ${node.cards.length} từ trong ${node.title}`}
         >
           {/* Vạch pin tiến độ xanh ngọc */}
           <div
@@ -1477,7 +1477,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                 }`}
               >
                 {lockedBy && <LockKeyhole className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-label="Đang khoá" />}
-                <span className={`truncate ${lockedBy ? "opacity-60" : ""}`}>{node.title}</span>
+                <span className={`truncate ${lockedBy ? "opacity-60" : ""}`}>{assignment || node.id.startsWith("asg-group:") ? lessonLabel(node.title) : node.title}</span>
                 {(isAssignmentRoot || (node.groupOnly && level === 0)) && (
                   <span className="shrink-0 rounded-full bg-sky-700 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-white">
                     Bài tập
@@ -1488,15 +1488,15 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
               {isAssignmentRoot && (
                 <p className="mt-0.5 truncate text-[11px] font-normal text-stone-500 dark:text-stone-400">
                   {lockedBy ? (
-                    <span className="font-semibold text-amber-700 dark:text-amber-400">Mở sau khi xong “{lockedBy}”</span>
+                    <span className="font-semibold text-amber-700 dark:text-amber-400">Mở sau khi xong “{lessonLabel(lockedBy)}”</span>
                   ) : (
-                    <>{/^lớp\b/i.test(assignment!.className) ? "" : "Lớp "}{assignment!.className} · {assignment!.reviewedCards}/{assignment!.totalCards} thẻ · {assignment!.dueLabel}</>
+                    <>{/^lớp\b/i.test(assignment!.className) ? "" : "Lớp "}{assignment!.className} – {assignment!.reviewedCards}/{assignment!.totalCards} từ – {assignment!.completed && stats.newCount > 0 ? `Đã học hết từ, còn ${stats.newCount} thẻ mới` : assignment!.dueLabel}</>
                   )}
                 </p>
               )}
-              <p className="sm:hidden mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
+              {!lockedBy && <p className="sm:hidden mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">
                 <span className="font-bold text-srs-new dark:text-srs-new-soft">{stats.newCount}</span> mới, <span className="font-bold text-rose-500 dark:text-rose-400">{stats.reviewCount}</span> ôn, <span className={stats.percent > 0 ? "font-bold text-emerald-600 dark:text-emerald-400" : ""}>{stats.percent}%</span>
-              </p>
+              </p>}
             </div>
           </div>
 
@@ -1535,6 +1535,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                 {visibilityBusyDeckId === sourceUserDeck.id ? "Đang lưu…" : sourceUserDeck.visibility === "public" ? "Công khai" : "Riêng tư"}
               </button>
             )}
+            {!lockedBy && <>
             <div className="hidden sm:block w-10 text-center font-bold text-srs-new dark:text-srs-new-soft">
               {stats.newCount > 0 ? stats.newCount : <span className="text-stone-300 dark:text-stone-700 font-normal">0</span>}
             </div>
@@ -1548,6 +1549,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             >
               {stats.percent}%
             </div>
+            </>}
           </div>
         </div>
 

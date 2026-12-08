@@ -40,6 +40,9 @@ export type AssignedDeckClassJson = {
 };
 
 /** Tên bộ thẻ được giao → các tầng deck: "A::B" (Anki) hoặc "A · B" (bộ có sẵn), bỏ hậu tố "(Trọn bài)". */
+/** Tên bài tập để hiển thị: "Quyển 1 · Bài 07" thành "Quyển 1 > Bài 7". */
+export const lessonLabel = (title: string) => title.replace(/\s*(?:·|::)\s*/g, " > ").replace(/\b(Bài|Quyển) 0+(\d)/g, "$1 $2");
+
 export function deckPathOf(name: string): string[] {
   const sep = name.includes("::") ? "::" : " · ";
   const parts = name.split(sep).map((p) => p.trim()).filter(Boolean);
@@ -59,7 +62,11 @@ export function buildAssignedTree(items: AssignedDeckItem[], payloads: Record<st
     return node;
   };
   for (const item of items) {
-    const path = deckPathOf(item.deckName || item.title);
+    // Cùng một bài mà giao bằng hai kiểu tên bộ ("Tiếng Hàn Tổng Hợp 1 · Bài 05 (Trọn bài)" và "Quyển 1 · Bài 07") thì
+    // bị tách thành hai nhóm. Tiêu đề bài tập có nhánh và cùng tên bài với bộ thì gom theo tiêu đề.
+    const deckPath = deckPathOf(item.deckName || item.title);
+    const titlePath = deckPathOf(item.title || "");
+    const path = titlePath.length > 1 && titlePath[titlePath.length - 1] === deckPath[deckPath.length - 1] ? titlePath : deckPath;
     const payload = payloads[item.id];
     const cards = payload ? assignmentCardsOf(payload) : [];
     let level = roots;
