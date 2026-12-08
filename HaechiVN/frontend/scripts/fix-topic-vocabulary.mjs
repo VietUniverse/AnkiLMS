@@ -175,8 +175,10 @@ const GROUPS = [
   ["05. Dịch vụ đời sống", ["세탁소", "수리센터", "고객센터"]],
   ["06. Sức khoẻ và cơ thể", ["병원", "건강", "신체", "감정", "운동"]],
   ["07. Học tập và công việc", ["교육", "도서관", "컴퓨터", "계획", "조사"]],
-  ["08. Văn hoá, con người, tự nhiên", ["풍습", "방송", "공연", "예술", "역사", "스포츠", "연애", "외모", "미용실", "성격", "날씨", "동물", "식물"]],
-  ["09. Xã hội và chủ đề khó", ["경제", "사회 문제", "사회-정치", "사건", "과학", "재난", "방사"]],
+  ["08. Văn hoá – giải trí", ["풍습", "방송", "공연", "예술", "역사", "스포츠"]],
+  ["09. Con người – ngoại hình", ["외모", "미용실", "연애", "성격"]],
+  ["10. Tự nhiên", ["날씨", "식물", "동물"]],
+  ["11. Xã hội và chủ đề khó", ["경제", "사회 문제", "사회-정치", "사건", "과학", "재난", "방사"]],
 ];
 const headOf = (title) => title.replace(/^\d+\.\s*/, "").split(" - ")[0].trim();
 const groupOf = (unit) => {
@@ -224,7 +226,7 @@ if (checkOnly) {
   const longs = words.filter((w) => String(w[2]).length > 120);
   if (longs.length) bad.push(`${longs.length} nghĩa còn >120 ký tự`);
   const groups = [...new Set(units.map((u) => u.group))];
-  if (groups.length !== 9) bad.push(`số nhóm ${groups.length}`);
+  if (groups.length !== 11) bad.push(`số nhóm ${groups.length}`);
   for (const g of groups) {
     const members = units.filter((u) => u.group === g);
     const numbered = members.every((u, i) => u.title.startsWith(String(i + 1).padStart(2, "0") + ". "));
