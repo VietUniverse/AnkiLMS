@@ -139,6 +139,13 @@ for (const unit of course.units) {
 
 
 
+// ---------- 3d. lỗi chính tả trong tiêu đề/ từ tiếng Hàn ----------
+const KO_FIXES = [["우제국", "우체국"]];
+for (const unit of course.units) {
+  unit.title = KO_FIXES.reduce((t, [from, to]) => t.replaceAll(from, to), unit.title);
+  for (const w of unit.words) if (w[1] === "우제국") w[1] = "우체국";
+}
+
 // ---------- 4. sắp chủ đề dễ -> khó ----------
 const norm = (s) => String(s ?? "").normalize("NFC").replace(/\s+/g, "").trim();
 const bandOf = new Map();
@@ -164,11 +171,12 @@ const GROUPS = [
   ["01. Giao tiếp hằng ngày", ["인사", "소개", "부탁", "예절", "몸짓", "일과", "가정"]],
   ["02. Ăn uống và mua sắm", ["음식", "주문", "요리", "쇼핑", "교환", "의상"]],
   ["03. Đi lại, chỗ ở, du lịch", ["교통", "위치", "부동산", "도시", "여행", "공항", "호텔"]],
-  ["04. Giấy tờ và dịch vụ", ["은행", "우제국", "우체국", "고객센터", "세탁소", "수리센터", "분실물"]],
-  ["05. Sức khoẻ và cơ thể", ["병원", "건강", "신체", "감정", "운동"]],
-  ["06. Học tập và công việc", ["교육", "도서관", "컴퓨터", "계획", "조사"]],
-  ["07. Văn hoá, con người, tự nhiên", ["풍습", "방송", "공연", "예술", "역사", "스포츠", "연애", "외모", "미용실", "성격", "날씨", "동물", "식물"]],
-  ["08. Xã hội và chủ đề khó", ["경제", "사회 문제", "사회-정치", "사건", "과학", "재난", "방사"]],
+  ["04. Giấy tờ – hành chính", ["은행", "우체국", "분실물"]],
+  ["05. Dịch vụ đời sống", ["세탁소", "수리센터", "고객센터"]],
+  ["06. Sức khoẻ và cơ thể", ["병원", "건강", "신체", "감정", "운동"]],
+  ["07. Học tập và công việc", ["교육", "도서관", "컴퓨터", "계획", "조사"]],
+  ["08. Văn hoá, con người, tự nhiên", ["풍습", "방송", "공연", "예술", "역사", "스포츠", "연애", "외모", "미용실", "성격", "날씨", "동물", "식물"]],
+  ["09. Xã hội và chủ đề khó", ["경제", "사회 문제", "사회-정치", "사건", "과학", "재난", "방사"]],
 ];
 const headOf = (title) => title.replace(/^\d+\.\s*/, "").split(" - ")[0].trim();
 const groupOf = (unit) => {
@@ -216,7 +224,7 @@ if (checkOnly) {
   const longs = words.filter((w) => String(w[2]).length > 120);
   if (longs.length) bad.push(`${longs.length} nghĩa còn >120 ký tự`);
   const groups = [...new Set(units.map((u) => u.group))];
-  if (groups.length !== 8) bad.push(`số nhóm ${groups.length}`);
+  if (groups.length !== 9) bad.push(`số nhóm ${groups.length}`);
   for (const g of groups) {
     const members = units.filter((u) => u.group === g);
     const numbered = members.every((u, i) => u.title.startsWith(String(i + 1).padStart(2, "0") + ". "));
