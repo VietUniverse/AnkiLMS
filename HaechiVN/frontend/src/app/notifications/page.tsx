@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
 import { ApiClient, AppNotification, NotificationSettings } from "../../lib/apiClient";
-import { Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw, UserCheck } from "lucide-react";
+import { Award, Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw, UserCheck } from "lucide-react";
 import { disableReminder, enableReminder, getReminderState, sendTestReminder, type ReminderState } from "../../lib/pushReminder";
 
 function formatTime(value: string) {
@@ -31,6 +31,26 @@ export default function NotificationsPage() {
   const canUseEmail = Boolean(currentUser && (currentUser.is_vip || currentUser.role === "admin"));
   const [joinState, setJoinState] = useState<Record<string, "busy" | "sent" | "error">>({});
   const [approveState, setApproveState] = useState<Record<string, "busy" | "done" | "error">>({});
+  const [badgeState, setBadgeState] = useState<Record<string, "busy" | "done" | "error">>({});
+  const [badgeGems, setBadgeGems] = useState<Record<string, number>>({});
+
+  // Thông báo huy hiệu: link dạng /achievements?claim=<badgeId>, nhận ngay tại đây.
+  const claimBadge = async (item: AppNotification) => {
+    let badgeId = "";
+    try {
+      badgeId = new URL(item.link || "", window.location.origin).searchParams.get("claim") || "";
+    } catch { /* link hỏng */ }
+    if (!badgeId) { setBadgeState((prev) => ({ ...prev, [item.id]: "error" })); return; }
+    setBadgeState((prev) => ({ ...prev, [item.id]: "busy" }));
+    try {
+      const result = await ApiClient.claimAchievement(badgeId);
+      setBadgeGems((prev) => ({ ...prev, [item.id]: result.gemsAwarded }));
+      setBadgeState((prev) => ({ ...prev, [item.id]: "done" }));
+      openItem(item);
+    } catch {
+      setBadgeState((prev) => ({ ...prev, [item.id]: "error" }));
+    }
+  };
 
   // Thông báo "học viên xin vào lớp": link mang sẵn classId + member nên duyệt được ngay tại đây.
   const approveFromNotification = async (item: AppNotification) => {
@@ -305,6 +325,27 @@ export default function NotificationsPage() {
                   {!item.readAt && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-600" aria-label="Chưa đọc" />}
                 </div>
               );
+              const isBadge = item.kind === "achievement" && Boolean(item.link?.includes("claim="));
+              const badgeBlock = isBadge ? (
+                <div className="px-4 pb-4 -mt-1">
+                  {badgeState[item.id] === "done" ? (
+                    <p className="text-[11px] font-black text-amber-300">Đã nhận huy hiệu{typeof badgeGems[item.id] === "number" ? ` +${badgeGems[item.id]} ngọc` : ""}.</p>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void claimBadge(item)}
+                      disabled={badgeState[item.id] === "busy"}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-[11px] font-black text-slate-900 transition-colors hover:bg-amber-400 disabled:opacity-60"
+                    >
+                      {badgeState[item.id] === "busy" ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Award className="h-3.5 w-3.5" />}
+                      Nhận huy hiệu
+                    </button>
+                  )}
+                  {badgeState[item.id] === "error" && (
+                    <p className="mt-1 text-[11px] font-bold text-rose-300">Không nhận được, mở trang Thành tích để thử lại.</p>
+                  )}
+                </div>
+              ) : null;
               const isJoinRequest = item.kind === "class_join_request";
               const canApprove = (() => {
                 if (!isJoinRequest) return false;
@@ -358,14 +399,14 @@ export default function NotificationsPage() {
                   )}
                 </div>
               ) : null;
-              return (isInvite || isJoinRequest) ? (
+              return (isInvite || isJoinRequest || isBadge) ? (
                 <div key={item.id}>
-                  {isJoinRequest && item.link ? (
+                  {(isJoinRequest || isBadge) && item.link ? (
                     <Link href={item.link} onClick={() => openItem(item)} className="block hover:bg-white/5">
                       {content}
                     </Link>
                   ) : content}
-                  {invite || joinRequest}
+                  {invite || joinRequest || badgeBlock}
                 </div>
               ) : item.link ? (
                 <Link key={item.id} href={item.link} onClick={() => openItem(item)} className="block hover:bg-white/5">

@@ -47,6 +47,21 @@ export interface UserRow {
  * study session can earn XP without satisfying the ten-card requirement.
  * All dates are evaluated in HaechiVN's Vietnam timezone (UTC+7).
  */
+/** Mốc streak có huy hiệu trong /api/achievements (streak_<m>). */
+export const STREAK_BADGE_MILESTONES = [7, 21, 30, 60, 90, 180, 365] as const;
+
+/** Gửi thông báo "có huy hiệu để nhận" đúng một lần cho mỗi huy hiệu. */
+export async function notifyAchievement(env: Env, userId: string, badgeId: string, title: string, body: string) {
+  const link = `/achievements?claim=${badgeId}`;
+  const seen = await env.DB.prepare(
+    "SELECT 1 AS ok FROM notifications WHERE user_id = ? AND kind = 'achievement' AND link = ? LIMIT 1",
+  ).bind(userId, link).first<{ ok: number }>();
+  if (seen) return;
+  await env.DB.prepare(
+    "INSERT INTO notifications (id, user_id, kind, title, body, link) VALUES (?, ?, 'achievement', ?, ?, ?)",
+  ).bind(`ntf_${crypto.randomUUID()}`, userId, title, body, link).run();
+}
+
 export async function refreshUserStreak(env: Env, userId: string): Promise<{ streak: number; longest_streak: number }> {
   const rows = await env.DB.prepare(
     "SELECT checkin_date AS day FROM checkins WHERE user_id = ? ORDER BY checkin_date DESC",
@@ -82,9 +97,23 @@ export async function refreshUserStreak(env: Env, userId: string): Promise<{ str
     previousOrdinal = ordinal;
   }
 
+  const previousLongest = (await env.DB.prepare("SELECT longest_streak FROM users WHERE id = ?")
+    .bind(userId).first<{ longest_streak: number | null }>())?.longest_streak || 0;
+
   await env.DB.prepare(
     "UPDATE users SET streak = ?, longest_streak = ? WHERE id = ?",
   ).bind(streak, longest, userId).run();
+
+  // Vừa chạm mốc streak lần đầu -> mời vào Thông báo nhận huy hiệu.
+  for (const milestone of STREAK_BADGE_MILESTONES) {
+    if (previousLongest < milestone && longest >= milestone) {
+      await notifyAchievement(
+        env, userId, `streak_${milestone}`,
+        `Chuỗi ${milestone} ngày: có huy hiệu mới`,
+        `Bạn đã học ${milestone} ngày liên tiếp. Vào Thông báo để nhận huy hiệu streak_${milestone}.`,
+      ).catch(() => undefined);
+    }
+  }
   const saved = await env.DB.prepare("SELECT streak, longest_streak FROM users WHERE id = ?")
     .bind(userId).first<{ streak: number; longest_streak: number }>();
   return { streak: saved?.streak ?? streak, longest_streak: saved?.longest_streak ?? longest };

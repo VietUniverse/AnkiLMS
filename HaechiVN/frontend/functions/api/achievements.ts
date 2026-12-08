@@ -1,7 +1,7 @@
 import { Env, authenticateRequest, errorResponse, isSameOriginRequest, jsonResponse } from "./_utils";
 
 const CATALOG = [
-  ["streak_1","streak",1,10,0],["streak_3","streak",3,20,0],["streak_7","streak",7,40,0],["streak_14","streak",14,70,0],["streak_30","streak",30,120,0],["streak_60","streak",60,200,0],["streak_100","streak",100,350,0],["streak_180","streak",180,500,0],["streak_365","streak",365,1000,0],
+  ["streak_1","streak",1,10,0],["streak_3","streak",3,20,0],["streak_7","streak",7,40,0],["streak_21","streak",21,70,0],["streak_30","streak",30,120,0],["streak_60","streak",60,200,0],["streak_90","streak",90,350,0],["streak_180","streak",180,500,0],["streak_365","streak",365,1000,0],
   ["level_3","level",3,15,0],["level_5","level",5,30,0],["level_10","level",10,60,0],["level_15","level",15,100,0],["level_20","level",20,180,0],["level_30","level",30,300,0],["level_50","level",50,600,0],
   ["sessions_1","sessions",1,10,0],["sessions_10","sessions",10,25,0],["sessions_50","sessions",50,60,0],["sessions_100","sessions",100,120,0],["sessions_250","sessions",250,250,0],["sessions_500","sessions",500,500,0],
   ["minutes_60","minutes",60,15,0],["minutes_600","minutes",600,60,0],["minutes_3000","minutes",3000,200,0],["minutes_10000","minutes",10000,500,0],
@@ -10,16 +10,17 @@ const CATALOG = [
   ["shadowing_10","shadowing",10,40,0],["shadowing_50","shadowing",50,120,0],["shadowing_150","shadowing",150,300,0],
   ["topik_10","topik",10,50,0],["topik_50","topik",50,180,0],
   ["accuracy_80","accuracy",80,80,100],["accuracy_95","accuracy",95,250,500],
+  ["vocab_1000","vocab",1000,200,0],
 ] as const;
 
-type Metric = "streak" | "level" | "sessions" | "minutes" | "cards" | "dictation" | "shadowing" | "topik" | "accuracy";
+type Metric = "streak" | "level" | "sessions" | "minutes" | "cards" | "dictation" | "shadowing" | "topik" | "accuracy" | "vocab";
 
 function smallGemReward(originalReward: number): number {
   return originalReward >= 100 ? 2 : 1;
 }
 
 async function getMetrics(env: Env, userId: string) {
-  const [user, sessions] = await Promise.all([
+  const [user, sessions, vocab] = await Promise.all([
     env.DB.prepare("SELECT streak, longest_streak, level FROM users WHERE id = ?").bind(userId).first<{ streak: number; longest_streak: number; level: number }>(),
     env.DB.prepare(
       `SELECT COUNT(*) AS sessions,
@@ -30,6 +31,7 @@ async function getMetrics(env: Env, userId: string) {
        SUM(CASE WHEN module = 'topik' THEN 1 ELSE 0 END) AS topik
        FROM study_sessions WHERE user_id = ?`,
     ).bind(userId).first<{ sessions: number; seconds: number; cards: number; correct: number; dictation: number; shadowing: number; topik: number }>(),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM card_states WHERE user_id = ?").bind(userId).first<{ n: number }>(),
   ]);
   const cards = sessions?.cards || 0;
   const values: Record<Metric, number> = {
@@ -37,6 +39,7 @@ async function getMetrics(env: Env, userId: string) {
     sessions: sessions?.sessions || 0, minutes: Math.floor((sessions?.seconds || 0) / 60), cards,
     dictation: sessions?.dictation || 0, shadowing: sessions?.shadowing || 0, topik: sessions?.topik || 0,
     accuracy: cards ? Math.round(((sessions?.correct || 0) / cards) * 100) : 0,
+    vocab: Number(vocab?.n) || 0,
   };
   return values;
 }

@@ -478,6 +478,19 @@ export class ApiClient {
   }
 
 
+  /** Nhận huy hiệu thành tích đã mở khoá (dùng cho nút trong Thông báo). */
+  public static async claimAchievement(id: string): Promise<{ gemsAwarded: number; gems: number }> {
+    const response = await fetch("/api/achievements", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(typeof data?.error === "string" ? data.error : "Không nhận được huy hiệu.");
+    return { gemsAwarded: Number(data?.gemsAwarded) || 0, gems: Number(data?.user?.gems) || 0 };
+  }
+
   public static async getNotifications(): Promise<NotificationPayload> {
     const res = await fetch("/api/notifications", { credentials: "same-origin", cache: "no-store" });
     const data = await res.json().catch(() => ({}));

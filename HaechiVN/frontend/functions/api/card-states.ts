@@ -1,5 +1,5 @@
 import { vocabGrowth } from "../../src/lib/vocabGrowth";
-import { Env, jsonResponse, errorResponse, authenticateRequest, isSameOriginRequest, autoCheckinIfEligible } from "./_utils";
+import { Env, jsonResponse, errorResponse, authenticateRequest, isSameOriginRequest, autoCheckinIfEligible, notifyAchievement } from "./_utils";
 import { recordStudiedCardForAssignments } from "./_assignmentProgress";
 import { isSentenceDeck } from "./_sentenceDecks";
 
@@ -173,6 +173,19 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       body.learningSteps ?? 0,
       body.lastReview
     ).run();
+
+    // Thẻ mới vào kho: lần đầu chạm 1.000 từ thì mời vào Thông báo nhận huy hiệu.
+    if (!existing) {
+      const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM card_states WHERE user_id = ?")
+        .bind(user.id).first<{ n: number }>();
+      if ((Number(total?.n) || 0) >= 1000) {
+        await notifyAchievement(
+          env, user.id, "vocab_1000",
+          "1.000 từ đầu tiên: có huy hiệu mới",
+          "Bạn đã đưa 1.000 từ vào kho từ vựng. Vào Thông báo để nhận huy hiệu 1K từ.",
+        ).catch(() => undefined);
+      }
+    }
 
     const log = body.lastReviewLog || body.reviewLog;
     if (log && typeof log === "object") {
