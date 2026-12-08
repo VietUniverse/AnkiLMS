@@ -16934,6 +16934,134 @@ export const BLOG_POSTS: BlogPost[] = [
         url: "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=266579"
       }
     ]
+  },
+  {
+    slug: "hoc-bong-hyundai-cmk",
+    category: "hoc-bong",
+    title: "Học bổng Hyundai Chung Mong-Koo: điều kiện, mức hỗ trợ, cách nộp",
+    description: "Học bổng Hyundai Chung Mong-Koo (정몽구 글로벌) phủ 100% học phí, 1,2 triệu won/tháng cho thạc sĩ, tiến sĩ 8 nước ASEAN có Việt Nam. Xem điều kiện và cách nộp.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Học bổng Hyundai Chung Mong-Koo là gì?",
+        paragraphs: [
+          "Đây là học bổng thạc sĩ và tiến sĩ của **quỹ Hyundai Motor Chung Mong-Koo** (현대차 정몽구 재단) dành cho công dân **8 nước ASEAN**, trong đó có Việt Nam. Sinh viên phải trúng tuyển một trường đối tác ở Hàn rồi mới được trường giới thiệu lên quỹ.",
+          "Khác với GKS do chính phủ cấp, học bổng này **không nộp trực tiếp cho nhà nước Hàn**: hồ sơ đi qua phòng quốc tế hoặc khoa của trường bạn nhập học, sau đó quỹ chọn và công bố theo từng học kỳ."
+        ]
+      },
+      {
+        heading: "Ai được nộp?",
+        paragraphs: [
+          "Điều kiện gốc của quỹ: công dân một trong tám nước Việt Nam, Indonesia, Malaysia, Philippines, Thái Lan, Lào, Myanmar, Campuchia; học thạc sĩ hoặc tiến sĩ tại trường đối tác; không đang nhận GKS.",
+          "Thông báo tuyển kỳ 2/2026 của Đại học Quốc gia Seoul (SNU) mở rộng danh sách quốc tịch thêm một số nước châu Á và châu Phi, nhưng phần **ngành học bị thu hẹp**: kỳ này SNU chỉ nhận ứng viên ngành **tiếng Hàn và Hàn Quốc học**."
+        ],
+        items: [
+          "Đã trúng tuyển hoặc đang là sinh viên năm nhất thạc sĩ/tiến sĩ tại trường đối tác.",
+          "Quốc tịch thuộc danh sách chương trình, không có quốc tịch thứ hai bị loại.",
+          "Không nhận đồng thời học bổng chính phủ GKS.",
+          "Đáp ứng ngưỡng ngoại ngữ của trường: chương trình dạy tiếng Hàn thường cần TOPIK 4, chương trình tiếng Anh nhận IELTS/TOEFL."
+        ]
+      },
+      {
+        heading: "Được hỗ trợ bao nhiêu?",
+        paragraphs: [
+          "Mức hỗ trợ được ghi trong thông báo tuyển kỳ 2/2026 của SNU, áp dụng cho học viên mới. Đây là một trong những gói hậu đại học rộng nhất mà du học sinh Việt có thể tiếp cận.",
+          "Khoản **1,2 triệu won/tháng** là tiền hỗ trợ học tập, chuyển theo tháng và bị xét lại mỗi học kỳ dựa trên điểm."
+        ],
+        table: {
+          head: [
+            "Khoản",
+            "Mức (2026)"
+          ],
+          rows: [
+            [
+              "Học phí",
+              "Miễn 100% trong thời gian học"
+            ],
+            [
+              "Hỗ trợ học tập",
+              "1.200.000 won/tháng"
+            ],
+            [
+              "Trợ cấp định cư",
+              "2.500.000 won, một lần khi bắt đầu"
+            ],
+            [
+              "Trợ cấp tốt nghiệp",
+              "1.000.000 won, một lần"
+            ],
+            [
+              "Hội thảo quốc tế",
+              "Hỗ trợ chi phí khi có bài trình bày"
+            ],
+            [
+              "Thời gian tối đa",
+              "Thạc sĩ 4 học kỳ, tiến sĩ 8, tích hợp 10"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Ngành nào được nhận?",
+        paragraphs: [
+          "Trang chính thức của quỹ liệt kê bốn nhóm: **kinh tế và kinh doanh, công nghệ – công nghiệp tương lai (STEM), tiếng Hàn – Hàn Quốc học, và chính sách công**.",
+          "Từ năm học 2026, quỹ thay đổi cách tuyển: mỗi năm chỉ **một đợt vào mùa thu** thay vì hai đợt, và thu hẹp ngành. Báo Hàn đưa tin kinh doanh không còn là ngành được nhận, ngành tiếng Hàn – Hàn Quốc học chỉ còn ở SNU, Korea, Yonsei, Hanyang; ứng viên là công chức nước ngoài học chính sách công nộp qua KDI School."
+        ]
+      },
+      {
+        heading: "Nộp thế nào và khi nào?",
+        paragraphs: [
+          "Quy trình hai bước: bạn được trường nhận, rồi nộp hồ sơ học bổng cho khoa và nộp lại trên trang của quỹ. Trường lọc, xếp thứ tự và gửi danh sách giới thiệu; quỹ quyết định cuối cùng và **có quyền không chọn ai**.",
+          "Ví dụ mốc thật của kỳ 2/2026: khoa Điện – Thông tin SNU nhận hồ sơ đến **11h ngày 6/7/2026**, chỉ tiêu 2 người. Mỗi trường có hạn riêng, thường trước khai giảng khoảng 6–8 tuần, nên hỏi phòng quốc tế ngay khi có thư nhập học."
+        ],
+        items: [
+          "Đơn xin học bổng theo mẫu của quỹ.",
+          "Bảng điểm và bằng cấp đã tốt nghiệp.",
+          "Chứng chỉ tiếng Hàn hoặc tiếng Anh theo ngành.",
+          "Kế hoạch học tập, thư giới thiệu theo yêu cầu của trường."
+        ]
+      },
+      {
+        heading: "Cạnh tranh thế nào và có track cho đại học không?",
+        paragraphs: [
+          "Suất rất ít: toàn chương trình chọn **13 học viên năm 2025**, mỗi khoa chỉ 1–2 suất. Vì vậy điểm đại học, kế hoạch nghiên cứu và sự phù hợp ngành là ba thứ quyết định, không phải chỉ tiếng Hàn giỏi.",
+          "Ngoài bậc sau đại học còn có **track sinh viên đại học sang Hàn một năm** dành cho Indonesia và Việt Nam, do trường ở Việt Nam giới thiệu; đợt tháng 9/2026 chọn 31 sinh viên. Có thêm track đào tạo giáo viên tiếng Hàn, học 6 tháng ở Yonsei."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Có cần TOPIK không?",
+        a: "Quỹ không đặt mức TOPIK riêng. Ngưỡng đến từ trường: chương trình dạy bằng tiếng Hàn thường cần **TOPIK 4**, chương trình tiếng Anh nhận IELTS hoặc TOEFL. Thiếu tiếng Hàn vẫn nộp được nếu ngành bạn chọn dạy bằng tiếng Anh."
+      },
+      {
+        q: "Đang nhận GKS có nộp được không?",
+        a: "Không. Quỹ ghi rõ không nhận người đang hưởng học bổng chính phủ GKS, và hồ sơ nộp trùng sẽ bị loại."
+      },
+      {
+        q: "Tự nộp trên mạng được không?",
+        a: "Không. Bạn phải được một trường đối tác giới thiệu. Quy trình là nộp cho khoa hoặc phòng quốc tế của trường, rồi nộp lại trên trang của quỹ theo hướng dẫn của trường."
+      }
+    ],
+    sources: [
+      {
+        title: "Hyundai Motor Chung Mong-Koo Foundation – Global Scholarship (trang chính thức)",
+        url: "https://www.hyundai-cmkfoundation.org/en/com/plHr"
+      },
+      {
+        title: "Korea JoongAng Daily, Hyundai Motor Chung Mong-Koo Global Scholarship to reduce application cycles and eligible fields",
+        url: "https://www.koreajoongangdaily.com/korea/hyundai-motor-chung-mong-koo-global-scholarship-to-reduce-number-of-application-cycles-eligible-fields/11985911"
+      },
+      {
+        title: "SNU Electrical and Computer Engineering, 2026-2 Hyundai Motor Chung Mong-Koo Global Scholarship notice",
+        url: "http://ece.snu.ac.kr/community/schoarships?md=v&bbsidx=57855"
+      },
+      {
+        title: "Dear TOPIK, Hyundai Chung Mong-Koo Global Scholarship for ASEAN students",
+        url: "https://www.deartopik.com/en/guide/scholarships-hyundai-chung-mong-koo-global.html"
+      }
+    ]
   }
 
 ];

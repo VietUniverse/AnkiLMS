@@ -14546,6 +14546,112 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEn> = {
       }
     ]
   },
+  "hoc-bong-hyundai-cmk": {
+    "title": "Hyundai Chung Mong-Koo Scholarship: eligibility, benefits, how to apply",
+    "description": "Full tuition plus 1.2 million won a month for master's and doctoral students from eight ASEAN countries, Vietnam included. Eligibility and how to apply.",
+    "sections": [
+      {
+        "heading": "What is the Hyundai Chung Mong-Koo scholarship?",
+        "paragraphs": [
+          "It is a master's and doctoral scholarship from the **Hyundai Motor Chung Mong-Koo Foundation** for citizens of **eight ASEAN countries**, Vietnam included. You must first be admitted to a partner Korean university, and the university then nominates you to the foundation.",
+          "Unlike GKS, which the government runs, you do not apply to the state: your file goes through the international office or department of the university you will attend, and the foundation makes the final selection each semester."
+        ]
+      },
+      {
+        "heading": "Who can apply?",
+        "paragraphs": [
+          "The foundation's baseline rules: citizenship of Vietnam, Indonesia, Malaysia, the Philippines, Thailand, Laos, Myanmar or Cambodia; a master's or doctoral place at a partner university; and no GKS award at the same time.",
+          "Seoul National University's call for the second semester of 2026 widens the nationality list to several more Asian and African countries but **narrows the fields**: that round accepted only **Korean language and Korean studies** applicants."
+        ],
+        "items": [
+          "Admitted to, or in the first year of, a master's or doctoral programme at a partner university.",
+          "Nationality on the programme list, with no second citizenship that disqualifies you.",
+          "No concurrent GKS scholarship.",
+          "The university's language threshold: Korean-taught programmes usually ask for TOPIK 4, English-taught ones accept IELTS or TOEFL."
+        ]
+      },
+      {
+        "heading": "How much does it pay?",
+        "paragraphs": [
+          "The figures below come from the SNU call for the second semester of 2026 and apply to new scholars. It is one of the widest graduate packages open to Vietnamese students.",
+          "The **1.2 million won a month** is a study allowance, paid monthly and reviewed every semester against your grades."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Amount (2026)"
+          ],
+          "rows": [
+            [
+              "Tuition",
+              "100% waived for the study period"
+            ],
+            [
+              "Study allowance",
+              "1,200,000 won per month"
+            ],
+            [
+              "Settlement grant",
+              "2,500,000 won, once at the start"
+            ],
+            [
+              "Graduation grant",
+              "1,000,000 won, once"
+            ],
+            [
+              "International conferences",
+              "Travel costs when you present a paper"
+            ],
+            [
+              "Maximum duration",
+              "Master's 4 semesters, PhD 8, combined 10"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Which fields qualify?",
+        "paragraphs": [
+          "The foundation's official page lists four groups: **business and economics, future-industry STEM, Korean language and Korean studies, and public policy**.",
+          "From the 2026 academic year the foundation changed the cycle: one call a year in autumn instead of two, with fewer fields. Korean media report that business is no longer accepted, that Korean language and Korean studies are limited to SNU, Korea, Yonsei and Hanyang, and that foreign public officials studying policy apply through the KDI School."
+        ]
+      },
+      {
+        "heading": "How and when to apply",
+        "paragraphs": [
+          "Two steps: get admitted, then submit the scholarship file to your department and again on the foundation's site. The university screens and ranks candidates and sends a nomination list; the foundation decides and **may select nobody**.",
+          "A real 2026 deadline: SNU's electrical and computer engineering department took files until **11:00 on 6 July 2026**, with two places. Each university sets its own date, usually six to eight weeks before term, so ask the international office as soon as your admission letter arrives."
+        ],
+        "items": [
+          "The foundation's application form.",
+          "Transcripts and completed degree certificates.",
+          "A Korean or English test score that matches the programme.",
+          "A study plan and references, as the university requires."
+        ]
+      },
+      {
+        "heading": "How competitive is it, and is there an undergraduate track?",
+        "paragraphs": [
+          "Places are few: the programme selected **13 graduate scholars in 2025**, with one or two per department. Grades, a clear research plan and field fit decide the outcome, not Korean fluency alone.",
+          "There is also a **one-year undergraduate visiting track** for Indonesia and Vietnam, nominated by the student's home university; the September 2026 round took 31 students. A Korean-teacher track adds six months at Yonsei."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need TOPIK?",
+        "a": "The foundation sets no TOPIK level of its own. The requirement comes from the university: Korean-taught programmes usually ask for **TOPIK 4**, English-taught ones accept IELTS or TOEFL. You can apply without Korean if your field is taught in English."
+      },
+      {
+        "q": "Can I apply while holding GKS?",
+        "a": "No. The foundation excludes current GKS scholars, and a duplicate application is rejected."
+      },
+      {
+        "q": "Can I apply online by myself?",
+        "a": "No. A partner university has to nominate you. You submit to the department or international office first, then file on the foundation's site as the university instructs."
+      }
+    ]
+  },
 };
 
 export const blogPostEnBySlug = (slug: string): BlogPostEn | undefined => BLOG_POSTS_EN[slug];
