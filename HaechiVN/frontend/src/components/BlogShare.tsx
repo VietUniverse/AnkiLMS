@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { Check, Link2, MessageCircle } from "lucide-react";
 
-// lucide-react bản này không có icon Facebook: vẽ tay chữ "f" cho đúng nhận diện.
+// lucide-react không có icon Facebook/Zalo: vẽ tay cho đúng nhận diện.
+const ZaloIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
+    <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#0068FF" />
+    <text x="12" y="17" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff" fontFamily="sans-serif">Z</text>
+  </svg>
+);
 const FacebookIcon = () => (
   <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden fill="currentColor">
     <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.29-.04-1.28-.12-2.43-.12-2.4 0-4.05 1.47-4.05 4.16V9.9H7.5V13h2.72v8h3.28z" />
@@ -64,6 +70,15 @@ export function BlogShare({ url }: { url: string }) {
       <button type="button" onClick={shareMessenger} className={btn} aria-label="Chia sẻ qua Messenger">
         <MessageCircle className="h-4 w-4" aria-hidden />
         Messenger
+      </button>
+      <button
+        type="button"
+        onClick={() => openWindow(`https://zalo.me/share?u=${encodeURIComponent(url)}`)}
+        className={btn}
+        aria-label="Chia sẻ qua Zalo"
+      >
+        <ZaloIcon />
+        Zalo
       </button>
       <button
         type="button"
