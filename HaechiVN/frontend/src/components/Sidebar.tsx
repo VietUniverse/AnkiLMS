@@ -56,6 +56,8 @@ interface SidebarProps {
   hideDesktop?: boolean;
   /** Mở lại tour hướng dẫn chức năng. */
   onOpenTour?: () => void;
+  /** Chỉ hiện nút "Xem hướng dẫn" với thành viên mới (chưa xem tour, chưa học đều). */
+  showTourEntry?: boolean;
 }
 
 const mainNav = [
@@ -103,6 +105,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onCloseMobile,
   hideDesktop = false,
   onOpenTour,
+  showTourEntry = false,
 }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(256);
@@ -191,7 +194,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     );
   };
 
-  const tourButton = (isMobile: boolean) => currentUser && onOpenTour && (
+  const tourButton = (isMobile: boolean) => currentUser && onOpenTour && showTourEntry && (
     <button
       type="button"
       onClick={() => { if (isMobile) onCloseMobile?.(); onOpenTour(); }}
