@@ -15,6 +15,8 @@ const CATEGORY_EN: Record<string, string> = {
   "hoc-bong": "Scholarships",
   "tin-tuc": "News",
   "meo-hoc": "Study tips",
+  "du-hoc": "Study in Korea",
+  "doi-song": "Work and life",
 };
 
 export const metadata: Metadata = {

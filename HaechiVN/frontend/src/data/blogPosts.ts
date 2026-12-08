@@ -32,6 +32,8 @@ export const BLOG_CATEGORIES = [
   { id: "hoc-bong", label: "Học bổng" },
   { id: "tin-tuc", label: "Tin tức" },
   { id: "meo-hoc", label: "Mẹo học" },
+  { id: "du-hoc", label: "Du học Hàn" },
+  { id: "doi-song", label: "Việc làm và đời sống" },
 ] as const;
 export type BlogCategoryId = (typeof BLOG_CATEGORIES)[number]["id"];
 
@@ -1528,7 +1530,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { q: "Vì sao Hàn Quốc siết nghĩa vụ quân sự?", a: "Vì số nam đủ tuổi nhập ngũ giảm theo tỉ lệ sinh. Chính phủ hạ chuẩn thể lực và thu hẹp diện miễn để giữ quân số, điều này đang gây tranh cãi về tính công bằng." },
     ],
     sources: [SOURCES.redditConscript, SOURCES.redditBathhouse],
-  },
+  }
 ];
 
 /** Bỏ dấu **in đậm** (cho JSON-LD và chỗ cần chữ thuần). */
