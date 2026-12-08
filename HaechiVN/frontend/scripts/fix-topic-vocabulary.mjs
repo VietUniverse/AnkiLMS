@@ -151,7 +151,7 @@ for (const deck of nikl) {
 const tagLevel = (s) => Number(/\d/.exec(String(s ?? ""))?.[0]) || 0;
 const difficulty = (unit) => {
   const hits = unit.words.map((w) => bandOf.get(norm(w[1]))).filter((v) => v !== undefined);
-  if (hits.length >= 3) return { score: hits.reduce((a, b) => a + b, 0) / hits.length, by: "nikl", n: hits.length };
+  if (hits.length >= 2) return { score: hits.reduce((a, b) => a + b, 0) / hits.length, by: "nikl", n: hits.length };
   const tags = unit.words.map((w) => tagLevel(w[6])).filter((v) => v > 0);
   return { score: tags.length ? tags.reduce((a, b) => a + b, 0) / tags.length : 4, by: "tag", n: tags.length };
 };

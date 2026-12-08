@@ -39,7 +39,8 @@ export function courseToExploreDeck(course: VocabularyCourse): CuratedDeckItem {
     frontText: korean,
     backText: meaning,
     fields: [korean, meaning, "", hanja, pronunciation, unit.title],
-    tags: [topik, course.topic, unit.title],
+    // Bộ từ vựng theo chủ đề: cấp TOPIK của từng từ do file nguồn gán, đối chiếu NIKL chỉ khớp 47% nên bỏ tag cấp.
+    tags: course.id === "topic-vocabulary" ? [course.topic, unit.title] : [topik, course.topic, unit.title],
     koreanText: korean,
     vietnameseMeaning: meaning,
     exampleSentence: "",
