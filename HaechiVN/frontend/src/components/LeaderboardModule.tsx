@@ -125,7 +125,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
   const showTable = loading || sortedList.length === 0 || tableList.length > 0;
 
   return (
-    <div className="mx-auto max-w-3xl pb-24 animate-fadeIn motion-reduce:animate-none">
+    <div className="mx-auto max-w-3xl pb-[calc(6rem+env(safe-area-inset-bottom))] animate-fadeIn motion-reduce:animate-none">
       {/* Không dùng <header>: globals.css tô nền trắng cho mọi header ở giao diện sáng.
           Không có tiêu đề trang: sidebar đã chỉ rõ đang ở mục Bảng xếp hạng. */}
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -134,10 +134,10 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
             const active = tab === key;
             return (
               <button key={key} type="button" onClick={() => setTab(key)} aria-pressed={active}
-                className={`inline-flex min-h-9 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 text-sm sm:flex-none sm:gap-1.5 sm:px-3 font-bold transition-colors duration-200 ${
+                className={`inline-flex min-h-9 flex-1 items-center justify-center gap-0.5 whitespace-nowrap rounded-lg px-1 text-[13px] sm:flex-none sm:gap-1.5 sm:px-3 sm:text-sm font-bold transition-colors duration-200 ${
                   active ? TAB_ACTIVE[key] : "text-stone-700 hover:bg-white hover:text-stone-900 dark:text-stone-400 dark:hover:bg-transparent dark:hover:text-white"
                 }`}>
-                <Icon aria-hidden="true" className="h-4 w-4" />{label}
+                <Icon aria-hidden="true" className="hidden h-4 w-4 min-[390px]:block" />{label}
               </button>
             );
           })}
@@ -146,7 +146,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
         {tab === "streak" || tab === "vocab" || tab === "sentences" ? (
           // Streak và vốn từ là số đang có tới hôm nay nên không có mốc ngày/tháng/năm để chọn.
           <p className="text-xs font-bold text-stone-600 dark:text-stone-400">
-            {tab === "streak" ? "Chuỗi ngày đang duy trì · tính tới hôm nay" : tab === "sentences" ? "Câu mẫu ngữ pháp đã chín (khoảng ôn từ 21 ngày) · tính tới hôm nay" : "Từ đã chín (khoảng ôn từ 21 ngày) · tính tới hôm nay"}
+            {tab === "streak" ? "Chuỗi ngày đang duy trì – tính tới hôm nay" : tab === "sentences" ? "Câu mẫu ngữ pháp đã chín (khoảng ôn từ 21 ngày) – tính tới hôm nay" : "Từ đã chín (khoảng ôn từ 21 ngày) – tính tới hôm nay"}
           </p>
         ) : (
         <div role="group" aria-label="Khoảng thời gian" className="flex w-full rounded-xl border border-stone-200 px-1 sm:w-auto dark:border-stone-800">
@@ -172,7 +172,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
       {!loading && hasPodium && (
         <div aria-label="Top 3" className="mt-5 grid grid-cols-3 items-end gap-2 sm:gap-3">
           {top.map((user, idx) => (
-            <div key={user.id || idx} className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border border-stone-200 bg-white px-2 text-center sm:px-4 dark:border-stone-800 dark:bg-stone-900/60 ${user.vip ? "vip-ring border-2" : ""} ${["order-2 py-6", "order-1 py-4", "order-3 py-3"][idx]}`}>
+            <div key={user.id || idx} className={`relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border border-stone-200 bg-white px-1.5 text-center sm:px-4 dark:border-stone-800 dark:bg-stone-900/60 ${user.vip ? "vip-ring border-2" : ""} ${["order-2 py-6", "order-1 py-4", "order-3 py-3"][idx]}`}>
               <span className="inline-flex items-center rounded-full border border-stone-200 px-2 py-0.5 text-[11px] font-black tabular-nums text-stone-600 dark:border-stone-700 dark:text-stone-300">
                 #{idx + 1}
               </span>
@@ -187,10 +187,10 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                 )}
               </Link>
               <span className="flex w-full min-w-0 items-center justify-center gap-1">
-                <Link href={`/member?id=${encodeURIComponent(user.id)}`} title={user.name} className={`block min-w-0 truncate text-sm font-bold text-stone-900 underline-offset-2 hover:underline dark:text-white ${user.vip ? "vip-name font-black" : ""}`}>{user.name}</Link>
+                <Link href={`/member?id=${encodeURIComponent(user.id)}`} title={user.name} className={`line-clamp-2 min-w-0 break-words text-xs font-bold leading-snug sm:text-sm text-stone-900 underline-offset-2 hover:underline sm:text-sm dark:text-white ${user.vip ? "vip-name font-black" : ""}`}>{user.name}</Link>
                 {user.vip && <VipChip />}
               </span>
-              <p className={`text-base font-black tabular-nums ${medal[idx]}`}>{score(user)}</p>
+              <p className={`text-[15px] font-black tabular-nums sm:text-base ${medal[idx]}`}>{score(user)}</p>
               {tab === "cards" && (
                 <p className="flex items-center gap-1 text-[11px] font-bold tabular-nums text-stone-500 dark:text-stone-400">
                   <Layers aria-hidden="true" className="h-3 w-3" />{fmt(user.vocab_today)} hôm nay
@@ -239,10 +239,10 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
 
           {!loading && tableList.length > 0 && (
             <>
-            <div className="flex items-center gap-3 border-b border-stone-100 px-4 py-2 text-[10px] font-black uppercase tracking-wider text-stone-400 dark:border-stone-800/70 dark:text-stone-500">
+            <div className="flex items-center gap-2 border-b border-stone-100 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-stone-400 sm:gap-3 sm:px-4 dark:border-stone-800/70 dark:text-stone-500">
               <span className="w-6 shrink-0 text-right">#</span>
               <span className="flex-1">Thành viên</span>
-              <span className="w-24 shrink-0 text-right">{METRIC_LABEL[tab]}</span>
+              <span className="w-[5.5rem] shrink-0 text-right sm:w-24">{METRIC_LABEL[tab]}</span>
             </div>
             <ol aria-label={`Xếp hạng theo ${METRIC_LABEL[tab]}`}>
               {tableList.map((user, idx) => {
@@ -251,7 +251,7 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                   <li
                     key={user.id || idx}
                     aria-current={isCurrentUser ? "true" : undefined}
-                    className={`flex items-center gap-3 border-b border-stone-100 px-4 py-3 last:border-0 dark:border-stone-800/70 ${isCurrentUser ? "bg-blue-50 dark:bg-blue-500/10" : ""} ${user.vip ? "vip-ring mx-2 my-1.5 rounded-xl border-2" : ""}`}
+                    className={`flex items-center gap-2 border-b border-stone-100 px-3 py-3 last:border-0 sm:gap-3 sm:px-4 dark:border-stone-800/70 ${isCurrentUser ? "bg-blue-50 dark:bg-blue-500/10" : ""} ${user.vip ? "vip-ring mx-2 my-1.5 rounded-xl border-2" : ""}`}
                   >
                     <span className={`w-6 shrink-0 text-right text-base font-black tabular-nums ${tableOffset ? "text-stone-400" : medal[idx]}`}>
                       {idx + 1 + tableOffset}
@@ -265,15 +265,15 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
                     </Link>
                     <div className="min-w-0 flex-1">
                       <p className="flex min-w-0 items-baseline gap-2">
-                        <Link href={`/member?id=${encodeURIComponent(user.id)}`} className={`truncate text-sm font-bold text-stone-900 underline-offset-2 hover:underline dark:text-white ${user.vip ? "vip-name font-black" : ""}`}>{user.name}</Link>
+                        <Link href={`/member?id=${encodeURIComponent(user.id)}`} title={user.name} className={`truncate text-sm font-bold text-stone-900 underline-offset-2 hover:underline dark:text-white ${user.vip ? "vip-name font-black" : ""}`}>{user.name}</Link>
                         {user.vip && <VipChip />}
                         {isCurrentUser && <span className="shrink-0 text-xs font-bold text-blue-700 dark:text-blue-400">(bạn)</span>}
                       </p>
-                      <p className="truncate text-xs text-stone-500 dark:text-stone-400">{getStudyRank(user.level || 1)} · cấp {user.level || 1}</p>
+                      <p className="truncate text-xs text-stone-500 dark:text-stone-400">{getStudyRank(user.level || 1)} – cấp {user.level || 1}</p>
                     </div>
-                    <div className="w-24 shrink-0 text-right tabular-nums">
+                    <div className="w-[5.5rem] shrink-0 text-right tabular-nums sm:w-24">
                       <p className={`text-base font-black ${SCORE_COLOR[tab]}`}>{score(user)}</p>
-                      <p className="flex items-center justify-end gap-1 text-xs text-stone-500 dark:text-stone-400">
+                      <p className="flex items-center justify-end gap-1 whitespace-nowrap text-[11px] text-stone-500 sm:text-xs dark:text-stone-400">
                         {tab === "cards" && <><Layers aria-hidden="true" className="h-3 w-3" />{fmt(user.vocab_today)} hôm nay</>}
                       </p>
                     </div>
@@ -283,13 +283,13 @@ export const LeaderboardModule: React.FC<LeaderboardModuleProps> = ({ currentUse
             </ol>
             {me && (
               // Người xem ngoài top 50: thêm một dòng hạng của mình, cách bảng bằng một vạch.
-              <div aria-label="Hạng của bạn" className="flex items-center gap-3 border-t-4 border-stone-100 bg-blue-50 px-4 py-3 dark:border-stone-800 dark:bg-blue-500/10">
+              <div aria-label="Hạng của bạn" className="flex items-center gap-2 border-t-4 border-stone-100 bg-blue-50 px-3 py-3 sm:gap-3 sm:px-4 dark:border-stone-800 dark:bg-blue-500/10">
                 <span className="shrink-0 text-right text-base font-black tabular-nums text-stone-500 dark:text-stone-400">{me.rank}</span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-stone-900 dark:text-white">Hạng của bạn</p>
                   <p className="truncate text-xs text-stone-500 dark:text-stone-400">{me.name}</p>
                 </div>
-                <div className="w-24 shrink-0 text-right tabular-nums">
+                <div className="w-[5.5rem] shrink-0 text-right tabular-nums sm:w-24">
                   <p className={`text-base font-black ${SCORE_COLOR[tab]}`}>{score(me)}</p>
                 </div>
               </div>
