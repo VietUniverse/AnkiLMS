@@ -14652,6 +14652,114 @@ export const BLOG_POSTS_EN: Record<string, BlogPostEn> = {
       }
     ]
   },
+  "hoc-bong-fglp-gyeongsang": {
+    "title": "FGLP scholarship at Gyeongsang National University: eligibility and how to apply",
+    "description": "Gyeongsang National University's FGLP pays 24 million won over two years of a master's and accepts TOPIK 3 or IELTS 5.5. The deadline is usually in March.",
+    "sections": [
+      {
+        "heading": "What is the FGLP scholarship?",
+        "paragraphs": [
+          "FGLP (Future Global Leaders Program) is a scholarship **run by Gyeongsang National University itself**, not a government award. It funds a **master's degree or a combined master's and PhD**, pays **24,000,000 won over two years** (about US$16,400), and starts in September.",
+          "Because the university funds it, you apply straight to its international office by email, not through an embassy and not through the GKS system."
+        ]
+      },
+      {
+        "heading": "Who can apply",
+        "paragraphs": [
+          "Three groups of rules decide the outcome: nationality, academic record and language. The university screens against these thresholds before sending files to the department for scoring.",
+          "Nationality matters: **the applicant and both parents must be non-Korean**. Any Korean citizenship in the file fails the first round."
+        ],
+        "items": [
+          "A completed bachelor's degree, or the certificate submitted before 31 August of the entry year.",
+          "A GPA of at least one of: 2.64/4.0; 2.80/4.3; 2.91/4.5; 3.23/5.0, or top 20% of the class / above the 80th percentile.",
+          "A language certificate issued after 1 September 2024: TOPIK 3, IELTS 5.5, TOEFL iBT 71 (PBT 530, CBT 197), CEFR B2 or TEPS 600 (New TEPS 327).",
+          "Physical and mental health sufficient to study in Korea."
+        ]
+      },
+      {
+        "heading": "What the award covers",
+        "paragraphs": [
+          "The published figure is **24 million won over two years**, which across four semesters is roughly 6 million won per semester. The university's notice does not split tuition from living costs, so do not assume it is a full ride.",
+          "Compared with government scholarships FGLP is much smaller, but **easier to win**: the quota is wide (the 2025 round listed up to 100 places), few applicants know about it, and selection is a document review rather than a national exam."
+        ],
+        "table": {
+          "head": [
+            "Item",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Value",
+              "24,000,000 won over 2 years"
+            ],
+            [
+              "Degree",
+              "Master's, or combined master's and PhD"
+            ],
+            [
+              "Intake",
+              "September, autumn term"
+            ],
+            [
+              "Quota",
+              "Up to 100 places in the 2025 round"
+            ],
+            [
+              "Fields",
+              "24–29 departments: natural sciences, social sciences and humanities, veterinary medicine, engineering"
+            ],
+            [
+              "Campus",
+              "Jinju, Gyeongnam province"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "How applicants are scored",
+        "paragraphs": [
+          "The department scores three items: **study and research plan 40%**, **language ability 20%**, **undergraduate grades 40%**. There is no written exam.",
+          "Because 40% sits in the research plan, a document that states a clear research question, method and reason for choosing that department is worth more than a few tenths of a GPA point."
+        ]
+      },
+      {
+        "heading": "Documents and how to submit",
+        "paragraphs": [
+          "The file combines the university's own forms with academic records, all in Korean or English (anything else needs a certified translation). Send it as **PDF by email to oiec@gnu.ac.kr**; postal delivery is not used.",
+          "The 2026 deadline was **27 March 2026**, the 2025 deadline 31 March 2025: one round a year, closing in late March for a September start."
+        ],
+        "items": [
+          "Application form, self-introduction and personal statement.",
+          "Study and research plan.",
+          "Consent for personal data processing and the university questionnaire.",
+          "Bachelor's diploma or expected-graduation certificate, plus transcripts.",
+          "A language certificate valid under the round's cut-off date.",
+          "Proof of nationality for the applicant and both parents, plus a family relationship certificate."
+        ]
+      },
+      {
+        "heading": "Who should target this award?",
+        "paragraphs": [
+          "FGLP suits someone **who already holds a bachelor's degree, has a decent GPA and only TOPIK 3 or IELTS 5.5**, and wants a cheap master's at a national university outside Seoul. Jinju is a small city, so rent and food cost far less than in Seoul.",
+          "The weak points: the amount is fixed and does not automatically cover everything, and the university is not in Korea's top tier. If the goal is an affordable degree with a Korean-language environment, it is worth a try; if you need a prestige name, aim at GKS or a top-university award."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I apply without TOPIK?",
+        "a": "Yes, if your department runs an English Track and you hold **IELTS 5.5** or **TOEFL iBT 71** issued after 1 September 2024. Korean-taught departments still require TOPIK 3."
+      },
+      {
+        "q": "Is FGLP a full scholarship?",
+        "a": "No. It is **24 million won over two years**, and the notice does not separate tuition from living costs. Budget the gap yourself and ask the department about extra support."
+      },
+      {
+        "q": "Where do I apply, and does it go through the embassy?",
+        "a": "Not through the embassy. Send the PDF file directly to the university's Office of International Affairs at **oiec@gnu.ac.kr** before the annual deadline, usually late March."
+      }
+    ]
+  },
 };
 
 export const blogPostEnBySlug = (slug: string): BlogPostEn | undefined => BLOG_POSTS_EN[slug];

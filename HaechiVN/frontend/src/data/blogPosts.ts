@@ -17062,6 +17062,132 @@ export const BLOG_POSTS: BlogPost[] = [
         url: "https://www.deartopik.com/en/guide/scholarships-hyundai-chung-mong-koo-global.html"
       }
     ]
+  },
+  {
+    slug: "hoc-bong-fglp-gyeongsang",
+    category: "hoc-bong",
+    title: "Học bổng FGLP Gyeongsang: điều kiện, 24 triệu won, cách nộp",
+    description: "FGLP của Đại học Quốc gia Gyeongsang cấp 24 triệu won cho 2 năm thạc sĩ, nhận TOPIK 3 hoặc IELTS 5.5, xét kế hoạch nghiên cứu và GPA. Hạn thường tháng 3.",
+    date: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Học bổng FGLP là gì?",
+        paragraphs: [
+          "FGLP (Future Global Leaders Program) là học bổng **do Đại học Quốc gia Gyeongsang (경상국립대) tự tổ chức**, không phải học bổng chính phủ. Chương trình dành cho bậc **thạc sĩ hoặc thạc sĩ chuyển tiếp tiến sĩ**, trị giá **24.000.000 won cho hai năm** (khoảng 16.400 USD), nhập học tháng 9.",
+          "Vì trường tự cấp, hồ sơ nộp thẳng cho phòng quan hệ quốc tế của trường bằng email, không qua đại sứ quán và không qua hệ thống GKS."
+        ]
+      },
+      {
+        heading: "Điều kiện dự tuyển",
+        paragraphs: [
+          "Ba nhóm điều kiện quyết định: quốc tịch, học lực và ngoại ngữ. Trường sơ tuyển theo đúng các mốc này trước khi chuyển hồ sơ cho khoa chấm điểm.",
+          "Lưu ý quốc tịch: **cả ứng viên và bố mẹ đều không được có quốc tịch Hàn**. Có quốc tịch Hàn trong bộ hồ sơ là bị loại ở vòng đầu."
+        ],
+        items: [
+          "Tốt nghiệp đại học, hoặc nộp bằng trước ngày 31/8 của năm nhập học.",
+          "GPA đạt một trong các mốc: 2,64/4,0; 2,80/4,3; 2,91/4,5; 3,23/5,0 — hoặc top 20% lớp / trên 80% theo thang phần trăm.",
+          "Ngoại ngữ cấp sau 1/9/2024: TOPIK 3, IELTS 5.5, TOEFL iBT 71 (PBT 530, CBT 197), CEFR B2 hoặc TEPS 600 (New TEPS 327).",
+          "Sức khoẻ thể chất và tinh thần đủ để học tập tại Hàn."
+        ]
+      },
+      {
+        heading: "Học bổng gồm những gì?",
+        paragraphs: [
+          "Con số công bố là **24 triệu won cho hai năm**, chia cho 4 học kỳ tức khoảng 6 triệu won mỗi học kỳ. Thông báo của trường không tách riêng phần học phí và phần sinh hoạt phí, nên đừng mặc định đây là học bổng toàn phần.",
+          "So với học bổng chính phủ, FGLP nhỏ hơn nhiều nhưng **dễ nộp hơn**: chỉ tiêu rộng (đợt 2025 ghi tối đa 100 suất), ít người biết, và trường xét hồ sơ thay vì thi tuyển toàn quốc."
+        ],
+        table: {
+          head: [
+            "Hạng mục",
+            "Thông tin"
+          ],
+          rows: [
+            [
+              "Giá trị",
+              "24.000.000 won cho 2 năm"
+            ],
+            [
+              "Bậc học",
+              "Thạc sĩ, hoặc thạc sĩ chuyển tiếp tiến sĩ"
+            ],
+            [
+              "Thời gian nhập học",
+              "Tháng 9, kỳ thu"
+            ],
+            [
+              "Chỉ tiêu",
+              "Đợt 2025 ghi tối đa 100 suất"
+            ],
+            [
+              "Ngành",
+              "24–29 ngành: khoa học tự nhiên, xã hội và nhân văn, thú y, kỹ thuật"
+            ],
+            [
+              "Nơi học",
+              "Jinju, tỉnh Gyeongnam"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Chấm điểm thế nào?",
+        paragraphs: [
+          "Khoa nhận hồ sơ chấm theo ba đầu điểm: **kế hoạch học tập và nghiên cứu 40%**, **năng lực ngoại ngữ 20%**, **điểm đại học 40%**. Không có bài thi viết.",
+          "Vì 40% nằm ở kế hoạch nghiên cứu, một bản kế hoạch nêu rõ câu hỏi nghiên cứu, phương pháp và lý do chọn khoa đó có giá trị hơn việc cố nâng GPA vài phần mười."
+        ]
+      },
+      {
+        heading: "Hồ sơ và cách nộp",
+        paragraphs: [
+          "Hồ sơ gồm các mẫu của trường và giấy tờ học vấn, tất cả bằng tiếng Hàn hoặc tiếng Anh (bản khác phải dịch công chứng). Nộp **bản PDF qua email oiec@gnu.ac.kr**, không nộp bưu điện.",
+          "Hạn nộp đợt 2026 là **27/3/2026**, đợt 2025 là 31/3/2025 — tức mỗi năm một đợt, chốt vào cuối tháng 3 cho kỳ nhập học tháng 9."
+        ],
+        items: [
+          "Đơn đăng ký, bài tự giới thiệu và tuyên bố cá nhân.",
+          "Kế hoạch học tập và nghiên cứu.",
+          "Giấy đồng ý xử lý dữ liệu cá nhân và bảng câu hỏi của trường.",
+          "Bằng tốt nghiệp hoặc giấy chứng nhận sắp tốt nghiệp, kèm bảng điểm đại học.",
+          "Chứng chỉ ngoại ngữ còn hiệu lực theo mốc thời gian của trường.",
+          "Giấy xác nhận quốc tịch của ứng viên và bố mẹ, giấy chứng nhận quan hệ gia đình."
+        ]
+      },
+      {
+        heading: "Ai nên nhắm học bổng này?",
+        paragraphs: [
+          "FGLP phù hợp với người **đã có bằng đại học, GPA khá, tiếng Hàn mới tới TOPIK 3 hoặc tiếng Anh IELTS 5.5**, muốn học thạc sĩ ở trường quốc lập ngoài Seoul với chi phí thấp. Jinju là thành phố nhỏ, tiền nhà và ăn uống rẻ hơn Seoul đáng kể.",
+          "Điểm yếu: giá trị học bổng cố định, không tự động phủ hết chi phí, và trường không nằm trong nhóm đại học top đầu Hàn Quốc. Nếu mục tiêu là bằng thạc sĩ tiết kiệm chi phí và có môi trường tiếng Hàn, đây là cửa đáng thử; nếu cần danh tiếng trường, hãy nhắm GKS hoặc học bổng của trường top."
+        ]
+      }
+    ],
+    faq: [
+      {
+        q: "Không có TOPIK thì có nộp được FGLP không?",
+        a: "Được, nếu ngành bạn chọn có English Track và bạn có **IELTS 5.5** hoặc **TOEFL iBT 71** cấp sau ngày 1/9/2024. Ngành dạy bằng tiếng Hàn thì vẫn cần TOPIK 3."
+      },
+      {
+        q: "FGLP có phải học bổng toàn phần?",
+        a: "Không. Đây là khoản **24 triệu won cho hai năm**, không tách rõ học phí và sinh hoạt phí trong thông báo. Bạn cần tính thêm phần chênh lệch và có thể xin thêm hỗ trợ của khoa hoặc phòng nghiên cứu."
+      },
+      {
+        q: "Nộp ở đâu, có qua đại sứ quán không?",
+        a: "Không qua đại sứ quán. Hồ sơ PDF gửi thẳng cho Phòng Quan hệ Quốc tế của trường qua **oiec@gnu.ac.kr**, theo hạn công bố từng năm (thường cuối tháng 3)."
+      }
+    ],
+    sources: [
+      {
+        title: "Gyeongsang National University, Information on Future Global Leaders Program (FGLP)",
+        url: "https://www.gnu.ac.kr/eng/na/ntt/selectNttInfo.do?nttSn=4451258&mi="
+      },
+      {
+        title: "Học viện Nông nghiệp Việt Nam (20/3/2026), Thông báo học bổng FGLP tại ĐHQG Gyeongsang",
+        url: "https://vnua.edu.vn/thong-bao/chuong-trinh-hoc-bong-future-global-leaders-program-fglp-dao-tao-sau-dai-hoc-tai-dhqg-gyeongsang-han-quoc-58376"
+      },
+      {
+        title: "Universitas Jember (12/3/2026), Gyeongsang National University opens FGLP scholarship 2026",
+        url: "https://international.unej.ac.id/2026/03/12/gyeongsang-national-university-opens-fglp-scholarship-for-international-students-2026"
+      }
+    ]
   }
 
 ];
