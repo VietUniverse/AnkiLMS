@@ -46,3 +46,6 @@ next-env.d.ts
 
 # danh sách file tạm của script xuất dữ liệu
 scripts/out/
+
+# Ghi lúc build (scripts/write-version.mjs)
+public/version.json

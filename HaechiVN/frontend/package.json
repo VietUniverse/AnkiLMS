@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:api": "wrangler pages dev out --port 8788 --ip 127.0.0.1",
-    "build": "next build && node scripts/flatten-next-export.mjs && node scripts/prepare-sach-public-routes.mjs && node scripts/set-en-lang.mjs",
+    "build": "node scripts/write-version.mjs && next build && node scripts/flatten-next-export.mjs && node scripts/prepare-sach-public-routes.mjs && node scripts/set-en-lang.mjs",
     "start": "next start",
     "lint": "eslint src/app src/components src/contexts src/lib functions next.config.ts",
     "typecheck": "tsc --noEmit && tsc -p functions/tsconfig.json"
