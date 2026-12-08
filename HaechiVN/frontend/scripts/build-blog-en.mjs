@@ -70,9 +70,9 @@ if (problems.length) {
 
 const body = viSlugs
   .map((slug) => {
-    // Bỏ "slug" trong từng object: khoá ngoài đã là slug.
-    const rest = { ...merged.get(slug) };
-    delete rest.slug;
+    // Chỉ giữ phần chữ nghĩa; category/date/author/sources/cta lấy từ bản Việt.
+    const en = merged.get(slug);
+    const rest = { title: en.title, description: en.description, sections: en.sections, faq: en.faq };
     return `  ${JSON.stringify(slug)}: ${JSON.stringify(rest, null, 2).split("\n").join("\n  ")},`;
   })
   .join("\n");

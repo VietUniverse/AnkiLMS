@@ -22,7 +22,11 @@ for (const f of readdirSync(dir).filter((f) => /^batch-.*\.json$/.test(f)).sort(
 }
 if (!posts.length) { console.log("không có bài mới"); process.exit(0); }
 
-const block = posts.map((p) => "  " + JSON.stringify(p, null, 2).replace(/\n/g, "\n  ")).join(",\n");
+// JSON.stringify bọc key trong ngoặc kép; bỏ đi để giữ style file và để các script khác
+// đọc được bằng regex `slug: "..."`.
+const asTs = (p) => ("  " + JSON.stringify(p, null, 2).replace(/\n/g, "\n  "))
+  .replace(/^(\s*)"(\w+)":/gm, "$1$2:");
+const block = posts.map(asTs).join(",\n");
 // Mảng BLOG_POSTS kết thúc ở "];" đầu tiên sau khai báo; cắt luôn dấu phẩy thừa cuối phần tử cũ.
 const start = src.indexOf("export const BLOG_POSTS");
 const at = src.indexOf("\n];", start);
