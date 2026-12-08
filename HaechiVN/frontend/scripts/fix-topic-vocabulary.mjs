@@ -136,6 +136,9 @@ for (const unit of course.units) {
   unit.words = next;
 }
 
+
+
+
 // ---------- 4. sắp chủ đề dễ -> khó ----------
 const norm = (s) => String(s ?? "").normalize("NFC").replace(/\s+/g, "").trim();
 const bandOf = new Map();
@@ -155,19 +158,48 @@ const difficulty = (unit) => {
   const tags = unit.words.map((w) => tagLevel(w[6])).filter((v) => v > 0);
   return { score: tags.length ? tags.reduce((a, b) => a + b, 0) / tags.length : 4, by: "tag", n: tags.length };
 };
-const scored = course.units.map((unit) => ({ unit, ...difficulty(unit) }));
-scored.sort((a, b) => a.score - b.score || a.unit.title.localeCompare(b.unit.title));
-course.units = scored.map(({ unit }, i) => {
-  unit.title = `${String(i + 1).padStart(2, "0")}. ${unit.title.replace(/^\d+\.\s*/, "")}`;
-  return unit;
-});
+// ---------- 3c. 8 bộ thẻ con lớn, mỗi bộ chứa các chủ đề nhỏ ----------
+// Tên nhóm đánh số 01..08; chủ đề đánh số lại từ 01 trong từng nhóm.
+const GROUPS = [
+  ["01. Giao tiếp hằng ngày", ["인사", "소개", "부탁", "예절", "몸짓", "일과", "가정"]],
+  ["02. Ăn uống và mua sắm", ["음식", "주문", "요리", "쇼핑", "교환", "의상"]],
+  ["03. Đi lại, chỗ ở, du lịch", ["교통", "위치", "부동산", "도시", "여행", "공항", "호텔"]],
+  ["04. Giấy tờ và dịch vụ", ["은행", "우제국", "우체국", "고객센터", "세탁소", "미용실", "수리센터", "분실물"]],
+  ["05. Sức khoẻ và cơ thể", ["병원", "건강", "신체", "감정", "운동"]],
+  ["06. Học tập và công việc", ["교육", "도서관", "컴퓨터", "계획", "조사"]],
+  ["07. Văn hoá, con người, tự nhiên", ["풍습", "방송", "공연", "예술", "역사", "스포츠", "연애", "외모", "성격", "날씨", "동물", "식물"]],
+  ["08. Xã hội và chủ đề khó", ["경제", "사회 문제", "사회-정치", "사건", "과학", "재난", "방사"]],
+];
+const headOf = (title) => title.replace(/^\d+\.\s*/, "").split(" - ")[0].trim();
+const groupOf = (unit) => {
+  const head = headOf(unit.title);
+  const hit = GROUPS.find(([, heads]) => heads.some((h) => head === h || head.startsWith(h)));
+  return hit ? hit[0] : null;
+};
+const ungrouped = course.units.filter((u) => !groupOf(u));
+if (ungrouped.length) throw new Error("chủ đề chưa có nhóm: " + ungrouped.map((u) => u.title).join(", "));
+const ordered = [];
+for (const [name] of GROUPS) {
+  const members = course.units.filter((u) => groupOf(u) === name);
+  members.sort((a, b) => difficulty(a).score - difficulty(b).score || a.words.length - b.words.length);
+  members.forEach((u, i) => {
+    u.group = name;
+    u.title = `${String(i + 1).padStart(2, "0")}. ${headOf(u.title)}${u.title.includes(" - ") ? " - " + u.title.split(" - ").slice(1).join(" - ").replace(/^\d+\.\s*/, "") : ""}`;
+    ordered.push(u);
+  });
+}
+course.units = ordered;
+
+const scored = ordered.map((unit) => ({ unit, ...difficulty(unit) }));
 
 const total = course.units.reduce((n, u) => n + u.words.length, 0);
 console.log(`NFC ${nfcFixed} chuỗi | chính tả ${typoFixed} nghĩa | cụm ngữ cảnh ${phraseFixed} dòng | tách nghĩa +${splitAdded} | ${course.units.length} chủ đề | ${total} từ`);
-console.log("10 chủ đề đầu:");
-scored.slice(0, 10).forEach(({ unit, by, score, n }) => console.log(`  ${unit.title}  [${by} ${score.toFixed(2)}, ${n} từ]`));
-console.log("3 chủ đề cuối:");
-scored.slice(-3).forEach(({ unit, by, score }) => console.log(`  ${unit.title}  [${by} ${score.toFixed(2)}]`));
+for (const [name] of GROUPS) {
+  const members = scored.filter(({ unit }) => unit.group === name);
+  console.log(`${name} (${members.length} chủ đề, ${members.reduce((n, m) => n + m.unit.words.length, 0)} từ)`);
+  members.forEach(({ unit, by, score }) => console.log(`   ${unit.title}  [${by} ${score.toFixed(2)}]`));
+}
+
 
 if (checkOnly) {
   // Kiểm dữ liệu đã dọn: chạy `node scripts/fix-topic-vocabulary.mjs --check`.
@@ -183,10 +215,17 @@ if (checkOnly) {
   if (units.length !== 56) bad.push(`số chủ đề ${units.length}`);
   const longs = words.filter((w) => String(w[2]).length > 120);
   if (longs.length) bad.push(`${longs.length} nghĩa còn >120 ký tự`);
-  const numbered = units.every((u, i) => u.title.startsWith(String(i + 1).padStart(2, "0") + ". "));
-  if (!numbered) bad.push("chủ đề chưa đánh số liền mạch");
-  const order = units.map((u) => difficulty(u).score);
-  if (order.some((v, i) => i && v < order[i - 1] - 0.001)) bad.push("chủ đề chưa sắp dễ -> khó");
+  const groups = [...new Set(units.map((u) => u.group))];
+  if (groups.length !== 8) bad.push(`số nhóm ${groups.length}`);
+  for (const g of groups) {
+    const members = units.filter((u) => u.group === g);
+    const numbered = members.every((u, i) => u.title.startsWith(String(i + 1).padStart(2, "0") + ". "));
+    if (!numbered) bad.push(`nhóm ${g} chưa đánh số liền mạch`);
+  }
+  for (const g of groups) {
+    const order = units.filter((u) => u.group === g).map((u) => difficulty(u).score);
+    if (order.some((v, i) => i && v < order[i - 1] - 0.001)) bad.push(`nhóm ${g} chưa sắp dễ -> khó`);
+  }
   for (const [ko, , phrase] of PHRASES) {
     if (!words.some((w) => w[1] === phrase)) bad.push(`thiếu cụm ${phrase} (${ko})`);
   }

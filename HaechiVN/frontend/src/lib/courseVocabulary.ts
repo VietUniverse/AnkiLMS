@@ -2,7 +2,7 @@ import type { AnkiCard } from "./ankiParser";
 import type { CuratedDeckItem } from "../data/curatedDecks";
 
 export type CoursePackedWord = [number, string, string, string, string, string, string?];
-export type VocabularyUnit = { number: number; title: string; words: CoursePackedWord[] };
+export type VocabularyUnit = { number: number; title: string; group?: string; words: CoursePackedWord[] };
 export type VocabularyCourse = {
   id: string;
   title: string;
@@ -33,7 +33,8 @@ export function courseToExploreDeck(course: VocabularyCourse): CuratedDeckItem {
     return ({
     id,
     noteId: id,
-    deckName: `${course.title}::${unit.title}`,
+    // Bộ theo chủ đề có thêm một tầng nhóm lớn: Course::Nhóm::Chủ đề.
+    deckName: `${course.title}::${unit.group ? `${unit.group}::` : ""}${unit.title}`,
     frontHtml: korean,
     backHtml: meaning,
     frontText: korean,
