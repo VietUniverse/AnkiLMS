@@ -138,6 +138,8 @@ export default function WelcomePage() {
 
   const flow = role === "teacher" ? TEACHER_FLOW : LEARNER_FLOW;
   const screen = flow[index];
+  // Slide biểu đồ dùng hết chiều ngang trên desktop; các slide hỏi đáp giữ cột hẹp cho dễ đọc.
+  const wide = screen === "spaced";
   const set = (key: string) => (v: string | string[]) => setAnswers((a) => ({ ...a, [key]: v }));
   const has = (key: string, v: string) => { const a = answers[key]; return Array.isArray(a) ? a.includes(v) : a === v; };
   const on = (feature: FeatureKey) => isFeatureEnabled(feature);
@@ -189,7 +191,7 @@ export default function WelcomePage() {
   return (
     <div className="flex min-h-[100dvh] flex-col bg-field text-ink selection:bg-ink selection:text-field">
       {/* Thanh trên: tên, số bước, bỏ qua; dưới là tiến trình chia đoạn theo số màn. */}
-      <div className="mx-auto w-full max-w-2xl px-6 pt-6">
+      <div className={`mx-auto w-full px-6 pt-6 ${wide ? "max-w-6xl" : "max-w-2xl"}`}>
         <div className="flex items-center justify-between text-sm">
           <span className="font-bold tracking-[-0.01em] text-ink">HaechiVN</span>
           <div className="flex items-center gap-5">
@@ -206,7 +208,7 @@ export default function WelcomePage() {
         </div>
       </div>
 
-      <main key={screen} className="mx-auto w-full max-w-2xl flex-1 px-6 pb-16 pt-12 motion-safe:animate-fadeIn sm:pt-20">
+      <main key={screen} className={`mx-auto w-full flex-1 px-6 pb-16 pt-12 motion-safe:animate-fadeIn sm:pt-20 ${wide ? "max-w-6xl" : "max-w-2xl"}`}>
         {screen === "role" && (
           <>
             <Heading lead="Vài câu hỏi ngắn để gợi ý cách bắt đầu hợp với bạn. Mất khoảng một phút.">Chào mừng đến HaechiVN</Heading>
@@ -260,44 +262,50 @@ export default function WelcomePage() {
             <Heading lead="Mỗi lần tự nhớ lại thành công, từ được giữ lâu hơn, nên lần ôn sau cách xa hơn. Đó là lặp lại cách quãng.">
               Ôn đúng lúc sắp quên
             </Heading>
-            <figure className="mt-12"><SpacedRepetitionChart /></figure>
 
-            {/* Số liệu: mô phỏng 2.000 lần một từ bằng FSRS của HaechiVN (src/lib/fsrs45.ts), mỗi lần ôn nhớ được với xác suất 90%
-                (đúng mục tiêu trí nhớ): trung bình 9,7 lần ôn trong năm đầu. Nhớ được 80% thì khoảng 21 lần.
-                100 từ, giả sử ôn hết danh sách mỗi ngày: chép ~20 giây/từ ≈ 200 giờ; đọc ~5 giây/từ ≈ 50 giờ; lật thẻ ~6 giây × 10 lần ≈ 2 giờ. */}
-            <section className="mt-16">
-              <h2 className="text-xl font-bold tracking-[-0.02em] text-ink">Giữ 100 từ trong một năm</h2>
-              <div className="mt-6 flex flex-col gap-5">
-                {([
-                  ["Chép lại cả danh sách mỗi ngày", "200 giờ", 100, false],
-                  ["Đọc lại cả danh sách mỗi ngày", "50 giờ", 25, false],
-                  ["Ôn cách quãng", "2 giờ", 1, true],
-                ] as const).map(([label, value, width, ours]) => (
-                  <div key={label}>
-                    <div className={`flex items-baseline justify-between gap-4 ${ours ? "text-ink" : "text-ink-soft"}`}>
-                      <span className={ours ? "font-semibold" : ""}>{label}</span>
-                      <span className={`tabular-nums ${ours ? "text-2xl font-bold tracking-[-0.02em] text-accent" : "text-lg"}`}>≈ {value}</span>
-                    </div>
-                    <div className={`mt-2 h-1.5 rounded-full ${ours ? "bg-accent" : "bg-ink-faint/60"}`} style={{ width: `${width}%`, minWidth: 6 }} />
+            <div className="lg:grid lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
+              <figure className="mt-12 lg:mt-14"><SpacedRepetitionChart /></figure>
+
+              <div className="mt-16 lg:mt-14">
+                {/* Số liệu: mô phỏng 2.000 lần một từ bằng FSRS của HaechiVN (src/lib/fsrs45.ts), mỗi lần ôn nhớ được với xác suất 90%
+                    (đúng mục tiêu trí nhớ): trung bình 9,7 lần ôn trong năm đầu. Nhớ được 80% thì khoảng 21 lần.
+                    100 từ, giả sử ôn hết danh sách mỗi ngày: chép ~20 giây/từ ≈ 200 giờ; đọc ~5 giây/từ ≈ 50 giờ; lật thẻ ~6 giây × 10 lần ≈ 2 giờ. */}
+                <section>
+                  <h2 className="text-xl font-bold tracking-[-0.02em] text-ink">Giữ 100 từ trong một năm</h2>
+                  <div className="mt-6 flex flex-col gap-5">
+                    {([
+                      ["Chép lại cả danh sách mỗi ngày", "200 giờ", 100, false],
+                      ["Đọc lại cả danh sách mỗi ngày", "50 giờ", 25, false],
+                      ["Ôn cách quãng", "2 giờ", 1, true],
+                    ] as const).map(([label, value, width, ours]) => (
+                      <div key={label}>
+                        <div className={`flex items-baseline justify-between gap-4 ${ours ? "text-ink" : "text-ink-soft"}`}>
+                          <span className={ours ? "font-semibold" : ""}>{label}</span>
+                          <span className={`tabular-nums ${ours ? "text-2xl font-bold tracking-[-0.02em] text-accent" : "text-lg"}`}>≈ {value}</span>
+                        </div>
+                        <div className={`mt-2 h-1.5 rounded-full ${ours ? "bg-accent" : "bg-ink-faint/60"}`} style={{ width: `${width}%`, minWidth: 6 }} />
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-              <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-ink-soft">
-                Ôn mỗi ngày là 365 lần cho mỗi từ. Ôn cách quãng chỉ cần <strong className="font-semibold text-ink">trung bình khoảng 10 lần trong năm đầu</strong>, tính cả những lần quên phải ôn lại.
-              </p>
-            </section>
+                  <p className="mt-6 text-base leading-relaxed text-ink-soft">
+                    Ôn mỗi ngày là 365 lần cho mỗi từ. Ôn cách quãng chỉ cần <strong className="font-semibold text-ink">trung bình khoảng 10 lần trong năm đầu</strong>, tính cả những lần quên phải ôn lại.
+                  </p>
+                </section>
 
-            <ol className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-              {["Xem mặt trước của thẻ", "Tự nhớ nghĩa trước khi lật", "Chấm Quên hoặc Thuộc", "HaechiVN xếp ngày ôn tiếp theo"].map((step, i) => (
-                <li key={step} className="border-t border-ink pt-3 text-sm leading-snug">
-                  <span className="block font-bold tabular-nums text-ink">{i + 1}</span>
-                  <span className="mt-1 block text-ink-soft">{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-12 max-w-[40rem] text-sm leading-relaxed text-ink-mute">
-              Lịch ôn do thuật toán FSRS tính: từ nhớ chắc thì hẹn xa dần, từ hay quên thì gặp lại sớm. Số liệu trên là mô phỏng bằng chính thuật toán của HaechiVN khi bạn nhớ được khoảng 9 trên 10 lần ôn, với chép khoảng 20 giây, đọc 5 giây, lật thẻ 6 giây mỗi từ. Hay quên hơn thì số lần ôn nhiều hơn, khoảng 20 lần khi nhớ được 8 trên 10.
-            </p>
+                <ol className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6">
+                  {["Xem mặt trước của thẻ", "Tự nhớ nghĩa trước khi lật", "Chấm Quên hoặc Thuộc", "HaechiVN xếp ngày ôn tiếp theo"].map((step, i) => (
+                    <li key={step} className="border-t border-ink pt-3 text-sm leading-snug">
+                      <span className="block font-bold tabular-nums text-ink">{i + 1}</span>
+                      <span className="mt-1 block text-ink-soft">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+
+                <p className="mt-8 text-sm leading-relaxed text-ink-mute">
+                  Lịch ôn do thuật toán FSRS tính: từ nhớ chắc thì hẹn xa dần, từ hay quên thì gặp lại sớm. Số liệu trên là mô phỏng bằng chính thuật toán của HaechiVN khi bạn nhớ được khoảng 9 trên 10 lần ôn, với chép khoảng 20 giây, đọc 5 giây, lật thẻ 6 giây mỗi từ. Hay quên hơn thì số lần ôn nhiều hơn, khoảng 20 lần khi nhớ được 8 trên 10.
+                </p>
+              </div>
+            </div>
           </>
         )}
 
@@ -403,7 +411,7 @@ export default function WelcomePage() {
       </main>
 
       <div className="sticky bottom-0 border-t border-line bg-field">
-        <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className={`mx-auto flex w-full items-center gap-3 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] ${wide ? "max-w-6xl" : "max-w-2xl"}`}>
           {index > 0 && (
             <button type="button" onClick={() => setIndex(index - 1)} className={`${FOCUS} flex h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink-soft hover:text-ink`}>
               <ArrowLeft aria-hidden className="size-4" />Quay lại

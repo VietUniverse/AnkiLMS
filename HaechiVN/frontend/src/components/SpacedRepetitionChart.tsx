@@ -146,12 +146,12 @@ export function SpacedRepetitionChart() {
           <clipPath id="sr-reveal"><rect x={0} y={0} width={x(day) + 1} height={H} /></clipPath>
         </defs>
         <line x1={PAD_L} x2={W - PAD_R} y1={y(0.9)} y2={y(0.9)} className="stroke-line" strokeWidth={1} strokeDasharray="2 4" />
-        <text x={W - PAD_R} y={y(0.9) + 14} textAnchor="end" className="fill-ink-mute text-[18px] sm:text-[11px]">mục tiêu 90%</text>
+        <text x={W - PAD_R} y={y(0.9) + 14} textAnchor="end" className="fill-ink-mute text-[18px] sm:text-[13px]">mục tiêu 90%</text>
         <line x1={PAD_L} x2={W - PAD_R} y1={y(0.5)} y2={y(0.5)} className="stroke-line" strokeWidth={1} strokeDasharray="2 4" />
-        <text x={W - PAD_R} y={y(0.5) - 5} textAnchor="end" className="fill-ink-mute text-[18px] sm:text-[11px]">50%</text>
+        <text x={W - PAD_R} y={y(0.5) - 5} textAnchor="end" className="fill-ink-mute text-[18px] sm:text-[13px]">50%</text>
         <line x1={PAD_L} x2={W - PAD_R} y1={y(0)} y2={y(0)} className="stroke-line" strokeWidth={1} />
         {([[0, "hôm nay"], [90, "3 tháng"], [180, "6 tháng"], [270, "9 tháng"], [365, "1 năm"]] as const).map(([d, t]) => (
-          <text key={d} x={x(d)} y={H - 10} textAnchor={d === 0 ? "start" : d === YEAR ? "end" : "middle"} className="fill-ink-mute text-[18px] sm:text-[11px]">{t}</text>
+          <text key={d} x={x(d)} y={H - 10} textAnchor={d === 0 ? "start" : d === YEAR ? "end" : "middle"} className="fill-ink-mute text-[18px] sm:text-[13px]">{t}</text>
         ))}
 
         <g clipPath="url(#sr-reveal)">
