@@ -82,13 +82,13 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   }, [currentUser, onboarded, pathname, router]);
 
   // Nút "Xem hướng dẫn" chỉ dành cho thành viên mới: chưa xem tour và chưa học đều quá 3 ngày.
-  const [tourEntryVisible, setTourEntryVisible] = useState(false);
-  useEffect(() => {
-    if (!currentUser?.id) { setTourEntryVisible(false); return; }
+  // Đọc thẳng localStorage trong render (client), currentUser null ở SSR nên không đụng window.
+  const tourEntryVisible = (() => {
+    if (!currentUser?.id || typeof window === "undefined") return false;
     try {
-      setTourEntryVisible(!localStorage.getItem(tourDoneKey(currentUser.id)) && !isSeasonedLearner(currentUser));
-    } catch { setTourEntryVisible(false); }
-  }, [currentUser?.id, onboarded]);
+      return !localStorage.getItem(tourDoneKey(currentUser.id)) && !isSeasonedLearner(currentUser);
+    } catch { return false; }
+  })();
 
   // Tự mở một lần: tour chung trước, sau đó hướng dẫn riêng lần đầu vào Khám phá/Học tập.
   // Người đã học đều hơn 3 ngày coi như đã quen web, không tự mở gì.
@@ -111,7 +111,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   }, [currentUser, featureFlagsLoaded, onboarded, activeStudySession, pathname, openTour, tourClosedAt]);
 
   const closeTour = () => {
-    if (openTour === "app") { setTourClosedAt(pathname); setTourEntryVisible(false); }
+    if (openTour === "app") setTourClosedAt(pathname);
     try { if (currentUser?.id && openTour) localStorage.setItem(tourDoneKey(currentUser.id, openTour), "1"); } catch { /* bỏ qua */ }
     setOpenTour(null);
   };
