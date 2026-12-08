@@ -108,8 +108,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   };
   const studyBackgroundStyle = activeStudySession ? backgroundLayerStyle(studyBackground) : null;
 
-  // Cửa vào cho khách: học thử lớp mở, kiểm tra trình độ, từ điển, sách tương tác và kho bộ thẻ, blog dùng được không cần đăng nhập.
-  const isPublicPath = pathname === "/login" || ["/classes", "/placement-test", "/dictionary", "/explore", "/sach", "/blog", "/topik"].some((route) => pathname === route || pathname.startsWith(`${route}/`));
+  // Cửa vào cho khách: học thử lớp mở, kiểm tra trình độ, từ điển, sách tương tác và kho bộ thẻ, blog (cả bản tiếng Anh) dùng được không cần đăng nhập.
+  const isPublicPath = pathname === "/login" || ["/classes", "/placement-test", "/dictionary", "/explore", "/sach", "/blog", "/topik", "/en/blog"].some((route) => pathname === route || pathname.startsWith(`${route}/`));
 
   useEffect(() => {
     if (isAuthReady && !currentUser && !isPublicPath) {

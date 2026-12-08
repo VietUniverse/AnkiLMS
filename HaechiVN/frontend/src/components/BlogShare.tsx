@@ -17,7 +17,13 @@ const FacebookIcon = () => (
 );
 
 /** Ba nút chia sẻ bài blog: sao chép link, Facebook, Messenger. */
-export function BlogShare({ url }: { url: string }) {
+const LABELS = {
+  vi: { heading: "Chia sẻ bài viết", copy: "Sao chép link", copied: "Đã sao chép", promptText: "Sao chép link bài viết:" },
+  en: { heading: "Share this post", copy: "Copy link", copied: "Copied", promptText: "Copy this link:" },
+} as const;
+
+export function BlogShare({ url, lang = "vi" }: { url: string; lang?: "vi" | "en" }) {
+  const t = LABELS[lang];
   const [copied, setCopied] = useState(false);
 
   const copy = async (): Promise<boolean> => {
@@ -35,7 +41,7 @@ export function BlogShare({ url }: { url: string }) {
       const ok = document.execCommand("copy");
       document.body.removeChild(el);
       if (!ok) {
-        window.prompt("Sao chép link bài viết:", url);
+        window.prompt(t.promptText, url);
         return false;
       }
     }
@@ -62,12 +68,12 @@ export function BlogShare({ url }: { url: string }) {
 
   return (
     <div className="mt-6 flex flex-wrap items-center gap-2">
-      <span className="text-[13px] font-semibold text-[var(--ta-muted)]">Chia sẻ bài viết</span>
-      <button type="button" onClick={() => void copy()} className={btn} aria-label="Sao chép link bài viết">
+      <span className="text-[13px] font-semibold text-[var(--ta-muted)]">{t.heading}</span>
+      <button type="button" onClick={() => void copy()} className={btn} aria-label={t.copy}>
         {copied ? <Check className="h-4 w-4" aria-hidden /> : <Link2 className="h-4 w-4" aria-hidden />}
-        {copied ? "Đã sao chép" : "Sao chép link"}
+        {copied ? t.copied : t.copy}
       </button>
-      <button type="button" onClick={shareMessenger} className={btn} aria-label="Chia sẻ qua Messenger">
+      <button type="button" onClick={shareMessenger} className={btn} aria-label={lang === "en" ? "Share via Messenger" : "Chia sẻ qua Messenger"}>
         <MessageCircle className="h-4 w-4" aria-hidden />
         Messenger
       </button>
@@ -75,7 +81,7 @@ export function BlogShare({ url }: { url: string }) {
         type="button"
         onClick={() => openWindow(`https://zalo.me/share?u=${encodeURIComponent(url)}`)}
         className={btn}
-        aria-label="Chia sẻ qua Zalo"
+        aria-label={lang === "en" ? "Share via Zalo" : "Chia sẻ qua Zalo"}
       >
         <ZaloIcon />
         Zalo
@@ -84,7 +90,7 @@ export function BlogShare({ url }: { url: string }) {
         type="button"
         onClick={() => openWindow(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`)}
         className={btn}
-        aria-label="Chia sẻ lên Facebook"
+        aria-label={lang === "en" ? "Share on Facebook" : "Chia sẻ lên Facebook"}
       >
         <FacebookIcon />
         Facebook

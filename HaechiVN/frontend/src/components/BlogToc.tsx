@@ -8,7 +8,7 @@ export interface TocItem {
 }
 
 /** Mục lục bài blog: cột phải, dính khi cuộn, đánh dấu mục đang đọc. Chỉ hiện trên màn rộng (cột đọc giữ nguyên ở giữa). */
-export function BlogToc({ items }: { items: TocItem[] }) {
+export function BlogToc({ items, label = "Mục lục" }: { items: TocItem[]; label?: string }) {
   const [active, setActive] = React.useState(items[0]?.id ?? "");
   const navRef = React.useRef<HTMLElement>(null);
 
@@ -39,8 +39,8 @@ export function BlogToc({ items }: { items: TocItem[] }) {
   if (items.length < 2) return null;
 
   return (
-    <nav ref={navRef} aria-label="Mục lục" className="sticky top-24 flex flex-col gap-2 text-[14px] leading-snug">
-      <p className="font-bold text-[var(--ta-fg)]">Mục lục</p>
+    <nav ref={navRef} aria-label={label} className="sticky top-24 flex flex-col gap-2 text-[14px] leading-snug">
+      <p className="font-bold text-[var(--ta-fg)]">{label}</p>
       <ul className="flex flex-col border-l border-[var(--ta-border)]">
         {items.map((item) => (
           <li key={item.id}>

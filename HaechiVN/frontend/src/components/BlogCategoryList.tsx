@@ -10,9 +10,19 @@ export interface BlogListItem {
 }
 
 /** Danh sách bài blog lọc theo danh mục. Mặc định "Tất cả" nên HTML tĩnh vẫn có link mọi bài cho Google. */
-export function BlogCategoryList({ posts, categories }: { posts: BlogListItem[]; categories: { id: string; label: string }[] }) {
+export function BlogCategoryList({
+  posts,
+  categories,
+  basePath = "/blog",
+  allLabel = "Tất cả",
+}: {
+  posts: BlogListItem[];
+  categories: { id: string; label: string }[];
+  basePath?: string;
+  allLabel?: string;
+}) {
   const [current, setCurrent] = React.useState("all");
-  const tabs = [{ id: "all", label: "Tất cả" }, ...categories];
+  const tabs = [{ id: "all", label: allLabel }, ...categories];
   const shown = current === "all" ? posts : posts.filter((post) => post.category === current);
 
   return (
@@ -42,7 +52,7 @@ export function BlogCategoryList({ posts, categories }: { posts: BlogListItem[];
       <ul className="flex flex-col">
         {shown.map((post) => (
           <li key={post.slug} className="border-t border-[var(--ta-border)] first:border-t-0">
-            <Link href={`/blog/${post.slug}`} className="block py-4 text-[19px] font-normal leading-snug text-[var(--ta-fg)] transition-colors duration-150 hover:text-[var(--ta-accent)]">
+            <Link href={`${basePath}/${post.slug}`} className="block py-4 text-[19px] font-normal leading-snug text-[var(--ta-fg)] transition-colors duration-150 hover:text-[var(--ta-accent)]">
               {post.title}
             </Link>
           </li>

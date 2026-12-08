@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BlogShell } from "../../components/BlogShell";
 import { BLOG_CATEGORIES, BLOG_POSTS } from "../../data/blogPosts";
 import { BlogCategoryList } from "../../components/BlogCategoryList";
@@ -37,6 +38,9 @@ export default function BlogPage() {
               {/* margin của h1/ul bị reset của khung (ngoài layer) ghi đè, nên giãn bằng gap. */}
               {/* Tiêu đề trang chỉ cho trình đọc màn hình và Google; người xem thấy ngay danh mục. */}
               <h1 className="sr-only">Blog học tiếng Hàn</h1>
+              <p className="mb-6 text-[15px] text-[var(--ta-muted)]">
+                <Link href="/en/blog" hrefLang="en" className="text-[var(--ta-accent)] underline underline-offset-2">Read in English</Link>
+              </p>
               <BlogCategoryList
                 posts={BLOG_POSTS.map(({ slug, title, category }) => ({ slug, title, category }))}
                 categories={BLOG_CATEGORIES.map(({ id, label }) => ({ id, label }))}
