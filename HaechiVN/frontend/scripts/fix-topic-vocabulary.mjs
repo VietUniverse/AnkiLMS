@@ -76,6 +76,66 @@ for (const unit of course.units) {
   }
 }
 
+// ---------- 3b. từ nhiều nghĩa: tách mỗi nghĩa thành một cụm có ngữ cảnh ----------
+// [từ gốc, [[cụm Hàn, nghĩa Việt], ...]] - dòng đầu giữ id cũ, các dòng sau lấy id mới.
+const SPLIT = [
+  ["두다", [
+    ["책을 책상 위에 두다", "đặt sách lên bàn"],
+    ["우산을 회사에 두고 왔다", "để quên ô ở công ty"],
+    ["그 일을 마음에 두다", "để việc đó trong lòng"],
+    ["장기를 두다", "đánh cờ tướng"],
+    ["거리를 두다", "giữ khoảng cách"],
+    ["직원을 두다", "có, thuê nhân viên"],
+  ]],
+  ["무너지다", [
+    ["담이 무너지다", "bức tường đổ sập"],
+    ["나라가 무너지다", "đất nước sụp đổ"],
+    ["계획이 무너지다", "kế hoạch đổ bể"],
+    ["그는 충격에 무너졌다", "anh ấy khuỵu xuống vì sốc"],
+  ]],
+  ["국수를 먹다", [
+    ["점심에 국수를 먹었다", "bữa trưa đã ăn mì"],
+    ["친구가 국수를 먹였다", "bạn tôi mời ăn tiệc cưới"],
+  ]],
+  ["도도하다", [
+    ["그녀는 도도한 태도를 보였다", "cô ấy tỏ thái độ kiêu ngạo"],
+    ["강물이 도도하게 흘렀다", "nước sông chảy cuồn cuộn"],
+  ]],
+  ["갖다", [
+    ["우산을 갖다 주세요", "làm ơn mang ô đến cho tôi"],
+    ["상자를 갖다 놓았다", "đã mang đặt cái hộp xuống"],
+    ["쓰레기를 갖다 버렸다", "đã đem rác đi vứt"],
+  ]],
+  ["기원", [
+    ["기원전 2333년", "năm 2333 trước công nguyên"],
+    ["문명의 기원", "nguồn gốc của văn minh"],
+    ["무병장수를 기원하다", "cầu mong sống lâu mạnh khoẻ"],
+  ]],
+];
+const allIds = new Set(course.units.flatMap((u) => u.words).map((w) => String(w[0])));
+let splitAdded = 0;
+for (const unit of course.units) {
+  const next = [];
+  for (const w of unit.words) {
+    const hit = SPLIT.find(([ko]) => w[1] === ko);
+    if (!hit) { next.push(w); continue; }
+    hit[1].forEach(([phrase, meaning], i) => {
+      const row = [...w];
+      row[1] = phrase;
+      row[2] = meaning;
+      if (i > 0) {
+        let id = Number(w[0]) * 100 + i;
+        while (allIds.has(String(id))) id++;
+        allIds.add(String(id));
+        row[0] = id;
+        splitAdded++;
+      }
+      next.push(row);
+    });
+  }
+  unit.words = next;
+}
+
 // ---------- 4. sắp chủ đề dễ -> khó ----------
 const norm = (s) => String(s ?? "").normalize("NFC").replace(/\s+/g, "").trim();
 const bandOf = new Map();
@@ -103,7 +163,7 @@ course.units = scored.map(({ unit }, i) => {
 });
 
 const total = course.units.reduce((n, u) => n + u.words.length, 0);
-console.log(`NFC ${nfcFixed} chuỗi | chính tả ${typoFixed} nghĩa | cụm ngữ cảnh ${phraseFixed} dòng | ${course.units.length} chủ đề | ${total} từ`);
+console.log(`NFC ${nfcFixed} chuỗi | chính tả ${typoFixed} nghĩa | cụm ngữ cảnh ${phraseFixed} dòng | tách nghĩa +${splitAdded} | ${course.units.length} chủ đề | ${total} từ`);
 console.log("10 chủ đề đầu:");
 scored.slice(0, 10).forEach(({ unit, by, score, n }) => console.log(`  ${unit.title}  [${by} ${score.toFixed(2)}, ${n} từ]`));
 console.log("3 chủ đề cuối:");
@@ -121,12 +181,18 @@ if (checkOnly) {
   const ids = words.map((w) => String(w[0]));
   if (new Set(ids).size !== ids.length) bad.push("id trùng");
   if (units.length !== 56) bad.push(`số chủ đề ${units.length}`);
+  const longs = words.filter((w) => String(w[2]).length > 120);
+  if (longs.length) bad.push(`${longs.length} nghĩa còn >120 ký tự`);
   const numbered = units.every((u, i) => u.title.startsWith(String(i + 1).padStart(2, "0") + ". "));
   if (!numbered) bad.push("chủ đề chưa đánh số liền mạch");
   const order = units.map((u) => difficulty(u).score);
   if (order.some((v, i) => i && v < order[i - 1] - 0.001)) bad.push("chủ đề chưa sắp dễ -> khó");
   for (const [ko, , phrase] of PHRASES) {
     if (!words.some((w) => w[1] === phrase)) bad.push(`thiếu cụm ${phrase} (${ko})`);
+  }
+  for (const [ko, senses] of SPLIT) {
+    const missing = senses.filter(([phrase]) => !words.some((w) => w[1] === phrase)).map(([p]) => p);
+    if (missing.length) bad.push(`${ko} thiếu cụm: ${missing.join(", ")}`);
   }
   console.log(bad.length ? "LỖI: " + bad.join("; ") : `OK: ${units.length} chủ đề, ${words.length} từ, NFC sạch, chính tả sạch, đã đánh số và sắp dễ -> khó`);
   process.exit(bad.length ? 1 : 0);
