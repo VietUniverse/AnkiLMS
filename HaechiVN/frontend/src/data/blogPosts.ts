@@ -87,6 +87,19 @@ const SOURCES = {
   giaphuThpt2025: { title: "Giáp Phú, Đề thi tốt nghiệp THPT môn Tiếng Hàn 2025 (đề chính thức)", url: "https://diemthi.giaphugroup.com/de-thi/thpt/chinh-thuc/2025/tieng-han-quoc/" },
   sofl2021: { title: "SOFL, Đề thi mẫu THPT tiếng Hàn của Bộ GD&ĐT năm 2021 (có đáp án)", url: "https://trungtamtienghan.edu.vn/blog/de-thi-mau-thpt-tieng-han-cua-bo-gd-dt-co-dap-an-1693/" },
   vietjackThamKhao: { title: "VietJack, Đề tham khảo tốt nghiệp THPT Tiếng Hàn", url: "https://vietjack.com/on-thi-dai-hoc/de-tham-khao-tot-nghiep-thpt-tieng-han-nam-2025.jsp" },
+  apExamAi: { title: "AP (17/11/2026), S. Korea to send nationwide emergency alerts over college entrance exam cheating", url: "https://apnews.com/article/south-korea-exam-cheating-ai-college-e25b5612dbf4bd09fdf9197254c4547e" },
+  etnewsAiGlasses: { title: "전자신문 (14/10/2026), 수능 'AI 안경' 반입금지…교육부·교육청 대응 지침 마련", url: "https://www.etnews.com/20261014000279" },
+  ytnMinister: { title: "YTN (22/11/2026), 최교진 교육부 장관 사퇴…\"수능 혼란 책임 통감\"", url: "https://www.ytn.co.kr/_cs/_ln_0103_202611222223514373_005.html" },
+  bbcTaxCheat: { title: "BBC (15/11/2026), South Korea's top scorer in tax accountancy exam admits cheating", url: "https://www.bbc.com/news/articles/ckvg2ezvpe08o" },
+  regExamAlert: { title: "The Register (19/11/2026), South Korea tries to out exam cheats with Extreme Emergency smartphone alert", url: "https://www.theregister.com/personal-tech/2026/11/19/south-korea-tries-to-out-exam-cheats-with-extreme-emergency-smartphone-alert/5310942" },
+  redditLeet: { title: "r/korea (20/11/2026), South Korea's Perfect LEET Scorer Found Dead After Missing Livestream to Refute AI Cheating Claims", url: "https://www.reddit.com/r/korea/comments/1y0txxu/south_koreas_perfect_leet_scorer_found_dead_after/" },
+  kstudyVisa: { title: "K-Study Times (10/2026), TOPIK 4급이면 재정서류 면제? 유학생 아르바이트·D-10 개편 읽는 법", url: "https://kstudytimes.kr/news/visa/2026/10/korea-student-visa-reform-2026-topik-d10-part-time-qa" },
+  hanibVisa: { title: "한입신문 (10/2026), 외국인 유학생 TOPIK 4급, 비자 재정증빙 면제 추진…졸업 후 구직 체류 기간도 차등화", url: "https://www.hanibnews.com/news/articleView.html?idxno=818" },
+  haniseoulTopik: { title: "Haniseoul, 2026 TOPIK 시험 일정: PBT·IBT·말하기 접수일과 응시료", url: "https://www.haniseoul.com/ko/blogs/topik-schedule" },
+  redditInkigayo: { title: "r/kpop (01/12/2026), Inkigayo releases statement addressing MEOMURU's first-place win with 'The Adult I Dreamed Of'", url: "https://www.reddit.com/r/kpop/comments/1ya010p/inkigayo_releases_statement_addressing_meomurus/" },
+  redditKimJaejung: { title: "r/korea (30/11/2026), \"Must We Give Nobel Prize to Humanoids?\" Kim Jae-jung Speaks Up On AI Song Topping Terrestrial Chart", url: "https://www.reddit.com/r/korea/comments/1y9cz5a/must_we_give_nobel_prize_to_humanoids_kim_jaejung/" },
+  redditConscript: { title: "r/korea (28/11/2026), Korean military is conscripting more and more men incapable of military service", url: "https://www.reddit.com/r/korea/comments/1y7vdnt/korean_military_is_conscripting_more_and_more_men/" },
+  redditBathhouse: { title: "r/korea (12/11/2026), Hijab-Wearing Tourists Snap Photos In Korean Nude Bathhouse, Allegedly Malaysians", url: "https://www.reddit.com/r/korea/comments/1xu8k31/hijabwearing_tourists_snap_photos_in_korean_nude/" },
   topik: { title: "TOPIK (NIIED): trang chính thức, đề thi các kỳ đã công bố", url: "https://www.topik.go.kr" },
 } satisfies Record<string, BlogSource>;
 
@@ -1257,6 +1270,264 @@ export const BLOG_POSTS: BlogPost[] = [
       { q: "Có cần ôn mỗi ngày không?", a: "Nên mở app mỗi ngày để ôn các thẻ đến hạn, thường chỉ mất vài phút. Bỏ một ngày thì thẻ vẫn chờ ở đó; quay lại ôn tiếp là được." },
     ],
     sources: [SOURCES.ebbinghaus, SOURCES.cepeda, SOURCES.fsrs],
+  },
+  {
+    slug: "thi-cu-han-quoc-va-ai",
+    category: "tin-tuc",
+    title: "Thi cử Hàn Quốc và AI: kỳ 수능 2026 phát hiện 111 ca gian lận, Bộ trưởng Giáo dục từ chức",
+    description: "Kỳ 수능 2026 ghi nhận 111 ca vi phạm thiết bị điện tử, có ca dùng kính thông minh. Bộ trưởng Giáo dục từ chức. Chuyện gì đã xảy ra và người thi TOPIK cần biết gì.",
+    date: "2026-12-08",
+    updated: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    cta: { href: "/topik/archive", label: "Luyện đề TOPIK" },
+    sections: [
+      {
+        paragraphs: [
+          "Kỳ thi đại học **수능** (CSAT) năm 2026 của Hàn Quốc, tổ chức ngày **19/11/2026**, đã phát hiện **111 ca vi phạm quy định thiết bị điện tử**. Đây là con số cao chưa từng có, và phần lớn không phải do giám thị bắt được bằng mắt mà nhờ hệ thống cảnh báo khẩn cấp toàn quốc.",
+          "Sự việc đã kéo theo hệ quả chính trị: **Bộ trưởng Giáo dục 최교진 từ chức ngày 22/11**, tự nhận trách nhiệm vì chưa chuẩn bị đủ trước làn sóng gian lận bằng thiết bị AI.",
+        ],
+      },
+      {
+        heading: "111 ca vi phạm được phát hiện thế nào?",
+        paragraphs: [
+          "Số liệu công bố ngày 20/11 chia theo cách phát hiện, và điều đáng chú ý là phần lớn ca vi phạm lộ ra nhờ **tin nhắn khẩn cấp** gửi tới toàn bộ điện thoại trong vùng thi, buộc thiết bị đang kết nối phải phát ra âm thanh.",
+        ],
+        table: {
+          head: ["Cách phát hiện", "Số ca", "Ghi chú"],
+          rows: [
+            ["Tin nhắn khẩn cấp toàn quốc", "54", "Ba đợt phát trong giờ thi"],
+            ["Dò sóng wifi và biện pháp khác", "52", "Không phải thiết bị nào cũng lộ"],
+            ["Bắt quả tang đang dùng", "5", "Kính thông minh, camera nhỏ, tai nghe không dây"],
+          ],
+        },
+      },
+      {
+        heading: "Vì sao kính thông minh khó chặn?",
+        paragraphs: [
+          "Từ tháng 10/2026, Bộ Giáo dục và Viện 평가원 đã ban hành hướng dẫn **cấm mang kính thông minh** vào phòng thi, kèm tài liệu tập huấn giám thị nhận diện thiết bị. Giám thị được yêu cầu soi **gọng kính** và cả **cúc áo** của thí sinh.",
+          "Nhưng kính thông minh hiện nay gần như không khác kính thường về hình dáng, còn camera siêu nhỏ và tai nghe xương có thể giấu trong tóc hoặc dưới cổ áo. Một chiếc kính có camera và kết nối mạng đủ để chuyển đề ra ngoài và nhận đáp án về trong vài giây, nhanh hơn bất kỳ cách quay cóp truyền thống nào.",
+        ],
+      },
+      {
+        heading: "Áp lực từ hai vụ việc trước đó",
+        paragraphs: [
+          "Ngày **15/11**, thủ khoa kỳ thi kế toán thuế thừa nhận đã gian lận. Vụ việc này là lý do chính khiến dư luận yêu cầu mở rộng kiểm soát thiết bị ra toàn bộ các kỳ thi quốc gia, không chỉ 수능.",
+          "Sau đó ít ngày, một thủ khoa kỳ thi LEET (kỳ thi đầu vào trường luật) bị nghi dùng AI, hứa livestream phản bác rồi được phát hiện đã qua đời. Câu chuyện này làm tranh cãi về AI trong thi cử chuyển từ chuyện kỹ thuật sang chuyện đạo đức và áp lực tâm lý lên thí sinh.",
+        ],
+      },
+      {
+        heading: "Điều này có nghĩa gì với người thi TOPIK?",
+        paragraphs: [
+          "TOPIK không phải kỳ thi tuyển sinh quốc gia, nhưng quy định về vật dụng bị cấm đã siết từ trước: mang thiết bị điện tử vào phòng thi có thể bị **cấm thi tới 5 năm**. Xu hướng chung của Hàn Quốc sau tháng 11/2026 là kiểm tra chặt hơn ở mọi kỳ thi có tính pháp lý.",
+        ],
+        items: [
+          "**Để điện thoại ở nơi quy định** trước giờ vào phòng, kể cả khi đã tắt nguồn.",
+          "**Không đeo đồng hồ thông minh, kính có camera, tai nghe không dây** - kể cả loại nhỏ.",
+          "**Đọc kỹ thông báo của đơn vị tổ chức** (IIG Việt Nam với thí sinh trong nước, NIIED với thí sinh tại Hàn).",
+          "**Nhớ rằng TOPIK từ 2029 sẽ dùng AI** trong ra đề và chấm thi, nên quy định về thiết bị sẽ còn thay đổi.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "111 ca vi phạm là nhiều hay ít?", a: "Rất nhiều so với các năm trước, và quan trọng hơn là **cách phát hiện**: phần lớn nhờ tin nhắn khẩn cấp chứ không phải giám thị nhìn thấy, tức là số ca thực tế có thể còn cao hơn." },
+      { q: "Mang điện thoại đã tắt nguồn vào phòng thi có bị xử lý không?", a: "Có. Quy định tính theo việc **mang thiết bị**, không tính theo việc nó đang bật hay tắt. Ở TOPIK, mang thiết bị điện tử có thể bị cấm thi tới 5 năm." },
+      { q: "Bộ trưởng từ chức có làm kỳ thi bị huỷ không?", a: "Không. Kỳ 수능 vẫn hoàn tất trong ngày 19/11 và điểm vẫn được công bố theo lịch. Việc từ chức liên quan trách nhiệm chuẩn bị, không phải kết quả kỳ thi." },
+    ],
+    sources: [SOURCES.apExamAi, SOURCES.etnewsAiGlasses, SOURCES.ytnMinister, SOURCES.bbcTaxCheat, SOURCES.regExamAlert, SOURCES.redditLeet],
+  },
+  {
+    slug: "topik-cau-noi-du-hoc-viec-lam",
+    category: "ky-thi",
+    title: "TOPIK không chỉ để thi: cầu nối sang visa, học bổng và việc làm ở Hàn Quốc",
+    description: "TOPIK 4급 đang trở thành mốc mở cửa: đề án visa miễn chứng minh tài chính, thời gian tìm việc sau tốt nghiệp tới 3 năm, học bổng trường và điểm việc làm E-7-4. Mốc nào dùng vào việc gì.",
+    date: "2026-12-08",
+    updated: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    cta: { href: "/topik/on-tap", label: "Ôn TOPIK" },
+    sections: [
+      {
+        paragraphs: [
+          "Phần lớn người học tiếng Hàn nghĩ TOPIK là thứ để điền vào hồ sơ. Nhưng ở Hàn Quốc, cấp TOPIK là **đơn vị tiền tệ hành chính**: nó đổi được giấy tờ, thời gian cư trú và cả tiền học phí. Tin mới nhất trong tháng 10/2026 cho thấy xu hướng này đang mạnh lên.",
+        ],
+      },
+      {
+        heading: "Đề án visa 2026: TOPIK 4급 được miễn chứng minh tài chính",
+        paragraphs: [
+          "Ngày **7/10/2026**, Bộ Tư pháp Hàn Quốc công bố đề án cải cách visa du học, theo hướng **kiểm tra trước chặt, quản lý sau linh hoạt**. Điểm đáng chú ý nhất với người Việt: sinh viên có **TOPIK 4급** hoặc hoàn thành **KIIP cấp 4** được **miễn nộp chứng minh tài chính** khi xin visa du học.",
+          "Đề án cũng tính tách thời gian tìm việc sau tốt nghiệp (visa **D-10**) theo trình độ tiếng Hàn, tối đa tới **3 năm**, và sửa quy định làm thêm cho sinh viên. Phải nói rõ: đây là **đề án đang triển khai**, nhiều mục còn chờ hướng dẫn chi tiết, chưa phải quy định áp dụng ngay từ hôm nay.",
+        ],
+      },
+      {
+        heading: "Mốc TOPIK nào dùng vào việc gì?",
+        paragraphs: [
+          "Không phải cứ cao là tốt cho mọi việc; mỗi ngưỡng mở một nhóm quyền lợi khác nhau. Bảng dưới là các mốc hay được dùng nhất trong hồ sơ du học và việc làm.",
+        ],
+        table: {
+          head: ["Mốc", "Dùng cho"],
+          rows: [
+            ["**TOPIK 2급**", "Đủ điều kiện tối thiểu của nhiều trường khi vào học (tùy trường)"],
+            ["**TOPIK 3급**", "Học đại học bằng tiếng Hàn ở phần lớn trường; một số học bổng trường"],
+            ["**TOPIK 4급**", "Mốc của đề án visa mới: miễn chứng minh tài chính; học bổng trường cao hơn; nhiều chương trình thạc sĩ"],
+            ["**TOPIK 5-6급**", "Học bổng toàn phần/ bán phần của trường, trợ giảng, việc làm văn phòng"],
+          ],
+        },
+      },
+      {
+        heading: "TOPIK mở đường học bổng thế nào?",
+        paragraphs: [
+          "Học bổng Chính phủ **GKS** không bắt buộc TOPIK khi nộp, nhưng **học bổng của trường** thì gần như luôn xét theo cấp TOPIK: mỗi cấp tăng thêm một mức giảm học phí, và nhiều trường giữ mức đó cho các kỳ sau nếu điểm học tập không tụt.",
+          "Vì vậy chiến lược tiết kiệm nhất cho người mới là **học tới 4급 trước khi nộp**, thay vì nộp hồ sơ với 3급 rồi đóng học phí đầy đủ trong năm đầu.",
+        ],
+      },
+      {
+        heading: "TOPIK mở đường việc làm thế nào?",
+        paragraphs: [
+          "Với diện lao động kỹ năng, visa **E-7-4** dùng hệ thống tính điểm, trong đó **năng lực tiếng Hàn là một đầu điểm** cùng với tuổi, kinh nghiệm và tay nghề. Với sinh viên tốt nghiệp, D-10 là thời gian để tìm việc, và đề án mới đang tính kéo dài thời gian này cho người có tiếng Hàn tốt hơn.",
+          "Một mốc nữa ít người để ý: **KIIP cấp 4** (chương trình hội nhập xã hội) được xem tương đương TOPIK 4급 trong nhiều chính sách, và với người muốn định cư lâu dài thì KIIP còn cộng điểm.",
+        ],
+      },
+      {
+        heading: "Lộ trình thực tế tới 4급",
+        paragraphs: [
+          "TOPIK II tính điểm theo tổng ba phần nghe, đọc, viết; **4급 là 150/300 điểm**. Từ con số 0, người học đều đặn 1-1,5 giờ mỗi ngày thường mất **6-9 tháng**; người đã có nền 2급 thì nhanh hơn nhiều.",
+        ],
+        items: [
+          "**Từ vựng - ngữ pháp**: học tới khoảng 3.000 từ và ngữ pháp trung cấp, ôn bằng thẻ có lặp lại ngắt quãng.",
+          "**Nghe - đọc**: luyện đề thật theo kỳ, sai đâu sửa đó thay vì làm tràn lan.",
+          "**Viết**: 4 câu 51-54 là phần dễ mất điểm nhất; luyện viết đúng độ dài trước, rồi mới luyện ý.",
+          "**Lịch thi**: năm 2026 có 6 đợt PBT, 6 đợt IBT và 3 đợt 말하기; chọn đợt phù hợp rồi tính ngược thời gian ôn.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Không có TOPIK 4급 thì không xin được visa du học à?", a: "Vẫn xin được. Miễn chứng minh tài chính chỉ là **phương án đang được đề xuất** cho người có TOPIK 4급; người chưa có vẫn nộp hồ sơ tài chính như hiện nay." },
+      { q: "TOPIK 3급 có xin được học bổng trường không?", a: "Có, nhưng mức giảm thường thấp hơn 4급 và tùy trường. Nhiều trường tính học bổng theo bảng cấp, nên chênh một cấp có thể chênh vài chục phần trăm học phí." },
+      { q: "IBT khác PBT ở đâu?", a: "PBT thi trên giấy tại điểm thi, IBT thi trên máy tính. Nội dung và thang điểm như nhau; IBT có nhiều đợt hơn nhưng lệ phí khác và số điểm thi ít hơn." },
+    ],
+    sources: [SOURCES.kstudyVisa, SOURCES.hanibVisa, SOURCES.haniseoulTopik, SOURCES.topikSchedule2026, SOURCES.studyInKoreaScholarship],
+  },
+  {
+    slug: "k-pop-va-ai-bai-hat-dung-nhat",
+    category: "tin-tuc",
+    title: "Bài hát do AI làm đứng nhất Inkigayo: K-pop đang tranh cãi điều gì",
+    description: "Ca khúc tạo bằng AI đứng đầu bảng của một đài truyền hình Hàn Quốc, Inkigayo phản hồi và nghệ sĩ thật lên tiếng. Tranh cãi về bản quyền, dữ liệu huấn luyện và tiêu chuẩn của bảng xếp hạng.",
+    date: "2026-12-08",
+    updated: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    cta: { href: "/explore", label: "Học từ vựng theo chủ đề" },
+    sections: [
+      {
+        paragraphs: [
+          "Đầu tháng 12/2026, một ca khúc được tạo ra bằng **AI tạo sinh** đứng **hạng nhất** bảng xếp hạng của **Inkigayo**, chương trình âm nhạc của đài SBS. Bài hát tên **The Adult I Dreamed Of**, nghệ danh **MEOMURU**.",
+          "Ban sản xuất Inkigayo sau đó ra tuyên bố: bảng xếp hạng chỉ tính các bài **phát hành chính thức trên nền tảng nghe nhạc trong nước**, và họ **không có vị thế để loại trừ một bài cụ thể**.",
+        ],
+      },
+      {
+        heading: "Vì sao fan phản ứng mạnh?",
+        paragraphs: [
+          "Lý do không nằm ở việc ghét AI, mà ở **tiêu chuẩn không đồng nhất**. Người xem chỉ ra rằng các bài **OST phim** từng bị loại khỏi danh sách tranh hạng, trong khi một bài AI lại không bị loại. Với fan, điều đó nghĩa là luật đang được áp dụng tùy trường hợp.",
+        ],
+      },
+      {
+        heading: "Nghệ sĩ thật nói gì?",
+        paragraphs: [
+          "**Kim Jae-jung**, cựu thành viên TVXQ!, phản ứng mạnh trên mạng xã hội: anh nói cảm thấy **thương những người thật sự lao động và đổ mồ hôi trên sân khấu**, và đặt câu hỏi Hàn Quốc có cần trao giải Nobel cho máy móc hay không.",
+          "Đây không phải lần đầu giới nghệ sĩ Hàn lên tiếng về AI. Nhưng đây là lần đầu một bài AI đứng nhất một bảng xếp hạng **của đài truyền hình**, tức là cấp độ mà giải thưởng cuối năm và hợp đồng quảng cáo dựa vào.",
+        ],
+      },
+      {
+        heading: "Ba tranh cãi thật sự phía sau",
+        paragraphs: [
+          "Bỏ phần cảm xúc sang một bên, có ba câu hỏi kỹ thuật mà Hàn Quốc chưa có câu trả lời:",
+        ],
+        items: [
+          "**Dữ liệu huấn luyện**: AI học từ giọng và bản nhạc của ai, đã xin phép chưa.",
+          "**Bản quyền**: bài do AI tạo thì tác giả là ai, ai nhận tiền tác quyền.",
+          "**Tiêu chuẩn bảng xếp hạng**: nếu chỉ dựa trên lượt phát hành chính thức, thì bài AI không khác bài người, và mọi bảng xếp hạng sẽ phải định nghĩa lại.",
+        ],
+      },
+      {
+        heading: "Người học tiếng Hàn đọc tin này thế nào?",
+        paragraphs: [
+          "Tin này là một bài đọc tiếng Hàn tốt vì từ vựng lặp lại nhiều và nằm trong nhóm từ trung - cao cấp hay gặp trong đề TOPIK II:",
+        ],
+        table: {
+          head: ["Tiếng Hàn", "Nghĩa", "Hay gặp ở"],
+          rows: [
+            ["**인공지능**", "trí tuệ nhân tạo", "bài đọc xã hội"],
+            ["**작곡**", "sáng tác nhạc", "văn hoá, giải trí"],
+            ["**표절**", "đạo văn, đạo nhạc", "tranh luận, pháp luật"],
+            ["**논란**", "tranh cãi", "bản tin"],
+            ["**저작권**", "bản quyền", "kinh tế, pháp luật"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      { q: "Bài hát AI đó có bị huỷ hạng không?", a: "Không. Inkigayo giữ nguyên kết quả và giải thích rằng bảng xếp hạng dựa trên phát hành chính thức trên nền tảng trong nước, ban sản xuất không loại trừ từng bài." },
+      { q: "AI tạo nhạc có vi phạm bản quyền ở Hàn Quốc không?", a: "Chưa có kết luận chung. Vấn đề đang tranh cãi là **dữ liệu huấn luyện** có được phép dùng hay không, và ai giữ quyền với bản thu do AI tạo." },
+      { q: "Học tiếng Hàn qua tin giải trí có hiệu quả không?", a: "Có, nếu chọn bài có từ vựng lặp lại. Tin giải trí dùng câu ngắn, nhiều từ cảm xúc và từ Hán-Hàn, rất gần với phần đọc hiểu TOPIK II." },
+    ],
+    sources: [SOURCES.redditInkigayo, SOURCES.redditKimJaejung],
+  },
+  {
+    slug: "song-o-han-quoc-quan-su-dan-so-ung-xu",
+    category: "tin-tuc",
+    title: "Sống và du lịch Hàn Quốc: nghĩa vụ quân sự, dân số già và phép lịch sự nơi công cộng",
+    description: "Hàn Quốc đang siết tiêu chuẩn nghĩa vụ quân sự vì thiếu người, dân số già nhanh, và du khách nước ngoài liên tục vấp quy tắc ứng xử. Ba chuyện tưởng rời nhau nhưng cùng một gốc.",
+    date: "2026-12-08",
+    updated: "2026-12-08",
+    author: "Đội ngũ HaechiVN",
+    cta: { href: "/blog/topik-la-gi", label: "TOPIK là gì" },
+    sections: [
+      {
+        paragraphs: [
+          "Ba tin tưởng như không liên quan trong tháng 11/2026 lại cùng chỉ về một chỗ: **Hàn Quốc đang thiếu người**. Thiếu người nên siết nghĩa vụ quân sự, thiếu người nên dân số già nhanh, và thiếu người nên các quy tắc ứng xử nơi công cộng trở thành điểm va chạm với du khách.",
+        ],
+      },
+      {
+        heading: "Nghĩa vụ quân sự: ai phải đi, và vì sao đang siết?",
+        paragraphs: [
+          "Nam công dân Hàn Quốc từ **18 đến 35 tuổi** phải thực hiện nghĩa vụ quân sự; thời hạn tùy quân chủng, phổ biến **khoảng 18 tháng với lục quân**, dài hơn với hải quân và không quân. Người nước ngoài và du học sinh không thuộc diện này.",
+          "Điều đang thay đổi là **tiêu chuẩn sức khỏe**. Vì tỉ lệ sinh giảm, số nam đủ tuổi mỗi năm ít đi, nên chính phủ đã **hạ chuẩn thể lực** và **siết các diện được miễn** để giữ đủ quân số. Kết quả là người có vấn đề sức khỏe rõ ràng vẫn có thể bị gọi nhập ngũ, và đây là điểm gây tranh cãi lớn trong xã hội.",
+        ],
+      },
+      {
+        heading: "Dân số già: cùng một gốc với nghĩa vụ quân sự",
+        paragraphs: [
+          "Hàn Quốc có tỉ lệ sinh thuộc nhóm thấp nhất thế giới. Hệ quả không chỉ ở quân đội mà ở mọi thứ liên quan tới lao động: trường học đóng cửa, bệnh viện và viện dưỡng lão thiếu nhân viên, và người nước ngoài trở thành nguồn lao động mà Hàn Quốc không thể bỏ qua.",
+          "Đó là lý do các chính sách visa cho sinh viên và lao động kỹ năng trong năm 2026 được nới ra: không phải vì dễ tính hơn, mà vì **cần người ở lại làm việc**.",
+        ],
+      },
+      {
+        heading: "Du lịch Hàn Quốc: những quy tắc hay bị vấp",
+        paragraphs: [
+          "Giữa tháng 11, một nhóm du khách nước ngoài bị xử lý sau khi **chụp ảnh trong nhà tắm hơi công cộng** ở Busan. Cảnh sát kiểm tra hộ chiếu và thiết bị, tìm thấy ảnh chụp bên trong khu tắm. Sự việc gây tranh cãi vì du khách cho rằng họ không biết quy tắc, còn phía Hàn Quốc xem đó là chuyện riêng tư nghiêm trọng.",
+          "Đây là các quy tắc thực tế nhất, đọc một lần là tránh được gần hết rắc rối:",
+        ],
+        items: [
+          "**Nhà tắm hơi (목욕탕) khác jjimjilbang (찜질방)**: khu tắm là nơi **không mặc gì** và **tuyệt đối không có điện thoại, camera**; jjimjilbang là khu mặc đồng phục, được dùng điện thoại.",
+          "**Không chụp ảnh người lạ** ở bất kỳ khu tắm, phòng thay đồ, nhà vệ sinh. Ở Hàn Quốc đây có thể bị xử lý hình sự, không chỉ bị nhắc nhở.",
+          "**Không tip** ở nhà hàng, taxi, khách sạn; để tiền thừa lại có thể bị hiểu là bỏ quên.",
+          "**Giữ yên tĩnh trên tàu điện**: nghe nhạc phải dùng tai nghe, không nghe loa ngoài, không nói to.",
+          "**Phân loại rác** đúng túi và đúng ngày; nhiều khu dân cư phạt nặng nếu để sai.",
+          "**Hình xăm có thể bị từ chối** ở một số nhà tắm hơi, hồ bơi, phòng gym - không phải luật quốc gia mà là quy định riêng của nơi đó.",
+        ],
+      },
+      {
+        heading: "Người Việt ở Hàn Quốc cần nhớ gì?",
+        paragraphs: [
+          "Với du học sinh và người lao động, ba giấy tờ quyết định phần lớn cuộc sống hằng ngày là **thẻ cư trú (ARC)**, **hợp đồng lao động hoặc giấy nhập học**, và **chứng chỉ tiếng Hàn**. Thiếu cái thứ ba thì mọi thứ còn lại đều khó hơn: không đổi được visa dài hạn, không vào được học bổng, không đủ điểm cho diện việc làm kỹ năng.",
+          "Và phần “phép lịch sự” ở trên không phải chuyện nhỏ: nó là lý do phổ biến nhất khiến một chuyến đi hoặc một học kỳ trở nên khó chịu, trong khi có thể tránh chỉ bằng vài phút đọc trước.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Du học sinh Việt Nam có phải đi nghĩa vụ quân sự Hàn Quốc không?", a: "Không. Nghĩa vụ quân sự Hàn Quốc chỉ áp dụng cho **công dân Hàn Quốc**, kể cả người có hai quốc tịch trong một số trường hợp. Du học sinh nước ngoài không thuộc diện." },
+      { q: "Đi jjimjilbang có được mang điện thoại không?", a: "Được, ở khu **jjimjilbang** (mặc đồng phục, phòng nghỉ chung). Nhưng khu **nhà tắm** bên trong thì không: không điện thoại, không camera, không mặc gì." },
+      { q: "Vì sao Hàn Quốc siết nghĩa vụ quân sự?", a: "Vì số nam đủ tuổi nhập ngũ giảm theo tỉ lệ sinh. Chính phủ hạ chuẩn thể lực và thu hẹp diện miễn để giữ quân số, điều này đang gây tranh cãi về tính công bằng." },
+    ],
+    sources: [SOURCES.redditConscript, SOURCES.redditBathhouse],
   },
 ];
 

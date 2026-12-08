@@ -4,6 +4,7 @@ import { BlogShell } from "./BlogShell";
 import { BlogToc, type TocItem } from "./BlogToc";
 import { BlogShare } from "./BlogShare";
 import { LocaleSync } from "./LocaleSync";
+import { BlogReadTracker } from "./BlogReadTracker";
 import { formatBlogDate, plainText, type BlogFaq, type BlogSection, type BlogSource } from "../data/blogPosts";
 import "../app/topik/topik-apple.css";
 import { blogFont } from "../app/blog/fonts";
@@ -111,6 +112,7 @@ export function BlogArticle({ view, lang }: { view: BlogArticleView; lang: BlogL
   return (
     <>
       <LocaleSync locale={lang} />
+      <BlogReadTracker slug={view.slug} lang={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleStructuredData(view, lang) }} />
       <BlogShell>
         <div className={`topik-apple blog-serif ${blogFont.variable}`} lang={t.lang}>
