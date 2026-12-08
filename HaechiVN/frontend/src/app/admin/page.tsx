@@ -123,6 +123,8 @@ type DeckRow = {
   userId: string;
   deckId: string;
   cardCount: number;
+  dueCards: number;
+  newCards: number;
   updatedAt: string;
   name: string;
   email: string;
@@ -134,6 +136,8 @@ type DeckUserRow = {
   email: string;
   cards: number;
   decks: number;
+  dueCards: number;
+  newCards: number;
   updatedAt: string;
   reviewed: number;
   correct: number;
@@ -602,8 +606,21 @@ export default function AdminPage() {
     decksInFlight.current = true;
     try {
       const d = await adminFetch<{ decks: DeckRow[]; users: DeckUserRow[] }>("/api/admin/decks");
-      setDecks(d.decks);
-      setDeckUsers(d.users || []);
+      setDecks(
+        (d.decks || []).map((deck) => ({
+          ...deck,
+          cardCount: Number(deck.cardCount) || 0,
+          dueCards: Number(deck.dueCards) || 0,
+          newCards: Number(deck.newCards) || 0,
+        })),
+      );
+      setDeckUsers(
+        (d.users || []).map((user) => ({
+          ...user,
+          dueCards: Number(user.dueCards) || 0,
+          newCards: Number(user.newCards) || 0,
+        })),
+      );
       setDecksState("done");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không tải được bộ thẻ học viên.");
@@ -1204,6 +1221,7 @@ export default function AdminPage() {
   );
 
   const totalTrackedCards = deckUsers.reduce((sum, user) => sum + user.cards, 0);
+  const totalDueCards = deckUsers.reduce((sum, user) => sum + user.dueCards, 0);
   const totalReviewed = deckUsers.reduce((sum, user) => sum + user.reviewed, 0);
   const totalCorrect = deckUsers.reduce((sum, user) => sum + user.correct, 0);
   const overallRetention = totalReviewed > 0 ? Math.round((totalCorrect / totalReviewed) * 100) : null;
@@ -2282,6 +2300,7 @@ export default function AdminPage() {
                             stats={[
                               { label: "Học viên", value: deckUsers.length },
                               { label: "Tổng thẻ", value: totalTrackedCards.toLocaleString("vi-VN") },
+                              { label: "Cần ôn hôm nay", value: totalDueCards.toLocaleString("vi-VN") },
                               { label: "Ghi nhớ trung bình", value: overallRetention === null ? "—" : `${overallRetention}%` },
                             ]}
                           />
@@ -2336,6 +2355,14 @@ export default function AdminPage() {
                                     </p>
                                     <p className="mt-1 text-xs text-stone-400 dark:text-slate-500">
                                       {user.cards.toLocaleString("vi-VN")} thẻ · {user.decks} bộ · cập nhật {String(user.updatedAt).slice(0, 16)}
+                                    </p>
+                                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                                      <span className="font-bold text-rose-600 dark:text-rose-300">
+                                        {user.dueCards.toLocaleString("vi-VN")} cần ôn hôm nay
+                                      </span>
+                                      <span className="font-bold text-sky-600 dark:text-sky-300">
+                                        {user.newCards.toLocaleString("vi-VN")} chưa học
+                                      </span>
                                     </p>
                                   </div>
 
@@ -2409,29 +2436,49 @@ export default function AdminPage() {
                                       <p className="text-xs text-stone-400 dark:text-slate-500">Không có bộ thẻ chi tiết.</p>
                                     ) : (
                                       <div className="divide-y divide-stone-200 dark:divide-slate-800">
-                                        {userDecks.map((deck) => (
-                                          <div
-                                            key={deck.deckId}
-                                            className="flex flex-wrap items-center justify-between gap-2 py-2"
-                                          >
-                                            <div className="min-w-0">
-                                              <p className="truncate font-mono text-xs font-bold text-stone-700 dark:text-slate-200">
-                                                {deck.deckId}
-                                              </p>
-                                              <p className="text-xs text-stone-400 dark:text-slate-500">
-                                                {deck.cardCount.toLocaleString("vi-VN")} thẻ · cập nhật {String(deck.updatedAt).slice(0, 16)}
-                                              </p>
+                                        {[...userDecks]
+                                          .sort((a, b) => b.dueCards - a.dueCards || b.cardCount - a.cardCount)
+                                          .map((deck) => {
+                                            const learned = deck.cardCount - deck.newCards;
+                                            const pct = deck.cardCount ? Math.round((learned / deck.cardCount) * 100) : 0;
+                                            return (
+                                          <div key={deck.deckId} className="py-2.5">
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                              <div className="min-w-0 flex-1">
+                                                <p className="truncate text-xs font-bold text-stone-700 dark:text-slate-200">
+                                                  {deck.deckId}
+                                                </p>
+                                                <p className="text-xs text-stone-400 dark:text-slate-500">
+                                                  {deck.cardCount.toLocaleString("vi-VN")} thẻ · cập nhật {String(deck.updatedAt).slice(0, 16)}
+                                                </p>
+                                              </div>
+                                              <div className="flex shrink-0 items-center gap-3 text-xs tabular-nums">
+                                                <span className="text-sky-600 dark:text-sky-300" title="Thẻ chưa học lần nào">
+                                                  Mới <b>{deck.newCards.toLocaleString("vi-VN")}</b>
+                                                </span>
+                                                <span className="text-rose-600 dark:text-rose-300" title="Thẻ đến hạn hôm nay (gồm quá hạn)">
+                                                  Ôn <b>{deck.dueCards.toLocaleString("vi-VN")}</b>
+                                                </span>
+                                                <span className="text-emerald-600 dark:text-emerald-300" title="Thẻ đã bắt đầu học">
+                                                  Đã học <b>{learned.toLocaleString("vi-VN")}</b>
+                                                </span>
+                                              </div>
+                                              <button
+                                                disabled={busy === `${deck.userId}:${deck.deckId}`}
+                                                onClick={() => deleteDeck(deck)}
+                                                className={`${dangerBtnCls} h-7 px-2.5 text-xs shrink-0`}
+                                              >
+                                                <Trash2 className="h-3 w-3" />
+                                                Xóa tiến độ
+                                              </button>
                                             </div>
-                                            <button
-                                              disabled={busy === `${deck.userId}:${deck.deckId}`}
-                                              onClick={() => deleteDeck(deck)}
-                                              className={`${dangerBtnCls} h-7 px-2.5 text-xs shrink-0`}
-                                            >
-                                              <Trash2 className="h-3 w-3" />
-                                              Xóa tiến độ
-                                            </button>
+                                            <div className="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-stone-200 dark:bg-slate-800">
+                                              <div className="h-full bg-sky-400 dark:bg-sky-500" style={{ width: `${100 - pct}%` }} title={`Chưa học ${deck.newCards}`} />
+                                              <div className="h-full bg-emerald-500" style={{ width: `${pct}%` }} title={`Đã học ${learned}`} />
+                                            </div>
                                           </div>
-                                        ))}
+                                            );
+                                          })}
                                       </div>
                                     )}
                                   </div>
