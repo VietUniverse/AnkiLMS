@@ -1,5 +1,6 @@
 import { AnkiDeck } from "./ankiParser";
 import type { SharedDeckRecord } from "../data/curatedDecks";
+import { enqueueCardState, flushCardStates } from "./pendingCardStates";
 
 export interface UserProfile {
   id: string;
@@ -73,6 +74,15 @@ const DECK_DB_NAME = "haechivn-storage";
 const DECK_STORE_NAME = "app-data";
 let deckDbPromise: Promise<IDBDatabase> | null = null;
 let deckSaveQueue: Promise<void> = Promise.resolve();
+let cardStateFlush: Promise<boolean> = Promise.resolve(true);
+
+function postCardState(body: unknown): Promise<Response> {
+  return fetch("/api/card-states", {
+    method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
 
 function localAuthFallbackAllowed(): boolean {
   if (typeof window === "undefined") return false;
@@ -143,6 +153,7 @@ export class ApiClient {
       const data = await res.json();
       if (data.user) {
         localStorage.setItem(LOCAL_STORAGE_USER_KEY, JSON.stringify(data.user));
+        void this.flushPendingCardStates();
         return data.user;
       }
     } catch (e) {
@@ -376,10 +387,7 @@ export class ApiClient {
   }
 
   public static async saveCardState(deckId: string, cardId: number, state: { interval: number; easeFactor: number; reps: number; lapses: number; state: string; dueDate: string; dueAt?: string; stability: number; stabilityFast?: number; difficulty: number; learningSteps?: number; fsrsModel?: "fsrs-6" | "fsrs-7"; lastReview: string | null; lastReviewLog?: any }): Promise<void> {
-    const res = await fetch("/api/card-states", {
-      method: "POST", credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const body = {
         deckId,
         cardId,
         interval: state.interval,
@@ -396,9 +404,24 @@ export class ApiClient {
         fsrsModel: state.fsrsModel,
         lastReview: state.lastReview,
         lastReviewLog: state.lastReviewLog,
-      }),
+      };
+    const userId = this.getCurrentUser()?.id;
+    if (!userId) {
+      const res = await postCardState(body);
+      if (!res.ok) throw new Error("Không lưu được tiến độ ôn tập.");
+      return;
+    }
+    // Mọi lượt đi qua hàng đợi để giữ đúng thứ tự; server lỗi thì lượt nằm lại trên máy, lần sau gửi tiếp.
+    enqueueCardState(localStorage, userId, body);
+    if (!await this.flushPendingCardStates()) throw new Error("Chưa lưu được tiến độ, sẽ tự lưu lại khi server chạy lại.");
+  }
+
+  public static flushPendingCardStates(): Promise<boolean> {
+    cardStateFlush = cardStateFlush.catch(() => false).then(() => {
+      const userId = this.getCurrentUser()?.id;
+      return userId ? flushCardStates(localStorage, userId, async (body) => (await postCardState(body)).status) : true;
     });
-    if (!res.ok) throw new Error("Không lưu được tiến độ ôn tập.");
+    return cardStateFlush;
   }
 
   public static async getFsrsSettings(userId?: string): Promise<{

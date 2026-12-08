@@ -321,16 +321,17 @@ export async function authenticateRequest(request: Request, env: Env): Promise<U
   const token = getSessionToken(request);
   if (!token) return null;
 
+  const sessionDataStr = await env.SESSIONS.get(token);
+  if (!sessionDataStr) return null;
+  let sessionData: { userId?: string; sessionEpoch?: number };
   try {
-    const sessionDataStr = await env.SESSIONS.get(token);
-    if (!sessionDataStr) return null;
-    const sessionData = JSON.parse(sessionDataStr);
-
-    const user = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(sessionData.userId).first<UserRow>();
-    return user && (sessionData.sessionEpoch ?? 0) === (user.session_epoch ?? 0) ? user : null;
-  } catch (e) {
+    sessionData = JSON.parse(sessionDataStr);
+  } catch {
     return null;
   }
+  // Lỗi KV/D1 (vd D1 hết lượt đọc) phải ném ra thành 500: trả null sẽ thành 401 và client tưởng đã đăng xuất, xoá user trên máy.
+  const user = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(sessionData.userId).first<UserRow>();
+  return user && (sessionData.sessionEpoch ?? 0) === (user.session_epoch ?? 0) ? user : null;
 }
 
 export async function authenticateAdminRequest(request: Request, env: Env): Promise<UserRow | null> {

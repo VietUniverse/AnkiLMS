@@ -130,6 +130,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (existing && Number(existing.reps) > 0 && (body.reps === 0 || body.state === "new")) {
       return jsonResponse({ success: true, ignored: "regression" });
     }
+    // Lượt ôn gửi lại muộn (hàng đợi trên máy) tính từ trạng thái cũ hơn bản trên server: bỏ, không ghi đè.
+    if (existing && Number(existing.reps) > body.reps) {
+      return jsonResponse({ success: true, ignored: "stale" });
+    }
     const incomingModel = body.fsrsModel === "fsrs-7" || body.fsrsModel === "fsrs-6" ? body.fsrsModel : null;
     const fsrsModel = incomingModel ?? (existing?.fsrs_model === "fsrs-7" ? "fsrs-7" : null);
     const stabilityFast = fsrsModel === "fsrs-7"
