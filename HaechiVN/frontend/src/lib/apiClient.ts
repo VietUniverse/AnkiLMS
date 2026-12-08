@@ -550,6 +550,11 @@ export class ApiClient {
   }
 
   /** Phân loại từ của một học viên theo id bài tập: đến hạn, đang học, đã thuộc, chưa học (chỉ giáo viên). */
+  /** Duyệt yêu cầu tham gia lớp (dùng cho nút Duyệt trong thông báo). */
+  public static async approveClassMember(classId: string, memberId: string): Promise<void> {
+    await this.classRequest({ action: "approve", classId, memberId }, "Không duyệt được học viên.");
+  }
+
   public static async getClassStudentProgress(classId: string, memberId: string): Promise<Record<string, { learning: number; due: number; known: number; unseen: number }>> {
     const data = await this.classRequest({ action: "student_progress", classId, memberId }, "Không tải được tiến độ học viên.");
     return data.assignments || {};

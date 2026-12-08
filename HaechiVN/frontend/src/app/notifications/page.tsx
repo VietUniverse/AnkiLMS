@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
 import { ApiClient, AppNotification, NotificationSettings } from "../../lib/apiClient";
-import { Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw } from "lucide-react";
+import { Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw, UserCheck } from "lucide-react";
 import { disableReminder, enableReminder, getReminderState, sendTestReminder, type ReminderState } from "../../lib/pushReminder";
 
 function formatTime(value: string) {
@@ -28,6 +28,30 @@ export default function NotificationsPage() {
   const [testBusy, setTestBusy] = useState(false);
   const [testMsg, setTestMsg] = useState("");
   const [joinState, setJoinState] = useState<Record<string, "busy" | "sent" | "error">>({});
+  const [approveState, setApproveState] = useState<Record<string, "busy" | "done" | "error">>({});
+
+  // Thông báo "học viên xin vào lớp": link mang sẵn classId + member nên duyệt được ngay tại đây.
+  const approveFromNotification = async (item: AppNotification) => {
+    let classId = "";
+    let memberId = "";
+    try {
+      const url = new URL(item.link || "", window.location.origin);
+      classId = url.searchParams.get("classId") || "";
+      memberId = url.searchParams.get("member") || "";
+    } catch { /* link hỏng thì rơi xuống báo lỗi */ }
+    if (!classId || !memberId) {
+      setApproveState((prev) => ({ ...prev, [item.id]: "error" }));
+      return;
+    }
+    setApproveState((prev) => ({ ...prev, [item.id]: "busy" }));
+    try {
+      await ApiClient.approveClassMember(classId, memberId);
+      setApproveState((prev) => ({ ...prev, [item.id]: "done" }));
+      openItem(item);
+    } catch {
+      setApproveState((prev) => ({ ...prev, [item.id]: "error" }));
+    }
+  };
 
   // Lời mời lớp gửi tự động lúc tạo tài khoản: bấm là gửi yêu cầu tham gia (lớp riêng tư → chờ giáo viên duyệt).
   const joinFromInvite = async (item: AppNotification) => {
@@ -277,6 +301,38 @@ export default function NotificationsPage() {
                   {!item.readAt && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-600" aria-label="Chưa đọc" />}
                 </div>
               );
+              const isJoinRequest = item.kind === "class_join_request";
+              const canApprove = (() => {
+                if (!isJoinRequest) return false;
+                try {
+                  const url = new URL(item.link || "", "https://haechivn.com");
+                  return Boolean(url.searchParams.get("classId") && url.searchParams.get("member"));
+                } catch { return false; }
+              })();
+              const joinRequest = isJoinRequest ? (
+                <div className="px-4 pb-4 -mt-1">
+                  {approveState[item.id] === "done" ? (
+                    <p className="text-[11px] font-black text-emerald-300">Đã duyệt học viên vào lớp.</p>
+                  ) : !canApprove ? (
+                    <Link href={item.link || "#"} onClick={() => openItem(item)} className="text-[11px] font-black text-sky-300 hover:text-sky-200">
+                      Mở lớp để duyệt →
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void approveFromNotification(item)}
+                      disabled={approveState[item.id] === "busy"}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-[11px] font-black text-white transition-colors hover:bg-emerald-500 disabled:opacity-60"
+                    >
+                      {approveState[item.id] === "busy" ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <UserCheck className="h-3.5 w-3.5" />}
+                      Duyệt
+                    </button>
+                  )}
+                  {approveState[item.id] === "error" && (
+                    <p className="mt-1 text-[11px] font-bold text-rose-300">Không duyệt được, mở lớp để duyệt thủ công.</p>
+                  )}
+                </div>
+              ) : null;
               const isInvite = item.kind === "class_suggest";
               const invite = isInvite ? (
                 <div className="px-4 pb-4 -mt-1">
@@ -298,10 +354,14 @@ export default function NotificationsPage() {
                   )}
                 </div>
               ) : null;
-              return isInvite ? (
+              return (isInvite || isJoinRequest) ? (
                 <div key={item.id}>
-                  {content}
-                  {invite}
+                  {isJoinRequest && item.link ? (
+                    <Link href={item.link} onClick={() => openItem(item)} className="block hover:bg-white/5">
+                      {content}
+                    </Link>
+                  ) : content}
+                  {invite || joinRequest}
                 </div>
               ) : item.link ? (
                 <Link key={item.id} href={item.link} onClick={() => openItem(item)} className="block hover:bg-white/5">

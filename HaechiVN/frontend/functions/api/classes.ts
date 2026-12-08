@@ -357,8 +357,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
             `ntf_${crypto.randomUUID()}`,
             manager.user_id,
             `Yêu cầu vào lớp ${classroom.name}`,
-            `${user.name || "Học viên"} muốn tham gia lớp ${classroom.name}. Mở lớp để duyệt yêu cầu.`,
-            `/classes/${classroom.code}`,
+            `${user.name || "Học viên"} muốn tham gia lớp ${classroom.name}. Bấm Duyệt để nhận vào lớp.`,
+            `/classes/${classroom.code}?classId=${encodeURIComponent(classroom.id)}&member=${encodeURIComponent(user.id)}`,
           ));
         }
       }
