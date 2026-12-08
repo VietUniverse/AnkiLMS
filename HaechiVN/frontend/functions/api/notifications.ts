@@ -108,6 +108,7 @@ export const onRequestPatch: PagesFunction<Env> = async (context) => {
   if (!user) return errorResponse("Bạn cần đăng nhập.", 401);
   const body = await context.request.json().catch(() => ({})) as { emailNotifications?: unknown };
   if (typeof body.emailNotifications !== "boolean") return errorResponse("Tuỳ chọn nhận email không hợp lệ.");
+  if (body.emailNotifications && !user.is_vip && user.role !== "admin") return errorResponse("Thông báo qua email chỉ dành cho tài khoản VIP.", 403);
   await context.env.DB.prepare("UPDATE users SET email_notifications = ? WHERE id = ?")
     .bind(body.emailNotifications ? 1 : 0, user.id)
     .run();

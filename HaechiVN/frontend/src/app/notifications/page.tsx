@@ -27,6 +27,8 @@ export default function NotificationsPage() {
   const [pushError, setPushError] = useState("");
   const [testBusy, setTestBusy] = useState(false);
   const [testMsg, setTestMsg] = useState("");
+  // Thông báo email đang bọc VIP: chỉ tài khoản VIP (hoặc admin) thấy và bật được.
+  const canUseEmail = Boolean(currentUser && (currentUser.is_vip || currentUser.role === "admin"));
   const [joinState, setJoinState] = useState<Record<string, "busy" | "sent" | "error">>({});
   const [approveState, setApproveState] = useState<Record<string, "busy" | "done" | "error">>({});
 
@@ -236,7 +238,8 @@ export default function NotificationsPage() {
                 </button>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-3 p-4">
+            {canUseEmail && (
+              <div className="flex flex-wrap items-center gap-3 p-4">
               <Mail className="h-5 w-5 shrink-0 text-sky-400" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-black text-white">Thông báo qua email</p>
@@ -266,6 +269,7 @@ export default function NotificationsPage() {
                 </span>
               </button>
             </div>
+            )}
           </div>
         )}
 

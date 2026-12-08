@@ -114,7 +114,7 @@ async function listBroadcasts(env: Env) {
     env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{ n: number }>(),
     env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE role = 'student'").first<{ n: number }>(),
     env.DB.prepare("SELECT COUNT(*) AS n FROM push_subscriptions").first<{ n: number }>(),
-    env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE email_verified = 1 AND email_notifications = 1 AND email <> '' AND deletion_requested_at IS NULL")
+    env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE email_verified = 1 AND email_notifications = 1 AND (is_vip = 1 OR role = 'admin') AND email <> '' AND deletion_requested_at IS NULL")
       .first<{ n: number }>(),
   ]);
   return {
@@ -214,7 +214,7 @@ export const onRequestPost: PagesFunction<AdminNotificationEnv> = async ({ reque
     await env.DB.prepare("UPDATE users SET notification_token = lower(hex(randomblob(16))) WHERE notification_token IS NULL").run();
     const emailRows = await env.DB.prepare(
       `SELECT email, name, notification_token AS token FROM users
-       WHERE ${whereOf("users")} AND email_verified = 1 AND email_notifications = 1 AND email <> '' AND deletion_requested_at IS NULL`,
+       WHERE ${whereOf("users")} AND email_verified = 1 AND email_notifications = 1 AND (is_vip = 1 OR role = 'admin') AND email <> '' AND deletion_requested_at IS NULL`,
     ).all<{ email: string; name: string | null; token: string }>();
     const rows = emailRows.results || [];
     emailTotal = rows.length;
