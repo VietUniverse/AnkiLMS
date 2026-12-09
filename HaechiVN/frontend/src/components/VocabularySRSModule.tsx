@@ -2583,12 +2583,6 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                                 className="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 tracking-tight"
                                 dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.meaning) }}
                               />
-                              {currentCard.explain && (
-                                <div
-                                  className="mx-auto mt-3 max-w-xl rounded-xl bg-current/[0.08] px-4 py-3 text-left text-sm leading-relaxed sm:text-[15px] [&_b]:font-bold [&_i]:not-italic [&_i]:font-semibold [&_p]:m-0"
-                                  dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
-                                />
-                              )}
                             </div>
 
                             {/* Cụm từ liên quan, Đồng nghĩa, Trái nghĩa */}
@@ -2658,6 +2652,13 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                             />
                           )}
                         </div>
+                      )}
+                      {/* Giải thích là phần đọc thêm nên nằm cuối, sau nghĩa và câu ví dụ. */}
+                      {isFlipped && currentCard.explain && (
+                        <div
+                          className="mx-auto mt-3 max-w-xl rounded-xl bg-current/[0.08] px-4 py-3 text-left text-sm leading-relaxed animate-fade-only sm:text-[15px] [&_b]:font-bold [&_i]:not-italic [&_i]:font-semibold [&_p]:m-0"
+                          dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
+                        />
                       )}
                     </div>
                   </div>
@@ -2747,30 +2748,6 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                       />
                       <div>{/* Từ loại nằm dưới từ để thanh dưới thẻ đủ chỗ cho Từ điển, ChatGPT, âm thanh. */}
                       {currentCard.pos && <span className={`mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}</div>
-                      {currentCard.explain && (isFlipped || explainOpenFor === `${currentCardIndex}:${stateKeyOf(currentCard)}` ? (
-                        <div
-                          className="mx-auto mt-3 max-w-xl rounded-xl bg-current/[0.08] px-4 py-3 text-left text-sm leading-relaxed sm:text-[15px] [&_b]:font-bold [&_i]:not-italic [&_i]:font-semibold [&_p]:m-0"
-                          dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
-                        />
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setExplainOpenFor(`${currentCardIndex}:${stateKeyOf(currentCard)}`)}
-                          className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-stone-200 px-3.5 py-1.5 text-xs font-bold text-stone-700 transition hover:bg-stone-300 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
-                        >
-                          <Lightbulb className="h-3.5 w-3.5" />
-                          Hiện giải thích
-                        </button>
-                      ))}
-                      {/* Câu ví dụ chứa đáp án nên thẻ gõ chỉ hiện sau khi lật. */}
-                      {isFlipped && currentCard.example && (
-                        <div className="mx-auto mt-3 max-w-xl text-pretty">
-                          <p className="font-noto text-base font-semibold sm:text-lg" dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.example) }} />
-                          {currentCard.example_translated && (
-                            <p className="mt-0.5 text-sm opacity-75" dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.example_translated) }} />
-                          )}
-                        </div>
-                      )}
                     </div>
 
                     {/* Khu Vực Gõ và Gợi Ý Ký Tự Gạch Chân */}
@@ -2778,7 +2755,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                       {renderTypingHintDisplay()}
 
                       {/* Có ảnh gợi ý thì cột chữ vẫn căn giữa: trước đây md:mx-0 đẩy ô gõ sát trái, chừa trống bên phải. */}
-                      {!skipTyping && !(isFlipped && isTypedCorrect(typedInput)) && <div className="relative w-full max-w-sm mx-auto">
+                      {/* Sau khi lật chỉ giữ ô gõ khi gõ sai, để gõ lại cho nhớ. */}
+                      {!skipTyping && (!isFlipped || (typedInput.trim() !== "" && !isTypedCorrect(typedInput))) && <div className="relative w-full max-w-sm mx-auto">
                         <input
                           ref={inputRef}
                           type="text"
@@ -2809,17 +2787,43 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                         />
                       </div>}
 
-                      {!isFlipped && !skipTyping && <div className="flex items-center justify-center gap-2">
-                        <button
+                      {!isFlipped && (!skipTyping || !!currentCard.explain) && <div className="flex flex-wrap items-center justify-center gap-2">
+                        {!skipTyping && <button
                           type="button"
                           onClick={handleGiveHint}
                           className={`inline-flex h-9 items-center gap-1.5 px-3 rounded-lg text-sm font-medium transition cursor-pointer ${posTint ? "bg-white/15 hover:bg-white/25 text-white" : "text-stone-500 dark:text-stone-400 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300"}`}
                         >
                           <Lightbulb aria-hidden="true" className="w-4 h-4" />
                           <span>Gợi ý 1 ký tự</span>
-                        </button>
+                        </button>}
+                        {currentCard.explain && explainOpenFor !== `${currentCardIndex}:${stateKeyOf(currentCard)}` && (
+                          <button
+                            type="button"
+                            onClick={() => setExplainOpenFor(`${currentCardIndex}:${stateKeyOf(currentCard)}`)}
+                            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition ${posTint ? "bg-white/15 text-white hover:bg-white/25" : "text-stone-500 hover:bg-sky-500/10 hover:text-sky-700 dark:text-stone-400 dark:hover:text-sky-300"}`}
+                          >
+                            <BookOpen aria-hidden="true" className="h-4 w-4" />
+                            <span>Hiện giải thích</span>
+                          </button>
+                        )}
                       </div>}
                     </div>
+
+                    {/* Thứ tự đọc: câu hỏi, đáp án, rồi câu ví dụ (chứa đáp án nên chỉ hiện sau khi lật), giải thích cuối. */}
+                    {isFlipped && currentCard.example && (
+                      <div className="mx-auto max-w-xl text-pretty animate-fade-only">
+                        <p className="font-noto text-base font-semibold sm:text-lg" dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.example) }} />
+                        {currentCard.example_translated && (
+                          <p className="mt-0.5 text-sm opacity-75" dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.example_translated) }} />
+                        )}
+                      </div>
+                    )}
+                    {currentCard.explain && (isFlipped || explainOpenFor === `${currentCardIndex}:${stateKeyOf(currentCard)}`) && (
+                      <div
+                        className="mx-auto max-w-xl rounded-xl bg-current/[0.08] px-4 py-3 text-left text-sm leading-relaxed animate-fade-only sm:text-[15px] [&_b]:font-bold [&_i]:not-italic [&_i]:font-semibold [&_p]:m-0"
+                        dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
+                      />
+                    )}
                   </div>
                 </div>
                 {/* Chủ đề ít khi cần nhìn nên đặt cuối thẻ. */}
