@@ -1879,7 +1879,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, o
               const segBtn = (on: boolean) => `shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${on ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.12)] dark:bg-[#132247] dark:text-white" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`;
               return (
               <section
-                className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-[#1e3466] dark:bg-[#0f1b38]"
+                className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-[#1e3466] dark:bg-[#0f1b38] max-sm:!border-0 max-sm:!bg-transparent max-sm:!px-1 max-sm:!py-0"
                 aria-label="Bảng xếp hạng"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -2021,7 +2021,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, o
               );
               return (
               <section
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#1e3466] dark:bg-[#0f1b38]"
+                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#1e3466] dark:bg-[#0f1b38] max-sm:!border-0 max-sm:!bg-transparent max-sm:!px-1 max-sm:!py-0"
                 aria-label="Thành viên lớp"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -2225,7 +2225,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, o
 
             {canManageClass && activeTab === "settings" && (
               <section
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#1e3466] dark:bg-[#0f1b38]"
+                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#1e3466] dark:bg-[#0f1b38] max-sm:!border-0 max-sm:!bg-transparent max-sm:!px-1 max-sm:!py-0"
                 aria-label="Cài đặt lớp"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -2300,7 +2300,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, o
                       </code>
                       <button
                         type="button"
-                        className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] font-black text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#1e3466] dark:bg-[#0f1b38] dark:text-slate-200"
+                        className="cursor-pointer rounded-xl bg-slate-100 px-3 py-2 text-[11px] font-black text-slate-700 transition-colors hover:bg-slate-200 dark:bg-white/10 dark:text-slate-200"
                         onClick={() => copyToClipboard(selectedClass.code)}
                       >
                         {copiedCode === selectedClass.code ? "Đã chép" : "Sao chép"}
