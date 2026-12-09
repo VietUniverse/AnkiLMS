@@ -4386,7 +4386,7 @@ html[data-theme="dark"] .vip-ring { --vip-surface: #1c1917; }
     align-items: center;
     justify-content: center;
     gap: 18px;
-    background: #0f172a;
+    background: #f8fafc;
     transition: opacity 0.5s ease, visibility 0.5s ease;
     /* JS hỏng thì vẫn tự tắt sau 4 giây. */
     animation: launch-splash-out 0.5s ease 4s forwards;
@@ -4399,7 +4399,7 @@ html[data-theme="dark"] .vip-ring { --vip-surface: #1c1917; }
     animation: launch-logo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   #launch-splash span {
-    color: #e2e8f0;
+    color: #0f172a;
     font-size: 20px;
     font-weight: 800;
     letter-spacing: 0.02em;
