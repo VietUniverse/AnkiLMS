@@ -475,7 +475,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
           explain: c.explain || "",
           image: c.imageUrls?.[0] ? `<img src="${c.imageUrls[0]}" />` : "",
           example: c.exampleSentence || "",
-          example_translated: "",
+          example_translated: c.exampleTranslated || "",
           tag_1: "Anki Custom",
           tag_2: c.deckName?.split("::").slice(1).join("::") || "",
           deckName: c.deckName || ud.name,
@@ -2757,9 +2757,18 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                           className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-stone-200 px-3.5 py-1.5 text-xs font-bold text-stone-700 transition hover:bg-stone-300 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
                         >
                           <Lightbulb className="h-3.5 w-3.5" />
-                          Xem giải thích
+                          Hiện giải thích
                         </button>
                       ))}
+                      {/* Câu ví dụ chứa đáp án nên thẻ gõ chỉ hiện sau khi lật. */}
+                      {isFlipped && currentCard.example && (
+                        <div className="mx-auto mt-3 max-w-xl text-pretty">
+                          <p className="font-noto text-base font-semibold sm:text-lg" dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.example) }} />
+                          {currentCard.example_translated && (
+                            <p className="mt-0.5 text-sm opacity-75" dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.example_translated) }} />
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {/* Khu Vực Gõ và Gợi Ý Ký Tự Gạch Chân */}

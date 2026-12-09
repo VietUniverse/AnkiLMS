@@ -18,6 +18,8 @@ export interface AnkiCard {
   vietnameseMeaning?: string;
   romanization?: string;
   exampleSentence?: string;
+  /** Nghĩa tiếng Việt của câu ví dụ (trường example_translated); bộ cộng đồng điền sẵn trong JSON. */
+  exampleTranslated?: string;
   /** Giải thích thêm (HTML), lấy từ trường explain của note Anki; bộ cộng đồng điền sẵn trong JSON. */
   explain?: string;
   audioUrls: string[];
