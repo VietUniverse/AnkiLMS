@@ -16,6 +16,21 @@ const isShortTermState = (state: FSRSState) => state.state === "learning" || sta
 const dueWithinLearnAhead = (state: FSRSState, now: Date) =>
   isShortTermState(state) && Boolean(state.dueAt) && new Date(state.dueAt!).getTime() <= now.getTime() + LEARN_AHEAD_MINUTES * 60_000;
 
+/** Thẻ đã chấm trong hôm nay (giờ máy). lastReview có thể là ngày "YYYY-MM-DD" hoặc mốc ISO. */
+export function reviewedOnDay(state: FSRSState | undefined, now: Date): boolean {
+  const last = state?.lastReview;
+  if (!last) return false;
+  return (last.length <= 10 ? last : formatLocalDate(new Date(last))) === formatLocalDate(now);
+}
+
+/**
+ * Thẻ đang học/học lại được ôn vượt hạn mức chỉ khi đã chấm hôm nay (vừa bấm Lại, đã tính suất lúc chấm lần đầu).
+ * Thẻ học dở từ hôm trước tính vào hạn mức ôn như thẻ ôn thường (Anki gọi là interday learning).
+ */
+export function bypassesReviewLimit(state: FSRSState, now: Date): boolean {
+  return isShortTermState(state) && reviewedOnDay(state, now);
+}
+
 export function buildStudyQueue(
   cards: VocabularyCard[],
   cardStateMap: Record<string, FSRSState>,
@@ -86,11 +101,12 @@ export function buildStudyQueue(
     seenWords.add(word);
   }
   const dueSession = [...firsts, ...seconds];
-  // Cả phiên Ôn tập riêng và lượt học thường đều dùng chung hạn mức ôn mỗi ngày. Thẻ đang học/học lại không
-  // bị chặn (như Anki): trước đây hết suất ôn thì từ mới vừa bấm Again không quay lại được.
+  // Cả phiên Ôn tập riêng và lượt học thường đều dùng chung hạn mức ôn mỗi ngày. Chỉ thẻ vừa bấm Lại hôm nay được
+  // quay lại dù hết suất; thẻ học dở từ hôm trước trừ suất như thẻ ôn (trước đây chúng tràn vào phiên, vd 48 thẻ
+  // khi hạn mức chỉ còn 2).
   const stateOf = new Map(dueCards.map((d) => [d.card, d.state]));
   let reviewBudget = opts.reviewLeft;
-  const limitedDue = dueSession.filter((c) => isShortTermState(stateOf.get(c)!) || reviewBudget-- > 0);
+  const limitedDue = dueSession.filter((c) => bypassesReviewLimit(stateOf.get(c)!, opts.now) || reviewBudget-- > 0);
   const activeList = opts.reviewOnly ? limitedDue : [...limitedDue, ...newSession];
   return { activeList, newWords: newCards.length, newWordCards: newCards.flat().length, dueCount: dueCards.length };
 }

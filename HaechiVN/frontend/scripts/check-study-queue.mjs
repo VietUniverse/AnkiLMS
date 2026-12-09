@@ -1,6 +1,6 @@
 // Self-check: `node scripts/check-study-queue.mjs` — thứ tự Review/Typing và hạn mức từ mới đếm theo từ.
 import assert from "node:assert/strict";
-import { buildStudyQueue, learnAheadCards, sessionProgress } from "../src/lib/studyQueue.ts";
+import { buildStudyQueue, bypassesReviewLimit, learnAheadCards, sessionProgress } from "../src/lib/studyQueue.ts";
 import { buildAssignedTree, deckPathOf, filterTree, findNodeById, lessonLabel } from "../src/lib/vocabCards.ts";
 
 const now = new Date("2026-11-25T07:00:00Z");
@@ -36,8 +36,16 @@ assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, 
 assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, reviewLeft: 0, reviewOnly: true })), "");
 assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], due, { ...opts, reviewLeft: 1 })), "R1 R3 T3");
 // Hết suất ôn: thẻ đang học (từ mới vừa bấm Again) vẫn vào lượt, chỉ thẻ review bị chặn.
-const learningState = { ...learned("2026-11-25"), state: "learning", interval: 0, dueAt: "2026-11-25T06:59:00Z" };
+const learningState = { ...learned("2026-11-25"), state: "learning", interval: 0, lastReview: "2026-11-25T06:50:00Z", dueAt: "2026-11-25T06:59:00Z" };
 assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1: learningState, d_1_typing: learned("2026-12-30"), d_2: learned("2026-11-24") }, { ...opts, reviewLeft: 0, reviewOnly: true })), "R1");
+// Thẻ học dở từ hôm trước (kẹt ở learning/relearning) tính vào hạn mức ôn: hạn mức còn 1 thì chỉ ra 1 thẻ.
+const staleLearning = { ...learningState, lastReview: "2026-11-05T03:00:00Z", dueAt: "2026-11-05T03:10:00Z" };
+const staleRelearning = { ...staleLearning, state: "relearning" };
+assert.equal(label(buildStudyQueue([card(1), card(2), card(3)], { d_1: staleLearning, d_2: staleRelearning, d_3: learned("2026-11-24") }, { ...opts, reviewLeft: 1, reviewOnly: true })).split(" ").length, 1);
+assert.equal(label(buildStudyQueue([card(1), card(2)], { d_1: staleLearning, d_2: staleRelearning }, { ...opts, reviewLeft: 0, reviewOnly: true })), "");
+assert.equal(bypassesReviewLimit(learningState, now), true);
+assert.equal(bypassesReviewLimit(staleLearning, now), false);
+assert.equal(bypassesReviewLimit(learned("2026-11-24"), now), false);
 // Thẻ anh em đã ôn hôm nay → thẻ còn lại đến hạn để mai (bury như Anki, không lộ đáp án).
 const today = (() => { const d = opts.now; return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
 assert.equal(label(buildStudyQueue([card(1)], { d_1: { ...learned("2026-12-30"), lastReview: today }, d_1_typing: learned(today) }, { ...opts, reviewOnly: true })), "");

@@ -33,7 +33,7 @@ import { SessionComplete, type SessionSummary } from "./SessionComplete";
 import { CARDS_FOR_CHECKIN, vietnamToday, addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveTodayLimits, startDailySync, flushDailySync, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
 import { parseJson, useLocalState } from "../lib/localStore";
 import { speakKorean } from "../lib/koreanSpeech";
-import { buildStudyQueue, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
+import { buildStudyQueue, bypassesReviewLimit, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
 import { useStudyCardOpacity, usePosCardColor, useDisableAutoPronounce, useHideChatGpt, useHideDictionary, useHideExampleAudio, useHideWordAudio, useMuteExampleAudio, useRequireExactTyping, useSkipTyping, useMuteWordAudio, useRandomStudyBgEvery10, useTinderMode } from "../lib/studyPreferences";
 import { LockKeyhole, Globe2 } from "lucide-react";
 import { detectDictionarySearchLanguage, naverLookupUrl, searchLearningDictionary, type DictionaryEntry } from "../lib/dictionarySearch";
@@ -1155,8 +1155,9 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       recordNewWord(wordId);
       srsActivityRef.current.newWords.add(wordId);
     }
-    // Chỉ thẻ ôn thật (state review) trừ suất Ôn; bước học lại của từ mới/thẻ quên không tính, giống Anki.
-    else if (curState.state === "review") recordCard(false, activeKey);
+    // Trừ suất Ôn cùng quy tắc với hàng đợi (bypassesReviewLimit): thẻ ôn thường và thẻ học dở từ hôm trước;
+    // bước học lại của thẻ đã chấm hôm nay không tính thêm. recordCard đếm mỗi thẻ một lần trong ngày.
+    else if (!bypassesReviewLimit(curState, new Date())) recordCard(false, activeKey);
     recordReviewedCard(activeKey);
     setCardStateMap((prev) => ({ ...prev, [activeKey]: newState }));
 
