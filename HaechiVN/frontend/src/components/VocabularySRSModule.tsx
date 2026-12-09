@@ -2572,6 +2572,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                         <div className="target-word text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-stone-900 dark:text-white">
                           {currentCard.word}
                         </div>
+                        {/* Từ loại nằm dưới từ để thanh dưới thẻ đủ chỗ cho Từ điển, ChatGPT, âm thanh. */}
+                        {currentCard.pos && <span className={`mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}
 
                         {/* PHẦN ĐÁP ÁN: MỞ RA TRƯỢT ÊM ÁI KHI BẤM "HIỆN ĐÁP ÁN" */}
                         {isFlipped && (
@@ -2662,8 +2664,6 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
 
                   {/* Thanh dưới thẻ: Loại từ + Nút Audio + ChatGPT */}
                   <div className="w-full flex items-center justify-center gap-2 whitespace-nowrap pt-4 border-t border-stone-100 dark:border-stone-800">
-                    {/* Chỉ hiện từ loại khi thẻ có; chữ "Từ vựng" thay thế không mang thông tin. */}
-                    {currentCard.pos && <span className={`mr-auto shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}
 
                     <div className="flex items-center gap-2">
                       {/* Nút ChatGPT */}
@@ -2745,6 +2745,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                         className="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white text-balance"
                         dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.meaning) }}
                       />
+                      <div>{/* Từ loại nằm dưới từ để thanh dưới thẻ đủ chỗ cho Từ điển, ChatGPT, âm thanh. */}
+                      {currentCard.pos && <span className={`mt-2 inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}</div>
                       {currentCard.explain && (isFlipped || explainOpenFor === `${currentCardIndex}:${stateKeyOf(currentCard)}` ? (
                         <div
                           className="mx-auto mt-3 max-w-xl rounded-xl bg-current/[0.08] px-4 py-3 text-left text-sm leading-relaxed sm:text-[15px] [&_b]:font-bold [&_i]:not-italic [&_i]:font-semibold [&_p]:m-0"
@@ -2821,9 +2823,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                   </div>
                 </div>
                 {/* Chủ đề ít khi cần nhìn nên đặt cuối thẻ. */}
-                <div className="flex min-h-9 items-center justify-center gap-2 whitespace-nowrap border-t mt-auto border-stone-100 dark:border-stone-800 pt-4">
-                  {/* Chỉ hiện từ loại khi thẻ có; chữ "Từ vựng" thay thế không mang thông tin. */}
-                    {currentCard.pos && <span className={`mr-auto shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}
+                <div className={`${isFlipped ? "flex" : "hidden"} min-h-9 items-center justify-center gap-2 whitespace-nowrap border-t mt-auto border-stone-100 dark:border-stone-800 pt-4`}>
                   {isFlipped && (
                     <div className="flex items-center gap-2 animate-fade-only">
                       {!hideDictionary && (
