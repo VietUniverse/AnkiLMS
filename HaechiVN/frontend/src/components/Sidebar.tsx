@@ -343,6 +343,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       </span>
                     </div>
                   </Link>
+                  <Link
+                    href="/notifications"
+                    onClick={onCloseMobile}
+                    aria-label={unreadNotifications > 0 ? `Thông báo, ${unreadNotifications} chưa đọc` : "Thông báo"}
+                    className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-300 hover:bg-[#111c38] transition"
+                  >
+                    <Bell className="w-5 h-5" />
+                    {unreadNotifications > 0 && (
+                      <span aria-hidden className="absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-black text-white">
+                        {unreadNotifications > 99 ? "99+" : unreadNotifications}
+                      </span>
+                    )}
+                  </Link>
                 </div>
               ) : (
                 <button
