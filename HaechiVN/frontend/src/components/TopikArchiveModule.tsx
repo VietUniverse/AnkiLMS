@@ -36,6 +36,7 @@ const partMinutes = (exam: ArchiveExam, part: ExamPart) =>
 
 // Giao diện sáng: globals.css đã đổi màu nền/chữ tối; ở đây chỉ làm đậm các màu chữ nhạt mà globals.css chưa đổi.
 const ARCHIVE_CSS = `
+  html[data-exam-running] [data-app-sidebar]{display:none!important}
   html[data-theme="light"] body:not(:has(.login-page-root)) .topik-archive [class*="text-sky-200"]{color:#0369a1!important}
   html[data-theme="light"] body:not(:has(.login-page-root)) .topik-archive [class*="text-rose-200"]{color:#be123c!important}
   html[data-theme="light"] body:not(:has(.login-page-root)) .topik-archive [class*="text-rose-300"]{color:#be123c!important}
@@ -86,17 +87,21 @@ function imageUrl(round: number, path?: string) {
 const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5];
 
 /**
- * Màu thanh thời gian theo phần còn lại (0..1): xanh lá từ một nửa trở lên, nhạt dần sang cam ở 20%, đỏ khi hết.
+ * Màu thanh thời gian theo phần còn lại (0..1): xanh lá từ 75% trở lên, ngả dần sang cam ở 40%, đỏ hẳn ở 10%.
  * Nội suy liên tục nên mỗi giây màu chỉ nhích một chút (kèm transition 1s), không đổi đột ngột.
  */
 function timeBarHue(fraction: number): number {
   const f = Math.min(1, Math.max(0, fraction));
-  if (f >= 0.5) return 142;
-  if (f >= 0.2) return 30 + ((f - 0.2) / 0.3) * (142 - 30);
-  return (f / 0.2) * 30;
+  if (f >= 0.75) return 142;
+  if (f >= 0.4) return 30 + ((f - 0.4) / 0.35) * (142 - 30);
+  if (f >= 0.1) return ((f - 0.1) / 0.3) * 30;
+  return 0;
 }
 
-/** Thanh đếm ngược trên cùng màn thi: số giờ nằm trong thanh, phần màu ngắn dần theo thời gian còn lại. */
+/**
+ * Thanh đếm ngược trên cùng màn thi: số giờ nằm trong thanh. Phần màu bám bên phải và co dần, nên phần đã hết
+ * lộ ra từ trái sang phải.
+ */
 function TimeBar({ timeLeft, total }: { timeLeft: number; total: number }) {
   const fraction = total > 0 ? Math.min(1, Math.max(0, timeLeft / total)) : 0;
   const hue = timeBarHue(fraction);
@@ -108,8 +113,8 @@ function TimeBar({ timeLeft, total }: { timeLeft: number; total: number }) {
   return <div role="timer" aria-label={`Còn ${formatTime(timeLeft)}`} className="relative order-first h-8 w-full overflow-hidden rounded-full" style={{ backgroundColor: `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}% / 0.14)`, transition: ease }}>
     {/* Lớp chữ màu đậm nằm trên phần đã hết; lớp chữ trắng bị cắt theo phần màu còn lại. */}
     <div className="absolute inset-0" style={{ color: `hsl(${hue.toFixed(1)} 78% 30%)`, transition: ease }}>{label}</div>
-    <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fraction * 100}%`, backgroundColor: fill, transition: ease }}>
-      <div className="absolute inset-y-0 left-0 text-white" style={{ width: `${fraction > 0 ? 100 / fraction : 100}%`, transition: ease }}>{label}</div>
+    <div className="absolute inset-y-0 right-0 overflow-hidden" style={{ width: `${fraction * 100}%`, backgroundColor: fill, transition: ease }}>
+      <div className="absolute inset-y-0 right-0 text-white" style={{ width: `${fraction > 0 ? 100 / fraction : 100}%`, transition: ease }}>{label}</div>
     </div>
   </div>;
 }
@@ -177,6 +182,13 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
   }, []);
 
   useEffect(() => () => pauseAudio(), [pauseAudio]);
+
+  // Đang thi thử: ẩn thanh bên trên máy tính để tập trung; nộp bài hoặc thoát thì hiện lại.
+  useEffect(() => {
+    if (mode !== "mock" || !started || submitted) return;
+    document.documentElement.dataset.examRunning = "1";
+    return () => { delete document.documentElement.dataset.examRunning; };
+  }, [mode, started, submitted]);
 
   const submit = useCallback(() => {
     if (submittedRef.current) return;

@@ -373,8 +373,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       )}
 
-      {/* Desktop Aside Sidebar */}
+      {/* Desktop Aside Sidebar (data-app-sidebar: trang thi thử TOPIK ẩn nó khi đang thi) */}
       <aside
+        data-app-sidebar
         className={`${hideDesktop ? "hidden" : "hidden lg:flex"} relative flex-col border-r border-[#111c38]/70 bg-[#090f1e] text-white h-screen sticky top-0 justify-between z-30 select-none ${
           resizing ? "" : "transition duration-300"
         } ${collapsed ? "w-16" : ""}`}
