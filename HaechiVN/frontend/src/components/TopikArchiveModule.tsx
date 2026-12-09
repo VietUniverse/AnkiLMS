@@ -110,7 +110,7 @@ function TimeBar({ timeLeft, total }: { timeLeft: number; total: number }) {
   const fill = `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}%)`;
   const ease = "width 1s linear, background-color 1s linear, color 1s linear";
   const label = <span className="flex h-full w-full items-center justify-center gap-1.5 font-mono text-sm font-black tabular-nums"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{formatTime(timeLeft)}</span>;
-  return <div role="timer" aria-label={`Còn ${formatTime(timeLeft)}`} className="relative order-first h-8 w-full overflow-hidden rounded-full" style={{ backgroundColor: `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}% / 0.14)`, transition: ease }}>
+  return <div role="timer" aria-label={`Còn ${formatTime(timeLeft)}`} className="relative h-7 w-full overflow-hidden" style={{ backgroundColor: `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}% / 0.14)`, transition: ease }}>
     {/* Lớp chữ màu đậm nằm trên phần đã hết; lớp chữ trắng bị cắt theo phần màu còn lại. */}
     <div className="absolute inset-0" style={{ color: `hsl(${hue.toFixed(1)} 78% 30%)`, transition: ease }}>{label}</div>
     <div className="absolute inset-y-0 right-0 overflow-hidden" style={{ width: `${fraction * 100}%`, backgroundColor: fill, transition: ease }}>
@@ -433,16 +433,16 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     </div>
   </main>;
 
-  return <main ref={fullscreenRootRef} className={`topik-archive ${mode === "mock" ? "h-[100dvh] max-h-[100dvh] min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-slate-950 p-3 pb-0 sm:p-6 sm:pb-0" : "mx-auto max-w-4xl space-y-4 pb-24 animate-fadeIn"}`}>
+  return <main ref={fullscreenRootRef} className={`topik-archive ${mode === "mock" ? "h-[100dvh] max-h-[100dvh] min-h-[100dvh] w-full flex flex-col overflow-y-auto overflow-x-hidden bg-slate-950" : "mx-auto max-w-4xl space-y-4 pb-24 animate-fadeIn"}`}>
     <style>{ARCHIVE_CSS}</style>
     <audio ref={audioRef} onLoadedMetadata={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onDurationChange={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onTimeUpdate={(event) => { const current = event.currentTarget.currentTime; setAudioTime(current); if (stopAtRef.current != null && current >= stopAtRef.current) { if (loopRef.current) event.currentTarget.currentTime = windowStartRef.current; else { event.currentTarget.pause(); stopAtRef.current = null; } } }} onEnded={(event) => { if (mode === "practice" && loopRef.current) { event.currentTarget.currentTime = windowStartRef.current; void event.currentTarget.play().catch(() => undefined); } }} onPlay={() => setIsPlaying(true)} onPause={(event) => { setIsPlaying(false); const audio = event.currentTarget; if (mode === "mock" && startedRef.current && !submittedRef.current && audio.currentTime < audio.duration) void audio.play().catch(() => undefined); }} preload="auto" className="hidden" />
     
-    <div className={mode === "mock" ? "mx-auto max-w-5xl space-y-4 pb-12" : "space-y-4"}>
-      <header className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4 ${mode === "mock" ? "sticky top-0 z-30" : ""}`}>
+    {/* Thi thử: thanh thời gian phủ ngang mép trên, thanh Trước/Tiếp phủ ngang mép dưới, không đệm thừa. */}
+    {mode === "mock" && <div className="sticky top-0 z-40 shrink-0"><TimeBar timeLeft={timeLeft} total={examSeconds} /></div>}
+    <div className={mode === "mock" ? "mx-auto flex w-full max-w-5xl flex-1 flex-col gap-2 pt-2 sm:px-6" : "space-y-4"}>
+      <header className={mode === "mock" ? "flex items-center justify-between gap-2 px-3 sm:px-0" : "flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4"}>
         {mode === "mock" ? <button onClick={() => { if (window.confirm("Bỏ thi và thoát khỏi bài thi này? Tiến độ hiện tại sẽ không được lưu.")) { exitFullscreen(); onExit(); } }} className="inline-flex items-center gap-2 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-xs font-bold text-rose-200 hover:bg-rose-400/20"><ArrowLeft className="h-4 w-4" /> Bỏ thi</button> : <button onClick={() => { pauseAudio(); onExit(); }} className="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white"><ArrowLeft className="h-4 w-4" /> {exam.title ? "TOPIK" : "Kho đề"}</button>}
-        {mode === "mock" && <TimeBar timeLeft={timeLeft} total={examSeconds} />}
-        {/* Điện thoại: tên kỳ một hàng riêng ở trên, hàng dưới Bỏ thi bên trái, bản đồ câu bên phải. */}
-        <div className="order-first w-full text-center sm:order-none sm:w-auto"><p className="text-xs font-black text-white">{exam.title ?? `${exam.level}, kỳ ${exam.round} (${exam.year})`}</p>{mode === "mock" && <p className="text-[10px] text-slate-500">Không xem đáp án trước khi nộp</p>}</div>
+        {mode !== "mock" && <div className="order-first w-full text-center sm:order-none sm:w-auto"><p className="text-xs font-black text-white">{exam.title ?? `${exam.level}, kỳ ${exam.round} (${exam.year})`}</p></div>}
         <div className="flex items-center gap-2">
           <button onClick={() => setShowMap((value) => !value)} className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-[11px] font-bold text-slate-300"><ListChecks className="h-4 w-4" />{Object.keys(answers).length}/{allQuestions.length}</button>
         </div>
@@ -457,7 +457,7 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
         {sections.map((item, itemIndex) => itemIndex < firstOpenSection ? null : <div key={itemIndex} className="mb-3 last:mb-0"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">{item.round ? `Kỳ ${item.round} · ${item.year}` : item.id === "listening" ? "Nghe" : "Đọc"}</p><div className="grid grid-cols-8 gap-1.5 sm:grid-cols-10">{item.questions.map((q, qIndex) => <button key={q.no} onClick={() => goTo(itemIndex, qIndex)} className={`h-8 rounded-md border text-[10px] font-bold ${itemIndex === sectionIndex && qIndex === index ? "border-sky-400 bg-sky-400/15 text-sky-200" : answers[`${itemIndex}:${q.no}`] ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border-slate-700 text-slate-500"}`}>{q.no}</button>)}</div></div>)}
       </div>}
 
-      <section className="rounded-2xl bg-slate-900 p-4 sm:p-6">
+      <section className={mode === "mock" ? "flex flex-1 flex-col bg-slate-900 p-4 sm:rounded-t-2xl sm:p-6" : "rounded-2xl bg-slate-900 p-4 sm:p-6"}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div><p className="text-[10px] font-black uppercase tracking-widest text-sky-300">{section.round ? `Câu ${question.no} · Kỳ ${section.round} (${section.year})` : `Câu ${question.no} / ${exam.level === "TOPIK I" ? 70 : 100}`}</p><p className="mt-0.5 text-[10px] text-slate-500">{question.points || 2} điểm</p></div>
         </div>
@@ -508,8 +508,9 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
           <div className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-200">{question.explanation || `Đáp án đúng là ${question.answer}.`}</div>
         </div>}
 
+        {mode === "mock" && <div className="flex-1" />}
         {/* Thanh chuyển câu và nộp bài dính chân (sticky bottom) giúp luôn nhìn thấy và thao tác ngay cả khi ảnh hoặc bài đọc rất dài */}
-        <div className="sticky bottom-0 z-20 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/95 backdrop-blur-md p-3.5 sm:p-4 rounded-b-2xl">
+        <div className={`sticky bottom-0 z-20 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/95 backdrop-blur-md p-3.5 sm:p-4 ${mode === "mock" ? "" : "rounded-b-2xl"}`}>
           <button onClick={previousQuestion} disabled={sectionIndex === 0 && index === 0} className="rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">← Trước</button>
           <div className="flex flex-wrap items-center gap-2">
             {mode === "practice" && !isChecked && <button onClick={() => setChecked((current) => ({ ...current, [questionKey]: true }))} disabled={!selected} className="rounded-lg border border-amber-400/30 px-4 py-2 text-xs font-black text-amber-200 hover:bg-amber-400/10 disabled:opacity-40">Kiểm tra</button>}
