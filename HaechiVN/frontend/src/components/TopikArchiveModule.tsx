@@ -85,6 +85,35 @@ function imageUrl(round: number, path?: string) {
 
 const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5];
 
+/**
+ * Màu thanh thời gian theo phần còn lại (0..1): xanh lá từ một nửa trở lên, nhạt dần sang cam ở 20%, đỏ khi hết.
+ * Nội suy liên tục nên mỗi giây màu chỉ nhích một chút (kèm transition 1s), không đổi đột ngột.
+ */
+function timeBarHue(fraction: number): number {
+  const f = Math.min(1, Math.max(0, fraction));
+  if (f >= 0.5) return 142;
+  if (f >= 0.2) return 30 + ((f - 0.2) / 0.3) * (142 - 30);
+  return (f / 0.2) * 30;
+}
+
+/** Thanh đếm ngược trên cùng màn thi: số giờ nằm trong thanh, phần màu ngắn dần theo thời gian còn lại. */
+function TimeBar({ timeLeft, total }: { timeLeft: number; total: number }) {
+  const fraction = total > 0 ? Math.min(1, Math.max(0, timeLeft / total)) : 0;
+  const hue = timeBarHue(fraction);
+  // Xanh lá đậm (40%) sáng dần tới 48% ở cam để ra cam tươi chứ không nâu.
+  const light = 48 - 8 * Math.min(1, Math.max(0, (hue - 30) / 112));
+  const fill = `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}%)`;
+  const ease = "width 1s linear, background-color 1s linear, color 1s linear";
+  const label = <span className="flex h-full w-full items-center justify-center gap-1.5 font-mono text-sm font-black tabular-nums"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{formatTime(timeLeft)}</span>;
+  return <div role="timer" aria-label={`Còn ${formatTime(timeLeft)}`} className="relative order-first h-8 w-full overflow-hidden rounded-full" style={{ backgroundColor: `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}% / 0.14)`, transition: ease }}>
+    {/* Lớp chữ màu đậm nằm trên phần đã hết; lớp chữ trắng bị cắt theo phần màu còn lại. */}
+    <div className="absolute inset-0" style={{ color: `hsl(${hue.toFixed(1)} 78% 30%)`, transition: ease }}>{label}</div>
+    <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fraction * 100}%`, backgroundColor: fill, transition: ease }}>
+      <div className="absolute inset-y-0 left-0 text-white" style={{ width: `${fraction > 0 ? 100 / fraction : 100}%`, transition: ease }}>{label}</div>
+    </div>
+  </div>;
+}
+
 function formatTime(seconds: number) {
   return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
 }
@@ -389,10 +418,10 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     <div className={mode === "mock" ? "mx-auto max-w-5xl space-y-4 pb-12" : "space-y-4"}>
       <header className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4 ${mode === "mock" ? "sticky top-0 z-30" : ""}`}>
         {mode === "mock" ? <button onClick={() => { if (window.confirm("Bỏ thi và thoát khỏi bài thi này? Tiến độ hiện tại sẽ không được lưu.")) { exitFullscreen(); onExit(); } }} className="inline-flex items-center gap-2 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-xs font-bold text-rose-200 hover:bg-rose-400/20"><ArrowLeft className="h-4 w-4" /> Bỏ thi</button> : <button onClick={() => { pauseAudio(); onExit(); }} className="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white"><ArrowLeft className="h-4 w-4" /> {exam.title ? "TOPIK" : "Kho đề"}</button>}
-        {/* Điện thoại: tên kỳ một hàng riêng ở trên, hàng dưới Bỏ thi bên trái, đồng hồ và bản đồ câu bên phải. */}
+        {mode === "mock" && <TimeBar timeLeft={timeLeft} total={examSeconds} />}
+        {/* Điện thoại: tên kỳ một hàng riêng ở trên, hàng dưới Bỏ thi bên trái, bản đồ câu bên phải. */}
         <div className="order-first w-full text-center sm:order-none sm:w-auto"><p className="text-xs font-black text-white">{exam.title ?? `${exam.level}, kỳ ${exam.round} (${exam.year})`}</p>{mode === "mock" && <p className="text-[10px] text-slate-500">Không xem đáp án trước khi nộp</p>}</div>
         <div className="flex items-center gap-2">
-          {mode === "mock" ? <span className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-xs font-bold ${timeLeft < 300 ? "border-rose-400/30 bg-rose-400/10 text-rose-200" : "border-slate-700 bg-slate-950 text-amber-200"}`}><Clock3 className="h-3.5 w-3.5" />{formatTime(timeLeft)}</span> : null}
           <button onClick={() => setShowMap((value) => !value)} className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-[11px] font-bold text-slate-300"><ListChecks className="h-4 w-4" />{Object.keys(answers).length}/{allQuestions.length}</button>
         </div>
       </header>
