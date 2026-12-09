@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Award, BookOpen, Check, Clock3, Flame, Gem, Headphones, LockKeyhole, Mic2, Sparkles, Target, Trophy, Zap } from "lucide-react";
+import { Award, BookOpen, Check, Clock3, Flame, Gem, Headphones, Library, LockKeyhole, Mic2, Sparkles, Target, Trophy, Zap } from "lucide-react";
 import { ACHIEVEMENTS_DATA, ACHIEVEMENT_METRIC_LABELS, AchievementMetric } from "../data/achievementsData";
 import { ApiClient, UserProfile } from "../lib/apiClient";
 import { useApp } from "../contexts/AppProvider";
@@ -10,9 +10,9 @@ type AchievementState = { id: string; metric: AchievementMetric; target: number;
 const filters: Array<{ id: "all" | AchievementMetric; label: string }> = [
   { id: "all", label: "Tất cả" }, { id: "streak", label: "Chuỗi học" }, { id: "level", label: "Cấp độ" },
   { id: "sessions", label: "Phiên học" }, { id: "minutes", label: "Thời gian" }, { id: "cards", label: "Câu học" },
-  { id: "dictation", label: "Nghe chép" }, { id: "shadowing", label: "Shadowing" }, { id: "topik", label: "TOPIK" }, { id: "accuracy", label: "Độ chính xác" },
+  { id: "dictation", label: "Nghe chép" }, { id: "shadowing", label: "Shadowing" }, { id: "topik", label: "TOPIK" }, { id: "accuracy", label: "Độ chính xác" }, { id: "vocab", label: "Từ vựng" },
 ];
-const metricIcon: Record<AchievementMetric, React.ElementType> = { streak: Flame, level: Zap, sessions: BookOpen, minutes: Clock3, cards: BookOpen, dictation: Headphones, shadowing: Mic2, topik: Award, accuracy: Target };
+const metricIcon: Record<AchievementMetric, React.ElementType> = { streak: Flame, level: Zap, sessions: BookOpen, minutes: Clock3, cards: BookOpen, dictation: Headphones, shadowing: Mic2, topik: Award, accuracy: Target, vocab: Library };
 const tiers = {
   bronze: "from-orange-400/15 to-amber-500/5 border-orange-400/20 text-orange-200",
   silver: "from-slate-300/15 to-slate-500/5 border-slate-300/25 text-slate-100",

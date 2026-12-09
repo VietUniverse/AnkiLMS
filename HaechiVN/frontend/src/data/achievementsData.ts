@@ -1,4 +1,4 @@
-export type AchievementMetric = "streak" | "level" | "sessions" | "minutes" | "cards" | "dictation" | "shadowing" | "topik" | "accuracy";
+export type AchievementMetric = "streak" | "level" | "sessions" | "minutes" | "cards" | "dictation" | "shadowing" | "topik" | "accuracy" | "vocab";
 
 export interface AchievementBadge {
   id: string;
@@ -52,10 +52,11 @@ export const ACHIEVEMENTS_DATA: AchievementBadge[] = [
   make("topik_10", "Thí sinh chăm chỉ", "Hoàn thành 10 phiên luyện TOPIK.", "📋", "topik", 10, 50),
   make("topik_50", "Sẵn sàng đi thi", "Hoàn thành 50 phiên luyện TOPIK.", "🎓", "topik", 50, 180, "gold"),
   make("accuracy_80", "Chính xác 80%", "Đạt độ chính xác 80% sau ít nhất 100 câu.", "🎯", "accuracy", 80, 80, "silver"),
+  make("vocab_1000", "1K từ", "Đưa 1.000 thẻ từ vựng vào kho.", "🗂️", "vocab", 1000, 200, "gold"),
   make("accuracy_95", "Chuẩn từng câu", "Đạt độ chính xác 95% sau ít nhất 500 câu.", "💯", "accuracy", 95, 250, "diamond"),
 ];
 
 export const ACHIEVEMENT_METRIC_LABELS: Record<AchievementMetric, string> = {
   streak: "ngày streak", level: "cấp độ", sessions: "phiên học", minutes: "phút học", cards: "câu / thẻ",
-  dictation: "phiên nghe chép", shadowing: "phiên shadowing", topik: "phiên TOPIK", accuracy: "% chính xác",
+  dictation: "phiên nghe chép", shadowing: "phiên shadowing", topik: "phiên TOPIK", accuracy: "% chính xác", vocab: "thẻ trong kho",
 };
