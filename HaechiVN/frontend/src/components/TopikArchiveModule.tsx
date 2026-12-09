@@ -423,7 +423,7 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     </div>
   </main>;
 
-  return <main ref={fullscreenRootRef} className={`topik-archive ${mode === "mock" ? "h-[100dvh] max-h-[100dvh] min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-slate-950 p-3 sm:p-6 pb-36" : "mx-auto max-w-4xl space-y-4 pb-24 animate-fadeIn"}`}>
+  return <main ref={fullscreenRootRef} className={`topik-archive ${mode === "mock" ? "h-[100dvh] max-h-[100dvh] min-h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-slate-950 p-3 pb-0 sm:p-6 sm:pb-0" : "mx-auto max-w-4xl space-y-4 pb-24 animate-fadeIn"}`}>
     <style>{ARCHIVE_CSS}</style>
     <audio ref={audioRef} onLoadedMetadata={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onDurationChange={(event) => setAudioDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)} onTimeUpdate={(event) => { const current = event.currentTarget.currentTime; setAudioTime(current); if (stopAtRef.current != null && current >= stopAtRef.current) { if (loopRef.current) event.currentTarget.currentTime = windowStartRef.current; else { event.currentTarget.pause(); stopAtRef.current = null; } } }} onEnded={(event) => { if (mode === "practice" && loopRef.current) { event.currentTarget.currentTime = windowStartRef.current; void event.currentTarget.play().catch(() => undefined); } }} onPlay={() => setIsPlaying(true)} onPause={(event) => { setIsPlaying(false); const audio = event.currentTarget; if (mode === "mock" && startedRef.current && !submittedRef.current && audio.currentTime < audio.duration) void audio.play().catch(() => undefined); }} preload="auto" className="hidden" />
     
@@ -439,7 +439,7 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
       </header>
 
       {sections.length > 1 && sections.length <= 2 && <div className="flex flex-wrap gap-2">
-        {sections.map((item, itemIndex) => <button key={itemIndex} onClick={() => goTo(itemIndex, 0)} className={`rounded-xl border px-4 py-2 text-xs font-black transition ${itemIndex === sectionIndex ? "border-sky-400/60 bg-sky-400/10 text-sky-700 dark:text-sky-200" : "border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white"}`}>{item.id === "listening" ? <Headphones className="mr-1.5 inline h-3.5 w-3.5" /> : null}{item.round ? `Kỳ ${item.round}` : item.id === "listening" ? "Nghe" : "Đọc"} · {item.questions.length} câu</button>)}
+        {sections.map((item, itemIndex) => <button key={itemIndex} onClick={() => goTo(itemIndex, 0)} className={`rounded-xl border px-4 py-2 text-xs font-black transition ${itemIndex === sectionIndex ? "border-sky-400/60 bg-sky-400/10 text-sky-700 dark:text-sky-200" : "border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white"}`}>{item.id === "listening" ? <Headphones className="mr-1.5 inline h-3.5 w-3.5" /> : null}{item.round ? `Kỳ ${item.round}` : item.id === "listening" ? "Nghe" : "Đọc"} ({item.questions.length} câu)</button>)}
       </div>}
 
       {showMap && <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
