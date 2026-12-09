@@ -346,7 +346,7 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
 
   if (!section || !question) return <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-300">Không tải được câu hỏi.</div>;
 
-  if (mode === "mock" && !started) return <main ref={fullscreenRootRef} className="topik-archive mx-auto max-w-3xl space-y-5 px-1 py-6 sm:p-8 min-h-screen overflow-y-auto">
+  if (mode === "mock" && !started) return <main ref={fullscreenRootRef} className="topik-archive mx-auto flex max-w-3xl flex-col justify-center space-y-5 px-1 py-6 sm:p-8 min-h-[calc(100dvh-6rem-env(safe-area-inset-bottom))] lg:min-h-[calc(100dvh-2rem)]">
     <style>{ARCHIVE_CSS}</style>
     <audio ref={audioRef} preload="auto" className="hidden" />
     <div className="rounded-3xl bg-slate-900 p-4 sm:p-9">
