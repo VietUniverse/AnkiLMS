@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { TOPIK_QUESTION_BANK, TopikQuestion } from "../data/topikQuestionBank";
 import { TOPIK_I_FILL_BLANK_EXAMS } from "../data/topikFillBlankExams";
 import writingBankRaw from "../data/topikWritingBank.json";
-import officialPapersRaw from "../data/topikOfficialPapers.json";
 import { TOPIK_QUESTION_TYPES, type TopikQuestionType } from "../data/topikQuestionTypes";
 import {
   ArrowLeft,
@@ -14,7 +13,6 @@ import {
   Clock3,
   Eye,
   EyeOff,
-  FileText,
   Headphones,
   Lock,
   ListChecks,
@@ -49,17 +47,8 @@ type WritingItem = {
   views: number;
 };
 
-type OfficialPaper = {
-  round: number;
-  level: string;
-  type: string;
-  format: string;
-  file: string;
-  sizeMb: number;
-};
 
 const WRITING_BANK = writingBankRaw as WritingItem[];
-const OFFICIAL_PAPERS = officialPapersRaw as OfficialPaper[];
 
 const QUESTION_GROUPS: Omit<ExamSet, "questions">[] = [
   { id: "mini", title: "Bộ luyện tổng hợp", subtitle: "Đọc · nghe · từ vựng và ngữ pháp", section: "all", icon: BookOpen, duration: 15 },
@@ -95,8 +84,8 @@ type TopikExamModuleProps = {
   initialSetId?: string;
   /** Rời khỏi bài luyện thì điều hướng đi đâu (mặc định: ở lại trang). */
   onExit?: () => void;
-  /** Trang nào của cụm TOPIK: hub 3 nút (/topik), ôn tập (/topik/on-tap), luyện viết (/topik/viet), đề gốc (/topik/de-goc). */
-  view?: "hub" | "review" | "writing" | "papers";
+  /** Trang nào của cụm TOPIK: hub (/topik), ôn tập (/topik/on-tap), luyện viết (/topik/viet). */
+  view?: "hub" | "review" | "writing";
 };
 
 type ReviewSkill = "listening" | "reading" | "writing";
@@ -250,16 +239,6 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
     return WRITING_BANK.filter((w) => w.questionNo === writingFilter);
   }, [writingFilter]);
 
-  const groupedPapers = useMemo(() => {
-    const map = new Map<number, OfficialPaper[]>();
-    for (const p of OFFICIAL_PAPERS) {
-      const list = map.get(p.round) || [];
-      list.push(p);
-      map.set(p.round, list);
-    }
-    return Array.from(map.entries()).sort((a, b) => b[0] - a[0]);
-  }, []);
-
   if (!activeSet) {
     const grammarCount = TOPIK_QUESTION_BANK.filter((question) => question.section === "grammar").length;
     const levelKey = level === "I" ? "topik1" : "topik2";
@@ -300,11 +279,6 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
                   <ListChecks aria-hidden="true" />
                   <span className="ta-hub-title">Ôn TOPIK</span>
                   <span className="ta-hub-sub">Nghe, đọc, viết theo từng dạng đề</span>
-                </a>
-                <a className="ta-hub-card" href="/topik/de-goc">
-                  <FileText aria-hidden="true" />
-                  <span className="ta-hub-title">Đề gốc</span>
-                  <span className="ta-hub-sub">File PDF, audio và đáp án</span>
                 </a>
               </div>
             </div>
@@ -373,9 +347,9 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
           </section>
         )}
 
-        {(view === "writing" || view === "papers") && (
+        {view === "writing" && (
           <div className="ta-container" style={{ paddingTop: 20 }}>
-            {view === "papers" ? backLink("/topik", "TOPIK") : !selectedWritingPrompt && backLink(WRITING_LOCKED ? "/topik/on-tap?level=2" : "/topik/on-tap?level=2&skill=writing", WRITING_LOCKED ? "Ôn TOPIK II" : "Viết · TOPIK II")}
+            {!selectedWritingPrompt && backLink(WRITING_LOCKED ? "/topik/on-tap?level=2" : "/topik/on-tap?level=2&skill=writing", WRITING_LOCKED ? "Ôn TOPIK II" : "Viết · TOPIK II")}
           </div>
         )}
 
@@ -510,41 +484,6 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
           </section>
         )}
 
-        {view === "papers" && (
-          <section className="ta-section">
-            <div className="ta-container">
-              <div className="ta-section-head">
-                <h1 className="ta-h2">Đề gốc</h1>
-              </div>
-
-              <div className="ta-index">
-                {groupedPapers.map(([round, papers]) => (
-                  <div className="ta-row" key={round}>
-                    <span className="ta-row-no">{round}</span>
-                    <div>
-                      <p className="ta-row-title">Kỳ {round}</p>
-                      <p className="ta-row-sub">
-                        {papers.filter((paper) => paper.format === "MP3").length} audio · {papers.filter((paper) => paper.format === "PDF").length} PDF
-                      </p>
-                    </div>
-                    <div className="ta-row-actions">
-                      <a className="ta-btn ta-btn-quiet ta-btn-sm" href={`/topik/archive?id=${round}-topik1&mode=practice`}>TOPIK I</a>
-                      <a className="ta-btn ta-btn-quiet ta-btn-sm" href={`/topik/archive?id=${round}-topik2&mode=practice`}>TOPIK II</a>
-                    </div>
-                  </div>
-                ))}
-                {groupedPapers.length === 0 && (
-                  <div className="ta-empty">
-                    <FileText aria-hidden="true" />
-                    <span>Không có tài liệu cho kỳ này.</span>
-                  </div>
-                )}
-              </div>
-
-              <p className="ta-set-meta" style={{ marginTop: 16 }}>Đề, ảnh và audio © NIIED/TOPIK.</p>
-            </div>
-          </section>
-        )}
       </div>
     );
   }

@@ -286,7 +286,7 @@ html[data-theme="dark"] .topik-apple,
 .ta-skill-title svg { width: 16px; height: 16px; color: var(--ta-muted); }
 .ta-skill + .ta-skill { margin-top: 20px; }
 /* Trang chủ TOPIK và bước chọn kỹ năng: vài nút lớn, không gì khác. */
-.ta-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.ta-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
 .ta-hub-card {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   padding: 24px 20px; text-align: center;
