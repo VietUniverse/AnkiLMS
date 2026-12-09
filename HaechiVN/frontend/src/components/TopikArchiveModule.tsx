@@ -105,16 +105,17 @@ function timeBarHue(fraction: number): number {
 function TimeBar({ timeLeft, total }: { timeLeft: number; total: number }) {
   const fraction = total > 0 ? Math.min(1, Math.max(0, timeLeft / total)) : 0;
   const hue = timeBarHue(fraction);
-  // Xanh lá đậm (40%) sáng dần tới 48% ở cam để ra cam tươi chứ không nâu.
-  const light = 48 - 8 * Math.min(1, Math.max(0, (hue - 30) / 112));
+  // Chữ đen nằm trên phần màu: xanh đậm 40%, sáng dần tới 48% ở cam, 54% ở đỏ để chữ đen vẫn đủ tương phản.
+  const light = hue >= 30 ? 48 - 8 * Math.min(1, (hue - 30) / 112) : 48 + ((30 - hue) / 30) * 6;
   const fill = `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}%)`;
   const ease = "width 1s linear, background-color 1s linear, color 1s linear";
   const label = <span className="flex h-full w-full items-center justify-center gap-1.5 font-mono text-sm font-black tabular-nums"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{formatTime(timeLeft)}</span>;
   return <div role="timer" aria-label={`Còn ${formatTime(timeLeft)}`} className="relative h-7 w-full overflow-hidden" style={{ backgroundColor: `hsl(${hue.toFixed(1)} 78% ${light.toFixed(1)}% / 0.14)`, transition: ease }}>
     {/* Lớp chữ màu đậm nằm trên phần đã hết; lớp chữ trắng bị cắt theo phần màu còn lại. */}
-    <div className="absolute inset-0" style={{ color: `hsl(${hue.toFixed(1)} 78% 30%)`, transition: ease }}>{label}</div>
+    {/* Chữ trên phần đã hết: đậm cùng tông ở giao diện sáng, nhạt cùng tông ở giao diện tối. */}
+    <div className="absolute inset-0 text-[hsl(var(--bar-hue)_78%_30%)] dark:text-[hsl(var(--bar-hue)_78%_72%)]" style={{ ["--bar-hue" as string]: hue.toFixed(1), transition: ease }}>{label}</div>
     <div className="absolute inset-y-0 right-0 overflow-hidden" style={{ width: `${fraction * 100}%`, backgroundColor: fill, transition: ease }}>
-      <div className="absolute inset-y-0 right-0 text-white" style={{ width: `${fraction > 0 ? 100 / fraction : 100}%`, transition: ease }}>{label}</div>
+      <div className="absolute inset-y-0 right-0 text-slate-950" style={{ width: `${fraction > 0 ? 100 / fraction : 100}%`, transition: ease }}>{label}</div>
     </div>
   </div>;
 }
@@ -517,8 +518,8 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
             {/* Thi thử: Trước bên trái, Nộp bài giữa, Tiếp bên phải; ô trống giữ chỗ để Nộp bài luôn ở giữa. */}
             <div className="grid w-full grid-cols-3 items-center gap-2">
               <button onClick={previousQuestion} disabled={sectionIndex === firstOpenSection && index === 0} className="justify-self-start rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">← Trước</button>
-              <button onClick={() => { const left = allQuestions.length - Object.keys(answers).length; if (window.confirm(left > 0 ? `Còn ${left} câu chưa chọn đáp án. Nộp bài?` : "Nộp bài?")) submit(); }} disabled={submitted} className="justify-self-center rounded-lg bg-emerald-500 hover:bg-emerald-400 px-5 py-2 text-xs font-black text-white transition active:scale-95 disabled:opacity-40">Nộp bài</button>
-              {!submitted && (sectionIndex < sections.length - 1 || index < section.questions.length - 1) ? <button onClick={nextQuestion} className="inline-flex items-center gap-1.5 justify-self-end rounded-lg bg-sky-500 hover:bg-sky-400 px-4 py-2 text-xs font-black text-white transition active:scale-95">Tiếp <ArrowRight className="h-3.5 w-3.5" /></button> : <span />}
+              <button onClick={() => { const left = allQuestions.length - Object.keys(answers).length; if (window.confirm(left > 0 ? `Còn ${left} câu chưa chọn đáp án. Nộp bài?` : "Nộp bài?")) submit(); }} disabled={submitted} className="justify-self-center rounded-lg border border-emerald-600 px-5 py-2 text-xs font-black !text-emerald-700 transition hover:bg-emerald-50 active:scale-95 disabled:opacity-40 dark:border-emerald-400/60 dark:!text-emerald-300 dark:hover:bg-emerald-400/10">Nộp bài</button>
+              {!submitted && (sectionIndex < sections.length - 1 || index < section.questions.length - 1) ? <button onClick={nextQuestion} className="inline-flex items-center gap-1.5 justify-self-end rounded-lg bg-sky-700 px-4 py-2 text-xs font-black !text-white transition hover:bg-sky-800 active:scale-95 dark:bg-sky-600 dark:hover:bg-sky-500">Tiếp <ArrowRight className="h-3.5 w-3.5" /></button> : <span />}
             </div>
           </> : <>
           <button onClick={previousQuestion} disabled={sectionIndex === 0 && index === 0} className="rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">← Trước</button>
