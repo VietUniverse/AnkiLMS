@@ -96,6 +96,13 @@ export function recordCard(isNew: boolean, cardKey?: string): DailyProgress {
   return next;
 }
 
+/** Hoàn tác lượt chấm: ghi lại tiến độ ngày đã chụp trước lượt đó (chỉ khi vẫn cùng ngày). */
+export function restoreProgress(snapshot: DailyProgress): void {
+  writeLocal(PROGRESS_KEY, JSON.stringify({ date: today(), ...snapshot }));
+  schedulePush();
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("haechivn:daily-progress-updated"));
+}
+
 /** Count each rated SRS card once per Vietnam calendar day for check-in. */
 export function recordReviewedCard(cardKey: string): DailyProgress {
   const progress = loadProgress();

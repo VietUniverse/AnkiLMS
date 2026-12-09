@@ -17,6 +17,8 @@ export interface StudySessionInfo {
   progressText?: string;
   /** Chữ trên nút quay lại ở thanh trên (mặc định "Trở về"). */
   backLabel?: string;
+  /** Có lượt chấm để hoàn tác: thanh trên hiện nút Hoàn tác (phát sự kiện "haechivn:study-undo"). */
+  canUndo?: boolean;
   /** false: ẩn nút cài đặt học (nền, giao diện) trên thanh trên. */
   showSettings?: boolean;
   progressPercent?: number;

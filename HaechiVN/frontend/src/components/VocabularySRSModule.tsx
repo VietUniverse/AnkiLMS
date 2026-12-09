@@ -30,7 +30,7 @@ import { ApiClient } from "../lib/apiClient";
 import { DailyLimitsPanel } from "./DailyLimitsPanel";
 import { GRADIENT_PRESETS, saveStudyBackground, STUDY_BACKGROUND_GALLERY, useStudyBackground } from "../lib/studyBackground";
 import { SessionComplete, type SessionSummary } from "./SessionComplete";
-import { CARDS_FOR_CHECKIN, vietnamToday, addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, saveTodayLimits, startDailySync, flushDailySync, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
+import { CARDS_FOR_CHECKIN, vietnamToday, addExtraNew, addExtraReview, DailyLimits, effectiveNewLimit, effectiveReviewLimit, loadProgress, recordCard, recordNewWord, recordReviewedCard, remaining, restoreProgress, saveTodayLimits, startDailySync, flushDailySync, useDailyLimits, useDailyProgress } from "../lib/dailyLimits";
 import { parseJson, useLocalState } from "../lib/localStore";
 import { speakKorean } from "../lib/koreanSpeech";
 import { buildStudyQueue, bypassesReviewLimit, LEARN_AHEAD_MINUTES, learnAheadCards, sessionProgress } from "../lib/studyQueue";
@@ -317,6 +317,16 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
   const inputRef = useRef<HTMLInputElement>(null);
   const answerShownAtRef = useRef(0);
   const lastRatedCardRef = useRef<string | null>(null);
+  // Hoàn tác một bước (như Anki): chụp mọi thứ lượt chấm vừa đổi để trả lại nguyên trạng.
+  const undoRef = useRef<{
+    index: number; listLength: number; key: string; prevState: FSRSState | undefined; restoreState: FSRSState;
+    deckName: string; cardId: number; progress: ReturnType<typeof loadProgress>; day: string; mastered: string[]; reviews: string[];
+    wasMastered: boolean; newWordId: string | null; reviewEvent: { deckId: string; cardId: number; deckName: string; eventId: number } | null;
+    save: Promise<unknown> | null;
+  } | null>(null);
+  const [canUndo, setCanUndo] = useState(false);
+  // Giải thích ở mặt trước (thẻ gõ) có câu ví dụ chứa đáp án: phải bấm mới hiện; mặt sau tự hiện.
+  const [explainOpenFor, setExplainOpenFor] = useState<string | null>(null);
   const srsActivityRef = useRef({ reviewed: 0, correct: 0, activeSeconds: 0, lastTickAt: 0, lastInteractionAt: 0, submitted: false, newWords: new Set<string>() });
   const [sessionSummary, setSessionSummary] = useState<SessionSummary | null>(null);
 
@@ -379,6 +389,8 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
   useEffect(() => {
     answerShownAtRef.current = 0;
     lastRatedCardRef.current = null;
+    undoRef.current = null;
+    setCanUndo(false);
   }, [currentCardIndex, activeDeckTitle]);
 
 
@@ -743,6 +755,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     setViewMode("study");
     answerShownAtRef.current = 0;
     lastRatedCardRef.current = null;
+    undoRef.current = null;
+    setCanUndo(false);
     const activityStartedAt = Date.now();
     srsActivityRef.current = {
       reviewed: 0,
@@ -819,9 +833,10 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
         remainingNew: remainingCounts.newCount,
         remainingReview: remainingCounts.reviewCount,
         mix: sessionMix,
+        canUndo,
       });
     }
-  }, [viewMode, activeDeckTitle, exitStudy, currentCardIndex, activeCardsList.length, progressSegment, remainingCounts, sessionMix, setActiveStudySession]);
+  }, [viewMode, activeDeckTitle, exitStudy, currentCardIndex, activeCardsList.length, progressSegment, remainingCounts, sessionMix, setActiveStudySession, canUndo]);
 
   // Auto-resume if query param ?resume=true or ?study=true or ?assignment=... is present
   useEffect(() => {
@@ -1112,6 +1127,9 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const activeKey = stateKeyOf(currentCard);
     if (lastRatedCardRef.current === activeKey || Date.now() - answerShownAtRef.current < 450) return;
     lastRatedCardRef.current = activeKey;
+    const progressBefore = loadProgress();
+    const masteredBefore = masteredWords;
+    const reviewsBefore = reviewList;
     if (randomBgEvery10) {
       answeredCountRef.current += 1;
       if (answeredCountRef.current % 10 === 0) rotateRandomBackground();
@@ -1150,8 +1168,10 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const effectiveRetention = userFsrsConfig?.desiredRetention || FSRS45_DEFAULTS.desiredRetention;
     const newState = { ...calculateFSRS45(rating, effectiveState, new Date(), effectiveRetention, { fsrs7: fsrs7Enabled }), updatedAt: new Date().toISOString() };
     // Hạn mức từ mới đếm theo từ: thẻ Review và Typing của cùng một từ chỉ tính 1 lần trong ngày.
+    let newWordId: string | null = null;
     if (curState.reps === 0 || curState.state === "new") {
       const wordId = stateKeyOf({ ...currentCard, sibling: undefined });
+      if (!srsActivityRef.current.newWords.has(wordId)) newWordId = wordId;
       recordNewWord(wordId);
       srsActivityRef.current.newWords.add(wordId);
     }
@@ -1162,9 +1182,12 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     setCardStateMap((prev) => ({ ...prev, [activeKey]: newState }));
 
     let assignmentReview: Promise<unknown> | null = null;
+    const saveDeckName = currentCard.deckName || activeDeckTitle;
+    const saveCardId = (currentCard.sibling ? -1 : 1) * (Number(currentCard.id) || 1);
+    let ratingSave: Promise<unknown> | null = null;
     if (currentUser) {
       // Lưu theo bộ thật của thẻ (không theo tên lượt học, vd "Ôn tập thư viện") để khớp khóa stateKeyOf.
-      void ApiClient.saveCardState(currentCard.deckName || activeDeckTitle, (currentCard.sibling ? -1 : 1) * (Number(currentCard.id) || 1), newState)
+      ratingSave = ApiClient.saveCardState(saveDeckName, saveCardId, newState)
         .then(() => window.dispatchEvent(new Event("haechivn:card-state-saved")))
         .catch(() => {});
       if (activeAssignmentMeta && !currentCard.sibling && Number.isSafeInteger(Number(currentCard.id))) {
@@ -1182,6 +1205,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const owningDeck = ownedDecks.find((deck) => deck.cards.some((card) =>
       card.id === Number(currentCard.id) && card.deckName === currentCard.deckName
     ));
+    let undoReviewEvent: { deckId: string; cardId: number; deckName: string; eventId: number } | null = null;
     if (owningDeck && !currentCard.sibling) {
       const reviewTime = new Date();
       const reviewEvent: AnkiReviewEvent = {
@@ -1199,7 +1223,15 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
       });
       setUserDecks(updatedDecks);
       void ApiClient.saveDecks(updatedDecks, currentUser?.id).catch(() => {});
+      undoReviewEvent = { deckId: owningDeck.id, cardId: Number(currentCard.id), deckName: currentCard.deckName || "", eventId: reviewEvent.id };
     }
+
+    undoRef.current = {
+      index: currentCardIndex, listLength: activeCardsList.length, key: activeKey, prevState: cardStateMap[activeKey], restoreState: curState,
+      deckName: saveDeckName, cardId: saveCardId, progress: progressBefore, day: vietnamToday(), mastered: masteredBefore, reviews: reviewsBefore,
+      wasMastered: isMastered, newWordId, reviewEvent: undoReviewEvent, save: ratingSave,
+    };
+    setCanUndo(true);
 
     // Move to next card
     setIsFlipped(false);
@@ -1224,7 +1256,62 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     setSessionSummary({ title: activeDeckTitle, reviewed: activity.reviewed, correct: activity.correct, seconds: activity.activeSeconds, newWords: activity.newWords.size });
     finishSrsActivity();
     setViewMode("dashboard");
-  }, [activeCardsList, progressSegment, currentCard, cardStateMap, currentUser, activeDeckTitle, currentCardIndex, activeCardsList.length, finishSrsActivity, tickSrsActivity, ownedDecks, setUserDecks, studyMode, typedInput, randomBgEvery10, rotateRandomBackground, setCardStateMap, setMasteredWords, setReviewList, requireExactTyping, skipTyping]);
+  }, [activeCardsList, progressSegment, currentCard, cardStateMap, currentUser, activeDeckTitle, currentCardIndex, activeCardsList.length, finishSrsActivity, tickSrsActivity, ownedDecks, setUserDecks, studyMode, typedInput, randomBgEvery10, rotateRandomBackground, setCardStateMap, setMasteredWords, setReviewList, requireExactTyping, skipTyping, masteredWords, reviewList]);
+
+  const undoLastRating = useCallback(() => {
+    const u = undoRef.current;
+    if (!u || viewMode !== "study") return;
+    undoRef.current = null;
+    setCanUndo(false);
+    setCardStateMap((prev) => {
+      const next = { ...prev };
+      if (u.prevState) next[u.key] = u.prevState; else delete next[u.key];
+      return next;
+    });
+    if (currentUser) {
+      // Chờ lượt lưu điểm vừa rồi xong rồi mới ghi đè trạng thái cũ, để máy chủ không giữ nhầm bản đã chấm.
+      const restore = { ...u.restoreState, lastReviewLog: undefined };
+      void (u.save || Promise.resolve()).then(() => ApiClient.saveCardState(u.deckName, u.cardId, restore))
+        .then(() => window.dispatchEvent(new Event("haechivn:card-state-saved")))
+        .catch(() => {});
+    }
+    if (vietnamToday() === u.day) restoreProgress(u.progress);
+    const activity = srsActivityRef.current;
+    activity.reviewed = Math.max(0, activity.reviewed - 1);
+    if (u.wasMastered) activity.correct = Math.max(0, activity.correct - 1);
+    if (u.newWordId) activity.newWords.delete(u.newWordId);
+    setMasteredWords(u.mastered);
+    setReviewList(u.reviews);
+    if (u.reviewEvent) {
+      const ev = u.reviewEvent;
+      const updatedDecks = ownedDecks.map((deck) => deck.id !== ev.deckId ? deck : {
+        ...deck,
+        cards: deck.cards.map((card) => card.id === ev.cardId && (card.deckName || "") === ev.deckName
+          ? { ...card, reviewHistory: (card.reviewHistory || []).filter((item) => item.id !== ev.eventId) }
+          : card),
+      });
+      setUserDecks(updatedDecks);
+      void ApiClient.saveDecks(updatedDecks, currentUser?.id).catch(() => {});
+    }
+    setActiveCardsList((list) => list.slice(0, u.listLength));
+    setCurrentCardIndex(u.index);
+    setIsFlipped(false);
+    setTypedInput("");
+    lastRatedCardRef.current = null;
+  }, [viewMode, currentUser, ownedDecks, setCardStateMap, setMasteredWords, setReviewList, setUserDecks]);
+
+  useEffect(() => {
+    const onUndo = () => undoLastRating();
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "z" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+        event.preventDefault();
+        undoLastRating();
+      }
+    };
+    window.addEventListener("haechivn:study-undo", onUndo);
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("haechivn:study-undo", onUndo); window.removeEventListener("keydown", onKey); };
+  }, [undoLastRating]);
 
   // Give typing hint
   const handleGiveHint = () => {
@@ -2494,7 +2581,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                               />
                               {currentCard.explain && (
                                 <div
-                                  className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 pt-1 leading-relaxed [&_p]:m-0"
+                                  className="mx-auto mt-3 max-w-xl rounded-xl bg-stone-100 px-4 py-3 text-left text-sm leading-relaxed text-stone-600 dark:bg-stone-800/70 dark:text-stone-300 [&_b]:font-bold [&_b]:text-stone-900 dark:[&_b]:text-white [&_i]:not-italic [&_i]:font-medium [&_i]:text-sky-700 dark:[&_i]:text-sky-300 [&_p]:m-0"
                                   dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
                                 />
                               )}
@@ -2656,12 +2743,21 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                         className="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white text-balance"
                         dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.meaning) }}
                       />
-                      {currentCard.explain && (
+                      {currentCard.explain && (isFlipped || explainOpenFor === `${currentCardIndex}:${stateKeyOf(currentCard)}` ? (
                         <div
-                          className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1 [&_p]:m-0"
+                          className="mx-auto mt-3 max-w-xl rounded-xl bg-stone-100 px-4 py-3 text-left text-sm leading-relaxed text-stone-600 dark:bg-stone-800/70 dark:text-stone-300 [&_b]:font-bold [&_b]:text-stone-900 dark:[&_b]:text-white [&_i]:not-italic [&_i]:font-medium [&_i]:text-sky-700 dark:[&_i]:text-sky-300 [&_p]:m-0"
                           dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
                         />
-                      )}
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setExplainOpenFor(`${currentCardIndex}:${stateKeyOf(currentCard)}`)}
+                          className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-stone-200 px-3.5 py-1.5 text-xs font-bold text-stone-700 transition hover:bg-stone-300 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
+                        >
+                          <Lightbulb className="h-3.5 w-3.5" />
+                          Xem giải thích
+                        </button>
+                      ))}
                     </div>
 
                     {/* Khu Vực Gõ và Gợi Ý Ký Tự Gạch Chân */}

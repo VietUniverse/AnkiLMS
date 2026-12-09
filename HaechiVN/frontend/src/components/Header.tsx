@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { User as UserIcon, Menu, ArrowLeft } from "lucide-react";
+import { User as UserIcon, Menu, ArrowLeft, Undo2 } from "lucide-react";
 import { UserProfile } from "../lib/apiClient";
 import { useApp } from "../contexts/AppProvider";
 import { StudyBackgroundPanel } from "./StudyBackgroundPanel";
@@ -115,6 +115,18 @@ export const Header: React.FC<HeaderProps> = ({ currentUser, onOpenAuth, onToggl
 
       {/* Vùng bên phải: User Stats Badges & Theme */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {activeStudySession?.canUndo !== undefined && (
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("haechivn:study-undo"))}
+            disabled={!activeStudySession.canUndo}
+            title="Hoàn tác lượt chấm vừa rồi (Ctrl+Z)"
+            aria-label="Hoàn tác lượt chấm vừa rồi"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-white transition hover:bg-white/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
+          >
+            <Undo2 className="h-5 w-5" />
+          </button>
+        )}
         {activeStudySession && activeStudySession.showSettings !== false && <StudyBackgroundPanel />}
         {!currentUser && (
           <button
