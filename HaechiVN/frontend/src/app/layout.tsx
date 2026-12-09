@@ -5,6 +5,7 @@ import "./globals.css";
 import { AppProvider } from "../contexts/AppProvider";
 import MaintenanceBanner from "../components/MaintenanceBanner";
 import UpdateNotice from "../components/UpdateNotice";
+import LaunchSplash from "../components/LaunchSplash";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const notoKorean = Noto_Sans_KR({ subsets: ["latin"], weight: ["400", "500", "700", "900"], variable: "--font-noto-kr" });
@@ -54,7 +55,7 @@ export default function RootLayout({
         <script
           id="theme-init"
           dangerouslySetInnerHTML={{
-            __html: `try{var p=new URLSearchParams(window.location.search);var t=p.get('theme')||localStorage.getItem('haechivn_theme')||'light';document.documentElement.dataset.theme=t;if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}`,
+            __html: `try{var p=new URLSearchParams(window.location.search);var t=p.get('theme')||localStorage.getItem('haechivn_theme')||'light';document.documentElement.dataset.theme=t;if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}if(sessionStorage.getItem('haechivn_launched'))document.documentElement.classList.add('splash-seen');}catch(e){}`,
           }}
         />
         <script
@@ -78,6 +79,13 @@ if(/(^|\\.)haechivn\\.com$/.test(location.hostname)){gtag('js',new Date());gtag(
         suppressHydrationWarning
         className={`${inter.variable} ${notoKorean.variable} ${geist.variable} ${geistMono.variable} bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-blue-500 selection:text-white`}
       >
+        {/* Màn mở app (chỉ hiện khi chạy như app cài trên máy), xem LaunchSplash.tsx và globals.css. */}
+        <div id="launch-splash" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/haechivn-splash.webp" alt="" width={120} height={120} decoding="async" fetchPriority="high" />
+          <span>HaechiVN</span>
+        </div>
+        <LaunchSplash />
         <MaintenanceBanner />
         <UpdateNotice />
         <AppProvider>

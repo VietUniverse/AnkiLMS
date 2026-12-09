@@ -4373,3 +4373,42 @@ html[data-theme="dark"] .vip-ring { --vip-surface: #1c1917; }
   .reward-card, .reward-pop, .reward-rise, .reward-bar { animation: none; }
   .reward-confetti { display: none; }
 }
+
+/* Màn mở app: chỉ khi chạy như app cài trên máy; tiếp nối màn chờ của hệ điều hành (cùng màu nền manifest). */
+#launch-splash { display: none; }
+@media (display-mode: standalone) {
+  #launch-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: #0f172a;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    /* JS hỏng thì vẫn tự tắt sau 4 giây. */
+    animation: launch-splash-out 0.5s ease 4s forwards;
+  }
+  html.splash-seen #launch-splash { display: none; }
+  #launch-splash.is-hiding { opacity: 0; visibility: hidden; }
+  #launch-splash img {
+    width: 120px;
+    height: 120px;
+    animation: launch-logo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  #launch-splash span {
+    color: #e2e8f0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    animation: launch-text-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+}
+@keyframes launch-logo-in { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
+@keyframes launch-text-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes launch-splash-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  #launch-splash img, #launch-splash span { animation: none; }
+}
