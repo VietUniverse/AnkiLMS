@@ -476,7 +476,7 @@ export default function DeckDetailClient({ id }: { id: string }) {
           document.body
         )}
                 {canPortal && createPortal(
-<div className="lg:hidden fixed z-30 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-[4.25rem] sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(28rem,calc(100vw-2rem))]">
+<div className="lg:hidden fixed z-30 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(28rem,calc(100vw-2rem))]">
           <div className="flex items-center gap-2 rounded-2xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 p-1.5">
             {isAdded ? (
               <>
@@ -484,12 +484,12 @@ export default function DeckDetailClient({ id }: { id: string }) {
                   <Trash2 className="w-4 h-4" />
                 </button>
                 <Link href={studyHref} style={{ color: "#fff" }} className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-4 text-sm font-black text-white transition">
-                  <BookOpen className="w-4 h-4" /> Học ngay ({deck.cards.length.toLocaleString("vi-VN")} thẻ)
+                  <BookOpen className="w-4 h-4 shrink-0" /><span className="whitespace-nowrap">Học ngay</span><span className="whitespace-nowrap text-xs font-semibold opacity-80 tabular-nums">{deck.cards.length.toLocaleString("vi-VN")} thẻ</span>
                 </Link>
               </>
             ) : (
               <button onClick={requestAdd} style={{ color: "#fff" }} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-sky-700 hover:bg-sky-800 px-4 text-sm font-black text-white transition cursor-pointer">
-                <Plus className="w-4 h-4 stroke-[3]" /> Thêm ({deck.cards.length.toLocaleString("vi-VN")})
+                <Plus className="w-4 h-4 shrink-0 stroke-[3]" /><span className="whitespace-nowrap">Thêm vào kho thẻ</span><span className="whitespace-nowrap text-xs font-semibold opacity-80 tabular-nums">{deck.cards.length.toLocaleString("vi-VN")} thẻ</span>
               </button>
             )}
           </div>

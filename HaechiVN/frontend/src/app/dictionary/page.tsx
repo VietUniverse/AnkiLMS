@@ -1,6 +1,6 @@
 "use client";
 
-import React, { FormEvent, useEffect, useMemo, useState } from "react";
+import React, { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Check,
@@ -146,6 +146,12 @@ export default function DictionaryPage() {
       null,
     [customUserDecks, selectedDeckId],
   );
+
+  // Chỉ tự focus khi có bàn phím thật: trên điện thoại bàn phím ảo bật lên che nửa trang.
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(pointer: fine)").matches) searchInputRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     if (!selectedDeckId && customUserDecks.length > 0) {
@@ -500,19 +506,19 @@ export default function DictionaryPage() {
 
         {/* Tiêu đề + bộ thẻ đang lưu vào */}
         {/* Không dùng <header>: globals.css tô nền trắng cho mọi header ở giao diện sáng. */}
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 pt-1">
+        <div className="flex items-center justify-between gap-3 pt-1 sm:items-end">
           <div className="min-w-0">
             <h1 className="text-2xl font-black tracking-tight text-stone-900 dark:text-white">Từ điển</h1>
-            <p className="mt-0.5 text-sm text-stone-500 dark:text-stone-400">Hàn · Việt · Anh. Gõ bằng tiếng nào cũng được.</p>
+            <p className="mt-0.5 hidden text-sm text-stone-500 sm:block dark:text-stone-400">Gõ tiếng Hàn, tiếng Việt hoặc tiếng Anh.</p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             {currentUser && customUserDecks.length > 1 && (
               <select
                 value={activeCustomDeck?.id || ""}
                 onChange={(e) => setSelectedDeckId(e.target.value)}
                 aria-label="Bộ thẻ để lưu từ"
-                className="max-w-[180px] truncate rounded-lg border border-stone-200 bg-white px-2.5 py-2 text-xs font-bold text-stone-700 outline-none focus:border-sky-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
+                className="hidden max-w-[180px] truncate rounded-lg border border-stone-200 bg-white px-2.5 py-2 sm:block text-xs font-bold text-stone-700 outline-none focus:border-sky-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
               >
                 {customUserDecks.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -534,7 +540,7 @@ export default function DictionaryPage() {
               className="inline-flex max-w-full cursor-pointer items-center gap-2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-stone-700 transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
             >
               <Layers className="h-4 w-4 shrink-0 text-stone-400" />
-              <span className="max-w-[180px] truncate">
+              <span className="max-w-[140px] truncate sm:max-w-[180px]">
                 {activeCustomDeck ? activeCustomDeck.name : "Bộ thẻ của tôi"}
               </span>
               {activeCustomDeck && (
@@ -549,7 +555,7 @@ export default function DictionaryPage() {
 
         {/* Ô tra + lọc cấp */}
         <div className="space-y-2">
-          <label className="flex h-14 items-center gap-3 rounded-2xl border border-stone-300 bg-white px-4 transition-colors focus-within:border-sky-600 dark:border-stone-700 dark:bg-stone-900">
+          <label className="flex h-12 items-center gap-3 rounded-xl border border-stone-300 bg-white px-3.5 transition-colors focus-within:border-sky-600 sm:h-14 sm:rounded-2xl sm:px-4 dark:border-stone-700 dark:bg-stone-900">
             <Search className="h-5 w-5 shrink-0 text-stone-400" />
             <input
               value={query}
@@ -559,8 +565,10 @@ export default function DictionaryPage() {
               }}
               placeholder="사랑, ngân hàng, contract…"
               aria-label="Tìm bằng tiếng Việt, tiếng Hàn hoặc tiếng Anh"
-              autoFocus
-              className="min-w-0 flex-1 bg-transparent font-noto text-lg text-stone-900 outline-none placeholder:font-sans placeholder:text-base placeholder:text-stone-400 dark:text-white"
+              ref={searchInputRef}
+              enterKeyHint="search"
+              // Không dùng lớp outline-none: globals.css vẽ viền focus cho mọi phần tử có lớp đó; ô này báo focus bằng viền khung ngoài.
+              className="min-w-0 flex-1 bg-transparent font-noto text-lg text-stone-900 [outline:none] placeholder:font-sans placeholder:text-base placeholder:text-stone-400 dark:text-white"
             />
             {query && (
               <button
@@ -574,7 +582,7 @@ export default function DictionaryPage() {
             )}
           </label>
 
-          <div className="flex gap-0.5 overflow-x-auto rounded-xl bg-stone-100 p-1 sm:inline-flex dark:bg-stone-900" role="group" aria-label="Lọc theo cấp TOPIK">
+          <div className="flex gap-0.5 overflow-x-auto rounded-xl bg-stone-100 p-1 [scrollbar-width:none] sm:inline-flex dark:bg-stone-900" role="group" aria-label="Lọc theo cấp TOPIK">
             {levelFilters.map((item) => {
               const on = level === item.value;
               return (
@@ -600,7 +608,7 @@ export default function DictionaryPage() {
         </div>
 
         {browsing ? (
-          <section className="rounded-2xl bg-stone-100 p-5 dark:bg-stone-900" aria-label="Gợi ý tra nhanh">
+          <section className="rounded-2xl bg-stone-100 p-4 sm:p-5 dark:bg-stone-900" aria-label="Gợi ý tra nhanh">
             <h2 className="text-sm font-bold text-stone-900 dark:text-white">Thử tra</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {["사랑", "은행", "합격하다", "인공지능", "ngân hàng", "hợp đồng", "du học", "khách sạn"].map((sample) => (
@@ -608,7 +616,7 @@ export default function DictionaryPage() {
                   key={sample}
                   type="button"
                   onClick={() => setQuery(sample)}
-                  className="cursor-pointer rounded-lg bg-white px-3 py-1.5 font-noto text-sm text-stone-700 transition-colors hover:text-stone-900 dark:bg-stone-800 dark:text-stone-300 dark:hover:text-white"
+                  className="cursor-pointer rounded-lg bg-white px-2.5 py-1 font-noto text-sm sm:px-3 sm:py-1.5 text-stone-700 transition-colors hover:text-stone-900 dark:bg-stone-800 dark:text-stone-300 dark:hover:text-white"
                 >
                   {sample}
                 </button>

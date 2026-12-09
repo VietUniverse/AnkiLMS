@@ -273,7 +273,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="flex-1 overflow-y-auto p-3 space-y-4">
               <div>
                 <nav aria-label="Học tập" className="grid grid-cols-3 gap-2 min-[420px]:grid-cols-4">
-                  {mainNav.filter((item) => isFeatureEnabled("feature" in item ? item.feature : undefined)).map((item) => renderNavTile(item))}
+                  {/* Thông báo đã có nút chuông ở chân menu, không lặp ô. */}
+                  {mainNav.filter((item) => item.href !== "/notifications" && isFeatureEnabled("feature" in item ? item.feature : undefined)).map((item) => renderNavTile(item))}
                   {communityNav.filter((item) => isFeatureEnabled(item.feature)).map((item) => renderNavTile(item))}
                   {currentUser?.role === "admin" && renderNavTile({ href: "/admin", label: "Quản trị hệ thống", icon: ShieldCheck })}
                 </nav>
