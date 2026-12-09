@@ -439,8 +439,8 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     
     {/* Thi thử: thanh thời gian phủ ngang mép trên, thanh Trước/Tiếp phủ ngang mép dưới, không đệm thừa. */}
     {mode === "mock" && <div className="sticky top-0 z-40 shrink-0"><TimeBar timeLeft={timeLeft} total={examSeconds} /></div>}
-    <div className={mode === "mock" ? "mx-auto flex w-full max-w-5xl flex-1 flex-col gap-2 pt-2 sm:px-6" : "space-y-4"}>
-      <header className={mode === "mock" ? "flex items-center justify-between gap-2 px-3 sm:px-0" : "flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4"}>
+    <div className={mode === "mock" ? "mx-auto flex w-full max-w-5xl flex-1 flex-col gap-2 sm:px-6 sm:pt-3" : "space-y-4"}>
+      <header className={mode === "mock" ? "hidden" : "flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900 p-4"}>
         {mode === "mock" ? <button onClick={() => { if (window.confirm("Bỏ thi và thoát khỏi bài thi này? Tiến độ hiện tại sẽ không được lưu.")) { exitFullscreen(); onExit(); } }} className="inline-flex items-center gap-2 rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-xs font-bold text-rose-200 hover:bg-rose-400/20"><ArrowLeft className="h-4 w-4" /> Bỏ thi</button> : <button onClick={() => { pauseAudio(); onExit(); }} className="inline-flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white"><ArrowLeft className="h-4 w-4" /> {exam.title ? "TOPIK" : "Kho đề"}</button>}
         {mode !== "mock" && <div className="order-first w-full text-center sm:order-none sm:w-auto"><p className="text-xs font-black text-white">{exam.title ?? `${exam.level}, kỳ ${exam.round} (${exam.year})`}</p></div>}
         <div className="flex items-center gap-2">
@@ -511,12 +511,21 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
         {mode === "mock" && <div className="flex-1" />}
         {/* Thanh chuyển câu và nộp bài dính chân (sticky bottom) giúp luôn nhìn thấy và thao tác ngay cả khi ảnh hoặc bài đọc rất dài */}
         <div className={`sticky bottom-0 z-20 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/95 backdrop-blur-md p-3.5 sm:p-4 ${mode === "mock" ? "" : "rounded-b-2xl"}`}>
+          {mode === "mock" ? <>
+            {/* Thi thử: Trước bên trái, Nộp bài giữa, Tiếp bên phải; ô trống giữ chỗ để Nộp bài luôn ở giữa. */}
+            <div className="grid w-full grid-cols-3 items-center gap-2">
+              <button onClick={previousQuestion} disabled={sectionIndex === firstOpenSection && index === 0} className="justify-self-start rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">← Trước</button>
+              <button onClick={() => { const left = allQuestions.length - Object.keys(answers).length; if (window.confirm(left > 0 ? `Còn ${left} câu chưa chọn đáp án. Nộp bài?` : "Nộp bài?")) submit(); }} disabled={submitted} className="justify-self-center rounded-lg bg-emerald-500 hover:bg-emerald-400 px-5 py-2 text-xs font-black text-white transition active:scale-95 disabled:opacity-40">Nộp bài</button>
+              {!submitted && (sectionIndex < sections.length - 1 || index < section.questions.length - 1) ? <button onClick={nextQuestion} className="inline-flex items-center gap-1.5 justify-self-end rounded-lg bg-sky-500 hover:bg-sky-400 px-4 py-2 text-xs font-black text-white transition active:scale-95">Tiếp <ArrowRight className="h-3.5 w-3.5" /></button> : <span />}
+            </div>
+          </> : <>
           <button onClick={previousQuestion} disabled={sectionIndex === 0 && index === 0} className="rounded-lg border border-slate-700 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition">← Trước</button>
           <div className="flex flex-wrap items-center gap-2">
             {mode === "practice" && !isChecked && <button onClick={() => setChecked((current) => ({ ...current, [questionKey]: true }))} disabled={!selected} className="rounded-lg border border-amber-400/30 px-4 py-2 text-xs font-black text-amber-200 hover:bg-amber-400/10 disabled:opacity-40">Kiểm tra</button>}
             {!submitted && (sectionIndex < sections.length - 1 || index < section.questions.length - 1) && <button onClick={nextQuestion} className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 px-4 py-2 text-xs font-black text-white transition active:scale-95">Tiếp <ArrowRight className="h-3.5 w-3.5" /></button>}
             {!submitted && sectionIndex === sections.length - 1 && index === section.questions.length - 1 && <button onClick={submit} className="rounded-lg bg-emerald-500 hover:bg-emerald-400 px-5 py-2 text-xs font-black text-white transition active:scale-95">Nộp bài</button>}
           </div>
+          </>}
         </div>
       </section>
 
