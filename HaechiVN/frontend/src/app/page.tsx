@@ -152,10 +152,17 @@ export default function Home() {
             <div className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900/70">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="reward-pop flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-base font-black text-amber-700 dark:text-amber-300">{userLevel || 1}</span>
+                  <Link href="/profile" aria-label="Hồ sơ của bạn" className="relative shrink-0">
+                    {currentUser.avatar_url ? (
+                      <img src={currentUser.avatar_url} alt="" width={44} height={44} decoding="async" className="h-11 w-11 rounded-xl object-cover" />
+                    ) : (
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-700 text-base font-black text-white">{(currentUser.name || "?").trim().charAt(0).toUpperCase()}</span>
+                    )}
+                    <span className="reward-pop absolute -bottom-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-md bg-amber-400 px-1 text-[11px] font-black text-stone-950 ring-2 ring-white dark:ring-stone-900">{userLevel || 1}</span>
+                  </Link>
                   <div className="min-w-0">
-                    <p className="text-sm font-black text-stone-900 dark:text-white">{getStudyRank(userLevel)}</p>
-                    <p className="text-xs text-stone-500 dark:text-stone-400">Còn {neededXPForNext} XP lên Lv.{(userLevel || 1) + 1}</p>
+                    <p className="truncate text-sm font-black text-stone-900 dark:text-white">{currentUser.name}</p>
+                    <p className="truncate text-xs text-stone-500 dark:text-stone-400">{getStudyRank(userLevel)}, còn {neededXPForNext} XP lên Lv.{(userLevel || 1) + 1}</p>
                   </div>
                 </div>
                 <p className="flex shrink-0 items-center gap-1 text-sm font-black tabular-nums text-stone-900 dark:text-white"><Zap className="xp-zap h-4 w-4 fill-amber-400 text-amber-500" />{(currentUser.xp || 0).toLocaleString("vi-VN")}</p>
@@ -168,15 +175,15 @@ export default function Home() {
             <StreakPanel data={heatmapData} streak={currentUser.streak || 0} longestStreak={currentUser.longest_streak || 0} />
 
             {/* Hành động chính */}
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-2">
               {isFeatureEnabled("flashcards") && (
                 <Link
                   href="/flashcards?resume=true&from=%2F"
                   title={lastLessonTitle ? `Học tiếp: ${lastLessonTitle}` : "Tiếp tục học từ vựng"}
                   style={{ color: "#fff" }}
-                  className="flex min-h-16 items-center gap-3 rounded-2xl bg-sky-700 px-5 py-3 transition-colors hover:bg-sky-800 active:scale-[0.99]"
+                  className="flex min-h-16 min-w-0 items-center gap-2.5 rounded-2xl bg-sky-700 px-4 py-3 transition-colors sm:gap-3 sm:px-5 hover:bg-sky-800 active:scale-[0.99]"
                 >
-                  <Play className="h-6 w-6 shrink-0 fill-current" />
+                  <Play className="h-5 w-5 shrink-0 fill-current sm:h-6 sm:w-6" />
                   <span className="min-w-0">
                     <span className="block text-base font-black">Học tiếp</span>
                     {lastLessonTitle && <span className="block truncate text-xs opacity-90">{lastLessonTitle.split(":")[0]}</span>}
@@ -188,9 +195,9 @@ export default function Home() {
                   href="/flashcards?review=true&from=%2F"
                   title="Ôn tập các thẻ đến hạn trong thư viện"
                   style={{ color: "#fff" }}
-                  className="flex min-h-16 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 text-sm font-bold transition-colors hover:bg-emerald-700 active:scale-[0.99]"
+                  className="flex min-h-16 items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 text-base font-black transition-colors hover:bg-emerald-700 active:scale-[0.99]"
                 >
-                  <RotateCcw className="h-4 w-4" />
+                  <RotateCcw className="h-5 w-5" />
                   Ôn tập
                 </Link>
               )}

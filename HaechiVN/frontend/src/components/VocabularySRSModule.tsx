@@ -1865,8 +1865,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
             ========================================== */}
         {viewMode === "dashboard" && (
           <div className="space-y-6 pt-2">
-            {/* Thanh công cụ tìm kiếm và chuyển sang Khám phá */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            {/* Thanh công cụ tìm kiếm và chuyển sang Khám phá: dính trên cùng khi cuộn để luôn thấy ô tìm */}
+            <div className="sticky -top-2.5 z-20 -mx-2.5 -mt-2 flex flex-col justify-between gap-3 bg-[var(--bg-primary)] px-2.5 pb-2 pt-3 sm:-top-4 sm:-mx-4 sm:flex-row sm:items-center sm:px-4">
               <div className="flex w-full items-center gap-2">
                 <div data-tour="flash-search" className="relative flex-1">
                   <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
