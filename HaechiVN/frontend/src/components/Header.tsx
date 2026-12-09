@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ currentUser, onOpenAuth, onToggl
             disabled={!activeStudySession.canUndo}
             title="Hoàn tác lượt chấm vừa rồi (Ctrl+Z)"
             aria-label="Hoàn tác lượt chấm vừa rồi"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl text-white transition hover:bg-white/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent"
+            className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full transition disabled:cursor-default disabled:opacity-40 ${bgActive ? "bg-white/85 text-stone-700 backdrop-blur hover:bg-white dark:bg-stone-900/75 dark:text-slate-200" : "text-slate-300 hover:bg-white/10 hover:text-white disabled:hover:bg-transparent"}`}
           >
             <Undo2 className="h-5 w-5" />
           </button>

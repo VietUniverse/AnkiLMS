@@ -389,8 +389,6 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
   useEffect(() => {
     answerShownAtRef.current = 0;
     lastRatedCardRef.current = null;
-    undoRef.current = null;
-    setCanUndo(false);
   }, [currentCardIndex, activeDeckTitle]);
 
 
@@ -1001,6 +999,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
         remainingNew: remainingCounts.newCount,
         remainingReview: remainingCounts.reviewCount,
         mix: sessionMix,
+        canUndo,
       });
     } else {
       setActiveStudySession(null);
@@ -1008,7 +1007,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     return () => {
       setActiveStudySession(null);
     };
-  }, [viewMode, activeDeckTitle, exitStudy, currentCardIndex, activeCardsList.length, progressSegment, remainingCounts, sessionMix, setActiveStudySession]);
+  }, [viewMode, activeDeckTitle, exitStudy, currentCardIndex, activeCardsList.length, progressSegment, remainingCounts, sessionMix, setActiveStudySession, canUndo]);
 
   const currentCard = activeCardsList[currentCardIndex] || activeCardsList[0];
 
@@ -2581,7 +2580,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                               />
                               {currentCard.explain && (
                                 <div
-                                  className="mx-auto mt-3 max-w-xl rounded-xl bg-stone-100 px-4 py-3 text-left text-sm leading-relaxed text-stone-600 dark:bg-stone-800/70 dark:text-stone-300 [&_b]:font-bold [&_b]:text-stone-900 dark:[&_b]:text-white [&_i]:not-italic [&_i]:font-medium [&_i]:text-sky-700 dark:[&_i]:text-sky-300 [&_p]:m-0"
+                                  className="mx-auto mt-3 max-w-xl rounded-xl bg-current/[0.08] px-4 py-3 text-left text-sm leading-relaxed sm:text-[15px] [&_b]:font-bold [&_i]:not-italic [&_i]:font-semibold [&_p]:m-0"
                                   dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
                                 />
                               )}
@@ -2661,7 +2660,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                   {/* Thanh dưới thẻ: Loại từ + Nút Audio + ChatGPT */}
                   <div className="w-full flex items-center justify-center gap-2 whitespace-nowrap pt-4 border-t border-stone-100 dark:border-stone-800">
                     {/* Chỉ hiện từ loại khi thẻ có; chữ "Từ vựng" thay thế không mang thông tin. */}
-                    {currentCard.pos && <span className={`mr-auto truncate rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}
+                    {currentCard.pos && <span className={`mr-auto shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}
 
                     <div className="flex items-center gap-2">
                       {/* Nút ChatGPT */}
@@ -2745,7 +2744,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                       />
                       {currentCard.explain && (isFlipped || explainOpenFor === `${currentCardIndex}:${stateKeyOf(currentCard)}` ? (
                         <div
-                          className="mx-auto mt-3 max-w-xl rounded-xl bg-stone-100 px-4 py-3 text-left text-sm leading-relaxed text-stone-600 dark:bg-stone-800/70 dark:text-stone-300 [&_b]:font-bold [&_b]:text-stone-900 dark:[&_b]:text-white [&_i]:not-italic [&_i]:font-medium [&_i]:text-sky-700 dark:[&_i]:text-sky-300 [&_p]:m-0"
+                          className="mx-auto mt-3 max-w-xl rounded-xl bg-current/[0.08] px-4 py-3 text-left text-sm leading-relaxed sm:text-[15px] [&_b]:font-bold [&_i]:not-italic [&_i]:font-semibold [&_p]:m-0"
                           dangerouslySetInnerHTML={{ __html: cleanHtmlText(currentCard.explain) }}
                         />
                       ) : (
@@ -2812,7 +2811,7 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
                 {/* Chủ đề ít khi cần nhìn nên đặt cuối thẻ. */}
                 <div className="flex min-h-9 items-center justify-center gap-2 whitespace-nowrap border-t mt-auto border-stone-100 dark:border-stone-800 pt-4">
                   {/* Chỉ hiện từ loại khi thẻ có; chữ "Từ vựng" thay thế không mang thông tin. */}
-                    {currentCard.pos && <span className={`mr-auto truncate rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}
+                    {currentCard.pos && <span className={`mr-auto shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${posChip} ${posTint ? "badge-on-solid" : ""}`}>{currentCard.pos}</span>}
                   {isFlipped && (
                     <div className="flex items-center gap-2 animate-fade-only">
                       {!hideDictionary && (
