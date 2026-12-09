@@ -1718,9 +1718,42 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
   // Smart ChatGPT prompt URL
   const chatGptUrl = useMemo(() => {
     if (!currentCard) return "#";
-    const promptText = currentCard.sentenceData
-      ? `Giải thích ngữ pháp trong câu tiếng Hàn "${cleanTextOnly(currentCard.word)}" (nghĩa: ${cleanTextOnly(currentCard.meaning)}), tập trung vào mẫu ${currentCard.sentenceData.grammar}. Bao gồm: ý nghĩa và cách chia của mẫu ngữ pháp; phân tích từng thành phần trong câu; 3 câu ví dụ tự nhiên kèm dịch nghĩa; lỗi người học hay mắc.`
-      : `Giải thích chi tiết cho tôi về từ vựng tiếng Hàn ${cleanTextOnly(currentCard.word)} với nghĩa là ${cleanTextOnly(currentCard.meaning)}. Bao gồm: cách phát âm; phân tích âm Hán-Việt (nếu có); từ loại; 2-3 câu ví dụ tự nhiên kèm dịch nghĩa; collocation đi kèm và mẹo ghi nhớ cho người học.`;
+    const word = cleanTextOnly(currentCard.word);
+    const meaning = cleanTextOnly(currentCard.meaning);
+    // Prompt ghi sẵn bối cảnh của thẻ và khuôn trả lời để ChatGPT trả lời gọn, đúng nghĩa trong bộ đang học.
+    const intro = "Tôi là người Việt đang học tiếng Hàn.";
+    const outro = "Trả lời bằng tiếng Việt, ngắn gọn, đúng các mục trên. Không chào hỏi, không nhắc lại đề bài.";
+    let promptText: string;
+    if (currentCard.sentenceData) {
+      const grammar = currentCard.sentenceData.grammar;
+      promptText = [
+        intro,
+        `Phân tích câu "${word}" (nghĩa: ${meaning}), trọng tâm là mẫu ngữ pháp ${grammar}.`,
+        `1. Mẫu ${grammar}: nghĩa, cách chia (sau phụ âm hay nguyên âm, với động từ hay tính từ), mức độ trang trọng.`,
+        "2. Phân tích câu: tách từng thành phần (gốc từ, tiểu từ, đuôi câu) và nghĩa của từng phần.",
+        "3. Ví dụ: 3 câu tự nhiên dùng mẫu này, từ dễ đến khó, kèm dịch.",
+        "4. Lỗi hay gặp: 2 lỗi người Việt hay mắc với mẫu này, mỗi lỗi có câu sai và câu đúng.",
+        "5. Mẫu dễ nhầm: so sánh ngắn với 1 mẫu gần nghĩa.",
+        outro,
+      ].join("\n");
+    } else {
+      const pos = cleanTextOnly(currentCard.pos || "");
+      const topic = cleanTextOnly(currentCard.deckName || "").split("::")[0];
+      const example = cleanTextOnly(currentCard.example || "");
+      const exampleVi = cleanTextOnly(currentCard.example_translated || "").replace(/[.。]\s*$/, "");
+      promptText = [
+        intro,
+        `Giải thích từ "${word}"${pos && pos !== "Bài tập lớp" ? ` (${pos.toLowerCase()})` : ""}, nghĩa "${meaning}"${topic ? `, trong bộ "${topic}"` : ""}.`,
+        example ? `Câu ví dụ đã có trên thẻ: "${example}"${exampleVi ? ` (${exampleVi})` : ""}. Đừng lặp lại câu này.` : "",
+        "1. Phát âm: phiên âm Latinh, chỉ ra chỗ biến âm nếu có.",
+        "2. Hán Việt: chữ Hán và âm Hán Việt của từng âm tiết. Không phải từ gốc Hán thì ghi gốc của từ.",
+        "3. Nghĩa và sắc thái: dùng khi nào, trang trọng hay thân mật, khác gì với từ gần nghĩa dễ nhầm.",
+        "4. Cụm từ hay đi kèm: 3 cụm, kèm nghĩa.",
+        "5. Ví dụ: 3 câu tự nhiên, ngắn, từ dễ đến khó, kèm dịch.",
+        "6. Mẹo nhớ: 1 câu.",
+        outro,
+      ].filter(Boolean).join("\n");
+    }
     return `https://chatgpt.com/?prompt=${encodeURIComponent(promptText)}`;
   }, [currentCard]);
 
