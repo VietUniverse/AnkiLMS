@@ -72,6 +72,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       dueDate: string;
       dueAt?: string;
       reps: number;
+      replay?: boolean;
       lapses: number;
       state: string;
       stability: number;
@@ -130,8 +131,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (existing && Number(existing.reps) > 0 && (body.reps === 0 || body.state === "new")) {
       return jsonResponse({ success: true, ignored: "regression" });
     }
-    // Lượt ôn gửi lại muộn (hàng đợi trên máy) tính từ trạng thái cũ hơn bản trên server: bỏ, không ghi đè.
-    if (existing && Number(existing.reps) > body.reps) {
+    // Chỉ lượt gửi lại muộn từ hàng đợi (replay) mới bị bỏ khi server đã có bản mới hơn; lượt ôn trực tiếp luôn được ghi.
+    if (body.replay === true && existing && Number(existing.reps) > body.reps) {
       return jsonResponse({ success: true, ignored: "stale" });
     }
     const incomingModel = body.fsrsModel === "fsrs-7" || body.fsrsModel === "fsrs-6" ? body.fsrsModel : null;

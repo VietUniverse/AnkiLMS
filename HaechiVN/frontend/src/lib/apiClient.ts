@@ -406,18 +406,20 @@ export class ApiClient {
         lastReviewLog: state.lastReviewLog,
       };
     const userId = this.getCurrentUser()?.id;
-    let queued = false;
-    if (userId) {
-      // localStorage đầy (máy nhiều bộ thẻ) thì không xếp hàng được: gửi thẳng, không được bỏ lượt ôn.
-      try { enqueueCardState(localStorage, userId, body); queued = true; } catch { /* gửi thẳng bên dưới */ }
-    }
-    if (!queued) {
-      const res = await postCardState(body);
-      if (!res.ok) throw new Error("Không lưu được tiến độ ôn tập.");
+    // Gửi thẳng như trước 08/12; chỉ khi mạng/server/phiên lỗi mới giữ lượt trên máy để gửi lại sau.
+    let status = 0;
+    try { status = (await postCardState(body)).status; } catch { /* mất mạng: status 0 */ }
+    if (status >= 200 && status < 300) {
+      if (userId) void this.flushPendingCardStates();
       return;
     }
-    // Mọi lượt đi qua hàng đợi để giữ đúng thứ tự; server lỗi thì lượt nằm lại trên máy, lần sau gửi tiếp.
-    if (!await this.flushPendingCardStates()) throw new Error("Chưa lưu được tiến độ, sẽ tự lưu lại khi server chạy lại.");
+    const retryable = status === 0 || status === 401 || status === 408 || status === 429 || status >= 500;
+    if (userId && retryable) {
+      // replay: server bỏ lượt gửi lại nếu đã có bản mới hơn. localStorage đầy thì đành bỏ.
+      try { enqueueCardState(localStorage, userId, { ...body, replay: true }); } catch { /* bộ nhớ đầy */ }
+      throw new Error("Chưa lưu được tiến độ, sẽ tự lưu lại khi server chạy lại.");
+    }
+    throw new Error("Không lưu được tiến độ ôn tập.");
   }
 
   public static flushPendingCardStates(): Promise<boolean> {
