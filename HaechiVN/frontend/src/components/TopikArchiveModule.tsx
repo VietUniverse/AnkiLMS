@@ -25,9 +25,14 @@ type ArchiveSection = { id: string; title: string; minutes?: number; audio?: str
 type ArchiveExam = { id: string; round: number; year: number; level: "TOPIK I" | "TOPIK II"; sections: ArchiveSection[]; title?: string };
 type CatalogExam = { id: string; level: "TOPIK I" | "TOPIK II"; round: number; year: number; questions: number };
 type Mode = "practice" | "mock";
-
-const LEVEL_I_TIME = 100 * 60;
-const LEVEL_II_TIME = 180 * 60;
+/** Phần thi chọn trước khi bắt đầu thi thử. */
+type ExamPart = "all" | "listening" | "reading";
+const PART_LABEL: Record<ExamPart, string> = { all: "Nghe và Đọc", listening: "Chỉ Nghe", reading: "Chỉ Đọc" };
+const hasQuestions = (section: ArchiveSection) => section.questions.length > 0;
+const inPart = (section: ArchiveSection, part: ExamPart) => part === "all" || section.id === part;
+/** Thời gian theo số phút ghi trong đề của các phần được thi (TOPIK II không thi Viết nên 60 + 70 = 130 phút). */
+const partMinutes = (exam: ArchiveExam, part: ExamPart) =>
+  exam.sections.filter((section) => hasQuestions(section) && inPart(section, part)).reduce((sum, section) => sum + (section.minutes || 0), 0);
 
 // Giao diện sáng: globals.css đã đổi màu nền/chữ tối; ở đây chỉ làm đậm các màu chữ nhạt mà globals.css chưa đổi.
 const ARCHIVE_CSS = `
@@ -91,7 +96,11 @@ function sectionAudioUrl(exam: ArchiveExam, section: ArchiveSection) {
 }
 
 function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onExit: () => void }) {
-  const sections = exam.sections.filter((section) => section.questions.length > 0);
+  const [part, setPart] = useState<ExamPart>("all");
+  const sections = exam.sections.filter((section) => hasQuestions(section) && inPart(section, part));
+  // Chỉ cho chọn phần khi đề có cả Nghe lẫn Đọc (bộ đề luyện theo dạng không có).
+  const canChoosePart = mode === "mock" && (["listening", "reading"] as const).every((id) => exam.sections.some((item) => item.id === id && hasQuestions(item)));
+  const examSeconds = (partMinutes(exam, part) || (exam.level === "TOPIK I" ? 100 : 130)) * 60;
   const allQuestions = useMemo(() => sections.flatMap((section, si) => section.questions.map((question) => ({ ...question, key: `${si}:${question.no}` }))), [sections]);
   const totalPoints = useMemo(() => allQuestions.reduce((sum, question) => sum + (question.points || 2), 0), [allQuestions]);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -101,7 +110,7 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
   const [showMap, setShowMap] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(mode === "mock" ? (exam.level === "TOPIK I" ? LEVEL_I_TIME : LEVEL_II_TIME) : 0);
+  const [timeLeft, setTimeLeft] = useState(mode === "mock" ? examSeconds : 0);
   const [score, setScore] = useState<{ correct: number; points: number; total: number } | null>(null);
   const [started, setStarted] = useState(mode !== "mock");
   const [audioTime, setAudioTime] = useState(0);
@@ -152,9 +161,9 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     if (document.fullscreenElement && fullscreenRootRef.current?.contains(document.fullscreenElement)) {
       void document.exitFullscreen().catch(() => undefined);
     }
-    const seconds = mode === "mock" ? (exam.level === "TOPIK I" ? LEVEL_I_TIME : LEVEL_II_TIME) - timeLeft : allQuestions.length * 30;
+    const seconds = mode === "mock" ? examSeconds - timeLeft : allQuestions.length * 30;
     void ApiClient.recordStudySession("topik_archive", allQuestions.length, correct, Math.max(1, Math.round(points / 10)), Math.max(10, seconds));
-  }, [allQuestions, exam.level, mode, pauseAudio, timeLeft, totalPoints]);
+  }, [allQuestions, examSeconds, mode, pauseAudio, timeLeft, totalPoints]);
 
   useEffect(() => {
     startedRef.current = started;
@@ -352,7 +361,18 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     <div className="rounded-3xl bg-slate-900 p-4 sm:p-9">
       <p className="text-xs font-black uppercase tracking-wider text-amber-300">Thi thử {exam.level}, kỳ {exam.round}</p>
       <h1 className="mt-3 text-2xl font-black text-white sm:text-3xl">Sẵn sàng bắt đầu bài thi?</h1>
-      <p className="mt-3 text-sm leading-6 text-slate-300">Bài thi kéo dài {exam.level === "TOPIK I" ? "100" : "180"} phút. Khi bắt đầu, đề sẽ mở toàn màn hình và phần nghe tự phát liên tục một lần. Thanh nghe chỉ hiển thị tiến độ; không thể tua hoặc tạm dừng.</p>
+      {canChoosePart && <div role="radiogroup" aria-label="Phần thi" className="mt-5 grid grid-cols-3 gap-2">
+        {(["all", "listening", "reading"] as const).map((item) => {
+          const count = exam.sections.filter((x) => hasQuestions(x) && inPart(x, item)).reduce((sum, x) => sum + x.questions.length, 0);
+          return <button key={item} type="button" role="radio" aria-checked={part === item}
+            onClick={() => { setPart(item); setSectionIndex(0); setIndex(0); setTimeLeft(partMinutes(exam, item) * 60); }}
+            className={`min-h-16 min-w-0 rounded-xl border px-1.5 py-2.5 text-center transition ${part === item ? "border-amber-500 bg-amber-500/10" : "border-slate-700 hover:bg-slate-800"}`}>
+            <span className={`block text-sm font-black ${part === item ? "text-amber-300" : "text-white"}`}>{PART_LABEL[item]}</span>
+            <span className="mt-0.5 block text-xs leading-5 text-slate-400">{count} câu<br />{partMinutes(exam, item)} phút</span>
+          </button>;
+        })}
+      </div>}
+      <p className="mt-4 text-sm leading-6 text-slate-300">Bài thi kéo dài {examSeconds / 60} phút. Khi bắt đầu, đề sẽ mở toàn màn hình{sections.some((item) => item.id === "listening") ? " và phần nghe tự phát liên tục một lần. Thanh nghe chỉ hiển thị tiến độ; không thể tua hoặc tạm dừng" : ""}.</p>
       {/* Điện thoại: hai nút xếp dọc cùng bề rộng; màn rộng: nằm cùng hàng. */}
       <div className="mt-6 grid gap-3 sm:flex">
         <button onClick={startMock} className="min-h-12 rounded-xl bg-amber-500 px-5 py-3 text-sm font-black text-slate-950 hover:bg-amber-400">Bắt đầu thi</button>
@@ -453,7 +473,7 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
         <p className="mt-1 text-4xl font-black text-emerald-300">{score.points}<span className="text-lg text-emerald-200/70">/{score.total} điểm</span></p>
         <p className="mt-1 text-xs text-slate-400">{score.correct}/{allQuestions.length} câu đúng · {Math.round(score.correct / allQuestions.length * 100)}% chính xác</p>
         <p className="mt-2 text-[10px] text-slate-500">Điểm luyện tập nội bộ, không phải kết quả do NIIED cấp.</p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2"><button onClick={() => { setAnswers({}); setChecked({}); setSubmitted(false); setScore(null); submittedRef.current = false; setSectionIndex(0); setIndex(0); setTimeLeft(mode === "mock" ? (exam.level === "TOPIK I" ? LEVEL_I_TIME : LEVEL_II_TIME) : 0); if (mode === "mock") { exitFullscreen(); setStarted(false); } }} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-4 py-2 text-xs font-bold text-slate-200"><RotateCcw className="h-3.5 w-3.5" /> Làm lại</button>{mode === "practice" && <button onClick={() => { pauseAudio(); onExit(); }} className="rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200">{exam.title ? "Chọn dạng khác" : "Chọn đề khác"}</button>}</div>
+        <div className="mt-4 flex flex-wrap justify-center gap-2"><button onClick={() => { setAnswers({}); setChecked({}); setSubmitted(false); setScore(null); submittedRef.current = false; setSectionIndex(0); setIndex(0); setTimeLeft(mode === "mock" ? examSeconds : 0); if (mode === "mock") { exitFullscreen(); setStarted(false); } }} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-4 py-2 text-xs font-bold text-slate-200"><RotateCcw className="h-3.5 w-3.5" /> Làm lại</button>{mode === "practice" && <button onClick={() => { pauseAudio(); onExit(); }} className="rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200">{exam.title ? "Chọn dạng khác" : "Chọn đề khác"}</button>}</div>
       </section>}
     </div>
   </main>;
@@ -546,7 +566,7 @@ export function TopikArchiveModule() {
       {exams.map((item) => <button key={item.id} type="button" className="ta-set-card" style={{ gridTemplateColumns: "minmax(0, 1fr) 22px" }} onClick={() => setActive({ id: item.id, mode: "mock" })}>
         <span>
           <span className="ta-set-title">Kỳ {item.round} <span className="ta-set-year">({item.year})</span></span>
-          <span className="ta-set-sub">{item.questions} câu, {item.level === "TOPIK I" ? 100 : 180} phút</span>
+          <span className="ta-set-sub">{item.questions} câu, {item.level === "TOPIK I" ? 100 : 130} phút</span>
         </span>
         <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
       </button>)}
