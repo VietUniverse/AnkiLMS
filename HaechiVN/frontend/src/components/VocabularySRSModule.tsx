@@ -1395,7 +1395,8 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
     const removableDeck = level === 0 && node.id.startsWith("user-")
       ? ownedDecks.find((deck) => node.id === `user-${deck.id}`)
       : undefined;
-    const sourceUserDeck = removableDeck && !removableDeck.id.startsWith("curated-") ? removableDeck : undefined;
+    // Bản sao bộ cộng đồng thêm từ Khám phá không phải của user: không cho đăng lại thành bộ mới trùng bản gốc.
+    const sourceUserDeck = removableDeck && !removableDeck.id.startsWith("curated-") && !removableDeck.id.startsWith("community-copy-") ? removableDeck : undefined;
 
     // Nút trong cây bài tập lớp: deck mẹ chỉ mở/đóng, deck được giao/deck con thì học dưới bài tập đó.
     const assignment = node.assignment;
