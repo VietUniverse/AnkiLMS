@@ -406,13 +406,17 @@ export class ApiClient {
         lastReviewLog: state.lastReviewLog,
       };
     const userId = this.getCurrentUser()?.id;
-    if (!userId) {
+    let queued = false;
+    if (userId) {
+      // localStorage đầy (máy nhiều bộ thẻ) thì không xếp hàng được: gửi thẳng, không được bỏ lượt ôn.
+      try { enqueueCardState(localStorage, userId, body); queued = true; } catch { /* gửi thẳng bên dưới */ }
+    }
+    if (!queued) {
       const res = await postCardState(body);
       if (!res.ok) throw new Error("Không lưu được tiến độ ôn tập.");
       return;
     }
     // Mọi lượt đi qua hàng đợi để giữ đúng thứ tự; server lỗi thì lượt nằm lại trên máy, lần sau gửi tiếp.
-    enqueueCardState(localStorage, userId, body);
     if (!await this.flushPendingCardStates()) throw new Error("Chưa lưu được tiến độ, sẽ tự lưu lại khi server chạy lại.");
   }
 
