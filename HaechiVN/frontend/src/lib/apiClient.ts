@@ -108,6 +108,7 @@ export type AppNotification = {
   link: string | null;
   readAt: string | null;
   createdAt: string;
+  resolved?: "approved" | "closed" | "claimed";
 };
 
 export type NotificationSettings = { emailNotifications: boolean; pushEnabled: boolean };

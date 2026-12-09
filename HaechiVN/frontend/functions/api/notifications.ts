@@ -8,6 +8,9 @@ type NotificationRow = {
   link: string | null;
   readAt: string | null;
   createdAt: string;
+  // Đã xử lý xong, client không mời bấm nữa: yêu cầu vào lớp "approved" đã duyệt, "closed" đã từ chối
+  // hoặc học viên rút; thông báo huy hiệu "claimed" đã nhận.
+  resolved?: "approved" | "closed" | "claimed";
 };
 
 type NotificationSettings = {
@@ -22,7 +25,63 @@ async function listNotifications(env: Env, userId: string) {
   )
     .bind(userId)
     .all<NotificationRow>();
-  return rows.results || [];
+  return markClaimedBadges(env, userId, await markJoinRequests(env, rows.results || []));
+}
+
+/** Thông báo huy hiệu (link /achievements?claim=<badgeId>) mà user đã nhận. */
+async function markClaimedBadges(env: Env, userId: string, rows: NotificationRow[]) {
+  const badgeOf = (row: NotificationRow) => {
+    if (row.kind !== "achievement" || !row.link) return "";
+    try { return new URL(row.link, "https://haechivn.com").searchParams.get("claim") || ""; } catch { return ""; }
+  };
+  if (!rows.some(badgeOf)) return rows;
+  const claims = await env.DB.prepare("SELECT badge_id FROM achievements WHERE user_id = ?")
+    .bind(userId).all<{ badge_id: string }>().catch(() => ({ results: [] as { badge_id: string }[] }));
+  const claimed = new Set((claims.results || []).map((c) => c.badge_id));
+  for (const row of rows) if (claimed.has(badgeOf(row))) row.resolved = "claimed";
+  return rows;
+}
+
+/** Gắn trạng thái cho thông báo "xin vào lớp" để client không còn mời duyệt người đã được xử lý. */
+async function markJoinRequests(env: Env, rows: NotificationRow[]) {
+  const byClass = new Map<string, Promise<Map<string, string>>>();
+  // Thành viên lớp theo user_id → status, đọc mỗi lớp một lần (khoá class_id).
+  const membersOf = (classKey: string, byCode: boolean) => {
+    if (!byClass.has(classKey)) {
+      byClass.set(classKey, env.DB.prepare(
+        `SELECT cm.user_id AS userId, cm.status AS status, u.name AS name FROM classroom_members cm
+         JOIN users u ON u.id = cm.user_id
+         WHERE cm.class_id = ${byCode ? "(SELECT id FROM classrooms WHERE code = ?)" : "?"}`,
+      ).bind(classKey).all<{ userId: string; status: string; name: string | null }>()
+        .then((res) => {
+          const map = new Map<string, string>();
+          for (const m of res.results || []) {
+            map.set(m.userId, m.status);
+            if (m.name) map.set(`name:${m.name}`, m.status);
+          }
+          return map;
+        })
+        .catch(() => new Map<string, string>()));
+    }
+    return byClass.get(classKey)!;
+  };
+  await Promise.all(rows.map(async (row) => {
+    if (row.kind !== "class_join_request" || !row.link) return;
+    let url: URL;
+    try { url = new URL(row.link, "https://haechivn.com"); } catch { return; }
+    const classId = url.searchParams.get("classId");
+    const member = url.searchParams.get("member");
+    const code = url.pathname.match(/^\/classes\/([^/]+)/)?.[1];
+    if (!classId && !code) return;
+    const members = await membersOf(classId || decodeURIComponent(code!), !classId);
+    // Thông báo cũ không có id học viên: so theo tên ở đầu nội dung ("<tên> muốn tham gia lớp ...").
+    const status = member
+      ? members.get(member)
+      : members.get(`name:${(row.body || "").split(" muốn tham gia lớp")[0]}`);
+    if (status === "approved") row.resolved = "approved";
+    else if (status !== "pending" && (member || members.size > 0)) row.resolved = "closed";
+  }));
+  return rows;
 }
 
 async function countUnread(env: Env, userId: string) {

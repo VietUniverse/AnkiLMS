@@ -263,7 +263,9 @@ export default function NotificationsPage() {
               const isBadge = item.kind === "achievement" && Boolean(item.link?.includes("claim="));
               const badgeBlock = isBadge ? (
                 <div className="-mt-1 pb-4 pl-12 pr-4">
-                  {badgeState[item.id] === "done" ? (
+                  {item.resolved === "claimed" && badgeState[item.id] !== "done" ? (
+                    <p className="text-xs font-bold text-slate-400">Đã nhận huy hiệu này.</p>
+                  ) : badgeState[item.id] === "done" ? (
                     <p className="text-xs font-black text-amber-300">Đã nhận huy hiệu{typeof badgeGems[item.id] === "number" ? ` +${badgeGems[item.id]} ngọc` : ""}.</p>
                   ) : (
                     <button
@@ -291,8 +293,10 @@ export default function NotificationsPage() {
               })();
               const joinRequest = isJoinRequest ? (
                 <div className="-mt-1 pb-4 pl-12 pr-4">
-                  {approveState[item.id] === "done" ? (
+                  {approveState[item.id] === "done" || item.resolved === "approved" ? (
                     <p className="text-xs font-black text-emerald-300">Đã duyệt học viên vào lớp.</p>
+                  ) : item.resolved === "closed" ? (
+                    <p className="text-xs font-bold text-slate-400">Yêu cầu này đã được xử lý.</p>
                   ) : !canApprove ? (
                     <Link href={item.link || "#"} onClick={() => openItem(item)} className="inline-flex min-h-10 items-center rounded-xl border border-[#1e3466] px-3 text-xs font-black text-sky-400 transition-colors hover:bg-white/5">
                       Mở lớp để duyệt
