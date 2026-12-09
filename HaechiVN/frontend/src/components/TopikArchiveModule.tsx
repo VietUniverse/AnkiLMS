@@ -462,6 +462,17 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
           <div><p className="text-[10px] font-black uppercase tracking-widest text-sky-300">{section.round ? `Câu ${question.no} · Kỳ ${section.round} (${section.year})` : `Câu ${question.no} / ${exam.level === "TOPIK I" ? 70 : 100}`}</p><p className="mt-0.5 text-[10px] text-slate-500">{question.points || 2} điểm</p></div>
         </div>
 
+        {section.id === "listening" && section.audio && <div className="mt-4 rounded-xl bg-slate-950/60 p-3" aria-label="Bài nghe">
+          <div className="flex items-center gap-3">
+            {mode === "practice" && <button onClick={togglePracticeAudio} aria-label={isPlaying ? "Tạm dừng" : "Phát"} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white hover:bg-sky-600">{isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</button>}
+            <input aria-label="Tiến trình audio" type="range" min={mode === "mock" ? 0 : audioWindow[0]} max={Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1)} step="0.1" value={Math.min(audioTime, Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1))} disabled={mode === "mock" || !audioDuration} onChange={(event) => seekPracticeAudio(Number(event.target.value))} className={`h-1.5 min-w-0 flex-1 accent-sky-500 ${mode === "mock" ? "cursor-not-allowed" : "cursor-pointer"}`} />
+            <span className="shrink-0 font-mono text-[11px] text-slate-400">{formatTime(mode === "mock" ? audioTime : Math.max(0, audioTime - audioWindow[0]))} / {formatTime(mode === "mock" ? audioDuration : Math.max(0, (audioWindow[1] ?? audioDuration) - audioWindow[0]))}</span>
+          </div>
+          {mode === "practice" ? <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {PLAYBACK_RATES.map((rate) => <button key={rate} onClick={() => changePlaybackRate(rate)} aria-pressed={playbackRate === rate} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${playbackRate === rate ? "bg-sky-500 text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>{rate}×</button>)}
+            <button onClick={() => { loopRef.current = !loop; setLoop(!loop); }} aria-pressed={loop} className={`ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold ${loop ? "bg-sky-500 text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}><Repeat className="h-3.5 w-3.5" /> Lặp lại</button>
+          </div> : null}
+        </div>}
         {group?.instruction && <div className="mt-4 rounded-xl bg-slate-950/60 px-4 py-3"><p className="whitespace-pre-line text-xs leading-6 text-slate-300" dangerouslySetInnerHTML={{ __html: safeHtml(group.instruction) }} /></div>}
         {group?.example && <div className="mt-3 rounded-xl bg-slate-950/60 px-4 py-3 font-noto text-xs leading-6 text-slate-300">
           <p className="font-bold text-slate-400">&lt;보기&gt;</p>
@@ -490,18 +501,6 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
             </button>;
           })}
         </div>
-
-        {section.id === "listening" && section.audio && <div className="mt-4 rounded-xl bg-slate-950/60 p-3" aria-label="Bài nghe">
-          <div className="flex items-center gap-3">
-            {mode === "practice" && <button onClick={togglePracticeAudio} aria-label={isPlaying ? "Tạm dừng" : "Phát"} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white hover:bg-sky-600">{isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</button>}
-            <input aria-label="Tiến trình audio" type="range" min={mode === "mock" ? 0 : audioWindow[0]} max={Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1)} step="0.1" value={Math.min(audioTime, Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1))} disabled={mode === "mock" || !audioDuration} onChange={(event) => seekPracticeAudio(Number(event.target.value))} className={`h-1.5 min-w-0 flex-1 accent-sky-500 ${mode === "mock" ? "cursor-not-allowed" : "cursor-pointer"}`} />
-            <span className="shrink-0 font-mono text-[11px] text-slate-400">{formatTime(mode === "mock" ? audioTime : Math.max(0, audioTime - audioWindow[0]))} / {formatTime(mode === "mock" ? audioDuration : Math.max(0, (audioWindow[1] ?? audioDuration) - audioWindow[0]))}</span>
-          </div>
-          {mode === "practice" ? <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {PLAYBACK_RATES.map((rate) => <button key={rate} onClick={() => changePlaybackRate(rate)} aria-pressed={playbackRate === rate} className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${playbackRate === rate ? "bg-sky-500 text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}>{rate}×</button>)}
-            <button onClick={() => { loopRef.current = !loop; setLoop(!loop); }} aria-pressed={loop} className={`ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold ${loop ? "bg-sky-500 text-white" : "bg-slate-800 text-slate-300 hover:text-white"}`}><Repeat className="h-3.5 w-3.5" /> Lặp lại</button>
-          </div> : <p className="mt-2 text-[10px] text-slate-400">Bài nghe phát liên tục, không thể tua hoặc tạm dừng.</p>}
-        </div>}
 
         {(submitted || (mode === "practice" && isChecked)) && <div className="mt-4 rounded-xl border border-indigo-400/20 bg-indigo-400/[0.05] p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-indigo-300">Đáp án {question.answer} · Giải thích</p>
