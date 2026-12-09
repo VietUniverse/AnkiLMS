@@ -1,4 +1,5 @@
 import type { AnkiCard, AnkiDeck } from "./ankiParser";
+import { officialSourceOf } from "../data/officialSharedDecks.ts";
 
 const STUDY_STATE_FIELDS = ["dueDate", "interval", "reps", "lapses", "state", "ankiSchedule", "reviewHistory"] as const;
 
@@ -77,9 +78,12 @@ export function syncManagedDecks(savedDecks: AnkiDeck[], publishedDecks: AnkiDec
     });
 
     // Keep cards that were removed from the published set so a content update
-    // never deletes a learner's existing material or progress.
-    for (const savedCard of savedCards) {
-      if (!matchedSaved.has(savedCard)) cards.push(savedCard);
+    // never deletes a learner's existing material or progress. Bộ của web (Công giáo) thì đi đúng theo bộ gốc:
+    // bản chép cũ có thêm thẻ chiều ngược; tiến độ nằm ở card_states theo mã thẻ nên không mất.
+    if (!officialSourceOf(savedDeck.id)) {
+      for (const savedCard of savedCards) {
+        if (!matchedSaved.has(savedCard)) cards.push(savedCard);
+      }
     }
 
     // Bộ cộng đồng: giữ mọi thuộc tính của bản người học (sharedId của bản lưu máy chủ, mô tả, ...), chỉ lấy tên và thẻ mới.

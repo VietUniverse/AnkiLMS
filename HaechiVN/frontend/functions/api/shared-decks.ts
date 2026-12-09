@@ -1,4 +1,5 @@
 import { Env, authenticateRequest, errorResponse, isSameOriginRequest, jsonResponse } from "./_utils";
+import { officialSourceOf } from "../../src/data/officialSharedDecks";
 
 const MAX_DECK_BYTES = 10_000_000;
 const MAX_CARDS = 10_000;
@@ -54,7 +55,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
         if (!viewer || viewer.id !== row.userId) return errorResponse("Không tìm thấy bộ thẻ.", 404);
       }
 
-      const object = await env.MEDIA.get(row.cardsKey);
+      // Bản người học của bộ của web luôn đọc thẻ từ bản hiện hành của bộ gốc.
+      const sourceId = officialSourceOf(row.deckId);
+      const source = sourceId ? await env.DB.prepare("SELECT cards_key AS cardsKey FROM shared_decks WHERE shared_id = ? AND visibility = 'public' LIMIT 1").bind(sourceId).first<{ cardsKey: string }>() : null;
+      const object = await env.MEDIA.get(source?.cardsKey || row.cardsKey);
       if (!object) return errorResponse("Dữ liệu bộ thẻ chưa sẵn sàng.", 503);
       const cards = await object.json<unknown[]>();
       return jsonResponse({ deck: toRecord(row, cards) }, 200, {
@@ -166,8 +170,15 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       }
     }
 
-    newCardsKey = `shared-decks/${user.id}/${sharedId}/${crypto.randomUUID()}.json`;
-    await env.MEDIA.put(newCardsKey, cardsJson, { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+    // Bản người học của bộ của web chỉ trỏ tới bộ gốc, không chép thẻ lên R2.
+    const sourceId = officialSourceOf(deckId);
+    const source = sourceId ? await env.DB.prepare("SELECT cards_key, card_count FROM shared_decks WHERE shared_id = ? AND visibility = 'public' LIMIT 1")
+      .bind(sourceId).first<{ cards_key: string; card_count: number }>() : null;
+    const cardsKey = source?.cards_key || `shared-decks/${user.id}/${sharedId}/${crypto.randomUUID()}.json`;
+    if (!source) {
+      newCardsKey = cardsKey;
+      await env.MEDIA.put(newCardsKey, cardsJson, { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+    }
 
     await env.DB.prepare(
       `INSERT INTO shared_decks (shared_id, owner_id, deck_id, title, description, visibility, card_count, cards_key)
@@ -175,11 +186,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
        ON CONFLICT(shared_id) DO UPDATE SET deck_id = excluded.deck_id, title = excluded.title, description = excluded.description,
          visibility = excluded.visibility, card_count = excluded.card_count, cards_key = excluded.cards_key,
          updated_at = CURRENT_TIMESTAMP WHERE shared_decks.owner_id = excluded.owner_id`,
-    ).bind(sharedId, user.id, deckId || sharedId, title, description, visibility, cards.length, newCardsKey).run();
+    ).bind(sharedId, user.id, deckId || sharedId, title, description, visibility, source?.card_count || cards.length, cardsKey).run();
 
     await env.DB.prepare("DELETE FROM hidden_study_decks WHERE user_id = ? AND deck_id = ?").bind(user.id, deckId || sharedId).run();
 
-    if (previous?.cards_key && previous.cards_key !== newCardsKey) await env.MEDIA.delete(previous.cards_key);
+    // Chỉ xoá file thẻ của chính người này; file bộ gốc (trỏ chung) không bao giờ bị xoá ở đây.
+    if (previous?.cards_key && previous.cards_key !== cardsKey && previous.cards_key.startsWith(`shared-decks/${user.id}/`)) await env.MEDIA.delete(previous.cards_key);
     return jsonResponse({ success: true, sharedId, visibility });
   } catch {
     if (newCardsKey) await env.MEDIA.delete(newCardsKey).catch(() => undefined);

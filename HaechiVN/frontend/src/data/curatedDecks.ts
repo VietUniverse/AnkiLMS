@@ -54,8 +54,9 @@ export type SharedDeckRecord = {
   author: { userId: string; name: string; avatar?: string; bio?: string };
 };
 
-/** Bộ do HaechiVN biên soạn nhưng lưu dạng bộ chia sẻ (sửa được trên máy chủ): hiện như bộ của web, mục Chủ đề. */
-export const OFFICIAL_SHARED_DECK_IDS = new Set(["haechivn-cong-giao"]);
+// Bộ do HaechiVN biên soạn nhưng lưu dạng bộ chia sẻ: hiện như bộ của web, mục Chủ đề.
+import { OFFICIAL_SHARED_DECK_IDS } from "./officialSharedDecks";
+export { OFFICIAL_SHARED_DECK_IDS };
 export const isCommunityExploreDeck = (deck: { id: string; sharedId?: string }) =>
   deck.id.startsWith("shared-") && !OFFICIAL_SHARED_DECK_IDS.has(deck.sharedId || deck.id.slice("shared-".length));
 

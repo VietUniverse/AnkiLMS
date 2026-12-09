@@ -15,6 +15,10 @@ const first = deck.cards.find((c) => c.id === 1);
 assert.equal(first.vietnameseMeaning, "mới");
 assert.equal(first.explain, "giải thích");
 assert.deepEqual([first.reps, first.interval, first.state, first.dueDate], [5, 9, "review", 123]);
-assert.ok(deck.cards.some((c) => c.id === 99), "thẻ không còn trong bản nguồn vẫn giữ");
+assert.ok(!deck.cards.some((c) => c.id === 99), "bộ của web đi đúng theo bộ gốc: thẻ thừa của bản chép cũ bị bỏ");
+assert.equal(deck.cardCount, 1);
+// Bộ cộng đồng thường vẫn giữ thẻ đã bị tác giả gỡ.
+const other = syncManagedDecks([{ ...saved[0], id: "community-copy-khac" }], [{ ...published[0], id: "community-copy-khac" }])[0];
+assert.ok(other.cards.some((c) => c.id === 99), "bộ cộng đồng thường giữ thẻ không còn trong bản nguồn");
 assert.equal(syncManagedDecks([{ ...saved[0], id: "own-deck" }], published)[0].cards[0].vietnameseMeaning, "cũ", "bộ tự tạo không bị đụng");
 console.log("check-deck-sync: ok");
