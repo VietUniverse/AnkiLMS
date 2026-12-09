@@ -462,7 +462,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
           audio_word: c.audioUrls?.[0] || "",
           audio_meaning: c.audioUrls?.[1] || "",
           transliteration: "",
-          explain: "",
+          explain: c.explain || "",
           image: c.imageUrls?.[0] ? `<img src="${c.imageUrls[0]}" />` : "",
           example: c.exampleSentence || "",
           example_translated: "",
