@@ -256,20 +256,40 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Refresh Explore decks on app startup. New/updated cards are synchronized
   // while each learner's review schedule and removed cards are retained.
   const [publishedDecks, setPublishedDecks] = useState<AnkiDeck[] | null>(null);
+  // Bộ cộng đồng đã thêm (community-copy-<sharedId>) cũng lấy bản mới nhất từ máy chủ, để người học nhận nội dung
+  // tác giả sửa (ví dụ giải thích bộ Công giáo) mà vẫn giữ tiến độ.
+  const communitySharedIds = useMemo(() => userDecks
+    .filter((deck) => deck.id.startsWith("community-copy-"))
+    .map((deck) => deck.id.slice("community-copy-".length))
+    .sort()
+    .join(","), [userDecks]);
   useEffect(() => {
     if (!isAuthReady || !currentUser) return;
     let active = true;
-    void Promise.all([loadCourseVocabulary(), loadSeoulExploreDecks(), loadCuratedDecks()]).then(([courseData, seoulDecks, curatedDecks]) => {
+    const sharedIds = communitySharedIds ? communitySharedIds.split(",") : [];
+    void Promise.all([
+      loadCourseVocabulary(),
+      loadSeoulExploreDecks(),
+      loadCuratedDecks(),
+      Promise.all(sharedIds.map((sharedId) => ApiClient.getSharedDeck(sharedId).catch(() => null))),
+    ]).then(([courseData, seoulDecks, curatedDecks, sharedRecords]) => {
       if (!active) return;
       const decks = [
         ...curatedDecks.map(curatedDeckToAnkiDeck),
         ...(courseData?.decks.flatMap((group) => group.courses.map(courseToExploreDeck)) || []).map(curatedDeckToAnkiDeck),
         ...seoulDecks.map(curatedDeckToAnkiDeck),
+        ...sharedRecords.flatMap((record): AnkiDeck[] => record?.cards?.length ? [{
+          id: `community-copy-${record.sharedId}`,
+          name: record.title,
+          cardCount: record.cards.length,
+          cards: record.cards,
+          visibility: "private",
+        }] : []),
       ];
       setPublishedDecks(decks);
     });
     return () => { active = false; };
-  }, [isAuthReady, currentUser?.id]);
+  }, [isAuthReady, currentUser?.id, communitySharedIds]);
 
   useEffect(() => {
     if (!publishedDecks || !isAuthReady || !currentUser) return;

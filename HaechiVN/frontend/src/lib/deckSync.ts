@@ -32,7 +32,7 @@ function syncCard(source: AnkiCard, saved: AnkiCard): AnkiCard {
   return merged;
 }
 
-/** Update only Explore-managed decks, matching cards by their stable Anki IDs. */
+/** Update only Explore-managed decks (curated and added community decks), matching cards by their stable Anki IDs. */
 export function syncManagedDecks(savedDecks: AnkiDeck[], publishedDecks: AnkiDeck[]): AnkiDeck[] {
   const publishedById = new Map(publishedDecks.map((deck) => [deck.id, deck]));
   let changed = false;
@@ -63,7 +63,7 @@ export function syncManagedDecks(savedDecks: AnkiDeck[], publishedDecks: AnkiDec
   }
 
   const nextDecks = decksToSync.map((savedDeck) => {
-    if (!savedDeck.id.startsWith("curated-")) return savedDeck;
+    if (!savedDeck.id.startsWith("curated-") && !savedDeck.id.startsWith("community-copy-")) return savedDeck;
     const published = publishedById.get(savedDeck.id);
     if (!published) return savedDeck;
 
@@ -82,8 +82,9 @@ export function syncManagedDecks(savedDecks: AnkiDeck[], publishedDecks: AnkiDec
       if (!matchedSaved.has(savedCard)) cards.push(savedCard);
     }
 
+    // Bộ cộng đồng: giữ mọi thuộc tính của bản người học (sharedId của bản lưu máy chủ, mô tả, ...), chỉ lấy tên và thẻ mới.
     const merged: AnkiDeck = {
-      ...published,
+      ...(savedDeck.id.startsWith("community-copy-") ? { ...savedDeck, name: published.name } : published),
       id: savedDeck.id,
       cards,
       cardCount: cards.length,
