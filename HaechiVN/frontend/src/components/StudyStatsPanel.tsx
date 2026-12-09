@@ -41,7 +41,7 @@ export const StudyStatsPanel: React.FC<{ userId: string }> = ({ userId }) => {
   const todayMinutes = today?.minutes || 0;
   const todayTime = todayMinutes >= 60 ? `${Math.floor(todayMinutes / 60)}h ${todayMinutes % 60}p` : `${todayMinutes}p`;
   const statsCards: { label: string; value: string; hint: string; today?: string; tint: string }[] = [
-    { label: "Tổng thời gian học", value: formatDuration(summary?.duration_seconds || 0), hint: `${summary?.session_count || 0} phiên học`, today: `Hôm nay ${todayTime}`, tint: "bg-sky-600 text-white dark:bg-sky-700 dark:text-white" },
+    { label: "Thời gian", value: formatDuration(summary?.duration_seconds || 0), hint: `${summary?.session_count || 0} phiên học`, today: `Hôm nay ${todayTime}`, tint: "bg-sky-600 text-white dark:bg-sky-700 dark:text-white" },
     { label: "Thẻ", value: (summary?.cards_learned || 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, today: `Hôm nay ${(today?.cards || 0).toLocaleString("vi-VN")} lượt ôn`, tint: "bg-emerald-600 text-white dark:bg-emerald-700 dark:text-white" },
     { label: "Vốn từ", value: vocabCount === null ? "—" : vocabCount.toLocaleString("vi-VN"), hint: "từ đã chín", tint: "bg-amber-600 text-white dark:bg-amber-700 dark:text-white" },
     { label: "Vốn câu", value: sentenceCount === null ? "—" : sentenceCount.toLocaleString("vi-VN"), hint: "câu mẫu đã chín", tint: "bg-cyan-700 text-white dark:bg-cyan-800 dark:text-white" },
