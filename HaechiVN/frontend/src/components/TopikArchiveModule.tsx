@@ -543,8 +543,8 @@ export function TopikArchiveModule() {
     <div className="ta-set-grid">
       {exams.map((item) => <button key={item.id} type="button" className="ta-set-card" style={{ gridTemplateColumns: "minmax(0, 1fr) 22px" }} onClick={() => setActive({ id: item.id, mode: "mock" })}>
         <span>
-          <span className="ta-set-title">Kỳ {item.round} · {item.year}</span>
-          <span className="ta-set-meta">{item.questions} câu · {item.level === "TOPIK I" ? 100 : 180} phút</span>
+          <span className="ta-set-title">Kỳ {item.round} <span className="ta-set-year">({item.year})</span></span>
+          <span className="ta-set-sub">{item.questions} câu, {item.level === "TOPIK I" ? 100 : 180} phút</span>
         </span>
         <span className="ta-set-go" aria-hidden="true"><ArrowRight /></span>
       </button>)}

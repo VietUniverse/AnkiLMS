@@ -219,7 +219,7 @@ html[data-theme="dark"] .topik-apple,
 .ta-section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 14px;
@@ -306,6 +306,7 @@ html[data-theme="dark"] .topik-apple,
 .ta-set-title { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: 0; }
 .ta-set-sub { display: block; margin-top: 1px; font-size: 11px; line-height: 1.4; color: var(--ta-muted); }
 .ta-set-meta { display: block; margin-top: 3px; font-size: 10px; color: var(--ta-meta); }
+.ta-set-year { font-weight: 600; color: var(--ta-muted); }
 .ta-set-go {
   width: 22px;
   height: 22px;
