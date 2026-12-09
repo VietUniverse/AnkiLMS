@@ -346,16 +346,17 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
 
   if (!section || !question) return <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-300">Không tải được câu hỏi.</div>;
 
-  if (mode === "mock" && !started) return <main ref={fullscreenRootRef} className="topik-archive mx-auto max-w-3xl space-y-5 p-5 sm:p-8 min-h-screen overflow-y-auto">
+  if (mode === "mock" && !started) return <main ref={fullscreenRootRef} className="topik-archive mx-auto max-w-3xl space-y-5 px-1 py-6 sm:p-8 min-h-screen overflow-y-auto">
     <style>{ARCHIVE_CSS}</style>
     <audio ref={audioRef} preload="auto" className="hidden" />
-    <div className="rounded-3xl bg-slate-900 p-6 sm:p-9">
-      <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-300">Thi thử · Kỳ {exam.round} · {exam.level}</p>
+    <div className="rounded-3xl bg-slate-900 p-4 sm:p-9">
+      <p className="text-xs font-black uppercase tracking-wider text-amber-300">Thi thử {exam.level}, kỳ {exam.round}</p>
       <h1 className="mt-3 text-2xl font-black text-white sm:text-3xl">Sẵn sàng bắt đầu bài thi?</h1>
       <p className="mt-3 text-sm leading-6 text-slate-300">Bài thi kéo dài {exam.level === "TOPIK I" ? "100" : "180"} phút. Khi bắt đầu, đề sẽ mở toàn màn hình và phần nghe tự phát liên tục một lần. Thanh nghe chỉ hiển thị tiến độ; không thể tua hoặc tạm dừng.</p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <button onClick={startMock} className="rounded-xl bg-amber-500 px-5 py-3 text-sm font-black text-slate-950 hover:bg-amber-400">Xác nhận · Bắt đầu thi</button>
-        <button onClick={onExit} className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-300 hover:bg-slate-800">Quay lại kho đề</button>
+      {/* Điện thoại: hai nút xếp dọc cùng bề rộng; màn rộng: nằm cùng hàng. */}
+      <div className="mt-6 grid gap-3 sm:flex">
+        <button onClick={startMock} className="min-h-12 rounded-xl bg-amber-500 px-5 py-3 text-sm font-black text-slate-950 hover:bg-amber-400">Bắt đầu thi</button>
+        <button onClick={onExit} className="min-h-12 rounded-xl border border-slate-700 px-5 py-3 text-sm font-bold text-slate-300 hover:bg-slate-800">Quay lại kho đề</button>
       </div>
       {fullscreenError && <p role="alert" className="mt-4 text-sm font-bold text-rose-300">{fullscreenError}</p>}
     </div>
