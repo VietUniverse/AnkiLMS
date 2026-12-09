@@ -1302,7 +1302,10 @@ const playableCards = cards.filter((card) => card.ankiSchedule?.queue !== -1).fl
   useEffect(() => {
     const onUndo = () => undoLastRating();
     const onKey = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "z" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+      // Ô gõ còn trống thì Ctrl+Z vẫn hoàn tác lượt chấm; ô đã có chữ thì để trình duyệt hoàn tác chữ như thường.
+      const field = document.activeElement;
+      const typingText = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value : "";
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === "z" && !typingText) {
         event.preventDefault();
         undoLastRating();
       }
