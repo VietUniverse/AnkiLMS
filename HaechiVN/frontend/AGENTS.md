@@ -18,3 +18,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
    Chỉ dọn import/biến do chính thay đổi của mình làm thừa; code chết có sẵn thì báo, không xoá.
 4. **Làm theo mục tiêu kiểm được**: đổi việc thành tiêu chí kiểm (sửa lỗi = có test/script tái hiện rồi cho qua),
    chạy `npm run typecheck` và script kiểm liên quan trong `scripts/` trước khi báo xong.
+
+## Dữ liệu production (D1, R2) và deploy
+
+Đọc skill `haechivn-cloudflare` (`~/.claude/skills/haechivn-cloudflare/SKILL.md`) trước khi đụng D1 `haechivn-korean-db`,
+R2 `ankivn-media` hay deploy. Tóm tắt: D1 chỉ query theo khoá kèm `LIMIT`; không ghi production, không deploy khi user
+chưa bảo; R2 tải lên key mới rồi trỏ sang, không ghi đè file đang dùng.

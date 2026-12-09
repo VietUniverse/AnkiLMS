@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
-import { CURATED_DECKS, curatedDeckToAnkiDeck, CuratedDeckItem, IS_DEMO_DECKS_ENABLED, sharedDeckToExploreDeck } from "../../data/curatedDecks";
+import { CURATED_DECKS, curatedDeckToAnkiDeck, CuratedDeckItem, IS_DEMO_DECKS_ENABLED, sharedDeckToExploreDeck, isCommunityExploreDeck } from "../../data/curatedDecks";
 import { deckTransitionName } from "../../lib/viewTransition";
 import { DeckIcon } from "../../components/DeckIcon";
 import { deckDisplayTitle } from "../../data/curatedDeckRuntime";
@@ -186,7 +186,7 @@ export default function ExplorePage() {
     const isLevel = (d: CuratedDeckItem) => LEVEL_DECK_IDS.includes(d.id);
     const isCourse = (d: CuratedDeckItem) => d.id.startsWith("curriculum-") || SEOUL_EXPLORE_DECK_IDS.includes(d.id) || COURSE_BOOK_IDS.includes(d.id);
     const isTopik = (d: CuratedDeckItem) => !isLevel(d) && !isCourse(d) && d.category === "topik" && d.id !== "course-topic-vocabulary";
-    const isCommunity = (d: CuratedDeckItem) => d.id.startsWith("shared-");
+    const isCommunity = (d: CuratedDeckItem) => isCommunityExploreDeck(d);
     // Mỗi bộ luôn nằm đúng mục; sắp xếp chỉ đổi thứ tự bên trong từng mục.
     const levels = sortedDecks.filter(isLevel);
     if (!sort) levels.sort((a, b) => LEVEL_DECK_IDS.indexOf(a.id) - LEVEL_DECK_IDS.indexOf(b.id));
@@ -239,7 +239,7 @@ export default function ExplorePage() {
 
   const renderDeckRow = (deck: CuratedDeckItem) => {
     const added = isDeckAdded(deck);
-    const isCommunity = deck.id.startsWith("shared-");
+    const isCommunity = isCommunityExploreDeck(deck);
     // Tên đã có cấp độ (Từ vựng Sơ cấp 1...) thì không cần nhãn cấp độ nữa.
     const showLevel = !deck.title.toLowerCase().includes(deck.level.toLowerCase());
     return (

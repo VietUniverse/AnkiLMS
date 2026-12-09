@@ -54,8 +54,24 @@ export type SharedDeckRecord = {
   author: { userId: string; name: string; avatar?: string; bio?: string };
 };
 
+/** Bộ do HaechiVN biên soạn nhưng lưu dạng bộ chia sẻ (sửa được trên máy chủ): hiện như bộ của web, mục Chủ đề. */
+export const OFFICIAL_SHARED_DECK_IDS = new Set(["haechivn-cong-giao"]);
+export const isCommunityExploreDeck = (deck: { id: string; sharedId?: string }) =>
+  deck.id.startsWith("shared-") && !OFFICIAL_SHARED_DECK_IDS.has(deck.sharedId || deck.id.slice("shared-".length));
+
 export function sharedDeckToExploreDeck(record: SharedDeckRecord): CuratedDeckItem {
   const cards = record.cards || [];
+  if (OFFICIAL_SHARED_DECK_IDS.has(record.sharedId)) return {
+    ...sharedDeckToCommunityDeck(record, cards),
+    categoryLabel: "Chủ đề",
+    badgeColor: "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30",
+    tags: ["HaechiVN"],
+    author: { userId: record.author.userId, name: "HaechiVN", avatar: "/brand/haechivn-mark.webp", role: "Biên soạn", bio: "Bộ thẻ do HaechiVN biên soạn.", verified: true, profileUrl: `/profile/${record.author.userId}` },
+  };
+  return sharedDeckToCommunityDeck(record, cards);
+}
+
+function sharedDeckToCommunityDeck(record: SharedDeckRecord, cards: AnkiCard[]): CuratedDeckItem {
   return {
     id: `shared-${record.sharedId}`,
     sharedId: record.sharedId,
