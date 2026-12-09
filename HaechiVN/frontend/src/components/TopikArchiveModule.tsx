@@ -166,6 +166,11 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
   const answersRef = useRef(answers);
 
   const section = sections[sectionIndex];
+  // Thi thử như thi thật: làm Nghe trước, hết giờ Nghe tự sang Đọc; đã sang Đọc thì không quay lại Nghe.
+  const readingIndex = sections.findIndex((item) => item.id === "reading");
+  const listeningSeconds = (sections.find((item) => item.id === "listening")?.minutes || 0) * 60;
+  const sequential = mode === "mock" && readingIndex > 0 && listeningSeconds > 0;
+  const firstOpenSection = sequential && sectionIndex >= readingIndex ? readingIndex : 0;
   const question = section?.questions[index];
   // Bỏ nhãn điểm "(3점)" ở đầu đề: điểm đã hiện ở dòng số câu.
   const promptHtml = question?.prompt?.html?.replace(/^\s*\(\d+점\)\s*(<br\s*\/?>\s*)*/, "").trim();
@@ -221,6 +226,11 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
     const timer = window.setTimeout(() => setTimeLeft((value) => Math.max(0, value - 1)), 1000);
     return () => window.clearTimeout(timer);
   }, [mode, started, submitted, timeLeft]);
+
+  useEffect(() => {
+    if (!sequential || !started || submitted || sectionIndex >= readingIndex) return;
+    if (examSeconds - timeLeft >= listeningSeconds) { pauseAudio(); setSectionIndex(readingIndex); setIndex(0); }
+  }, [sequential, started, submitted, sectionIndex, readingIndex, examSeconds, timeLeft, listeningSeconds, pauseAudio]);
 
   useEffect(() => {
     if (mode !== "mock" || !started || submitted) return;
@@ -330,8 +340,8 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
   const previousQuestion = useCallback(() => {
     if (!section) return;
     if (index > 0) goTo(sectionIndex, index - 1);
-    else if (sectionIndex > 0) goTo(sectionIndex - 1, sections[sectionIndex - 1].questions.length - 1);
-  }, [goTo, index, section, sectionIndex, sections]);
+    else if (sectionIndex > firstOpenSection) goTo(sectionIndex - 1, sections[sectionIndex - 1].questions.length - 1);
+  }, [goTo, firstOpenSection, index, section, sectionIndex, sections]);
 
   // Cuộn mượt về đầu câu hỏi mỗi khi chuyển câu
   useEffect(() => {
@@ -438,13 +448,13 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
         </div>
       </header>
 
-      {sections.length > 1 && sections.length <= 2 && <div className="flex flex-wrap gap-2">
+      {mode !== "mock" && sections.length > 1 && sections.length <= 2 && <div className="flex flex-wrap gap-2">
         {sections.map((item, itemIndex) => <button key={itemIndex} onClick={() => goTo(itemIndex, 0)} className={`rounded-xl border px-4 py-2 text-xs font-black transition ${itemIndex === sectionIndex ? "border-sky-400/60 bg-sky-400/10 text-sky-700 dark:text-sky-200" : "border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white"}`}>{item.id === "listening" ? <Headphones className="mr-1.5 inline h-3.5 w-3.5" /> : null}{item.round ? `Kỳ ${item.round}` : item.id === "listening" ? "Nghe" : "Đọc"} ({item.questions.length} câu)</button>)}
       </div>}
 
       {showMap && <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
         <div className="mb-3 flex items-center justify-between"><p className="text-xs font-black text-white">Bản đồ câu hỏi</p><span className="text-[10px] text-slate-500">Đã chọn {Object.keys(answers).length}/{allQuestions.length}</span></div>
-        {sections.map((item, itemIndex) => <div key={itemIndex} className="mb-3 last:mb-0"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">{item.round ? `Kỳ ${item.round} · ${item.year}` : item.id === "listening" ? "Nghe" : "Đọc"}</p><div className="grid grid-cols-8 gap-1.5 sm:grid-cols-10">{item.questions.map((q, qIndex) => <button key={q.no} onClick={() => goTo(itemIndex, qIndex)} className={`h-8 rounded-md border text-[10px] font-bold ${itemIndex === sectionIndex && qIndex === index ? "border-sky-400 bg-sky-400/15 text-sky-200" : answers[`${itemIndex}:${q.no}`] ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border-slate-700 text-slate-500"}`}>{q.no}</button>)}</div></div>)}
+        {sections.map((item, itemIndex) => itemIndex < firstOpenSection ? null : <div key={itemIndex} className="mb-3 last:mb-0"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">{item.round ? `Kỳ ${item.round} · ${item.year}` : item.id === "listening" ? "Nghe" : "Đọc"}</p><div className="grid grid-cols-8 gap-1.5 sm:grid-cols-10">{item.questions.map((q, qIndex) => <button key={q.no} onClick={() => goTo(itemIndex, qIndex)} className={`h-8 rounded-md border text-[10px] font-bold ${itemIndex === sectionIndex && qIndex === index ? "border-sky-400 bg-sky-400/15 text-sky-200" : answers[`${itemIndex}:${q.no}`] ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border-slate-700 text-slate-500"}`}>{q.no}</button>)}</div></div>)}
       </div>}
 
       <section className="rounded-2xl bg-slate-900 p-4 sm:p-6">
