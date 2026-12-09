@@ -126,7 +126,7 @@ export function PublicProfileModule({ profileId }: { profileId: string }) {
     {/* Cùng bộ số liệu với trang hồ sơ cá nhân để xem người khác không bị lệch cách hiểu. */}
     <section className="grid grid-cols-2 divide-x divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900/70 sm:grid-cols-5 sm:divide-y-0">{[ 
       { label: "Thời gian", value: duration(summary.duration_seconds), hint: "", today: `Hôm nay ${todayTime}`, icon: Clock3, color: "text-sky-500" },
-      { label: "Thẻ", value: (summary.cards_learned ?? 0).toLocaleString("vi-VN"), hint: `đã học · ${accuracy}% chính xác`, today: `Hôm nay ${(today?.cards ?? 0).toLocaleString("vi-VN")} lượt ôn`, icon: CheckCircle2, color: "text-emerald-500" },
+      { label: "Thẻ", value: (summary.cards_learned ?? 0).toLocaleString("vi-VN"), hint: `đã học, ${accuracy}% chính xác`, today: `Hôm nay ${(today?.cards ?? 0).toLocaleString("vi-VN")} thẻ`, icon: CheckCircle2, color: "text-emerald-500" },
       { label: "Vốn từ", value: summary.vocab_count.toLocaleString("vi-VN"), hint: "từ đã chín", icon: Library, color: "text-amber-500" },
       { label: "Vốn câu", value: (summary.sentence_count ?? 0).toLocaleString("vi-VN"), hint: "câu mẫu đã chín", icon: MessageSquareText, color: "text-cyan-600" },
       { label: "Trí nhớ", value: retention === null ? "—" : `${retention}%`, hint: "Mục tiêu 90%", icon: Brain, color: "text-rose-500" },
