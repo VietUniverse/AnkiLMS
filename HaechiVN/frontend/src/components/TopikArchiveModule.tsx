@@ -458,11 +458,10 @@ function ExamRunner({ exam, mode, onExit }: { exam: ArchiveExam; mode: Mode; onE
       </div>}
 
       <section className={mode === "mock" ? "flex flex-1 flex-col bg-slate-900 p-4 sm:rounded-t-2xl sm:p-6" : "rounded-2xl bg-slate-900 p-4 sm:p-6"}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div><p className="text-[10px] font-black uppercase tracking-widest text-sky-300">{section.round ? `Câu ${question.no} · Kỳ ${section.round} (${section.year})` : `Câu ${question.no} / ${exam.level === "TOPIK I" ? 70 : 100}`}</p><p className="mt-0.5 text-[10px] text-slate-500">{question.points || 2} điểm</p></div>
-        </div>
+        {/* Một dòng: số câu đậm, điểm nhạt ngay sau. */}
+        <p className="text-xs leading-5"><span className="font-black text-sky-300">{section.round ? `Câu ${question.no}, kỳ ${section.round} (${section.year})` : `Câu ${question.no}/${exam.level === "TOPIK I" ? 70 : 100}`}</span> <span className="text-slate-500">({question.points || 2} điểm)</span></p>
 
-        {section.id === "listening" && section.audio && <div className="mt-4 rounded-xl bg-slate-950/60 p-3" aria-label="Bài nghe">
+        {section.id === "listening" && section.audio && <div className="mt-3 rounded-xl bg-slate-950/60 p-3" aria-label="Bài nghe">
           <div className="flex items-center gap-3">
             {mode === "practice" && <button onClick={togglePracticeAudio} aria-label={isPlaying ? "Tạm dừng" : "Phát"} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white hover:bg-sky-600">{isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</button>}
             <input aria-label="Tiến trình audio" type="range" min={mode === "mock" ? 0 : audioWindow[0]} max={Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1)} step="0.1" value={Math.min(audioTime, Math.max(mode === "mock" ? audioDuration : audioWindow[1] ?? audioDuration, 0.1))} disabled={mode === "mock" || !audioDuration} onChange={(event) => seekPracticeAudio(Number(event.target.value))} className={`h-1.5 min-w-0 flex-1 accent-sky-500 ${mode === "mock" ? "cursor-not-allowed" : "cursor-pointer"}`} />
