@@ -582,7 +582,7 @@ export default function DictionaryPage() {
             )}
           </label>
 
-          <div className="flex gap-0.5 overflow-x-auto rounded-xl bg-stone-100 p-1 [scrollbar-width:none] sm:inline-flex dark:bg-stone-900" role="group" aria-label="Lọc theo cấp TOPIK">
+          <div className="grid grid-cols-4 gap-0.5 rounded-xl bg-stone-100 p-1 sm:inline-flex sm:flex-wrap dark:bg-stone-900" role="group" aria-label="Lọc theo cấp TOPIK">
             {levelFilters.map((item) => {
               const on = level === item.value;
               return (
