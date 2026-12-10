@@ -107,6 +107,151 @@ const SOURCES = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "bang-chu-cai-tieng-han",
+    category: "meo-hoc",
+    title: "Bảng chữ cái tiếng Hàn: 40 chữ Hangul, cách đọc và cách ghép âm",
+    description: "Bảng chữ cái tiếng Hàn đầy đủ: 14 phụ âm, 10 nguyên âm cơ bản, 16 chữ ghép, cách đọc gần với tiếng Việt, cách ghép âm tiết và 7 âm patchim.",
+    date: "2026-12-10",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Bảng chữ cái tiếng Hàn có bao nhiêu chữ?",
+        paragraphs: [
+          "**Bảng chữ cái tiếng Hàn** (Hangul, 한글) hiện dùng **40 chữ**: 24 chữ cơ bản gồm **14 phụ âm** và **10 nguyên âm**, cộng 16 chữ ghép gồm 5 phụ âm đôi và 11 nguyên âm ghép. Chữ được ghép thành từng khối âm tiết, nên học xong bảng chữ cái là đọc được mọi chữ Hàn, dù chưa hiểu nghĩa.",
+          "Hangul do vua Sejong (세종대왕) cho soạn và ban hành năm 1446 với tên **훈민정음** (Huấn dân chính âm). Bản gốc có 28 chữ; 4 chữ đã bỏ, còn 24 chữ cơ bản. Số lượng, thứ tự và tên gọi của các chữ được quy định tại điều 4 của **한글 맞춤법** (chuẩn chính tả tiếng Hàn)."
+        ]
+      },
+      {
+        heading: "14 phụ âm cơ bản đọc thế nào?",
+        paragraphs: [
+          "Phụ âm đứng đầu âm tiết đọc gần như cột \"Đọc gần giống\". ㅇ ở đầu âm tiết không đọc, chỉ giữ chỗ; ở cuối âm tiết thì đọc là \"ng\". Phiên âm Latin theo quy tắc La-tinh hoá của Viện Quốc ngữ Quốc gia Hàn Quốc."
+        ],
+        table: {
+          head: ["Chữ", "Tên gọi", "Phiên âm", "Đọc gần giống"],
+          rows: [
+            ["ㄱ", "기역", "g / k", "giữa \"c\" và \"g\""],
+            ["ㄴ", "니은", "n", "n"],
+            ["ㄷ", "디귿", "d / t", "giữa \"t\" và \"đ\""],
+            ["ㄹ", "리을", "r / l", "giữa \"r\" và \"l\""],
+            ["ㅁ", "미음", "m", "m"],
+            ["ㅂ", "비읍", "b / p", "giữa \"p\" và \"b\""],
+            ["ㅅ", "시옷", "s", "x"],
+            ["ㅇ", "이응", "câm / ng", "đầu âm tiết không đọc, cuối âm tiết là \"ng\""],
+            ["ㅈ", "지읒", "j", "giữa \"ch\" và \"j\""],
+            ["ㅊ", "치읓", "ch", "\"ch\" bật hơi"],
+            ["ㅋ", "키읔", "k", "\"kh\" bật hơi"],
+            ["ㅌ", "티읕", "t", "\"th\""],
+            ["ㅍ", "피읖", "p", "\"p\" bật hơi"],
+            ["ㅎ", "히읗", "h", "h"]
+          ]
+        }
+      },
+      {
+        heading: "10 nguyên âm cơ bản đọc thế nào?",
+        paragraphs: [
+          "Nguyên âm có nét \"gạch kép\" (ㅑ ㅕ ㅛ ㅠ) là bản thêm âm \"y\" phía trước của nguyên âm gạch đơn. Hai chữ người Việt hay nhầm nhất là **ㅓ** (đọc như \"ơ\") và **ㅗ** (đọc như \"ô\")."
+        ],
+        table: {
+          head: ["Chữ", "Phiên âm", "Đọc gần giống", "Ví dụ"],
+          rows: [
+            ["ㅏ", "a", "a", "아 [a]"],
+            ["ㅑ", "ya", "ia", "야 [ya]"],
+            ["ㅓ", "eo", "ơ", "어 [eo]"],
+            ["ㅕ", "yeo", "iơ", "여 [yeo]"],
+            ["ㅗ", "o", "ô", "오 [o]"],
+            ["ㅛ", "yo", "iô", "요 [yo]"],
+            ["ㅜ", "u", "u", "우 [u]"],
+            ["ㅠ", "yu", "iu", "유 [yu]"],
+            ["ㅡ", "eu", "ư", "으 [eu]"],
+            ["ㅣ", "i", "i", "이 [i]"]
+          ]
+        }
+      },
+      {
+        heading: "16 chữ ghép gồm những chữ nào?",
+        paragraphs: [
+          "**Phụ âm đôi** đọc căng, không bật hơi: ㄲ (kk), ㄸ (tt), ㅃ (pp), ㅆ (ss), ㅉ (jj). Tên gọi thêm chữ 쌍 (đôi) phía trước, ví dụ ㄲ là 쌍기역.",
+          "**Nguyên âm ghép** được tạo từ hai nguyên âm cơ bản. Trong tiếng Hàn hiện đại, ㅐ và ㅔ gần như đọc giống nhau, ㅙ ㅚ ㅞ cũng vậy, nên người mới học không cần cố phân biệt khi nghe."
+        ],
+        table: {
+          head: ["Chữ", "Phiên âm", "Đọc gần giống", "Ví dụ"],
+          rows: [
+            ["ㅐ", "ae", "e", "애 [ae]"],
+            ["ㅒ", "yae", "ie", "얘 [yae]"],
+            ["ㅔ", "e", "ê", "에 [e]"],
+            ["ㅖ", "ye", "iê", "예 [ye]"],
+            ["ㅘ", "wa", "oa", "와 [wa]"],
+            ["ㅙ", "wae", "oe", "왜 [wae]"],
+            ["ㅚ", "oe", "uê", "외 [oe]"],
+            ["ㅝ", "wo", "uơ", "워 [wo]"],
+            ["ㅞ", "we", "uê", "웨 [we]"],
+            ["ㅟ", "wi", "uy", "위 [wi]"],
+            ["ㅢ", "ui", "ưi", "의 [ui]"]
+          ]
+        }
+      },
+      {
+        heading: "Ghép chữ thành âm tiết như thế nào?",
+        paragraphs: [
+          "Mỗi âm tiết là một khối vuông gồm **phụ âm đầu + nguyên âm**, có thể thêm **phụ âm cuối** (patchim, 받침) ở dưới. Âm tiết luôn bắt đầu bằng phụ âm; nếu không có âm đầu thì viết ㅇ câm, ví dụ 아 [a].",
+          "Nguyên âm dọc (ㅏ ㅓ ㅣ…) đặt bên phải phụ âm, nguyên âm ngang (ㅗ ㅜ ㅡ…) đặt bên dưới."
+        ],
+        items: [
+          "- ㄱ + ㅏ = **가** [ga]",
+          "- ㄴ + ㅗ = **노** [no]",
+          "- ㅎ + ㅏ + ㄴ = **한** [han]",
+          "- ㄱ + ㅡ + ㄹ = **글** [geul], nên 한글 đọc là [han-geul]"
+        ]
+      },
+      {
+        heading: "Patchim (phụ âm cuối) đọc ra sao?",
+        paragraphs: [
+          "Có nhiều phụ âm đứng được ở cuối âm tiết, nhưng khi đọc chỉ còn **7 âm**: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ. Các patchim khác quy về một trong bảy âm này theo **표준 발음법** (chuẩn phát âm tiếng Hàn)."
+        ],
+        table: {
+          head: ["Âm đọc", "Các patchim đọc thành âm này", "Ví dụ"],
+          rows: [
+            ["ㄱ [k]", "ㄱ ㅋ ㄲ", "부엌 đọc [부억]"],
+            ["ㄴ [n]", "ㄴ", "산 [san]"],
+            ["ㄷ [t]", "ㄷ ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ", "옷 đọc [옫]"],
+            ["ㄹ [l]", "ㄹ", "물 [mul]"],
+            ["ㅁ [m]", "ㅁ", "밤 [bam]"],
+            ["ㅂ [p]", "ㅂ ㅍ", "앞 đọc [압]"],
+            ["ㅇ [ng]", "ㅇ", "강 [gang]"]
+          ]
+        }
+      },
+      {
+        heading: "Học bảng chữ cái tiếng Hàn mất bao lâu?",
+        paragraphs: [
+          "Phần lớn người mới học đọc được Hangul sau vài ngày tới một tuần nếu học mỗi ngày. Phần khó hơn là nghe và phát âm đúng các cặp như ㄱ ㅋ ㄲ, việc này cần luyện thêm vài tuần.",
+          "Cách học nhanh: học theo nhóm thay vì từng chữ, đọc to khi viết, và đọc ngay các từ thật như 한국 [han-guk], 사랑 [sa-rang], 학생 [hak-saeng] thay vì chỉ thuộc bảng."
+        ],
+        items: [
+          "- Ngày 1: 10 nguyên âm cơ bản.",
+          "- Ngày 2: 14 phụ âm cơ bản, ghép thử với ㅏ.",
+          "- Ngày 3: phụ âm đôi và nguyên âm ghép.",
+          "- Ngày 4-5: patchim và đọc từ thật.",
+          "- Từ ngày 6: học từ vựng bằng flashcard để vừa ôn chữ vừa có vốn từ."
+        ]
+      }
+    ],
+    faq: [
+      { q: "Bảng chữ cái tiếng Hàn có bao nhiêu chữ?", a: "Hiện dùng **40 chữ**: 14 phụ âm và 10 nguyên âm cơ bản, cộng 5 phụ âm đôi và 11 nguyên âm ghép." },
+      { q: "Ai tạo ra chữ Hangul?", a: "Vua **Sejong** thời Joseon cho soạn và ban hành năm 1446 với tên 훈민정음 (Huấn dân chính âm)." },
+      { q: "Chữ ㅇ đọc là gì?", a: "Đứng đầu âm tiết thì **không đọc**, chỉ giữ chỗ cho nguyên âm. Đứng cuối âm tiết thì đọc là \"ng\", ví dụ 강 [gang]." },
+      { q: "ㅐ và ㅔ khác nhau thế nào?", a: "Về chữ viết là hai chữ khác nhau, nhưng trong tiếng Hàn hiện đại người Hàn đọc gần như giống nhau. Khi viết thì phải nhớ từ nào dùng chữ nào." },
+      { q: "Có cần học phiên âm Latin không?", a: "Không cần. Phiên âm chỉ giúp những ngày đầu; nên chuyển sang đọc thẳng Hangul càng sớm càng tốt vì phiên âm không thể hiện đúng các âm bật hơi và âm căng." }
+    ],
+    sources: [
+      { title: "한글 맞춤법, điều 4 (Viện Quốc ngữ Quốc gia Hàn Quốc)", url: "https://korean.go.kr/kornorms" },
+      { title: "표준 발음법, điều 8–9: âm patchim (Viện Quốc ngữ Quốc gia Hàn Quốc)", url: "https://korean.go.kr/kornorms" },
+      { title: "Quy tắc La-tinh hoá tiếng Hàn (Viện Quốc ngữ Quốc gia Hàn Quốc)", url: "https://www.korean.go.kr/front_eng/roman/roman_01.do" },
+      { title: "Hangul, Wikipedia", url: "https://en.wikipedia.org/wiki/Hangul" }
+    ],
+    cta: { href: "/explore", label: "Học từ vựng tiếng Hàn" }
+  },
+  {
     slug: "cac-loai-hoc-bong-han-quoc",
     category: "hoc-bong",
     title: "Các loại học bổng du học Hàn Quốc: chính phủ, quỹ doanh nghiệp và học bổng trường",
