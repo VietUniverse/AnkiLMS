@@ -35,6 +35,7 @@ import { ApiClient, UserProfile } from "../lib/apiClient";
 import { useApp } from "../contexts/AppProvider";
 import { AnkiDeck } from "../lib/ankiParser";
 import { loadAdminThthCurriculum } from "../lib/privateLearningContent";
+import { ththBookName } from "../lib/ththBookName";
 
 export interface ClassMember {
   id: string;
@@ -175,10 +176,10 @@ type AssignmentDeckOption = {
 const ASSIGN_BOOK_ORDER = [101, 102, 103, 104, 1, 2, 3, 4, 5, 6, 0];
 
 const ASSIGN_BOOK_LABELS: Record<number, string> = {
-  101: "★ Từ vựng Sơ cấp · Quyển 1 (Admin)",
-  102: "★ Từ vựng Sơ cấp · Quyển 2 (Admin)",
-  103: "★ Từ vựng Sơ cấp · Quyển 3 (Admin)",
-  104: "★ Từ vựng Sơ cấp · Quyển 4 (Admin)",
+  101: "★ Từ vựng Sơ cấp 1 (Admin)",
+  102: "★ Từ vựng Sơ cấp 2 (Admin)",
+  103: "★ Từ vựng Trung cấp 1 (Admin)",
+  104: "★ Từ vựng Trung cấp 2 (Admin)",
   1: "TOPIK 1 · Sơ cấp",
   2: "TOPIK 2 · Sơ cấp",
   3: "TOPIK 3 · Trung cấp",
@@ -531,7 +532,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, o
       if (!byLesson.has(lessonKey)) {
         byLesson.set(lessonKey, {
           id: lessonKey,
-          name: `Từ vựng Sơ cấp ${bookNumber} · ${lessonName} (Trọn bài)`,
+          name: `${ththBookName(bookNumber)} · ${lessonName} (Trọn bài)`,
           book: 100 + bookNumber,
           topic: lessonName,
           difficulty: `Quyển ${bookNumber}`,
@@ -548,7 +549,7 @@ export const ClassroomModule: React.FC<ClassroomModuleProps> = ({ currentUser, o
       // Từng chủ đề con
       subdecks.push({
         id: `thth-sub:${deck.id || deck.name}`,
-        name: `Từ vựng Sơ cấp ${bookNumber} · ${lessonName} · ${subName}`,
+        name: `${ththBookName(bookNumber)} · ${lessonName} · ${subName}`,
         book: 100 + bookNumber,
         topic: subName || lessonName,
         difficulty: lessonName,

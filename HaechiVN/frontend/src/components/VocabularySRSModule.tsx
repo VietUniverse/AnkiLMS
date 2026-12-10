@@ -55,6 +55,7 @@ import type { AssignedDeckClassJson, AssignedDeckItem, AssignmentPayload, DeckTr
 import { SentenceStudyCard } from "./SentenceStudyCard";
 import { sentenceAnswerKey, sentenceAnswers } from "../lib/sentenceCard";
 import { lessonLabel, findNodeById, filterTree, assignmentCardsOf, buildAssignedTree, deckPathOf, stateKeyOf, checkWritingVariantMatch, isCardAWritingCard, cardStateFor, formatNextReview, extractImageSrc, extractAudioSrc, cleanHtmlText, TYPING_PUNCTUATION, stripTypingPunctuation, cleanTextOnly, toSlug, posTone, posOfCard } from "../lib/vocabCards";
+import { ththBookName } from "../lib/ththBookName";
 export type { VocabularyCard, DeckTreeNode } from "../lib/vocabCards";
 
 const DICT_PANEL_WIDTH_KEY = "haechi.dictionaryPanelWidth";
@@ -454,7 +455,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
       const bookId = toSlug(bookTitle);
       rootNodes.push({
         id: bookId,
-        title: bookTitle.replace("Tiếng Hàn Tổng Hợp", "Từ vựng Sơ cấp"),
+        title: ththBookName(Number(bookTitle.match(/\d+/)?.[0] || 1)),
         cards: allBookCards,
         children: lessonNodes,
       });
@@ -581,7 +582,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
         const ththSource = ththRoots.find((node) => node.title === "Tiếng Hàn Tổng Hợp");
         rootNodes.push({
           id: ththSource?.id || "user-thth-root",
-          title: "Từ vựng Sơ cấp",
+          title: "Từ vựng Sơ cấp và Trung cấp",
           cards: ththRoot.cards,
           children: [
             ...(ththSource?.children || []),
