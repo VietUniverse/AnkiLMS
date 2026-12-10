@@ -157,10 +157,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     if (action === "create_thth_class") {
       const bookNumber = Number(body.bookNumber || 1);
       if (![1, 2, 3, 4].includes(bookNumber)) return errorResponse("Chọn Quyển 1, 2, 3 hoặc 4.");
-      const customName = typeof body.name === "string" && body.name.trim() ? body.name.trim() : `Lớp Tiếng Hàn Tổng Hợp - Quyển ${bookNumber}`;
+      const customName = typeof body.name === "string" && body.name.trim() ? body.name.trim() : `Lớp Từ vựng Sơ cấp ${bookNumber}`;
       const customDesc = typeof body.description === "string" && body.description.trim()
         ? body.description.trim()
-        : `Lớp học chính thức giáo trình Tiếng Hàn Tổng Hợp Quyển ${bookNumber} (kèm âm thanh bản xứ và hình ảnh gốc).`;
+        : `Lớp học bộ Từ vựng Sơ cấp ${bookNumber} (kèm âm thanh bản xứ và hình ảnh).`;
       const autoAssignLessons = body.autoAssignLessons !== false;
 
       const classId = `cls_${crypto.randomUUID()}`;
@@ -279,11 +279,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
           audio_word: c.audio_word || "",
           audio_meaning: c.audio_meaning || "",
           audio_example: c.audio_example || "",
-          deckName: c.deckName || matchedDecks[0]?.name || `Tiếng Hàn Tổng Hợp ${bookNumber}`,
+          deckName: c.deckName || matchedDecks[0]?.name || `Từ vựng Sơ cấp ${bookNumber}`,
         };
       });
 
-      const title = customTitle || (deckId ? matchedDecks[0]?.name.replaceAll("::", " · ") : lessonPrefix ? `Tiếng Hàn Tổng Hợp ${bookNumber} · ${lessonPrefix}` : `Tiếng Hàn Tổng Hợp · Quyển ${bookNumber}`);
+      const title = customTitle || (deckId ? matchedDecks[0]?.name.replaceAll("::", " · ") : lessonPrefix ? `Từ vựng Sơ cấp ${bookNumber} · ${lessonPrefix}` : `Tiếng Hàn Tổng Hợp · Quyển ${bookNumber}`);
       const asgId = `asg_${crypto.randomUUID().replace(/-/g, "")}`;
       await env.DB.prepare(
         "INSERT INTO class_assignments (id, class_id, title, deck_name, due_date, created_by, deck_json, total_cards) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",

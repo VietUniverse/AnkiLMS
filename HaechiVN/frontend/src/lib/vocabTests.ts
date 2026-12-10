@@ -46,10 +46,10 @@ export const SEOUL_1A_TEST: VocabTestDef = {
 export const THTH_1_TEST: VocabTestDef = {
   slug: "thth-1",
   resultKey: "haechivn_thth1_result",
-  shortName: "Tiếng Hàn Tổng Hợp 1",
-  hubDescription: "Bạn đã pass quyển 1 chưa? Lấy từ 15 bài của Tiếng Hàn Tổng Hợp 1.",
-  title: "Bạn đã pass Tiếng Hàn Tổng Hợp 1 chưa?",
-  sourceName: "Tiếng Hàn Tổng Hợp quyển 1 (bài 1–15)",
+  shortName: "Từ vựng Sơ cấp 1",
+  hubDescription: "Bạn đã pass quyển 1 chưa? Lấy từ 15 bài của bộ Từ vựng Sơ cấp 1.",
+  title: "Bạn đã pass Từ vựng Sơ cấp 1 chưa?",
+  sourceName: "Từ vựng Sơ cấp 1 (bài 1–15)",
   minutes: 9,
   dataUrl: "/api/learning-data?name=thth-1.json",
   toCards: (json) => (json as [number, string, string][]).map(([lesson, korean, vietnamese]) => ({
@@ -62,10 +62,10 @@ export const THTH_1_TEST: VocabTestDef = {
   verdicts: {
     pass: { title: "Bạn đã pass quyển 1", text: "Bạn nắm vững từ vựng quyển 1. Có thể học tiếp quyển 2." },
     almost: { title: "Gần đạt", text: "Bạn biết phần lớn từ vựng quyển 1. Ôn lại các bài còn yếu rồi làm lại." },
-    fail: { title: "Chưa đạt", text: "Hãy học Tiếng Hàn Tổng Hợp 1 trước, rồi quay lại làm bài này." },
+    fail: { title: "Chưa đạt", text: "Hãy học Từ vựng Sơ cấp 1 trước, rồi quay lại làm bài này." },
   },
   passCta: { href: "/flashcards", label: "Học tiếp quyển 2" },
-  failCta: { href: "/flashcards", label: "Học Tiếng Hàn Tổng Hợp 1" },
+  failCta: { href: "/flashcards", label: "Học Từ vựng Sơ cấp 1" },
 };
 
 export const VOCAB_TESTS = [SEOUL_1A_TEST, THTH_1_TEST];

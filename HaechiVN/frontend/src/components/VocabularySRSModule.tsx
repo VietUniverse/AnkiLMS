@@ -454,7 +454,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
       const bookId = toSlug(bookTitle);
       rootNodes.push({
         id: bookId,
-        title: bookTitle,
+        title: bookTitle.replace("Tiếng Hàn Tổng Hợp", "Từ vựng Sơ cấp"),
         cards: allBookCards,
         children: lessonNodes,
       });
@@ -581,7 +581,7 @@ export const VocabularySRSModule: React.FC<VocabularySRSModuleProps> = ({ userDe
         const ththSource = ththRoots.find((node) => node.title === "Tiếng Hàn Tổng Hợp");
         rootNodes.push({
           id: ththSource?.id || "user-thth-root",
-          title: "Tiếng Hàn Tổng Hợp",
+          title: "Từ vựng Sơ cấp",
           cards: ththRoot.cards,
           children: [
             ...(ththSource?.children || []),
