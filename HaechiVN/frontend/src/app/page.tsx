@@ -124,22 +124,22 @@ export default function Home() {
         )}
 
         {showPlacementPrompt && (
-          <section className="relative overflow-hidden rounded-3xl border border-sky-300/25 bg-gradient-to-r from-sky-950 via-indigo-950 to-violet-950 p-5 text-white shadow-lg sm:p-7" aria-labelledby="placement-prompt-title">
-            <button type="button" onClick={dismissPlacementPrompt} aria-label="Để sau" title="Để sau" className="absolute right-3 top-3 rounded-lg p-2 text-slate-300 transition hover:bg-white/10 hover:text-white">
+          <section className="relative rounded-2xl border border-sky-200 bg-sky-50 p-5 text-stone-900 sm:p-7 dark:border-sky-900 dark:bg-sky-950/60 dark:text-stone-100" aria-labelledby="placement-prompt-title">
+            <button type="button" onClick={dismissPlacementPrompt} aria-label="Để sau" title="Để sau" className="absolute right-3 top-3 rounded-lg p-2 text-stone-500 transition hover:bg-sky-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-stone-100">
               <X className="h-4 w-4" />
             </button>
             <div className="flex flex-col gap-5 pr-7 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-400/15 text-sky-200"><ClipboardCheck className="h-6 w-6" /></div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300"><ClipboardCheck className="h-6 w-6" /></div>
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-200">Bắt đầu đúng trình độ</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-700 dark:text-sky-300">Bắt đầu đúng trình độ</p>
                   <h2 id="placement-prompt-title" className="mt-1 text-lg font-black sm:text-xl">Làm bài kiểm tra đầu vào tiếng Hàn</h2>
-                  <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-200 sm:text-sm">Trả lời một bài đánh giá ngắn để xem mức TOPIK phù hợp và nhận gợi ý bộ thẻ, lộ trình học theo mục tiêu của bạn.</p>
+                  <p className="mt-1 max-w-2xl text-xs leading-5 text-stone-600 sm:text-sm dark:text-stone-300">Trả lời một bài đánh giá ngắn để xem mức TOPIK phù hợp và nhận gợi ý bộ thẻ, lộ trình học theo mục tiêu của bạn.</p>
                 </div>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2 sm:pr-2">
-                <Link href="/placement-test" className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-3 text-xs font-black text-white transition hover:bg-sky-400">Kiểm tra trình độ <ArrowRight className="h-4 w-4" /></Link>
-                <button type="button" onClick={dismissPlacementPrompt} className="rounded-xl border border-white/15 px-4 py-3 text-xs font-bold text-slate-200 transition hover:bg-white/10">Để sau</button>
+                <Link href="/placement-test" className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-3 text-xs font-black text-white transition hover:bg-sky-700">Kiểm tra trình độ <ArrowRight className="h-4 w-4" /></Link>
+                <button type="button" onClick={dismissPlacementPrompt} className="rounded-xl bg-sky-100 px-4 py-3 text-xs font-bold text-sky-800 transition hover:bg-sky-200 dark:bg-white/10 dark:text-stone-200 dark:hover:bg-white/15">Để sau</button>
               </div>
             </div>
           </section>

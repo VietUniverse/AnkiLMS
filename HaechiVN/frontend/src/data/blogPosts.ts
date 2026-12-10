@@ -107,6 +107,106 @@ const SOURCES = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "de-thi-topik-1-co-dap-an",
+    category: "ky-thi",
+    title: "Đề thi TOPIK 1 có đáp án: 12 kỳ đề, 16 dạng câu và cách luyện",
+    description: "Đề thi TOPIK 1 có đáp án từ kỳ 35 đến kỳ 102, cấu trúc 70 câu chia thành 16 dạng câu Nghe và Đọc, và cách luyện đề để đạt 140 điểm cấp 2.",
+    date: "2026-12-10",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Đề thi TOPIK 1 có đáp án lấy ở đâu?",
+        paragraphs: [
+          "**Đề thi TOPIK 1 có đáp án** chính thức do NIIED công bố trên **topik.go.kr**, mục đề thi các kỳ trước. Hiện có **12 kỳ đề** theo cấu trúc mới, từ **kỳ 35 (2014)** đến **kỳ 102 (2025)**, mỗi kỳ gồm 70 câu TOPIK I kèm đáp án và file nghe. Cả 12 kỳ đều làm được trực tiếp trên HaechiVN, có chấm điểm.",
+          "Từ kỳ 35, khung đề TOPIK I không đổi, nên đề cũ vẫn sát với kỳ thi sắp tới."
+        ],
+        table: {
+          head: ["Kỳ thi", "Năm"],
+          rows: [
+            ["Kỳ 102", "2025"],
+            ["Kỳ 96", "2024"],
+            ["Kỳ 91", "2023"],
+            ["Kỳ 83", "2022"],
+            ["Kỳ 64", "2019"],
+            ["Kỳ 60", "2018"],
+            ["Kỳ 52", "2017"],
+            ["Kỳ 47", "2016"],
+            ["Kỳ 41", "2015"],
+            ["Kỳ 35, 36, 37", "2014"]
+          ]
+        }
+      },
+      {
+        heading: "Đề Nghe TOPIK 1 có những dạng câu nào?",
+        paragraphs: [
+          "30 câu Nghe đi từ câu ngắn tới đoạn hội thoại dài. Câu ở đầu đề dễ lấy điểm nhất, nên đừng bỏ sót."
+        ],
+        table: {
+          head: ["Câu", "Dạng câu"],
+          rows: [
+            ["1–4", "Chọn câu trả lời phù hợp"],
+            ["5–6", "Chọn câu nói tiếp theo"],
+            ["7–10", "Nơi đang diễn ra hội thoại"],
+            ["11–14", "Hội thoại đang nói về gì"],
+            ["15–16", "Chọn tranh đúng"],
+            ["17–21", "Nội dung giống bài nghe"],
+            ["22–24", "Ý chính của người nói"],
+            ["25–30", "Nghe đoạn dài, trả lời 2 câu"]
+          ]
+        }
+      },
+      {
+        heading: "Đề Đọc TOPIK 1 có những dạng câu nào?",
+        paragraphs: [
+          "40 câu Đọc có 60 phút, trung bình 1,5 phút mỗi câu. Câu 59–70 dài nhất, nên làm nhanh phần đầu để dư thời gian cho cuối đề."
+        ],
+        table: {
+          head: ["Câu", "Dạng câu"],
+          rows: [
+            ["31–33", "Câu văn nói về chủ đề gì"],
+            ["34–39", "Điền từ vào chỗ trống"],
+            ["40–42", "Chọn ý không đúng (thông báo, biển)"],
+            ["43–45", "Nội dung giống đoạn văn"],
+            ["46–48", "Ý chính của đoạn văn"],
+            ["49–56", "Đọc đoạn văn, trả lời 2 câu"],
+            ["57–58", "Sắp xếp câu theo thứ tự"],
+            ["59–70", "Đọc đoạn dài, trả lời câu hỏi"]
+          ]
+        }
+      },
+      {
+        heading: "Luyện đề TOPIK 1 thế nào cho hiệu quả?",
+        paragraphs: [
+          "Làm đề đủ giờ cho biết bạn đang ở cấp nào; luyện theo dạng câu cho biết bạn yếu ở đâu. Nên kết hợp cả hai."
+        ],
+        items: [
+          "- Làm một đề **đủ 100 phút**, không dừng, để có điểm xuất phát.",
+          "- Cộng điểm: **80** là cấp 1, **140** là cấp 2.",
+          "- Xem dạng câu sai nhiều nhất, luyện riêng dạng đó qua nhiều kỳ đề.",
+          "- Chép **từ vựng sai** vào flashcard và ôn mỗi ngày.",
+          "- Mỗi tuần 1–2 đề đủ giờ; hai tuần cuối trước kỳ thi chỉ làm đề và ôn từ sai."
+        ]
+      },
+      {
+        heading: "Làm đề TOPIK 1 mấy lần thì đủ?",
+        paragraphs: [
+          "Không có con số chung. Mốc thực tế là khi bạn đạt trên 140 điểm ở ba đề liên tiếp chưa làm bao giờ. 12 kỳ đề là đủ cho khoảng ba tháng luyện nếu làm mỗi tuần một đề và dành phần còn lại để ôn từ sai."
+        ]
+      }
+    ],
+    faq: [
+      { q: "Tải đề thi TOPIK 1 có đáp án ở đâu?", a: "Đề chính thức kèm đáp án và file nghe có trên **topik.go.kr** (mục 기출문제). Trên HaechiVN bạn làm được trực tiếp 12 kỳ, từ kỳ 35 đến kỳ 102, có chấm điểm." },
+      { q: "Đề TOPIK 1 có bao nhiêu câu?", a: "**70 câu**: Nghe 30 câu (câu 1–30) và Đọc 40 câu (câu 31–70), tất cả trắc nghiệm." },
+      { q: "Đề TOPIK cũ còn dùng để luyện được không?", a: "Được. Từ kỳ 35 (2014), khung đề TOPIK I giữ nguyên số câu và các dạng câu." },
+      { q: "Làm đề được bao nhiêu điểm thì đạt cấp 2?", a: "Từ **140/200** điểm trở lên là cấp 2; từ 80 đến 139 là cấp 1." }
+    ],
+    sources: [
+      { title: "TOPIK 기출문제 (đề thi các kỳ trước) - topik.go.kr", url: "https://www.topik.go.kr/TWSTDY/TWSTDY0090.do" },
+      SOURCES.topik
+    ],
+    cta: { href: "/topik/archive", label: "Làm đề TOPIK I" }
+  },
+  {
     slug: "topik-1-la-gi",
     category: "ky-thi",
     title: "TOPIK 1 là gì? Cấu trúc đề, thang điểm và cách đạt cấp 2",

@@ -12,9 +12,9 @@ Mọi bài theo skill `haechivn-blog`. Kiểm chung cho từng bài:
 - [x] Kiểm chung, commit.
 
 ## Task 2: Đề thi TOPIK 1 có đáp án (S)
-- [ ] Đối chiếu kỳ đề TOPIK I có sẵn trên `/topik/archive` (danh sách kỳ, có đáp án hay không).
-- [ ] Viết bài `de-thi-topik-1-co-dap-an`: dạng câu hỏi từng phần, cách luyện đề, bảng các kỳ có trên HaechiVN.
-- [ ] Không chép đề; kiểm chung, commit.
+- [x] Đối chiếu kỳ đề TOPIK I có sẵn trên `/topik/archive` (danh sách kỳ, có đáp án hay không).
+- [x] Viết bài `de-thi-topik-1-co-dap-an`: dạng câu hỏi từng phần, cách luyện đề, bảng các kỳ có trên HaechiVN.
+- [x] Không chép đề; kiểm chung, commit.
 
 ## Checkpoint A (sau Task 1–2)
 - [ ] `npm run build` sinh đủ hai trang mới.
