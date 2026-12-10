@@ -134,13 +134,13 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Tuần đầu học bảng chữ cái thế nào cho nhanh?",
         paragraphs: [
           "Học theo nhóm chứ không học thứ tự từ điển: nguyên âm đứng (ㅏ ㅓ ㅣ) trước, nguyên âm nằm (ㅗ ㅜ ㅡ) sau, rồi phụ âm thường, phụ âm bật hơi, phụ âm căng. Mỗi ngày viết tay vài dòng và đọc to.",
-          "Xem chi tiết từng chữ và cách đọc trong bài \"Bảng chữ cái tiếng Hàn\" trên blog."
+          "Xem chi tiết từng chữ và cách đọc trong bài [bảng chữ cái tiếng Hàn](/blog/bang-chu-cai-tieng-han), và lỗi phát âm người Việt hay mắc trong bài [phát âm tiếng Hàn cơ bản](/blog/phat-am-tieng-han-co-ban)."
         ]
       },
       {
         heading: "Mỗi ngày nên học bao nhiêu từ vựng?",
         paragraphs: [
-          "Với người mới, **10–15 từ mới mỗi ngày** là vừa. Quan trọng hơn con số là ôn đúng lúc sắp quên: dùng flashcard có lịch ôn ngắt quãng, mỗi ngày ôn hết thẻ đến hạn rồi mới học từ mới.",
+          "Với người mới, **10–15 từ mới mỗi ngày** là vừa. Quan trọng hơn con số là ôn đúng lúc sắp quên: dùng flashcard có lịch ôn ngắt quãng ([Anki](/blog/hoc-tieng-han-bang-anki) hoặc [app học tiếng Hàn khác](/blog/app-hoc-tieng-han)), mỗi ngày ôn hết thẻ đến hạn rồi mới học từ mới.",
           "Chọn từ theo chủ đề gần mình trước: số đếm, gia đình, đồ ăn, nơi chốn, thời gian. Từ nào cũng học kèm một câu ví dụ ngắn để nhớ cách dùng."
         ]
       },
@@ -158,7 +158,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Sau 30 ngày học tiếp gì?",
         paragraphs: [
-          "Giữ nhịp 15 từ mỗi ngày và thêm 2–3 cấu trúc ngữ pháp mỗi tuần. Khoảng tháng thứ ba, làm thử một đề TOPIK I để biết mình đang ở đâu. Các bài \"Ngữ pháp tiếng Hàn sơ cấp\", \"Tiểu từ tiếng Hàn\" và \"TOPIK 1 là gì\" trên blog là bước tiếp theo."
+          "Giữ nhịp 15 từ mỗi ngày và thêm 2–3 cấu trúc ngữ pháp mỗi tuần. Khoảng tháng thứ ba, làm thử một [đề TOPIK I](/blog/de-thi-topik-1-co-dap-an) để biết mình đang ở đâu. Các bài [ngữ pháp tiếng Hàn sơ cấp](/blog/ngu-phap-tieng-han-so-cap), [tiểu từ tiếng Hàn](/blog/tieu-tu-tieng-han) và [TOPIK 1 là gì](/blog/topik-1-la-gi) là bước tiếp theo."
         ]
       }
     ],
@@ -207,13 +207,13 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Người mới nên dùng app nào?",
         paragraphs: [
-          "Tháng đầu, chọn một nguồn bài học (Duolingo hoặc Talk To Me In Korean) để đi theo lộ trình, cộng một app flashcard để giữ từ. Khi bắt đầu đọc đoạn văn, thêm Từ điển Naver. Papago chỉ để hiểu nhanh một câu dài, đừng dùng để viết bài thay mình."
+          "Tháng đầu, theo [lộ trình 30 ngày cho người mới](/blog/hoc-tieng-han-cho-nguoi-moi-bat-dau), chọn một nguồn bài học (Duolingo hoặc Talk To Me In Korean) để đi theo lộ trình, cộng một app flashcard để giữ từ. Khi bắt đầu đọc đoạn văn, thêm Từ điển Naver. Papago chỉ để hiểu nhanh một câu dài, đừng dùng để viết bài thay mình."
         ]
       },
       {
         heading: "Ôn thi TOPIK thì dùng app nào?",
         paragraphs: [
-          "Ôn TOPIK cần hai thứ: từ vựng theo cấp và làm đề. Anki có nhiều bộ thẻ TOPIK do người dùng chia sẻ, chất lượng không đều. HaechiVN có từ vựng chia theo cấp, kèm đề TOPIK các kỳ đã công bố để làm có chấm điểm. Xem thêm bài \"Học tiếng Hàn bằng Anki\" nếu bạn chọn Anki."
+          "Ôn TOPIK cần hai thứ: từ vựng theo cấp và làm đề. Anki có nhiều bộ thẻ TOPIK do người dùng chia sẻ, chất lượng không đều. HaechiVN có từ vựng chia theo cấp, kèm [đề TOPIK các kỳ đã công bố](/blog/tong-hop-de-thi-topik-cac-ky) để làm có chấm điểm. Xem thêm bài [học tiếng Hàn bằng Anki](/blog/hoc-tieng-han-bang-anki) nếu bạn chọn Anki."
         ]
       },
       {
@@ -253,7 +253,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Ngữ pháp tiếng Hàn sơ cấp gồm những gì?",
         paragraphs: [
-          "**Ngữ pháp tiếng Hàn sơ cấp** xoay quanh ba nhóm: **tiểu từ** gắn sau danh từ (은/는, 이/가, 을/를, 에, 에서), **đuôi câu** chia thì và mức lịch sự (-아요/어요, -습니다, -았/었어요), và **cấu trúc nối câu** (-고, -지만, -아서/어서). Nắm 30 cấu trúc dưới đây là đủ nền cho TOPIK I.",
+          "**Ngữ pháp tiếng Hàn sơ cấp** xoay quanh ba nhóm: **tiểu từ** gắn sau danh từ (은/는, 이/가, 을/를, 에, 에서), **đuôi câu** chia thì và mức lịch sự (-아요/어요, -습니다, -았/었어요), và **cấu trúc nối câu** (-고, -지만, -아서/어서). Nắm 30 cấu trúc dưới đây là đủ nền cho [TOPIK I](/blog/topik-1-la-gi).",
           "Câu tiếng Hàn theo thứ tự chủ ngữ, tân ngữ, động từ; động từ luôn đứng cuối câu."
         ]
       },
@@ -326,7 +326,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Học ngữ pháp sơ cấp theo thứ tự nào?",
         paragraphs: [
-          "Đi theo thứ tự các bảng trên: tiểu từ và 이에요/예요 trước, rồi đuôi -아요/어요, thì quá khứ, phủ định, cuối cùng là nối câu. Mỗi cấu trúc tự đặt 3 câu về chính mình. Phân biệt 은/는 và 이/가 khó nhất với người Việt; xem bài \"Tiểu từ tiếng Hàn\" và \"Kính ngữ tiếng Hàn\" trên blog để học sâu hơn."
+          "Đi theo thứ tự các bảng trên: tiểu từ và 이에요/예요 trước, rồi đuôi -아요/어요, thì quá khứ, phủ định, cuối cùng là nối câu. Mỗi cấu trúc tự đặt 3 câu về chính mình. Phân biệt 은/는 và 이/가 khó nhất với người Việt; xem bài [tiểu từ tiếng Hàn](/blog/tieu-tu-tieng-han) và [kính ngữ tiếng Hàn](/blog/kinh-ngu-tieng-han) để học sâu hơn. Đếm đồ vật, người thì xem [lượng từ tiếng Hàn](/blog/luong-tu-tieng-han)."
         ]
       }
     ],
@@ -375,22 +375,22 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Học phí du học Hàn Quốc bao nhiêu?",
         paragraphs: [
-          "Hệ học tiếng: một kỳ 10 tuần ở các trường lớn tại Seoul giá 1,78–1,96 triệu won, một năm 4 kỳ. Trường ở tỉnh rẻ hơn khoảng 300.000–500.000 won mỗi kỳ.",
-          "Hệ đại học: trường tư thục thu 3,8–8,2 triệu won mỗi học kỳ tuỳ ngành, ngành kỹ thuật và nghệ thuật cao hơn ngành xã hội. Trường công lập như SNU trung bình khoảng 6 triệu won một năm. Chi tiết trong bài \"Học phí đại học Hàn Quốc\" trên blog."
+          "Hệ học tiếng ([visa D-4-1](/blog/visa-d4-1-hoc-tieng-han)): một kỳ 10 tuần ở các trường lớn tại Seoul giá 1,78–1,96 triệu won, một năm 4 kỳ. Trường ở tỉnh rẻ hơn khoảng 300.000–500.000 won mỗi kỳ.",
+          "Hệ đại học: trường tư thục thu 3,8–8,2 triệu won mỗi học kỳ tuỳ ngành, ngành kỹ thuật và nghệ thuật cao hơn ngành xã hội. Trường công lập như SNU trung bình khoảng 6 triệu won một năm. Chi tiết trong bài [học phí đại học Hàn Quốc](/blog/hoc-phi-dai-hoc-han-quoc)."
         ]
       },
       {
         heading: "Tiền sống ở Seoul và ở tỉnh chênh bao nhiêu?",
         paragraphs: [
-          "Chênh lệch chủ yếu nằm ở **tiền nhà**. Phòng một người quanh các trường lớn ở Seoul khoảng 700.000 won mỗi tháng gồm phí quản lý, kèm tiền cọc khoảng 10 triệu won. Cùng lối sống, Daejeon rẻ hơn Seoul khoảng 250.000 won mỗi tháng, tức khoảng 3 triệu won một năm. Ăn uống và đi lại gần như ngang nhau.",
-          "Ở ký túc xá trường năm đầu là cách giảm chi phí rõ nhất, và không cần tiền cọc lớn."
+          "Chênh lệch chủ yếu nằm ở **tiền nhà**. Phòng một người quanh các trường lớn ở Seoul khoảng 700.000 won mỗi tháng gồm phí quản lý, kèm tiền cọc khoảng 10 triệu won. Cùng lối sống, [Daejeon rẻ hơn Seoul](/blog/chi-phi-sinh-hoat-seoul-va-tinh) khoảng 250.000 won mỗi tháng, tức khoảng 3 triệu won một năm. Ăn uống và đi lại gần như ngang nhau.",
+          "Ở [ký túc xá trường](/blog/ky-tuc-xa-dai-hoc-han-quoc) năm đầu là cách giảm chi phí rõ nhất, và không cần tiền cọc lớn."
         ]
       },
       {
         heading: "Bảo hiểm và chứng minh tài chính tính thế nào?",
         paragraphs: [
-          "Năm 2026, du học sinh D-2 và D-4 đóng bảo hiểm y tế NHIS **79.320 won mỗi tháng**, khoảng 0,95 triệu won một năm.",
-          "Chứng minh tài chính là số dư phải có khi xin visa, không phải khoản tiêu: **20 triệu won** cho hệ đại học ở vùng thủ đô, 16 triệu won ở tỉnh; hệ học tiếng là 10 triệu và 8 triệu won. Xem bài \"Chứng minh tài chính du học Hàn\" để biết cách chuẩn bị sổ."
+          "Năm 2026, du học sinh D-2 và D-4 đóng bảo hiểm y tế NHIS **79.320 won mỗi tháng**, khoảng 0,95 triệu won một năm. Cách tính và giảm trừ xem ở bài [mức đóng NHIS cho sinh viên](/blog/muc-dong-bao-hiem-y-te-nhis-sinh-vien).",
+          "Chứng minh tài chính là số dư phải có khi xin visa, không phải khoản tiêu: **20 triệu won** cho hệ đại học ở vùng thủ đô, 16 triệu won ở tỉnh; hệ học tiếng là 10 triệu và 8 triệu won. Xem bài [chứng minh tài chính du học Hàn](/blog/chung-minh-tai-chinh-du-hoc-han) để biết cách chuẩn bị sổ."
         ]
       },
       {
@@ -399,8 +399,8 @@ export const BLOG_POSTS: BlogPost[] = [
         items: [
           "- Chọn trường ở tỉnh: học phí và tiền nhà đều thấp hơn.",
           "- Ở ký túc xá năm đầu, tự nấu ăn phần lớn bữa.",
-          "- Xin học bổng của trường; nhiều trường giảm học phí theo điểm TOPIK.",
-          "- Thi TOPIK sớm: có cấp cao hơn thì dễ xin học bổng và có thể rút ngắn thời gian học tiếng.",
+          "- Xin học bổng của trường ([các loại học bổng Hàn Quốc](/blog/cac-loai-hoc-bong-han-quoc)); nhiều trường giảm học phí theo điểm TOPIK.",
+          "- Thi [TOPIK](/blog/topik-1-la-gi) sớm: có cấp cao hơn thì dễ xin học bổng và có thể rút ngắn thời gian học tiếng.",
           "- Làm thêm đúng giờ cho phép của visa, coi đó là khoản phụ, không dựa vào để trả học phí."
         ]
       }
@@ -434,7 +434,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Đề thi TOPIK 1 có đáp án lấy ở đâu?",
         paragraphs: [
           "**Đề thi TOPIK 1 có đáp án** chính thức do NIIED công bố trên **topik.go.kr**, mục đề thi các kỳ trước. Hiện có **12 kỳ đề** theo cấu trúc mới, từ **kỳ 35 (2014)** đến **kỳ 102 (2025)**, mỗi kỳ gồm 70 câu TOPIK I kèm đáp án và file nghe. Cả 12 kỳ đều làm được trực tiếp trên HaechiVN, có chấm điểm.",
-          "Từ kỳ 35, khung đề TOPIK I không đổi, nên đề cũ vẫn sát với kỳ thi sắp tới."
+          "Từ kỳ 35, khung đề TOPIK I không đổi, nên đề cũ vẫn sát với kỳ thi sắp tới. Đề TOPIK II xem ở bài [tổng hợp đề thi TOPIK các kỳ](/blog/tong-hop-de-thi-topik-cac-ky); cấu trúc và thang điểm TOPIK I xem ở bài [TOPIK 1 là gì](/blog/topik-1-la-gi)."
         ],
         table: {
           head: ["Kỳ thi", "Năm"],
@@ -499,14 +499,14 @@ export const BLOG_POSTS: BlogPost[] = [
           "- Làm một đề **đủ 100 phút**, không dừng, để có điểm xuất phát.",
           "- Cộng điểm: **80** là cấp 1, **140** là cấp 2.",
           "- Xem dạng câu sai nhiều nhất, luyện riêng dạng đó qua nhiều kỳ đề.",
-          "- Chép **từ vựng sai** vào flashcard và ôn mỗi ngày.",
+          "- Chép **từ vựng sai** vào flashcard và ôn mỗi ngày; đối chiếu với [từ vựng TOPIK theo cấp](/blog/topik-tu-vung-theo-cap).",
           "- Mỗi tuần 1–2 đề đủ giờ; hai tuần cuối trước kỳ thi chỉ làm đề và ôn từ sai."
         ]
       },
       {
         heading: "Làm đề TOPIK 1 mấy lần thì đủ?",
         paragraphs: [
-          "Không có con số chung. Mốc thực tế là khi bạn đạt trên 140 điểm ở ba đề liên tiếp chưa làm bao giờ. 12 kỳ đề là đủ cho khoảng ba tháng luyện nếu làm mỗi tuần một đề và dành phần còn lại để ôn từ sai."
+          "Không có con số chung. Mốc thực tế là khi bạn đạt trên 140 điểm ở ba đề liên tiếp chưa làm bao giờ. 12 kỳ đề là đủ cho khoảng ba tháng luyện nếu làm mỗi tuần một đề và dành phần còn lại để ôn từ sai. Ngày thi các kỳ tới xem ở bài [lịch thi TOPIK 2027](/blog/lich-thi-topik-2027)."
         ]
       }
     ],
@@ -574,24 +574,24 @@ export const BLOG_POSTS: BlogPost[] = [
         items: [
           "- Nghe: tập trung vào **từ vựng đời sống** (địa điểm, thời gian, mua bán, gia đình).",
           "- Đọc: học **tiểu từ và đuôi câu** cơ bản vì câu điền chỗ trống hỏi trực tiếp.",
-          "- Cả hai: luyện bằng **đề các kỳ đã công bố** trên topik.go.kr hoặc phần thi thử của HaechiVN."
+          "- Cả hai: luyện bằng [đề thi TOPIK 1 các kỳ đã công bố](/blog/de-thi-topik-1-co-dap-an), có đáp án."
         ]
       },
       {
         heading: "Cần bao nhiêu từ vựng để đạt TOPIK 1?",
         paragraphs: [
-          "Theo **Khung giáo trình chuẩn tiếng Hàn quốc tế** của Viện Ngôn ngữ Quốc gia Hàn Quốc, cấp 1 có **735 từ**, cấp 2 thêm **1.100 từ**, cộng dồn khoảng **1.835 từ**. Đây là con số tham chiếu, đề thi không giới hạn trong danh sách này.",
+          "Theo **Khung giáo trình chuẩn tiếng Hàn quốc tế** của Viện Ngôn ngữ Quốc gia Hàn Quốc, cấp 1 có **735 từ**, cấp 2 thêm **1.100 từ**, cộng dồn khoảng **1.835 từ**. Đây là con số tham chiếu, đề thi không giới hạn trong danh sách này. Danh sách theo từng cấp có trong bài [từ vựng TOPIK theo cấp](/blog/topik-tu-vung-theo-cap).",
           "Học 15 từ mới mỗi ngày bằng flashcard ôn tập ngắt quãng thì khoảng 4 tháng là đủ vốn từ cho cấp 2."
         ]
       },
       {
         heading: "Ôn TOPIK 1 thế nào để đạt cấp 2?",
         paragraphs: [
-          "Lộ trình dưới đây dành cho người đã đọc được bảng chữ cái Hangul. Nếu chưa, hãy học bảng chữ cái trước, thường mất khoảng một tuần."
+          "Lộ trình dưới đây dành cho người đã đọc được bảng chữ cái Hangul. Nếu chưa, hãy học [bảng chữ cái tiếng Hàn](/blog/bang-chu-cai-tieng-han) trước, thường mất khoảng một tuần."
         ],
         items: [
           "- Tháng 1–2: 900 từ đầu, tiểu từ 은/는, 이/가, 을/를, đuôi câu -아요/어요, -습니다.",
-          "- Tháng 3: thêm 900 từ, ngữ pháp thì quá khứ, tương lai, -고 싶다, -(으)ㄹ 수 있다.",
+          "- Tháng 3: thêm 900 từ, ngữ pháp thì quá khứ, tương lai, -고 싶다, -(으)ㄹ 수 있다 (xem [ngữ pháp tiếng Hàn sơ cấp](/blog/ngu-phap-tieng-han-so-cap)).",
           "- Tháng 4: mỗi tuần làm 1–2 đề đủ giờ, ghi lại từ sai vào flashcard.",
           "- Hai tuần cuối: chỉ làm đề và ôn từ sai, không học thêm ngữ pháp mới."
         ]
@@ -599,7 +599,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "TOPIK 1 khác TOPIK 2 thế nào?",
         paragraphs: [
-          "TOPIK II là bài trung và cao cấp (cấp 3 đến 6), có thêm phần **Viết** và tổng 300 điểm. Nhiều trường đại học Hàn Quốc yêu cầu từ cấp 3 trở lên, nên TOPIK I thường là bước kiểm tra giữa chặng hoặc dùng cho hệ học tiếng. Xem bài \"TOPIK I và TOPIK II khác gì\" trên blog để so sánh chi tiết."
+          "TOPIK II là bài trung và cao cấp (cấp 3 đến 6), có thêm phần **Viết** và tổng 300 điểm. Nhiều trường đại học Hàn Quốc yêu cầu từ cấp 3 trở lên, nên TOPIK I thường là bước kiểm tra giữa chặng hoặc dùng cho hệ học tiếng. Xem bài [TOPIK I và TOPIK II khác gì](/blog/topik-i-va-topik-ii-khac-gi) để so sánh chi tiết."
         ]
       }
     ],
@@ -718,7 +718,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Patchim (phụ âm cuối) đọc ra sao?",
         paragraphs: [
-          "Có nhiều phụ âm đứng được ở cuối âm tiết, nhưng khi đọc chỉ còn **7 âm**: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ. Các patchim khác quy về một trong bảy âm này theo **표준 발음법** (chuẩn phát âm tiếng Hàn)."
+          "Có nhiều phụ âm đứng được ở cuối âm tiết, nhưng khi đọc chỉ còn **7 âm**: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ. Các patchim khác quy về một trong bảy âm này theo **표준 발음법** (chuẩn phát âm tiếng Hàn). Biến âm khi ghép từ xem ở bài [phát âm tiếng Hàn cơ bản](/blog/phat-am-tieng-han-co-ban)."
         ],
         table: {
           head: ["Âm đọc", "Các patchim đọc thành âm này", "Ví dụ"],
@@ -736,7 +736,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Học bảng chữ cái tiếng Hàn mất bao lâu?",
         paragraphs: [
-          "Phần lớn người mới học đọc được Hangul sau vài ngày tới một tuần nếu học mỗi ngày. Phần khó hơn là nghe và phát âm đúng các cặp như ㄱ ㅋ ㄲ, việc này cần luyện thêm vài tuần.",
+          "Phần lớn người mới học đọc được Hangul sau vài ngày tới một tuần nếu học mỗi ngày. Phần khó hơn là nghe và phát âm đúng các cặp như ㄱ ㅋ ㄲ, việc này cần luyện thêm vài tuần. Học xong chữ thì đi tiếp theo [lộ trình 30 ngày cho người mới](/blog/hoc-tieng-han-cho-nguoi-moi-bat-dau).",
           "Cách học nhanh: học theo nhóm thay vì từng chữ, đọc to khi viết, và đọc ngay các từ thật như 한국 [han-guk], 사랑 [sa-rang], 학생 [hak-saeng] thay vì chỉ thuộc bảng."
         ],
         items: [
@@ -744,7 +744,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "- Ngày 2: 14 phụ âm cơ bản, ghép thử với ㅏ.",
           "- Ngày 3: phụ âm đôi và nguyên âm ghép.",
           "- Ngày 4-5: patchim và đọc từ thật.",
-          "- Từ ngày 6: học từ vựng bằng flashcard để vừa ôn chữ vừa có vốn từ."
+          "- Từ ngày 6: học từ vựng bằng flashcard ([chọn app học tiếng Hàn](/blog/app-hoc-tieng-han)) để vừa ôn chữ vừa có vốn từ."
         ]
       }
     ],
@@ -1432,7 +1432,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: "TOPIK có mấy cấp và bao nhiêu điểm thì đạt?",
-        paragraphs: ["Bạn không chọn cấp khi đăng ký mà chọn **bài TOPIK I hoặc TOPIK II**; cấp được xét theo tổng điểm:"],
+        paragraphs: [
+          "Chỉ thi phần sơ cấp? Xem bài riêng [TOPIK 1 là gì](/blog/topik-1-la-gi) và [đề thi TOPIK 1 có đáp án](/blog/de-thi-topik-1-co-dap-an).","Bạn không chọn cấp khi đăng ký mà chọn **bài TOPIK I hoặc TOPIK II**; cấp được xét theo tổng điểm:"],
         table: {
           head: ["Bài thi", "Cấp", "Điểm", "Trình độ"],
           rows: [
@@ -1757,7 +1758,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: "Đề thi TOPIK các kỳ đã công bố gồm những kỳ nào?",
-        paragraphs: ["Bảng dưới liệt kê từ mới nhất đến cũ nhất. Kỳ không có trong bảng là kỳ chưa được công bố đề. Tất cả đều luyện được trực tiếp trên HaechiVN, có chấm điểm và đáp án:"],
+        paragraphs: [
+          "Chỉ luyện TOPIK I? Bài [đề thi TOPIK 1 có đáp án](/blog/de-thi-topik-1-co-dap-an) tách riêng 16 dạng câu Nghe và Đọc.","Bảng dưới liệt kê từ mới nhất đến cũ nhất. Kỳ không có trong bảng là kỳ chưa được công bố đề. Tất cả đều luyện được trực tiếp trên HaechiVN, có chấm điểm và đáp án:"],
         table: {
           head: ["Kỳ thi", "Năm", "TOPIK I", "TOPIK II (trắc nghiệm)"],
           rows: [
@@ -2785,6 +2787,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Sổ tiết kiệm hay giấy xác nhận số dư?",
         paragraphs: [
+          "Số dư chứng minh khác với tiền thực tiêu; xem bài [chi phí du học Hàn Quốc](/blog/chi-phi-du-hoc-han-quoc) để biết năm đầu tốn bao nhiêu.",
           "Cả hai đều là giấy do ngân hàng phát hành; khác nhau ở chỗ sổ tiết kiệm cho thấy tiền đã nằm đó bao lâu. Đại sứ quán thường yêu cầu giấy phát hành trong **30 ngày** gần nhất.",
           "Có nơi nhận giấy ghi thời hạn sử dụng tới 6 tháng. Nếu trường hoặc đại sứ quán yêu cầu khung thời gian ngắn hơn, theo hướng dẫn của nơi nhận hồ sơ.",
           "Giấy xác nhận số dư chỉ nói bạn có bao nhiêu tiền tại một thời điểm. Nếu hồ sơ xử lý lâu, đại sứ quán có thể yêu cầu bản mới, nên đừng nộp sát ngày bay."
@@ -3301,6 +3304,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Công lập và tư thục chênh nhau bao nhiêu?",
         paragraphs: [
+          "Muốn biết tổng tiền năm đầu gồm cả sinh hoạt và bảo hiểm? Xem bài [chi phí du học Hàn Quốc](/blog/chi-phi-du-hoc-han-quoc).",
           "Khác biệt nằm ở nguồn tiền. Trường công lập nhận ngân sách nhà nước nên học phí thấp, còn trường tư thục sống bằng học phí và tiền tài trợ của tập đoàn sáng lập. Cùng một ngành, học phí tư thục thường cao gấp rưỡi đến gấp đôi công lập.",
           "Một sinh viên ngành kinh doanh tại SNU kể với trang tin của trường rằng học phí của cô khoảng 2,5 triệu KRW mỗi học kỳ. Cùng ngành đó ở một trường tư thục lớn tại Seoul, mức phí đã là hơn 4,5 triệu KRW.",
           "Bảng dưới đây lấy từ bảng phí chính thức năm 2026 của hai trường tư thục lớn, tính cho sinh viên năm thứ hai trở đi."
@@ -6616,6 +6620,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Điểm bao nhiêu thì đỗ từng cấp?",
         paragraphs: [
+          "Chi tiết cấu trúc và thang điểm bài sơ cấp có trong bài [TOPIK 1 là gì](/blog/topik-1-la-gi).",
           "Không có khái niệm trượt, chỉ có điểm quyết định cấp. Với TOPIK I, **80 điểm** là cấp 1 và 140 điểm là cấp 2. Với TOPIK II, mốc lần lượt là 120, 150, 190 và 230 điểm cho cấp 3 đến cấp 6.",
           "Vì thang điểm khác nhau, đừng so điểm TOPIK I với TOPIK II. Một người được 180/200 ở TOPIK I vẫn có thể chỉ đạt cấp 3 ở TOPIK II, vì phần viết và độ dài bài đọc tăng mạnh."
         ],
@@ -7446,6 +7451,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Bảng từ vựng theo cấp",
         paragraphs: [
+          "Đang ôn cấp 1–2? Xem cấu trúc đề và thang điểm trong bài [TOPIK 1 là gì](/blog/topik-1-la-gi).",
           "Cột cộng dồn là số từ bạn phải nhớ nếu học đều từ cấp 1. Cột mục tiêu là khoảng điểm tương ứng của cấp đó trong bài thi TOPIK I hoặc TOPIK II. Các mốc điểm lấy theo thang chính thức của kỳ thi, không phải mốc do trường hay học bổng tự đặt."
         ],
         table: {
@@ -7964,6 +7970,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Bộ thẻ nên có những gì?",
         paragraphs: [
+          "Đang cân nhắc giữa Anki và app khác? Xem bài [app học tiếng Hàn nào tốt](/blog/app-hoc-tieng-han).",
           "Ba loại thẻ dưới đây đủ cho hầu hết người học từ TOPIK 3 trở lên. Đừng làm cả ba cùng lúc; hãy bắt đầu với loại thứ nhất trong một tháng đầu, rồi thêm loại thứ hai khi nhịp ôn đã ổn định."
         ],
         table: {
@@ -8429,6 +8436,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Biến âm là gì và có những kiểu nào?",
         paragraphs: [
+          "Chưa đọc được chữ Hangul? Bắt đầu từ bài [bảng chữ cái tiếng Hàn](/blog/bang-chu-cai-tieng-han).",
           "Biến âm là việc âm cuối của âm tiết trước bị kéo theo âm đầu của âm tiết sau. Sáu kiểu dưới đây xuất hiện trong hầu hết câu nói hằng ngày, nên học trước sẽ đỡ phải sửa về sau.",
           "Đừng học cả bảng trong một buổi. Nắm ba kiểu hay gặp nhất là nối âm, căng âm và trung hoà âm cuối, rồi thêm dần khi gặp từ mới; mỗi quy tắc sẽ gắn với một từ cụ thể nên nhớ lâu hơn."
         ],
@@ -8808,6 +8816,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Bảng đuôi câu cơ bản gồm những gì?",
         paragraphs: [
+          "Chưa vững ngữ pháp nền? Xem trước bài [ngữ pháp tiếng Hàn sơ cấp](/blog/ngu-phap-tieng-han-so-cap).",
           "Sáu đuôi câu dưới đây đủ cho phần lớn tình huống từ lúc mới học. Cột mức độ cho biết dùng với ai; chọn sai mức độ là lỗi người Hàn nhận ra ngay, còn chia sai đuôi thì họ vẫn hiểu."
         ],
         table: {
@@ -8935,6 +8944,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "은/는 và 이/가 khác nhau thế nào?",
         paragraphs: [
+          "Tiểu từ là một phần của nhóm 30 cấu trúc trong bài [ngữ pháp tiếng Hàn sơ cấp](/blog/ngu-phap-tieng-han-so-cap).",
           "Cách giải thích gọn nhất: 은/는 đánh dấu **chủ đề**, tức điều câu nói về, và thường mang sắc thái đối lập hoặc thông tin đã biết. 이/가 đánh dấu **chủ ngữ**, thường dùng khi giới thiệu thông tin mới hoặc nhấn mạnh ai làm việc đó.",
           "Bảng dưới gồm bốn tiểu từ bạn gặp nhiều nhất trong câu đầu tiên của mọi bài học."
         ],
@@ -15300,6 +15310,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Bảng giá thuê và chi phí lẻ",
         paragraphs: [
+          "Tổng chi phí năm đầu gồm cả học phí có trong bài [chi phí du học Hàn Quốc](/blog/chi-phi-du-hoc-han-quoc).",
           "Số dưới đây là giá trung bình người dùng báo về Numbeo, cập nhật tháng 12/2026. Đây là giá thuê nguyên căn hộ, cao hơn phòng trọ sinh viên, nhưng dùng để so sánh giữa hai nơi là hợp lý.",
           "Thực tế gần với sinh viên hơn: khảo sát của 다방 công bố tháng 8/2026 cho thấy phòng 33 m² quanh 10 trường đại học lớn ở Seoul có giá thuê trung bình **625.000 won**, phí quản lý **84.000 won**, cộng lại 709.000 won/tháng, tính theo mức đặt cọc 10 triệu won."
         ],
@@ -17850,7 +17861,7 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 /** Bỏ dấu **in đậm** (cho JSON-LD và chỗ cần chữ thuần). */
-export const plainText = (text: string) => text.replace(/\*\*(.+?)\*\*/g, "$1");
+export const plainText = (text: string) => text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, "$1").replace(/\*\*(.+?)\*\*/g, "$1");
 
 export const blogPostBySlug = (slug: string) => BLOG_POSTS.find((post) => post.slug === slug);
 

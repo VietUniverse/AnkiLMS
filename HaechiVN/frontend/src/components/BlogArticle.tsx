@@ -94,8 +94,21 @@ export const headingId = (text: string) =>
   text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Đoạn văn trong bài dùng **chữ** để in đậm keyword; còn lại là chữ thường (React tự escape). */
+function boldText(text: string, keyBase: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={`${keyBase}-${i}`} className="font-bold text-[var(--ta-fg)]">{part}</strong> : part));
+}
+
+/** Thêm [chữ](/đường-dẫn) cho liên kết nội bộ; chỉ nhận đường dẫn bắt đầu bằng "/" để không chèn link ngoài vào bài. */
 function richText(text: string) {
-  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i} className="font-bold text-[var(--ta-fg)]">{part}</strong> : part));
+  const parts = text.split(/\[([^\]]+)\]\((\/[^)\s]*)\)/g);
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < parts.length; i += 3) {
+    out.push(...boldText(parts[i], `t${i}`));
+    if (i + 2 < parts.length) {
+      out.push(<Link key={`l${i}`} href={parts[i + 2]} className="font-semibold text-sky-700 underline underline-offset-2 hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200">{boldText(parts[i + 1], `l${i}`)}</Link>);
+    }
+  }
+  return out;
 }
 
 /** Trang bài viết dùng chung cho bản tiếng Việt (/blog/<slug>) và tiếng Anh (/en/blog/<slug>). */
