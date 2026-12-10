@@ -891,80 +891,6 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [SOURCES.studyInKoreaScholarship, SOURCES.gksU2027Notice, SOURCES.duhocsunnyGks],
   },
   {
-    slug: "hoc-bong-gks-dai-hoc-gks-u",
-    category: "hoc-bong",
-    title: "Học bổng GKS đại học (GKS-U) 2027: điều kiện, chỉ tiêu và lịch nộp",
-    description: "GKS-U 2027 có 286 suất: 156 suất kênh Đại sứ quán và 130 suất kênh trường. Điều kiện dưới 25 tuổi, điểm 80% hoặc top 20%, lịch nộp tháng 9 và kết quả cuối năm.",
-    date: "2026-12-06",
-    updated: "2026-12-06",
-    author: "Đội ngũ HaechiVN",
-    cta: { href: "/topik/archive", label: "Luyện đề TOPIK" },
-    sections: [
-      {
-        paragraphs: [
-          "**GKS-U** là học bổng Chính phủ Hàn Quốc cho **bậc đại học và cao đẳng**: một năm học tiếng Hàn rồi học chuyên ngành. Đợt **2027** có **286 suất**, ứng viên phải **dưới 25 tuổi** và có điểm trung bình **từ 80%** hoặc **top 20%**. Hồ sơ kênh Đại sứ quán tại Việt Nam đã đóng ngày **30/9/2026**.",
-        ],
-      },
-      {
-        heading: "GKS-U 2027 có bao nhiêu suất?",
-        paragraphs: ["Theo NIIED:"],
-        table: {
-          head: ["Kênh", "Loại suất", "Số suất"],
-          rows: [
-            ["Đại sứ quán", "General", "88"],
-            ["Đại sứ quán", "Kiều bào Hàn (Overseas Korean)", "7"],
-            ["Đại sứ quán", "R-GKS (trường vùng)", "61"],
-            ["Trường đại học", "UIC", "100"],
-            ["Trường đại học", "Cao đẳng (associate)", "30"],
-            ["**Tổng**", "", "**286**"],
-          ],
-        },
-        items: [
-          "Theo các trang tư vấn, kênh Đại sứ quán năm 2027 dành cho Việt Nam khoảng **1 suất General và 1 suất R-GKS**, nên cạnh tranh rất cao; kênh trường có nhiều suất hơn.",
-        ],
-      },
-      {
-        heading: "Điều kiện nộp GKS-U",
-        paragraphs: [],
-        items: [
-          "Bản thân và cả bố mẹ **không mang quốc tịch Hàn Quốc**.",
-          "**Dưới 25 tuổi** trong năm nộp hồ sơ.",
-          "Đã hoặc sắp **tốt nghiệp THPT** (hệ đại học có thể nộp khi đã có bằng cao đẳng).",
-          "Điểm trung bình **từ 80%**, hoặc **top 20%**, hoặc đạt mức CGPA quy định.",
-        ],
-      },
-      {
-        heading: "Lịch nộp GKS-U 2027",
-        paragraphs: [],
-        table: {
-          head: ["Mốc", "Thời gian"],
-          rows: [
-            ["NIIED thông báo", "09/09/2026"],
-            ["Kênh Đại sứ quán (Việt Nam)", "15/09 – 30/09/2026 (đã đóng)"],
-            ["Kênh trường", "Tháng 9 – 11/2026, theo từng trường"],
-            ["Kết quả cuối", "Tháng 12/2026 (một số trang tư vấn ghi 7/1/2027)"],
-          ],
-        },
-      },
-      {
-        heading: "Muốn nộp GKS-U 2028 thì chuẩn bị từ bây giờ thế nào?",
-        paragraphs: [],
-        items: [
-          "Giữ **điểm trung bình THPT từ 8.0** (80%) trở lên, vì đây là điều kiện cứng.",
-          "Thi **TOPIK** sớm: không bắt buộc khi nộp nhưng là điểm cộng, và sau năm học tiếng cần **TOPIK 3**.",
-          "Chọn **2–3 trường** có ngành phù hợp, đọc kỹ lịch kênh trường vì mỗi trường một hạn.",
-          "Viết **Personal Statement** và **Study Plan** từ tháng 6–7 để có thời gian sửa.",
-        ],
-      },
-    ],
-    faq: [
-      { q: "GKS-U 2027 có bao nhiêu suất?", a: "**286 suất**: 156 suất kênh Đại sứ quán và 130 suất kênh trường đại học." },
-      { q: "GKS đại học giới hạn bao nhiêu tuổi?", a: "Ứng viên phải **dưới 25 tuổi** trong năm nộp hồ sơ." },
-      { q: "Nộp GKS-U có cần TOPIK không?", a: "**Không bắt buộc** khi nộp, nhưng sau một năm học tiếng thường phải đạt **TOPIK cấp 3** để vào học chuyên ngành." },
-    ],
-    sources: [SOURCES.studyInKoreaScholarship, SOURCES.gksU2027Notice, SOURCES.duhocsunnyGks],
-  },
-  {
     slug: "hoc-bong-gks-sau-dai-hoc-gks-g",
     category: "hoc-bong",
     title: "Học bổng GKS sau đại học (GKS-G): thạc sĩ, tiến sĩ toàn phần tại Hàn Quốc",
@@ -3682,7 +3608,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Mức phí năm 2026 là bao nhiêu?",
         paragraphs: [
           "Theo thông báo của Đại học Korea, phí bảo hiểm của du học sinh năm 2026 là **79.320 KRW một tháng**, tăng từ 76.390 KRW của năm 2025. Mức phí được tính trên thu nhập và tài sản khai báo, nhưng với du học sinh không có thu nhập thì áp mức chung.",
-          "Con số có thể lệch chút ít giữa từng người do cách tính của cơ quan bảo hiểm. Nếu thấy hóa đơn khác mức trên, hãy gọi tổng đài tiếng Việt của bảo hiểm y tế để kiểm tra thay vì bỏ qua."
+          "Con số có thể lệch chút ít giữa từng người do cách tính của cơ quan bảo hiểm. Nếu thấy hóa đơn khác mức trên, hãy gọi tổng đài tiếng Việt của bảo hiểm y tế để kiểm tra thay vì bỏ qua. Công thức tính và điều kiện giảm 50% xem ở bài [mức đóng NHIS cho du học sinh](/blog/muc-dong-bao-hiem-y-te-nhis-sinh-vien)."
         ]
       },
       {
@@ -10989,120 +10915,6 @@ export const BLOG_POSTS: BlogPost[] = [
     }
   },
   {
-    slug: "tim-viec-o-han-d10",
-    category: "doi-song",
-    title: "Tìm việc ở Hàn với visa D-10: điều kiện, thời hạn và cách xin",
-    description: "Visa D-10 cho phép ở lại Hàn tìm việc, thực tập và chuẩn bị khởi nghiệp, tối đa 3 năm từ 2025. Điều kiện, hồ sơ và điều cấm cần biết trước khi nộp.",
-    date: "2026-12-08",
-    author: "Đội ngũ HaechiVN",
-    sections: [
-      {
-        heading: "Visa D-10 là gì?",
-        paragraphs: [
-          "**D-10** là visa tìm việc, cho phép bạn ở lại Hàn hợp pháp trong lúc tìm việc, làm thực tập và chuẩn bị khởi nghiệp. Đây không phải visa lao động: bạn không được ký hợp đồng toàn thời gian và đi làm với tư cách D-10. Nó là cây cầu, không phải đích đến.",
-          "Khi đã có việc, bạn phải đổi sang visa nhóm E, thường là E-7, trước ngày làm việc đầu tiên. Làm việc khi còn D-10 bị tính là hoạt động ngoài tư cách và ảnh hưởng trực tiếp đến lần xin visa sau."
-        ]
-      },
-      {
-        heading: "Điều kiện xin D-10 gồm những gì?",
-        paragraphs: [
-          "Có bốn mã, chọn theo hoàn cảnh của bạn. Điểm chung là phải có bằng đại học trở lên và mục tiêu tìm việc thuộc nhóm nghề chuyên môn E-1 đến E-7:"
-        ],
-        table: {
-          head: [
-            "Mã",
-            "Dành cho",
-            "Điều kiện chính"
-          ],
-          rows: [
-            [
-              "D-10-1",
-              "Người tìm việc nói chung",
-              "Tối thiểu 60/190 điểm, mục cơ bản từ 20 điểm"
-            ],
-            [
-              "D-10-2",
-              "Chuẩn bị khởi nghiệp công nghệ",
-              "Tham gia chương trình OASIS, hướng tới visa D-8-4"
-            ],
-            [
-              "D-10-3",
-              "Thực tập công nghệ cao",
-              "Bằng STEM, có giới hạn độ tuổi và ngành"
-            ],
-            [
-              "D-10-T",
-              "Nhân tài hàng đầu",
-              "Thạc sĩ hoặc tiến sĩ của trường top 100"
-            ]
-          ]
-        }
-      },
-      {
-        heading: "Được ở Hàn bao lâu?",
-        paragraphs: [
-          "Lần cấp đầu là 6 tháng. Từ ngày 29/10/2025, tổng thời gian tối đa là **3 năm**, trước đây là 2 năm, và mỗi lần gia hạn là 1 năm thay vì 6 tháng. Thời gian thực tập tại một công ty cũng tăng lên 1 năm, và không còn giới hạn tổng thời gian thực tập.",
-          "Người đang ở Hàn với visa D-2 được miễn chấm điểm và miễn chứng minh tài chính khi chuyển sang D-10 lần đầu. Nếu đã về nước, bạn phải xin trong vòng một năm kể từ ngày tốt nghiệp để giữ ưu đãi này."
-        ]
-      },
-      {
-        heading: "Hồ sơ và cách nộp",
-        paragraphs: [
-          "Bộ hồ sơ cơ bản gồm:"
-        ],
-        items: [
-          "- Kế hoạch tìm việc, ghi rõ ngành, công ty mục tiêu và lịch trình bạn dự kiến.",
-          "- Bằng tốt nghiệp hoặc giấy chứng nhận sẽ tốt nghiệp; bằng của trường Hàn thường được xác minh tự động.",
-          "- Chứng chỉ TOPIK hoặc KIIP nếu có, vì đây là điểm cộng trong bảng chấm.",
-          "- Chứng minh tài chính, trừ khi bạn thuộc diện được miễn khi chuyển từ D-2."
-        ]
-      },
-      {
-        heading: "Đang D-10 có được làm việc không?",
-        paragraphs: [
-          "Không được làm toàn thời gian. Bạn được thực tập trong giới hạn thời gian của mã visa, được làm việc ngắn hạn theo giấy phép và được chuẩn bị khởi nghiệp. Mọi hình thức nhận lương đều kiểm tra theo **tư cách lưu trú**, không theo tên gọi trong hợp đồng.",
-          "Một chi tiết dễ bỏ sót: D-10 không xin qua giấy xác nhận cấp visa tại Hàn mà nộp trực tiếp tại đại sứ quán hoặc lãnh sự quán Hàn Quốc. Nếu bạn đang ở Hàn, bạn xin đổi tư cách lưu trú qua cổng điện tử của cơ quan xuất nhập cảnh."
-        ]
-      }
-    ],
-    faq: [
-      {
-        q: "Visa D-10 có được làm thêm không?",
-        a: "Chỉ trong phạm vi được ghi trên giấy phép, thường là thực tập hoặc việc ngắn hạn đúng ngành. Làm toàn thời gian hay nhận lương đều đặn với tư cách D-10 là vi phạm, kể cả khi công ty gọi đó là thời gian thử việc. Khi có hợp đồng chính thức, hãy đổi sang E-7 trước ngày đi làm đầu tiên."
-      },
-      {
-        q: "Xin D-10 mất bao lâu?",
-        a: "Thời gian xử lý thay đổi theo cơ quan và mùa, thường vài tuần với hồ sơ đầy đủ. Điều quan trọng là nộp trước khi visa hiện tại hết hạn, vì nộp muộn bị tính là quá hạn và có thể phải xin visa mới từ nước ngoài. Hãy chuẩn bị hồ sơ trước khi tốt nghiệp một đến hai tháng."
-      },
-      {
-        q: "D-10 khác D-2 ở điểm nào?",
-        a: "D-2 là visa học tập, gắn với một trường và một chương trình, giới hạn giờ làm thêm. D-10 là visa tìm việc, không cần đăng ký học, cho phép thực tập và tìm việc toàn thời gian, nhưng không cho phép làm việc chính thức. Chuyển từ D-2 sang D-10 là bước bắt buộc nếu bạn muốn ở lại sau khi tốt nghiệp."
-      }
-    ],
-    sources: [
-      {
-        title: "외국인 유학생 가이드북, mục 구직비자(D-10) - Study in Korea (NIIED)",
-        url: "https://www.studyinkorea.go.kr/public/res/guide/employment_ko.pdf"
-      },
-      {
-        title: "사증발급인정서 안내 (D-10 thuộc diện không cấp) - HiKorea, Bộ Tư pháp",
-        url: "https://www.hikorea.go.kr/info/InfoDatail.pt?CAT_SEQ=272&PARENT_ID=132"
-      },
-      {
-        title: "D-10 구직비자 가이드, quy định từ 29/10/2025 - Seoulstart",
-        url: "https://seoulstart.com/ko/guides/d-10-visa-guide"
-      },
-      {
-        title: "D-10 비자 제도 개정 안내 (29/10/2025) - Kowork",
-        url: "https://kowork.kr/blog/d10-2025-update"
-      }
-    ],
-    cta: {
-      href: "/doi-song",
-      label: "Xem thêm về đời sống ở Hàn"
-    }
-  },
-  {
     slug: "visa-e7-4-viec-lam-ky-nang",
     category: "doi-song",
     title: "Visa E-7-4: điều kiện, cách tính điểm, lộ trình từ D-2, D-10",
@@ -11764,17 +11576,29 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "gks-dai-hoc-han-quoc",
-    category: "du-hoc",
-    title: "Học bổng GKS bậc đại học 2027: điều kiện, hồ sơ, hạn nộp và trợ cấp",
+    category: "hoc-bong",
+    title: "Học bổng GKS đại học (GKS-U) 2027: điều kiện, hồ sơ, hạn nộp và trợ cấp",
     description: "GKS đại học 2027 có 286 suất, nộp online đến 18h ngày 30/9/2026, kết quả cuối cùng 7/1/2027. Xem kỹ điều kiện tuổi, GPA, bộ hồ sơ và mức trợ cấp thực tế.",
     date: "2026-12-08",
+    updated: "2026-12-10",
     author: "Đội ngũ HaechiVN",
     sections: [
       {
         heading: "GKS bậc đại học 2027 có bao nhiêu suất và nộp khi nào?",
         paragraphs: [
           "Kỳ 2027 có **286 suất**: 156 suất theo đường đại sứ quán, 100 suất UIC và 30 suất cao đẳng theo đường đại học. Cổng nộp trực tuyến mở từ **15/9 đến 18h ngày 30/9/2026** theo giờ Hàn Quốc, kết quả cuối dự kiến **7/1/2027**. Đây là học bổng toàn phần của Chính phủ Hàn Quốc."
-        ]
+        ],
+        table: {
+          head: ["Kênh", "Loại suất", "Số suất"],
+          rows: [
+            ["Đại sứ quán", "General", "88"],
+            ["Đại sứ quán", "Kiều bào Hàn (Overseas Korean)", "7"],
+            ["Đại sứ quán", "R-GKS (trường vùng)", "61"],
+            ["Trường đại học", "UIC", "100"],
+            ["Trường đại học", "Cao đẳng (associate)", "30"],
+            ["**Tổng**", "", "**286**"]
+          ]
+        }
       },
       {
         heading: "Điều kiện dự tuyển gồm những gì?",
@@ -11809,6 +11633,16 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       },
       {
+        heading: "Muốn nộp GKS-U 2028 thì chuẩn bị từ bây giờ thế nào?",
+        paragraphs: [],
+        items: [
+          "Giữ **điểm trung bình THPT từ 8.0** (80%) trở lên, vì đây là điều kiện cứng.",
+          "Thi [TOPIK](/blog/topik-la-gi) sớm: không bắt buộc khi nộp nhưng được tính điểm, và sau năm học tiếng thường cần **TOPIK 3** để vào chuyên ngành.",
+          "Chọn **2–3 trường** có ngành phù hợp, đọc kỹ lịch đường đại học vì mỗi trường một hạn.",
+          "Viết **personal statement** và **study plan** từ tháng 6–7 để có thời gian sửa."
+        ]
+      },
+      {
         heading: "Những lỗi khiến hồ sơ GKS bị loại",
         paragraphs: [
           "Phần lớn hồ sơ trượt không phải vì học lực mà vì lỗi thủ tục. Kiểm tra danh sách dưới đây trước khi bấm nộp."
@@ -11823,6 +11657,7 @@ export const BLOG_POSTS: BlogPost[] = [
       }
     ],
     faq: [
+      { q: "GKS đại học giới hạn bao nhiêu tuổi?", a: "Ứng viên phải **dưới 25 tuổi**, tức sinh sau ngày 1/3/2002 với kỳ 2027." },
       {
         q: "Không có TOPIK hay IELTS thì có nộp được GKS-U không?",
         a: "Được, hai chứng chỉ này không bắt buộc. Nhưng điểm ngoại ngữ được tính ở vòng xét năng lực: TOPIK 5 trở lên đạt 100% điểm ngôn ngữ, TOPIK 3 khoảng 80%, IELTS 6.0 khoảng 70%. Không có điểm nào thì bạn mất phần lớn điểm của mục này."
@@ -11849,7 +11684,8 @@ export const BLOG_POSTS: BlogPost[] = [
         title: "Study in Korea – GKS online application user guide",
         url: "https://www.studyinkorea.go.kr/public/v3/download/gks_undergraduate_user_guide.pdf"
       }
-    ]
+    ],
+    cta: { href: "/topik/archive", label: "Luyện đề TOPIK" }
   },
   {
     slug: "gks-thac-si-tien-si-han-quoc",
@@ -14477,6 +14313,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Visa D-10 sau tốt nghiệp: điều kiện, thời hạn và đường sang E-7",
     description: "D-10 cho bạn ở lại tìm việc 1 năm mỗi lần, tối đa 3 năm; cần bằng đại học và công việc thuộc E-1 đến E-7, sau đó bạn phải đổi sang E-7 trước ngày đi làm.",
     date: "2026-12-08",
+    updated: "2026-12-10",
     author: "Đội ngũ HaechiVN",
     sections: [
       {
@@ -14496,7 +14333,16 @@ export const BLOG_POSTS: BlogPost[] = [
           "Điểm tối thiểu 60/190, trong đó điểm cơ bản phải đạt 20, trừ các trường hợp được miễn",
           "Miễn chấm điểm: tốt nghiệp trường Hàn Quốc trong vòng 3 năm và có TOPIK 4 trở lên",
           "Chứng minh khả năng tài chính trong thời gian tìm việc"
-        ]
+        ],
+        table: {
+          head: ["Mã", "Dành cho", "Điều kiện chính"],
+          rows: [
+            ["D-10-1", "người tìm việc nói chung", "tối thiểu 60/190 điểm, mục cơ bản từ 20 điểm"],
+            ["D-10-2", "chuẩn bị khởi nghiệp công nghệ", "tham gia chương trình OASIS, hướng tới visa D-8-4"],
+            ["D-10-3", "thực tập công nghệ cao", "bằng STEM, có giới hạn độ tuổi và ngành"],
+            ["D-10-T", "nhân tài hàng đầu", "thạc sĩ hoặc tiến sĩ của trường top 100"]
+          ]
+        }
       },
       {
         heading: "Thay đổi từ 29/10/2025",
@@ -14547,6 +14393,13 @@ export const BLOG_POSTS: BlogPost[] = [
         ]
       },
       {
+        heading: "Nộp hồ sơ D-10 ở đâu?",
+        paragraphs: [
+          "D-10 không xin qua giấy xác nhận cấp visa tại Hàn. Nếu đang ở Hàn, bạn xin **đổi tư cách lưu trú** qua cổng điện tử của cơ quan xuất nhập cảnh hoặc tại văn phòng xuất nhập cảnh; nếu đã về nước, nộp trực tiếp tại đại sứ quán hoặc lãnh sự quán Hàn Quốc.",
+          "Kế hoạch tìm việc nên ghi rõ ngành, công ty mục tiêu và lịch trình dự kiến. Chứng chỉ TOPIK hoặc KIIP là điểm cộng trong bảng chấm."
+        ]
+      },
+      {
         heading: "Chuyển sang E-7: điều kiện thực tế",
         paragraphs: [
           "E-7 là visa làm việc theo hợp đồng, yêu cầu **công việc đúng chuyên ngành** và **công ty bảo lãnh**. Với E-7-1, bạn cần bằng đại học phù hợp cộng ít nhất **1 năm kinh nghiệm**, hoặc bằng thạc sĩ trở lên; sinh viên tốt nghiệp trường Hàn Quốc có thể được miễn yêu cầu kinh nghiệm trong một số trường hợp.",
@@ -14568,6 +14421,7 @@ export const BLOG_POSTS: BlogPost[] = [
       }
     ],
     faq: [
+      { q: "Xin D-10 mất bao lâu?", a: "Thường vài tuần với hồ sơ đầy đủ, tuỳ cơ quan và mùa. Quan trọng là **nộp trước khi visa hiện tại hết hạn**; nộp muộn bị tính là quá hạn." },
       {
         q: "Tốt nghiệp cao đẳng có xin D-10 được không?",
         a: "Được. Bằng cao đẳng hoặc đại học do trường Hàn Quốc cấp đều đủ điều kiện học vấn."
@@ -14582,6 +14436,7 @@ export const BLOG_POSTS: BlogPost[] = [
       }
     ],
     sources: [
+      { title: "사증발급인정서 안내 (D-10 thuộc diện không cấp) - HiKorea, Bộ Tư pháp", url: "https://www.hikorea.go.kr/info/InfoDatail.pt?CAT_SEQ=272&PARENT_ID=132" },
       {
         title: "KBS World - 외국인 유학생 구직(D-10) 비자 제도 개선, 체류 3년으로 확대",
         url: "https://world.kbs.co.kr/service/contents_view.htm?lang=k&menu_cate=lifestyle&id=&board_seq=463139"
@@ -16102,7 +15957,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Du học sinh đóng bảo hiểm y tế bao nhiêu một tháng?",
         paragraphs: [
-          "Năm 2026, du học sinh D-2 và D-4 đóng **79.320 KRW/tháng**, bằng 50% mức bình quân 158.630 KRW của người nước ngoài. Khoản này đã gồm bảo hiểm y tế và chăm sóc dài hạn, được ghi nhận khi bạn hoàn tất đăng ký người nước ngoài và đóng trước ngày 25 hàng tháng."
+          "Năm 2026, du học sinh D-2 và D-4 đóng **79.320 KRW/tháng**, bằng 50% mức bình quân 158.630 KRW của người nước ngoài. Khoản này đã gồm bảo hiểm y tế và chăm sóc dài hạn, được ghi nhận khi bạn hoàn tất đăng ký người nước ngoài và đóng trước ngày 25 hàng tháng. Cách dùng bảo hiểm khi đi khám xem ở bài [bảo hiểm y tế bắt buộc cho du học sinh](/blog/bao-hiem-y-te-han-quoc-sinh-vien)."
         ]
       },
       {

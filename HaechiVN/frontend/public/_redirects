@@ -1,3 +1,7 @@
+/blog/hoc-bong-gks-dai-hoc-gks-u /blog/gks-dai-hoc-han-quoc 301
+/en/blog/hoc-bong-gks-dai-hoc-gks-u /en/blog/gks-dai-hoc-han-quoc 301
+/blog/tim-viec-o-han-d10 /blog/viec-lam-sau-tot-nghiep-d10 301
+/en/blog/tim-viec-o-han-d10 /en/blog/viec-lam-sau-tot-nghiep-d10 301
 /classes/*  /classes/_  200
 /classes/:code/assign  /classes/_/assign  200
 /classes/:code/assign/:id  /classes/_/assign/_  200
