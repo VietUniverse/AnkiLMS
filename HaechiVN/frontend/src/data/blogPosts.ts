@@ -107,6 +107,102 @@ const SOURCES = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "topik-1-la-gi",
+    category: "ky-thi",
+    title: "TOPIK 1 là gì? Cấu trúc đề, thang điểm và cách đạt cấp 2",
+    description: "TOPIK 1 (TOPIK I) gồm Nghe 30 câu và Đọc 40 câu, tổng 200 điểm: 80 điểm đạt cấp 1, 140 điểm đạt cấp 2. Cần bao nhiêu từ và ôn thế nào.",
+    date: "2026-12-10",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "TOPIK 1 là gì?",
+        paragraphs: [
+          "**TOPIK 1** (TOPIK I) là bài thi sơ cấp của kỳ thi năng lực tiếng Hàn TOPIK, gồm **Nghe 30 câu** và **Đọc 40 câu**, tất cả trắc nghiệm, tổng **200 điểm**. Đạt **80 điểm** được cấp 1, đạt **140 điểm** được cấp 2. Bài không có phần Viết, phù hợp người học khoảng 6 tháng tới 1 năm.",
+          "TOPIK do Viện Giáo dục Quốc tế Quốc gia Hàn Quốc (NIIED) tổ chức. Bạn không đăng ký theo cấp mà chọn bài TOPIK I hoặc TOPIK II; cấp được xét theo tổng điểm."
+        ]
+      },
+      {
+        heading: "Đề TOPIK 1 gồm những phần nào?",
+        paragraphs: [
+          "Hai phần thi liền nhau trong một tiết, mỗi phần 100 điểm. Với bài thi giấy, thời gian là 40 phút Nghe và 60 phút Đọc, tổng 100 phút."
+        ],
+        table: {
+          head: ["Phần", "Số câu", "Thời gian (thi giấy)", "Điểm"],
+          rows: [
+            ["Nghe (듣기)", "30", "40 phút", "100"],
+            ["Đọc (읽기)", "40", "60 phút", "100"],
+            ["**Tổng**", "**70**", "**100 phút**", "**200**"]
+          ]
+        }
+      },
+      {
+        heading: "Bao nhiêu điểm thì đạt TOPIK 1?",
+        paragraphs: [
+          "Không có điểm liệt từng phần ở TOPIK I; chỉ xét tổng điểm hai phần."
+        ],
+        table: {
+          head: ["Cấp", "Tổng điểm", "Mức độ"],
+          rows: [
+            ["Không đạt", "dưới 80", "chưa xếp cấp"],
+            ["**Cấp 1**", "80–139", "chào hỏi, mua sắm, giới thiệu bản thân"],
+            ["**Cấp 2**", "140–200", "gọi điện, nhờ giúp, dùng nơi công cộng"]
+          ]
+        }
+      },
+      {
+        heading: "Đề Nghe và Đọc TOPIK 1 hỏi gì?",
+        paragraphs: [
+          "Phần **Nghe** đi từ câu hỏi đáp ngắn (nghe một câu, chọn câu trả lời hợp lý) tới đoạn hội thoại dài hơn ở cuối đề, hỏi nơi chốn, chủ đề, nội dung khớp và ý chính của người nói.",
+          "Phần **Đọc** bắt đầu bằng câu hỏi chủ đề và điền từ vào chỗ trống, sau đó là đọc biển báo, thông báo, rồi các đoạn văn ngắn hỏi nội dung khớp, ý chính và sắp xếp câu. Câu cuối đề dài và khó hơn câu đầu, nên cần chia thời gian."
+        ],
+        items: [
+          "- Nghe: tập trung vào **từ vựng đời sống** (địa điểm, thời gian, mua bán, gia đình).",
+          "- Đọc: học **tiểu từ và đuôi câu** cơ bản vì câu điền chỗ trống hỏi trực tiếp.",
+          "- Cả hai: luyện bằng **đề các kỳ đã công bố** trên topik.go.kr hoặc phần thi thử của HaechiVN."
+        ]
+      },
+      {
+        heading: "Cần bao nhiêu từ vựng để đạt TOPIK 1?",
+        paragraphs: [
+          "Theo **Khung giáo trình chuẩn tiếng Hàn quốc tế** của Viện Ngôn ngữ Quốc gia Hàn Quốc, cấp 1 có **735 từ**, cấp 2 thêm **1.100 từ**, cộng dồn khoảng **1.835 từ**. Đây là con số tham chiếu, đề thi không giới hạn trong danh sách này.",
+          "Học 15 từ mới mỗi ngày bằng flashcard ôn tập ngắt quãng thì khoảng 4 tháng là đủ vốn từ cho cấp 2."
+        ]
+      },
+      {
+        heading: "Ôn TOPIK 1 thế nào để đạt cấp 2?",
+        paragraphs: [
+          "Lộ trình dưới đây dành cho người đã đọc được bảng chữ cái Hangul. Nếu chưa, hãy học bảng chữ cái trước, thường mất khoảng một tuần."
+        ],
+        items: [
+          "- Tháng 1–2: 900 từ đầu, tiểu từ 은/는, 이/가, 을/를, đuôi câu -아요/어요, -습니다.",
+          "- Tháng 3: thêm 900 từ, ngữ pháp thì quá khứ, tương lai, -고 싶다, -(으)ㄹ 수 있다.",
+          "- Tháng 4: mỗi tuần làm 1–2 đề đủ giờ, ghi lại từ sai vào flashcard.",
+          "- Hai tuần cuối: chỉ làm đề và ôn từ sai, không học thêm ngữ pháp mới."
+        ]
+      },
+      {
+        heading: "TOPIK 1 khác TOPIK 2 thế nào?",
+        paragraphs: [
+          "TOPIK II là bài trung và cao cấp (cấp 3 đến 6), có thêm phần **Viết** và tổng 300 điểm. Nhiều trường đại học Hàn Quốc yêu cầu từ cấp 3 trở lên, nên TOPIK I thường là bước kiểm tra giữa chặng hoặc dùng cho hệ học tiếng. Xem bài \"TOPIK I và TOPIK II khác gì\" trên blog để so sánh chi tiết."
+        ]
+      }
+    ],
+    faq: [
+      { q: "TOPIK 1 bao nhiêu điểm thì đạt?", a: "Đạt **80/200** được cấp 1, đạt **140/200** được cấp 2. Dưới 80 điểm không được xếp cấp." },
+      { q: "TOPIK 1 có phần Viết không?", a: "Không. TOPIK I chỉ có **Nghe 30 câu** và **Đọc 40 câu**, đều trắc nghiệm. Phần Viết chỉ có ở TOPIK II." },
+      { q: "Thi TOPIK 1 mất bao lâu?", a: "Bài thi giấy kéo dài **100 phút**: 40 phút Nghe và 60 phút Đọc, không nghỉ giữa hai phần. Bài thi máy (IBT) có thời gian và số câu khác, xem thông báo của kỳ thi bạn đăng ký." },
+      { q: "Học bao lâu thì thi được TOPIK 1?", a: "Học đều mỗi ngày, khoảng **6 tháng tới 1 năm** là đủ để thi TOPIK I. Mốc từ vựng tham chiếu cho cấp 2 khoảng 1.835 từ." },
+      { q: "Chứng chỉ TOPIK 1 có hạn bao lâu?", a: "Kết quả TOPIK có giá trị **2 năm** kể từ ngày công bố điểm." }
+    ],
+    sources: [
+      SOURCES.topik,
+      { title: "TOPIK test format and levels - National Institute for International Education", url: "https://www.niied.go.kr/web/NIIED/contents/niiedEng/eng_topikOverview" },
+      { title: "Khung giáo trình chuẩn tiếng Hàn quốc tế: số từ theo cấp - Viện Ngôn ngữ Quốc gia Hàn Quốc", url: "https://www.korean.go.kr/nkview/nklife/2018_2/28_0203.pdf" },
+      { title: "TOPIK 기출문제 (đề thi các kỳ trước) - topik.go.kr", url: "https://www.topik.go.kr/TWSTDY/TWSTDY0090.do" }
+    ],
+    cta: { href: "/topik", label: "Thi thử TOPIK I" }
+  },
+  {
     slug: "bang-chu-cai-tieng-han",
     category: "meo-hoc",
     title: "Bảng chữ cái tiếng Hàn: 40 chữ Hangul, cách đọc và cách ghép âm",
