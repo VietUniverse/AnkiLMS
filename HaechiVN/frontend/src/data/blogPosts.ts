@@ -17720,6 +17720,33 @@ export const plainText = (text: string) => text.replace(/\[([^\]]+)\]\((\/[^)\s]
 
 export const blogPostBySlug = (slug: string) => BLOG_POSTS.find((post) => post.slug === slug);
 
+// Từ quá chung trong tiêu đề, bỏ khi so độ liên quan.
+const RELATED_STOP = new Set("la gi va cua cho cac nhung khi nao the nao bao nhieu co khong de han quoc tieng nam du hoc sinh vien o tai voi".split(" "));
+const titleWords = (post: BlogPost) =>
+  new Set(
+    `${post.title} ${post.slug.replace(/-/g, " ")}`
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase()
+      .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !RELATED_STOP.has(w)),
+  );
+
+/** Bài liên quan: cùng chuyên mục cộng 3 điểm, bài được link trong nội dung cộng 2, mỗi từ khoá trùng trong tiêu đề/slug cộng 1; hoà thì bài mới hơn trước. */
+export function relatedPostSlugs(slug: string, count = 4, allowed: (slug: string) => boolean = () => true): string[] {
+  const post = blogPostBySlug(slug);
+  if (!post) return [];
+  const words = titleWords(post);
+  const linked = new Set([...JSON.stringify(post.sections).matchAll(/\]\(\/blog\/([a-z0-9-]+)\)/g)].map((m) => m[1]));
+  return BLOG_POSTS
+    .filter((other) => other.slug !== slug && allowed(other.slug))
+    .map((other) => {
+      let score = (other.category === post.category ? 3 : 0) + (linked.has(other.slug) ? 2 : 0);
+      for (const w of titleWords(other)) if (words.has(w)) score += 1;
+      return { slug: other.slug, score, date: other.updated ?? other.date };
+    })
+    .sort((x, y) => y.score - x.score || y.date.localeCompare(x.date) || x.slug.localeCompare(y.slug))
+    .slice(0, count)
+    .map((x) => x.slug);
+}
+
 export const formatBlogDate = (date: string) => {
   const [y, m, d] = date.split("-");
   return `${d}/${m}/${y}`;

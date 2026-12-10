@@ -21,6 +21,7 @@ export interface BlogArticleView {
   faq?: BlogFaq[];
   sources?: BlogSource[];
   cta?: { href: string; label: string };
+  related?: { href: string; title: string }[];
 }
 
 // Chữ giao diện của trang bài viết; nội dung bài nằm trong data.
@@ -29,6 +30,7 @@ const UI = {
     updated: "Cập nhật",
     faq: "Câu hỏi thường gặp",
     sources: "Nguồn tham khảo",
+    related: "Bài liên quan",
     cta: "Bắt đầu học",
     toc: "Mục lục",
     otherLang: "English",
@@ -39,6 +41,7 @@ const UI = {
     updated: "Updated",
     faq: "Frequently asked questions",
     sources: "Sources",
+    related: "Related articles",
     cta: "Start learning",
     toc: "Contents",
     otherLang: "Tiếng Việt",
@@ -201,6 +204,20 @@ export function BlogArticle({ view, lang }: { view: BlogArticleView; lang: BlogL
                   <Link href={view.cta?.href ?? "/flashcards"} className="ta-btn ta-btn-primary">{view.cta?.label ?? t.cta}</Link>
                 </div>
                 <BlogShare url={`${SITE}${lang === "en" ? "/en" : ""}/blog/${view.slug}`} lang={lang} />
+                {view.related?.length ? (
+                  <nav aria-labelledby="bai-lien-quan" className="mt-12 flex flex-col gap-3">
+                    <h2 id="bai-lien-quan" className="font-extrabold text-[var(--ta-fg)]" style={H2}>{t.related}</h2>
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                      {view.related.map((r) => (
+                        <li key={r.href}>
+                          <Link href={r.href} className="block h-full rounded-xl border border-[var(--ta-border)] px-4 py-3 font-semibold leading-snug text-[var(--ta-fg)] transition-colors hover:border-[var(--ta-accent)] hover:text-[var(--ta-accent)]">
+                            {r.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ) : null}
               </div>
               {/* div, không dùng aside: globals.css tô nền trắng + màu link cho mọi aside (luật của sidebar app). */}
               <div className="blog-toc">

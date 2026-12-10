@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogArticle } from "../../../components/BlogArticle";
-import { BLOG_POSTS, blogPostBySlug } from "../../../data/blogPosts";
+import { BLOG_POSTS, blogPostBySlug, relatedPostSlugs } from "../../../data/blogPosts";
 import { blogPostEnBySlug } from "../../../data/blogPostsEn";
 
 export const dynamicParams = false;
@@ -55,6 +55,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         faq: post.faq,
         sources: post.sources,
         cta: post.cta,
+        related: relatedPostSlugs(post.slug).map((slug) => ({ href: `/blog/${slug}`, title: blogPostBySlug(slug)!.title })),
       }}
     />
   );

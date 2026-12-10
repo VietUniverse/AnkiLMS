@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogArticle } from "../../../../components/BlogArticle";
-import { blogPostBySlug } from "../../../../data/blogPosts";
+import { blogPostBySlug, relatedPostSlugs } from "../../../../data/blogPosts";
 import { BLOG_POSTS_EN } from "../../../../data/blogPostsEn";
 
 // Bản tiếng Anh của bài blog: cùng slug với bản Việt, khác tiền tố /en.
@@ -57,6 +57,7 @@ export default async function BlogPostEnPage({ params }: { params: Promise<{ slu
         sources: vi.sources,
         // Giữ đích của nút CTA, chỉ đổi nhãn sang tiếng Anh.
         cta: vi.cta ? { href: vi.cta.href, label: "Start learning" } : undefined,
+        related: relatedPostSlugs(slug, 4, (s) => Boolean(BLOG_POSTS_EN[s])).map((s) => ({ href: `/en/blog/${s}`, title: BLOG_POSTS_EN[s].title })),
       }}
     />
   );
