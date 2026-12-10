@@ -357,7 +357,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
       }
 
-      const localMissingRemotely = visibleLocalDecks.filter((deck) => !remoteDeckIds.has(deck.id) && !syncingDeckIds.current.has(deck.id));
+      const localMissingRemotely = visibleLocalDecks.filter((deck) => deck.cards.length > 0 && !remoteDeckIds.has(deck.id) && !syncingDeckIds.current.has(deck.id)); // bộ rỗng: máy chủ từ chối (cần 1–10.000 thẻ)
       const uploaded: { id: string; sharedId: string }[] = [];
       if (localMissingRemotely.length) {
         const waitMs = Math.max(0, nextSharedDeckBackupAt.current - Date.now());

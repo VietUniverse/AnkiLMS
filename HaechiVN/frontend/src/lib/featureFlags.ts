@@ -8,6 +8,7 @@ export const FEATURE_CATALOG = [
   { key: "flashcards", label: "Từ vựng SRS / Ôn Anki", description: "Ôn tập thẻ Anki theo lịch SRS.", route: "/flashcards" },
   { key: "tools", label: "Giấy tờ du học", description: "Công cụ làm hồ sơ, giấy tờ du học.", route: "/tools" },
   { key: "dictionary", label: "Từ điển Hàn–Việt–Anh", description: "Tra cứu từ vựng trong bộ NIKL.", route: "/dictionary" },
+  { key: "myDecks", label: "Bộ thẻ của tôi", description: "Tự tạo bộ thẻ từ từ điển (chỉ VIP).", route: "/my-decks" },
   { key: "topics", label: "Học theo chủ đề", description: "Từ vựng và câu mẫu theo chủ đề.", route: "/topics" },
   { key: "dictation", label: "Luyện nghe chính tả", description: "Nghe video/âm thanh và chép lại.", route: "/dictation" },
   { key: "shadowing", label: "Shadowing", description: "Nghe mẫu và luyện nói nhại.", route: "/shadowing" },
@@ -57,6 +58,7 @@ export const BETA_FEATURE_KEYS: readonly FeatureKey[] = [
   "ankiImport",
   "tools",
   "fsrs7",
+  "myDecks",
 ] as const;
 
 /**

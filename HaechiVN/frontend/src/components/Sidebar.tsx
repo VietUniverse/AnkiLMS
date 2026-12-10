@@ -33,6 +33,7 @@ import {
   Gamepad2,
   ListMusic,
   Compass,
+  FolderPlus,
   Layers,
   Search,
   X,
@@ -78,6 +79,7 @@ const communityNav = [
 
 // LƯU Ý BACKEND: Các tính năng Beta đang thử nghiệm UX/UI, không đưa lên production
 const betaNav = [
+  { href: "/my-decks", label: "Bộ thẻ của tôi", icon: FolderPlus, feature: "myDecks", badge: "BETA" },
   { href: "/tools", label: "Giấy tờ", icon: BriefcaseBusiness, feature: "tools", badge: "BETA" },
   { href: "/dictation", label: "Luyện nghe chính tả", icon: Headphones, feature: "dictation", badge: "BETA" },
   { href: "/shadowing", label: "Shadowing", icon: Repeat, feature: "shadowing", badge: "BETA" },
@@ -112,6 +114,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const [resizing, setResizing] = useState(false);
   const pathname = usePathname();
   const { isFeatureEnabled, unreadNotifications } = useApp();
+  // Tạo bộ thẻ đang beta, chỉ VIP/admin.
+  const canBuildDecks = Boolean(currentUser && (currentUser.is_vip || currentUser.role === "admin"));
 
   React.useEffect(() => {
     try {
@@ -292,7 +296,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     </span>
                   </div>
                   <div className="mt-2 grid grid-cols-3 gap-2 min-[420px]:grid-cols-4">
-                    {betaNav.filter((item) => isFeatureEnabled(item.feature)).map((item) => renderNavTile({ ...item, badge: undefined }))}
+                    {betaNav.filter((item) => isFeatureEnabled(item.feature) && (item.href !== "/my-decks" || canBuildDecks)).map((item) => renderNavTile({ ...item, badge: undefined }))}
                   </div>
                   <div className="space-y-0.5 mt-2">
                     {isFeatureEnabled("ankiImport") && (
@@ -443,7 +447,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
             )}
             <div className="space-y-0.5 mt-1">
-              {betaNav.filter((item) => isFeatureEnabled(item.feature)).map((item) => renderNavItem(item))}
+              {betaNav.filter((item) => isFeatureEnabled(item.feature) && (item.href !== "/my-decks" || canBuildDecks)).map((item) => renderNavItem(item))}
 
               {/* Tính năng Kéo thẻ Anki (.apkg) đưa vào mục Beta */}
               {isFeatureEnabled("ankiImport") && <button
