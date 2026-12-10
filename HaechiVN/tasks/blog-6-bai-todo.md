@@ -17,7 +17,7 @@ Mọi bài theo skill `haechivn-blog`. Kiểm chung cho từng bài:
 - [x] Không chép đề; kiểm chung, commit.
 
 ## Checkpoint A (sau Task 1–2)
-- [ ] `npm run build` sinh đủ hai trang mới.
+- [x] `npm run build` sinh đủ hai trang mới.
 - [ ] User xem hai bài trên localhost.
 
 ## Task 3: Học tiếng Hàn cho người mới bắt đầu (S)
