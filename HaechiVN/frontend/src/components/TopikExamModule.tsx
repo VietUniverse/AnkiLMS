@@ -22,6 +22,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { ApiClient } from "../lib/apiClient";
+import { useApp } from "../contexts/AppProvider";
 
 // Luyện viết chưa ổn định (chưa chấm bài, câu 53 thiếu biểu đồ): khoá nút và trang /topik/viet tới khi xong.
 const WRITING_LOCKED = true;
@@ -92,6 +93,9 @@ type ReviewSkill = "listening" | "reading" | "writing";
 
 export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, onExit, view = "hub" }) => {
   // Trang Ôn TOPIK: cấp và kỹ năng nằm trên URL (?level=2&skill=reading) để nút Back quay lại đúng bước.
+  // Ôn TOPIK đang beta, chỉ VIP/admin (cờ topikReview ẩn trang trên production).
+  const { currentUser, isFeatureEnabled } = useApp();
+  const canReview = isFeatureEnabled("topikReview") && Boolean(currentUser && (currentUser.is_vip || currentUser.role === "admin"));
   const [level, setLevel] = useState<"I" | "II">("I");
   const [skill, setSkill] = useState<ReviewSkill | null>(null);
   const [activeSet, setActiveSet] = useState<ExamSet | null>(null);
@@ -275,17 +279,29 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
                   <span className="ta-hub-title">Thi thử</span>
                   <span className="ta-hub-sub">Đề thật, tính giờ như thi thật</span>
                 </a>
-                <a className="ta-hub-card" href="/topik/on-tap">
-                  <ListChecks aria-hidden="true" />
-                  <span className="ta-hub-title">Ôn TOPIK</span>
-                  <span className="ta-hub-sub">Nghe, đọc, viết theo từng dạng đề</span>
-                </a>
+                {canReview && (
+                  <a className="ta-hub-card" href="/topik/on-tap">
+                    <ListChecks aria-hidden="true" />
+                    <span className="ta-hub-title">Ôn TOPIK</span>
+                    <span className="ta-hub-sub">Nghe, đọc, viết theo từng dạng đề</span>
+                  </a>
+                )}
               </div>
             </div>
           </section>
         )}
 
-        {view === "review" && (
+        {view === "review" && !canReview && (
+          <section className="ta-section">
+            <div className="ta-container">
+              {backLink("/topik", "TOPIK")}
+              <h1 className="ta-h2">Ôn TOPIK</h1>
+              <p className="ta-hub-sub">Ôn TOPIK đang thử nghiệm, hiện chỉ dành cho tài khoản VIP.</p>
+            </div>
+          </section>
+        )}
+
+        {view === "review" && canReview && (
           <section className="ta-section">
             <div className="ta-container">
               {skill
@@ -349,7 +365,7 @@ export const TopikExamModule: React.FC<TopikExamModuleProps> = ({ initialSetId, 
 
         {view === "writing" && (
           <div className="ta-container" style={{ paddingTop: 20 }}>
-            {!selectedWritingPrompt && backLink(WRITING_LOCKED ? "/topik/on-tap?level=2" : "/topik/on-tap?level=2&skill=writing", WRITING_LOCKED ? "Ôn TOPIK II" : "Viết · TOPIK II")}
+            {!selectedWritingPrompt && (canReview ? backLink(WRITING_LOCKED ? "/topik/on-tap?level=2" : "/topik/on-tap?level=2&skill=writing", WRITING_LOCKED ? "Ôn TOPIK II" : "Viết · TOPIK II") : backLink("/topik", "TOPIK"))}
           </div>
         )}
 

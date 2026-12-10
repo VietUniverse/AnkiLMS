@@ -426,7 +426,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex-1 overflow-y-auto p-3 space-y-4">
         <div>
           <nav aria-label="Học tập" className="space-y-0.5">
-            {mainNav.filter((item) => isFeatureEnabled("feature" in item ? item.feature : undefined)).map((item) => renderNavItem(item))}
+            {mainNav.filter((item) => !(item.href === "/notifications" && currentUser && !collapsed) && isFeatureEnabled("feature" in item ? item.feature : undefined)).map((item) => renderNavItem(item))}
             {communityNav.filter((item) => isFeatureEnabled(item.feature)).map((item) => renderNavItem(item))}
             {currentUser?.role === "admin" && renderNavItem({ href: "/admin", label: "Quản trị hệ thống", icon: ShieldCheck })}
           </nav>
@@ -499,6 +499,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
               )}
             </Link>
+            {!collapsed && (
+              <Link
+                href="/notifications"
+                aria-label={unreadNotifications > 0 ? `Thông báo, ${unreadNotifications} chưa đọc` : "Thông báo"}
+                title="Thông báo"
+                className={`relative ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-[#132247] ${pathname === "/notifications" ? "text-white" : "text-slate-300"}`}
+              >
+                <Bell className="w-[18px] h-[18px]" />
+                {unreadNotifications > 0 && (
+                  <span aria-hidden className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-black text-white">
+                    {unreadNotifications > 99 ? "99+" : unreadNotifications}
+                  </span>
+                )}
+              </Link>
+            )}
             {!collapsed && (
               <button
                 onClick={() => setCollapsed(true)}

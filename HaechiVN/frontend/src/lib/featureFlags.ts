@@ -15,6 +15,7 @@ export const FEATURE_CATALOG = [
   { key: "listen", label: "Nghe thụ động", description: "Lướt video để nghe tiếng Hàn.", route: "/listen" },
   { key: "games", label: "Trò chơi từ vựng", description: "Trò chơi ghi nhớ từ vựng.", route: "/games" },
   { key: "aiSpeaking", label: "Luyện nói tiếng Hàn", description: "Luyện nói với nhận diện giọng nói.", route: "/ai-speaking" },
+  { key: "topikReview", label: "Ôn TOPIK", description: "Ôn theo kỹ năng và dạng đề (chỉ VIP).", route: "/topik/on-tap" },
   { key: "topik", label: "Luyện thi TOPIK", description: "Bộ luyện thi TOPIK I/II.", route: "/topik" },
   { key: "missions", label: "Nhiệm vụ hằng ngày", description: "Nhiệm vụ học tập mỗi ngày.", route: "/missions" },
   { key: "leaderboard", label: "Bảng xếp hạng", description: "Xếp hạng hoạt động học tập.", route: "/leaderboard" },
@@ -59,6 +60,7 @@ export const BETA_FEATURE_KEYS: readonly FeatureKey[] = [
   "tools",
   "fsrs7",
   "myDecks",
+  "topikReview",
 ] as const;
 
 /**
