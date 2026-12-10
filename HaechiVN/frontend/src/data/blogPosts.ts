@@ -107,6 +107,322 @@ const SOURCES = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "hoc-tieng-han-cho-nguoi-moi-bat-dau",
+    category: "meo-hoc",
+    title: "Học tiếng Hàn cho người mới bắt đầu: lộ trình 30 ngày đầu tiên",
+    description: "Học tiếng Hàn cho người mới bắt đầu: tuần 1 bảng chữ cái, tuần 2 phát âm và câu đầu tiên, tuần 3–4 từ vựng và ngữ pháp sơ cấp. Kèm lịch học mỗi ngày.",
+    date: "2026-12-10",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Người mới bắt đầu học tiếng Hàn từ đâu?",
+        paragraphs: [
+          "Người mới nên học **bảng chữ cái Hangul** trước tiên, vì mọi thứ sau đó đều đọc bằng Hangul. Mất khoảng một tuần là đọc được. Tiếp theo là phát âm, vài câu chào hỏi, rồi mỗi ngày thêm từ vựng và một cấu trúc ngữ pháp. Học đều 30–60 phút mỗi ngày quan trọng hơn học dồn cuối tuần.",
+          "Lộ trình dưới đây chia 30 ngày đầu thành bốn chặng. Hết 30 ngày, bạn đọc được chữ, nói được câu giới thiệu bản thân và có khoảng 350 từ đầu tiên."
+        ],
+        table: {
+          head: ["Chặng", "Học gì", "Kết quả"],
+          rows: [
+            ["Ngày 1–7", "14 phụ âm, 10 nguyên âm, chữ ghép, cách ghép âm tiết", "đọc được mọi chữ Hangul"],
+            ["Ngày 8–14", "patchim, biến âm cơ bản, câu chào, 은/는, 이에요/예요", "giới thiệu tên, quốc tịch, nghề"],
+            ["Ngày 15–21", "15 từ mới mỗi ngày, 을/를, 에, đuôi -아요/어요", "nói câu hằng ngày: ăn, đi, học"],
+            ["Ngày 22–30", "15 từ mới mỗi ngày, quá khứ, phủ định 안, -고 싶다", "kể việc hôm qua, nói điều mình muốn"]
+          ]
+        }
+      },
+      {
+        heading: "Tuần đầu học bảng chữ cái thế nào cho nhanh?",
+        paragraphs: [
+          "Học theo nhóm chứ không học thứ tự từ điển: nguyên âm đứng (ㅏ ㅓ ㅣ) trước, nguyên âm nằm (ㅗ ㅜ ㅡ) sau, rồi phụ âm thường, phụ âm bật hơi, phụ âm căng. Mỗi ngày viết tay vài dòng và đọc to.",
+          "Xem chi tiết từng chữ và cách đọc trong bài \"Bảng chữ cái tiếng Hàn\" trên blog."
+        ]
+      },
+      {
+        heading: "Mỗi ngày nên học bao nhiêu từ vựng?",
+        paragraphs: [
+          "Với người mới, **10–15 từ mới mỗi ngày** là vừa. Quan trọng hơn con số là ôn đúng lúc sắp quên: dùng flashcard có lịch ôn ngắt quãng, mỗi ngày ôn hết thẻ đến hạn rồi mới học từ mới.",
+          "Chọn từ theo chủ đề gần mình trước: số đếm, gia đình, đồ ăn, nơi chốn, thời gian. Từ nào cũng học kèm một câu ví dụ ngắn để nhớ cách dùng."
+        ]
+      },
+      {
+        heading: "Người mới hay sai ở đâu?",
+        paragraphs: [],
+        items: [
+          "- Đọc tiếng Hàn qua phiên âm Latin hoặc phiên âm tiếng Việt: phát âm sai từ đầu, rất khó sửa sau.",
+          "- Học nhiều app cùng lúc, mỗi app vài ngày, không app nào đi hết.",
+          "- Chỉ học từ đơn lẻ, không học câu, nên biết từ mà không nói được.",
+          "- Bỏ ôn tập: học 20 từ mỗi ngày nhưng không ôn thì sau một tuần nhớ được rất ít.",
+          "- Học ngữ pháp trung cấp quá sớm trong khi chưa vững tiểu từ và đuôi câu."
+        ]
+      },
+      {
+        heading: "Sau 30 ngày học tiếp gì?",
+        paragraphs: [
+          "Giữ nhịp 15 từ mỗi ngày và thêm 2–3 cấu trúc ngữ pháp mỗi tuần. Khoảng tháng thứ ba, làm thử một đề TOPIK I để biết mình đang ở đâu. Các bài \"Ngữ pháp tiếng Hàn sơ cấp\", \"Tiểu từ tiếng Hàn\" và \"TOPIK 1 là gì\" trên blog là bước tiếp theo."
+        ]
+      }
+    ],
+    faq: [
+      { q: "Tự học tiếng Hàn được không?", a: "Được, nhất là giai đoạn sơ cấp. Cần một lộ trình rõ, flashcard có lịch ôn và nghe đọc mỗi ngày. Phần nói nên có người sửa, qua lớp học hoặc bạn học." },
+      { q: "Học bảng chữ cái tiếng Hàn mất bao lâu?", a: "Khoảng **một tuần**, mỗi ngày 30–60 phút, là đọc được chữ Hangul. Đọc trôi chảy và đúng biến âm cần thêm vài tuần luyện." },
+      { q: "Mỗi ngày nên học tiếng Hàn bao lâu?", a: "Người mới nên học **30–60 phút mỗi ngày**, đều đặn. Học dồn 4 tiếng một buổi cuối tuần kém hiệu quả hơn." },
+      { q: "Bao lâu thì thi được TOPIK 1?", a: "Học đều mỗi ngày, thường **6 tháng tới 1 năm** là đủ để thi TOPIK I. Hãy làm thử một đề để biết mình còn thiếu gì." }
+    ],
+    sources: [
+      { title: "한글 맞춤법, điều 4 (Viện Quốc ngữ Quốc gia Hàn Quốc)", url: "https://korean.go.kr/kornorms" },
+      { title: "Khung giáo trình chuẩn tiếng Hàn quốc tế: số từ theo cấp - Viện Ngôn ngữ Quốc gia Hàn Quốc", url: "https://www.korean.go.kr/nkview/nklife/2018_2/28_0203.pdf" }
+    ],
+    cta: { href: "/placement-test", label: "Kiểm tra trình độ tiếng Hàn" }
+  },
+  {
+    slug: "app-hoc-tieng-han",
+    category: "meo-hoc",
+    title: "App học tiếng Hàn nào tốt? 6 app cho người Việt và nên dùng khi nào",
+    description: "So sánh 6 app học tiếng Hàn: Anki, Duolingo, Từ điển Naver, Papago, Talk To Me In Korean, HaechiVN. App nào miễn phí, mạnh phần nào, hợp với ai.",
+    date: "2026-12-10",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "App học tiếng Hàn nào tốt nhất?",
+        paragraphs: [
+          "Không có một **app học tiếng Hàn** làm tốt mọi thứ. Cách hiệu quả là ghép 2–3 app theo việc: một app **flashcard có lịch ôn** để nhớ từ (Anki hoặc HaechiVN), một **từ điển** để tra (Từ điển Naver), và một nguồn bài học hoặc nghe (Talk To Me In Korean, Duolingo). Dùng ít app nhưng dùng đều mỗi ngày.",
+          "HaechiVN là trang của chúng tôi, nên bảng dưới ghi rõ điểm yếu của từng app, kể cả HaechiVN."
+        ]
+      },
+      {
+        heading: "6 app học tiếng Hàn khác nhau thế nào?",
+        paragraphs: [],
+        table: {
+          head: ["App", "Dùng để", "Phí", "Hạn chế"],
+          rows: [
+            ["Anki", "flashcard có lịch ôn ngắt quãng", "miễn phí trên máy tính, Android; bản iOS trả phí", "phải tự tìm hoặc tự làm bộ thẻ, giao diện khó làm quen"],
+            ["Duolingo", "bài học ngắn dạng trò chơi", "miễn phí có quảng cáo, có gói trả phí", "ít giải thích ngữ pháp, khó đi xa hơn sơ cấp"],
+            ["Từ điển Naver", "tra từ Hàn–Việt, câu ví dụ, phát âm", "miễn phí", "không có lộ trình học"],
+            ["Papago", "dịch câu, dịch ảnh chụp", "miễn phí", "dịch máy, không dùng để học ngữ pháp"],
+            ["Talk To Me In Korean", "bài học theo cấp, podcast, video", "nhiều nội dung miễn phí, khoá đầy đủ trả phí", "giải thích bằng tiếng Anh"],
+            ["HaechiVN", "flashcard từ vựng TOPIK, đề TOPIK, từ điển, giải thích tiếng Việt", "miễn phí", "chạy trên web, chưa có app trên kho ứng dụng"]
+          ]
+        }
+      },
+      {
+        heading: "Người mới nên dùng app nào?",
+        paragraphs: [
+          "Tháng đầu, chọn một nguồn bài học (Duolingo hoặc Talk To Me In Korean) để đi theo lộ trình, cộng một app flashcard để giữ từ. Khi bắt đầu đọc đoạn văn, thêm Từ điển Naver. Papago chỉ để hiểu nhanh một câu dài, đừng dùng để viết bài thay mình."
+        ]
+      },
+      {
+        heading: "Ôn thi TOPIK thì dùng app nào?",
+        paragraphs: [
+          "Ôn TOPIK cần hai thứ: từ vựng theo cấp và làm đề. Anki có nhiều bộ thẻ TOPIK do người dùng chia sẻ, chất lượng không đều. HaechiVN có từ vựng chia theo cấp, kèm đề TOPIK các kỳ đã công bố để làm có chấm điểm. Xem thêm bài \"Học tiếng Hàn bằng Anki\" nếu bạn chọn Anki."
+        ]
+      },
+      {
+        heading: "Dùng app thế nào để không bỏ giữa chừng?",
+        paragraphs: [],
+        items: [
+          "- Đặt mục tiêu nhỏ: 10 từ mới và ôn hết thẻ đến hạn mỗi ngày.",
+          "- Học cùng một giờ mỗi ngày, ví dụ sau bữa tối.",
+          "- Không đổi app khi chán; đổi cách học trong app (nghe, gõ, nói to).",
+          "- Mỗi tháng tự kiểm tra một lần để thấy mình tiến bộ."
+        ]
+      }
+    ],
+    faq: [
+      { q: "App học tiếng Hàn miễn phí nào tốt?", a: "Anki (máy tính, Android), Từ điển Naver, Papago và HaechiVN đều miễn phí. Duolingo và Talk To Me In Korean có phần miễn phí và gói trả phí." },
+      { q: "Chỉ học bằng app có giỏi tiếng Hàn được không?", a: "App giúp nhớ từ và luyện đều, nhưng phần nói và viết cần người sửa. Nên kết hợp app với lớp học, bạn học hoặc giáo viên." },
+      { q: "Nên dùng mấy app cùng lúc?", a: "**2–3 app**, mỗi app một việc: flashcard, từ điển, bài học. Dùng nhiều hơn dễ phân tán và bỏ giữa chừng." },
+      { q: "Anki và HaechiVN khác gì?", a: "Anki là công cụ flashcard chung, bạn tự chọn bộ thẻ. HaechiVN làm riêng cho người Việt học tiếng Hàn: có sẵn từ vựng theo cấp TOPIK, giải thích tiếng Việt và đề thi." }
+    ],
+    sources: [
+      { title: "Anki - trang chính thức", url: "https://apps.ankiweb.net/" },
+      { title: "Duolingo - trang chính thức", url: "https://www.duolingo.com/" },
+      { title: "Từ điển Hàn–Việt Naver", url: "https://dict.naver.com/vikodict/" },
+      { title: "Papago - Naver", url: "https://papago.naver.com/" },
+      { title: "Talk To Me In Korean - trang chính thức", url: "https://talktomeinkorean.com/" }
+    ],
+    cta: { href: "/flashcards", label: "Học flashcard tiếng Hàn" }
+  },
+  {
+    slug: "ngu-phap-tieng-han-so-cap",
+    category: "meo-hoc",
+    title: "Ngữ pháp tiếng Hàn sơ cấp: 30 cấu trúc hay gặp kèm ví dụ",
+    description: "30 cấu trúc ngữ pháp tiếng Hàn sơ cấp hay gặp nhất: tiểu từ, đuôi câu, thì, phủ định, nối câu. Mỗi cấu trúc có nghĩa và một câu ví dụ dễ nhớ.",
+    date: "2026-12-10",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Ngữ pháp tiếng Hàn sơ cấp gồm những gì?",
+        paragraphs: [
+          "**Ngữ pháp tiếng Hàn sơ cấp** xoay quanh ba nhóm: **tiểu từ** gắn sau danh từ (은/는, 이/가, 을/를, 에, 에서), **đuôi câu** chia thì và mức lịch sự (-아요/어요, -습니다, -았/었어요), và **cấu trúc nối câu** (-고, -지만, -아서/어서). Nắm 30 cấu trúc dưới đây là đủ nền cho TOPIK I.",
+          "Câu tiếng Hàn theo thứ tự chủ ngữ, tân ngữ, động từ; động từ luôn đứng cuối câu."
+        ]
+      },
+      {
+        heading: "Tiểu từ sơ cấp nào hay gặp nhất?",
+        paragraphs: [],
+        table: {
+          head: ["Cấu trúc", "Nghĩa", "Ví dụ"],
+          rows: [
+            ["N은/는", "chủ đề câu", "저는 학생이에요. (tôi là học sinh)"],
+            ["N이/가", "chủ ngữ", "비가 와요. (trời mưa)"],
+            ["N을/를", "tân ngữ", "밥을 먹어요. (tôi ăn cơm)"],
+            ["N에", "đến, ở, vào lúc", "학교에 가요. (tôi đi đến trường)"],
+            ["N에서", "tại (nơi diễn ra hành động)", "도서관에서 공부해요. (tôi học ở thư viện)"],
+            ["N도", "cũng", "저도 학생이에요. (tôi cũng là học sinh)"],
+            ["N하고 / N와/과", "và, với", "친구하고 밥을 먹어요. (tôi ăn cơm với bạn)"],
+            ["N보다", "hơn (so sánh)", "동생이 저보다 키가 커요. (em tôi cao hơn tôi)"]
+          ]
+        }
+      },
+      {
+        heading: "Đuôi câu và thì trong tiếng Hàn sơ cấp?",
+        paragraphs: [],
+        table: {
+          head: ["Cấu trúc", "Nghĩa", "Ví dụ"],
+          rows: [
+            ["N이에요/예요", "là", "이것은 책이에요. (đây là quyển sách)"],
+            ["N이/가 아니에요", "không phải là", "저는 의사가 아니에요. (tôi không phải bác sĩ)"],
+            ["V/A-아요/어요", "đuôi câu lịch sự thân mật", "커피를 마셔요. (tôi uống cà phê)"],
+            ["V/A-습니다/ㅂ니다", "đuôi câu trang trọng", "감사합니다. (cảm ơn)"],
+            ["V/A-았/었어요", "thì quá khứ", "어제 영화를 봤어요. (hôm qua tôi đã xem phim)"],
+            ["V-(으)ㄹ 거예요", "sẽ (tương lai)", "내일 친구를 만날 거예요. (ngày mai tôi sẽ gặp bạn)"],
+            ["V-고 있다", "đang", "지금 책을 읽고 있어요. (bây giờ tôi đang đọc sách)"],
+            ["V-(으)세요", "hãy, mời (lịch sự)", "여기에 앉으세요. (mời ngồi đây)"],
+            ["V-(으)ㅂ시다", "cùng … nào (rủ rê)", "같이 갑시다. (cùng đi nào)"]
+          ]
+        }
+      },
+      {
+        heading: "Phủ định và khả năng nói thế nào?",
+        paragraphs: [],
+        table: {
+          head: ["Cấu trúc", "Nghĩa", "Ví dụ"],
+          rows: [
+            ["안 V/A", "không (phủ định ngắn)", "오늘은 안 바빠요. (hôm nay không bận)"],
+            ["V/A-지 않다", "không (phủ định dài)", "고기를 먹지 않아요. (tôi không ăn thịt)"],
+            ["못 V", "không thể, không biết", "수영을 못 해요. (tôi không biết bơi)"],
+            ["V-(으)ㄹ 수 있다/없다", "có thể / không thể", "한국어를 읽을 수 있어요. (tôi đọc được tiếng Hàn)"],
+            ["V-고 싶다", "muốn", "한국에 가고 싶어요. (tôi muốn đi Hàn Quốc)"],
+            ["V-아/어야 하다", "phải", "내일 일찍 일어나야 해요. (ngày mai tôi phải dậy sớm)"],
+            ["V-아/어 주다", "làm giúp, làm cho", "사진을 찍어 주세요. (chụp ảnh giúp tôi)"]
+          ]
+        }
+      },
+      {
+        heading: "Nối hai câu trong tiếng Hàn sơ cấp?",
+        paragraphs: [],
+        table: {
+          head: ["Cấu trúc", "Nghĩa", "Ví dụ"],
+          rows: [
+            ["V/A-고", "và, rồi", "밥을 먹고 학교에 가요. (tôi ăn cơm rồi đi học)"],
+            ["V/A-지만", "nhưng", "한국어는 어렵지만 재미있어요. (tiếng Hàn khó nhưng thú vị)"],
+            ["V/A-아서/어서", "vì … nên", "배가 고파서 밥을 먹었어요. (vì đói nên tôi đã ăn cơm)"],
+            ["V/A-(으)니까", "vì … nên (đi với câu mệnh lệnh, rủ rê)", "비가 오니까 우산을 가져가세요. (trời mưa nên hãy mang ô)"],
+            ["V/A-(으)면", "nếu", "시간이 있으면 같이 가요. (nếu có thời gian thì cùng đi nhé)"],
+            ["V-(으)러 가다", "đi để làm gì", "밥을 먹으러 가요. (tôi đi ăn cơm)"]
+          ]
+        }
+      },
+      {
+        heading: "Học ngữ pháp sơ cấp theo thứ tự nào?",
+        paragraphs: [
+          "Đi theo thứ tự các bảng trên: tiểu từ và 이에요/예요 trước, rồi đuôi -아요/어요, thì quá khứ, phủ định, cuối cùng là nối câu. Mỗi cấu trúc tự đặt 3 câu về chính mình. Phân biệt 은/는 và 이/가 khó nhất với người Việt; xem bài \"Tiểu từ tiếng Hàn\" và \"Kính ngữ tiếng Hàn\" trên blog để học sâu hơn."
+        ]
+      }
+    ],
+    faq: [
+      { q: "Ngữ pháp tiếng Hàn sơ cấp có bao nhiêu cấu trúc?", a: "Giáo trình sơ cấp thường dạy khoảng **60–100 cấu trúc** qua hai cấp. 30 cấu trúc trong bài là nhóm gặp nhiều nhất, nên học trước." },
+      { q: "은/는 và 이/가 khác nhau thế nào?", a: "은/는 đánh dấu **chủ đề** hoặc sự đối chiếu; 이/가 đánh dấu **chủ ngữ**, thường dùng khi giới thiệu thông tin mới. Ví dụ: 저는 학생이에요 (nói về tôi), 비가 와요 (báo việc trời mưa)." },
+      { q: "-아요/어요 và -습니다 dùng khi nào?", a: "-아요/어요 lịch sự thân mật, dùng hằng ngày. -습니다 trang trọng, dùng khi phát biểu, tin tức, công việc." },
+      { q: "안 và 못 khác nhau thế nào?", a: "안 là **không** (không muốn hoặc không làm); 못 là **không thể** (muốn nhưng không làm được)." }
+    ],
+    sources: [
+      { title: "한국어 표준 문법 (ngữ pháp chuẩn tiếng Hàn) - Viện Ngôn ngữ Quốc gia Hàn Quốc", url: "https://www.korean.go.kr/" },
+      { title: "Khung giáo trình chuẩn tiếng Hàn quốc tế - Viện Ngôn ngữ Quốc gia Hàn Quốc", url: "https://www.korean.go.kr/nkview/nklife/2018_2/28_0203.pdf" }
+    ],
+    cta: { href: "/explore", label: "Học từ vựng tiếng Hàn" }
+  },
+  {
+    slug: "chi-phi-du-hoc-han-quoc",
+    category: "du-hoc",
+    title: "Chi phí du học Hàn Quốc năm đầu: học phí, sinh hoạt và bảo hiểm",
+    description: "Chi phí du học Hàn Quốc năm đầu khoảng 22–37 triệu won: học phí, sinh hoạt, bảo hiểm NHIS. So sánh hệ học tiếng D-4 và hệ đại học D-2, Seoul và tỉnh.",
+    date: "2026-12-10",
+    author: "Đội ngũ HaechiVN",
+    sections: [
+      {
+        heading: "Du học Hàn Quốc năm đầu hết bao nhiêu tiền?",
+        paragraphs: [
+          "**Chi phí du học Hàn Quốc** năm đầu ở Seoul khoảng **22–28 triệu won** với hệ học tiếng (D-4-1) và **23–37 triệu won** với hệ đại học tư thục (D-2). Phần lớn là học phí và tiền sống; bảo hiểm y tế NHIS thêm gần 1 triệu won một năm. Ở tỉnh, tiền nhà rẻ hơn nên tổng thấp hơn khoảng 3 triệu won.",
+          "Con số chưa gồm vé máy bay, phí hồ sơ, phí visa và tiền đặt cọc phòng. Tỷ giá thay đổi, nên tính bằng won rồi quy đổi theo tỷ giá ngày bạn chuyển tiền."
+        ]
+      },
+      {
+        heading: "Bảng chi phí năm đầu theo từng hệ",
+        paragraphs: [
+          "Tính cho 12 tháng ở Seoul, sinh hoạt 1,2–1,6 triệu won mỗi tháng (ký túc xá hoặc phòng trọ, tự nấu phần lớn bữa)."
+        ],
+        table: {
+          head: ["Khoản", "Hệ học tiếng D-4-1", "Hệ đại học D-2 (tư thục)"],
+          rows: [
+            ["Học phí", "7,1–7,8 triệu won (4 kỳ)", "7,6–16,4 triệu won (2 học kỳ)"],
+            ["Sinh hoạt 12 tháng", "14,4–19,2 triệu won", "14,4–19,2 triệu won"],
+            ["Bảo hiểm NHIS", "khoảng 0,95 triệu won", "khoảng 0,95 triệu won"],
+            ["**Tổng**", "**khoảng 22–28 triệu won**", "**khoảng 23–37 triệu won**"]
+          ]
+        }
+      },
+      {
+        heading: "Học phí du học Hàn Quốc bao nhiêu?",
+        paragraphs: [
+          "Hệ học tiếng: một kỳ 10 tuần ở các trường lớn tại Seoul giá 1,78–1,96 triệu won, một năm 4 kỳ. Trường ở tỉnh rẻ hơn khoảng 300.000–500.000 won mỗi kỳ.",
+          "Hệ đại học: trường tư thục thu 3,8–8,2 triệu won mỗi học kỳ tuỳ ngành, ngành kỹ thuật và nghệ thuật cao hơn ngành xã hội. Trường công lập như SNU trung bình khoảng 6 triệu won một năm. Chi tiết trong bài \"Học phí đại học Hàn Quốc\" trên blog."
+        ]
+      },
+      {
+        heading: "Tiền sống ở Seoul và ở tỉnh chênh bao nhiêu?",
+        paragraphs: [
+          "Chênh lệch chủ yếu nằm ở **tiền nhà**. Phòng một người quanh các trường lớn ở Seoul khoảng 700.000 won mỗi tháng gồm phí quản lý, kèm tiền cọc khoảng 10 triệu won. Cùng lối sống, Daejeon rẻ hơn Seoul khoảng 250.000 won mỗi tháng, tức khoảng 3 triệu won một năm. Ăn uống và đi lại gần như ngang nhau.",
+          "Ở ký túc xá trường năm đầu là cách giảm chi phí rõ nhất, và không cần tiền cọc lớn."
+        ]
+      },
+      {
+        heading: "Bảo hiểm và chứng minh tài chính tính thế nào?",
+        paragraphs: [
+          "Năm 2026, du học sinh D-2 và D-4 đóng bảo hiểm y tế NHIS **79.320 won mỗi tháng**, khoảng 0,95 triệu won một năm.",
+          "Chứng minh tài chính là số dư phải có khi xin visa, không phải khoản tiêu: **20 triệu won** cho hệ đại học ở vùng thủ đô, 16 triệu won ở tỉnh; hệ học tiếng là 10 triệu và 8 triệu won. Xem bài \"Chứng minh tài chính du học Hàn\" để biết cách chuẩn bị sổ."
+        ]
+      },
+      {
+        heading: "Làm sao giảm chi phí du học Hàn Quốc?",
+        paragraphs: [],
+        items: [
+          "- Chọn trường ở tỉnh: học phí và tiền nhà đều thấp hơn.",
+          "- Ở ký túc xá năm đầu, tự nấu ăn phần lớn bữa.",
+          "- Xin học bổng của trường; nhiều trường giảm học phí theo điểm TOPIK.",
+          "- Thi TOPIK sớm: có cấp cao hơn thì dễ xin học bổng và có thể rút ngắn thời gian học tiếng.",
+          "- Làm thêm đúng giờ cho phép của visa, coi đó là khoản phụ, không dựa vào để trả học phí."
+        ]
+      }
+    ],
+    faq: [
+      { q: "Du học Hàn Quốc 1 năm hết bao nhiêu?", a: "Ở Seoul khoảng **22–28 triệu won** với hệ học tiếng và **23–37 triệu won** với hệ đại học tư thục, chưa gồm vé máy bay, phí hồ sơ và tiền cọc phòng." },
+      { q: "Du học Hàn Quốc hệ tiếng có rẻ hơn hệ đại học không?", a: "Học phí hệ tiếng thường thấp hơn hệ đại học tư thục, nhưng tiền sống như nhau. Nếu học đại học công lập hoặc có học bổng, chênh lệch thu hẹp đáng kể." },
+      { q: "Chứng minh tài chính có phải là tiền mất đi không?", a: "Không. Đó là **số dư phải có** trong tài khoản khi xét visa, không phải khoản phải nộp. Bạn vẫn dùng số tiền đó cho học phí và sinh hoạt sau khi sang." },
+      { q: "Du học sinh có phải đóng bảo hiểm y tế không?", a: "Có. Năm 2026 du học sinh D-2, D-4 đóng NHIS **79.320 won mỗi tháng**, sau khi hoàn tất đăng ký người nước ngoài." }
+    ],
+    sources: [
+      { title: "Study Expenses in Korea - Study in Korea (NIIED)", url: "https://studyinkorea.go.kr/ko/plan/abroadExpenses.do" },
+      { title: "Korean language school fees for spring 2027 - EpicKor", url: "https://www.epickor.com/blog/494" },
+      { title: "2026 Undergraduate Tuition Fee for International Students - Yonsei University", url: "https://www.yonsei.ac.kr/sites/en_sc/down/2026_fee1.pdf" },
+      { title: "서울경제 – 서울 주요 대학가 원룸 평균 월세 62만원 (8/2026)", url: "https://www.sedaily.com/article/20078078" },
+      { title: "Numbeo – Cost of Living in Daejeon (12/2026)", url: "https://www.numbeo.com/cost-of-living/in/Daejeon" },
+      { title: "보험료 부과 및 납부 — 외국인·재외국민 건강보험 (NHIS)", url: "https://www.nhis.or.kr/nhis/policy/wbhada02500m01.do" },
+      { title: "Applying for a D-2 Visa - Ewha Womans University", url: "http://isa.ewha.ac.kr/oisa/2178/subview.do" }
+    ],
+    cta: { href: "/blog", label: "Xem thêm bài du học Hàn Quốc" }
+  },
+  {
     slug: "de-thi-topik-1-co-dap-an",
     category: "ky-thi",
     title: "Đề thi TOPIK 1 có đáp án: 12 kỳ đề, 16 dạng câu và cách luyện",

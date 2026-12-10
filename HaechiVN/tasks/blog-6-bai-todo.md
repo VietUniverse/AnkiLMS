@@ -21,25 +21,25 @@ Mọi bài theo skill `haechivn-blog`. Kiểm chung cho từng bài:
 - [ ] User xem hai bài trên localhost.
 
 ## Task 3: Học tiếng Hàn cho người mới bắt đầu (S)
-- [ ] Lộ trình 30 ngày: bảng chữ cái, phát âm, 500 từ đầu, ngữ pháp sơ cấp; nhắc các bài cũ liên quan.
-- [ ] Kiểm chung, commit.
+- [x] Lộ trình 30 ngày: bảng chữ cái, phát âm, 500 từ đầu, ngữ pháp sơ cấp; nhắc các bài cũ liên quan.
+- [x] Kiểm chung, commit.
 
 ## Task 4: App học tiếng Hàn (S)
-- [ ] Trả lời câu hỏi mở về cách nêu HaechiVN.
-- [ ] Tra trang chính thức 5–6 app (giá, nền tảng, điểm mạnh), ghi ngày tra.
-- [ ] Bảng so sánh, mỗi app dùng cho ai; kiểm chung, commit.
+- [x] Trả lời câu hỏi mở về cách nêu HaechiVN.
+- [x] Tra trang chính thức 5–6 app (giá, nền tảng, điểm mạnh), ghi ngày tra.
+- [x] Bảng so sánh, mỗi app dùng cho ai; kiểm chung, commit.
 
 ## Task 5: Ngữ pháp tiếng Hàn sơ cấp (S)
-- [ ] 20–30 cấu trúc sơ cấp hay gặp, mỗi cấu trúc một ví dụ, tra nghĩa ví dụ bằng từ điển.
-- [ ] Nhắc bài tiểu từ, kính ngữ, lượng từ đã có; kiểm chung, commit.
+- [x] 20–30 cấu trúc sơ cấp hay gặp, mỗi cấu trúc một ví dụ, tra nghĩa ví dụ bằng từ điển.
+- [x] Nhắc bài tiểu từ, kính ngữ, lượng từ đã có; kiểm chung, commit.
 
 ## Checkpoint B (sau Task 3–5)
 - [ ] Build sạch, 5 trang mới có trong sitemap local.
 
 ## Task 6: Chi phí du học Hàn Quốc (S)
-- [ ] Trả lời câu hỏi mở về khung so sánh.
-- [ ] Tra học phí, ký túc, bảo hiểm (NHIS), chứng minh tài chính từ nguồn chính thức.
-- [ ] Bảng tổng chi phí năm đầu; nhắc bài học phí, chi phí sinh hoạt, chứng minh tài chính; kiểm chung, commit.
+- [x] Trả lời câu hỏi mở về khung so sánh.
+- [x] Tra học phí, ký túc, bảo hiểm (NHIS), chứng minh tài chính từ nguồn chính thức.
+- [x] Bảng tổng chi phí năm đầu; nhắc bài học phí, chi phí sinh hoạt, chứng minh tài chính; kiểm chung, commit.
 
 ## Task 7: Bản tiếng Anh cho 7 bài (M)
 - [ ] `node scripts/dump-blog-json.mjs <7 slug>`, dịch, `node scripts/build-blog-en.mjs`.
