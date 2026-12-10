@@ -24,3 +24,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Đọc skill `haechivn-cloudflare` (`~/.claude/skills/haechivn-cloudflare/SKILL.md`) trước khi đụng D1 `haechivn-korean-db`,
 R2 `ankivn-media` hay deploy. Tóm tắt: D1 chỉ query theo khoá kèm `LIMIT`; không ghi production, không deploy khi user
 chưa bảo; R2 tải lên key mới rồi trỏ sang, không ghi đè file đang dùng.
+Deploy có bài blog mới: sau khi `version.json` khớp, chạy `node scripts/indexnow-submit.mjs --only=/blog --send` một lần
+(báo Bing, Yahoo, DuckDuckGo...) và ghi kết quả vào changelog.
