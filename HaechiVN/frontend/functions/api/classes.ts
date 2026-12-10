@@ -800,7 +800,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         .bind(classId).all<{ assignmentId: string; assetId: string }>();
       await Promise.all((mediaRows.results || []).map((item) => env.MEDIA.delete(`class-assignments/${item.assignmentId}/${item.assetId}`)));
       await env.DB.prepare("DELETE FROM classrooms WHERE id = ?").bind(classId).run();
-    } else if (body.action === "approve" || body.action === "remove" || body.action === "role") {
+    } else if (body.action === "approve" || body.action === "reject" || body.action === "remove" || body.action === "role") {
       if (!isManager || !body.memberId || body.memberId === classroom.owner_id) return errorResponse("Bạn không có quyền quản lý thành viên này.", 403);
       const target = await getMembership(env, classId, body.memberId);
       if (!target) return errorResponse("Không tìm thấy thành viên.", 404);
@@ -808,6 +808,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         // Đặt lại ngày tham gia khi duyệt để bài tập tính hạn theo ngày từ
         // thời điểm học viên thực sự được nhận vào lớp.
         await env.DB.prepare("UPDATE classroom_members SET status = 'approved', joined_at = CURRENT_TIMESTAMP WHERE class_id = ? AND user_id = ? AND status = 'pending'").bind(classId, body.memberId).run();
+      } else if (body.action === "reject") {
+        // Từ chối chỉ xoá yêu cầu còn chờ: nếu người khác đã duyệt rồi thì không đụng tới học viên đó.
+        await env.DB.prepare("DELETE FROM classroom_members WHERE class_id = ? AND user_id = ? AND status = 'pending'").bind(classId, body.memberId).run();
       } else if (body.action === "remove") {
         if (membership?.role === "staff" && !isSiteAdmin) return errorResponse("Giáo vụ không có quyền xóa thành viên khỏi lớp.", 403);
         await env.DB.prepare("DELETE FROM classroom_members WHERE class_id = ? AND user_id = ?").bind(classId, body.memberId).run();

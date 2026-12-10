@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AppShell } from "../../components/AppShell";
 import { useApp } from "../../contexts/AppProvider";
 import { ApiClient, AppNotification, NotificationSettings } from "../../lib/apiClient";
-import { Award, Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw, UserCheck, UserPlus, Users } from "lucide-react";
+import { Award, Bell, BellRing, CheckCheck, LoaderCircle, Mail, RefreshCw, UserCheck, UserPlus, UserX, Users } from "lucide-react";
 import { disableReminder, enableReminder, getReminderState, sendTestReminder, type ReminderState } from "../../lib/pushReminder";
 
 function formatTime(value: string) {
@@ -37,7 +37,7 @@ export default function NotificationsPage() {
   // Thông báo email đang bọc VIP: chỉ tài khoản VIP (hoặc admin) thấy và bật được.
   const canUseEmail = Boolean(currentUser && (currentUser.is_vip || currentUser.role === "admin"));
   const [joinState, setJoinState] = useState<Record<string, "busy" | "sent" | "error">>({});
-  const [approveState, setApproveState] = useState<Record<string, "busy" | "done" | "error">>({});
+  const [approveState, setApproveState] = useState<Record<string, "busy" | "done" | "rejected" | "error">>({});
   const [badgeState, setBadgeState] = useState<Record<string, "busy" | "done" | "error">>({});
   const [badgeGems, setBadgeGems] = useState<Record<string, number>>({});
 
@@ -76,6 +76,28 @@ export default function NotificationsPage() {
     try {
       await ApiClient.approveClassMember(classId, memberId);
       setApproveState((prev) => ({ ...prev, [item.id]: "done" }));
+      openItem(item);
+    } catch {
+      setApproveState((prev) => ({ ...prev, [item.id]: "error" }));
+    }
+  };
+
+  const rejectFromNotification = async (item: AppNotification) => {
+    let classId = "";
+    let memberId = "";
+    try {
+      const url = new URL(item.link || "", window.location.origin);
+      classId = url.searchParams.get("classId") || "";
+      memberId = url.searchParams.get("member") || "";
+    } catch { /* link hỏng thì rơi xuống báo lỗi */ }
+    if (!classId || !memberId) {
+      setApproveState((prev) => ({ ...prev, [item.id]: "error" }));
+      return;
+    }
+    setApproveState((prev) => ({ ...prev, [item.id]: "busy" }));
+    try {
+      await ApiClient.rejectClassMember(classId, memberId);
+      setApproveState((prev) => ({ ...prev, [item.id]: "rejected" }));
       openItem(item);
     } catch {
       setApproveState((prev) => ({ ...prev, [item.id]: "error" }));
@@ -262,7 +284,7 @@ export default function NotificationsPage() {
               );
               const isBadge = item.kind === "achievement" && Boolean(item.link?.includes("claim="));
               const badgeBlock = isBadge ? (
-                <div className="-mt-1 pb-4 pl-12 pr-4">
+                <div className="-mt-1 pb-4 pl-12 pr-4 sm:mt-0 sm:shrink-0 sm:py-4 sm:pl-0 sm:text-right">
                   {item.resolved === "claimed" && badgeState[item.id] !== "done" ? (
                     <p className="text-xs font-bold text-slate-400">Đã nhận huy hiệu này.</p>
                   ) : badgeState[item.id] === "done" ? (
@@ -292,8 +314,10 @@ export default function NotificationsPage() {
                 } catch { return false; }
               })();
               const joinRequest = isJoinRequest ? (
-                <div className="-mt-1 pb-4 pl-12 pr-4">
-                  {approveState[item.id] === "done" || item.resolved === "approved" ? (
+                <div className="-mt-1 pb-4 pl-12 pr-4 sm:mt-0 sm:shrink-0 sm:py-4 sm:pl-0 sm:text-right">
+                  {approveState[item.id] === "rejected" ? (
+                    <p className="text-xs font-bold text-slate-400">Đã từ chối yêu cầu.</p>
+                  ) : approveState[item.id] === "done" || item.resolved === "approved" ? (
                     <p className="text-xs font-black text-emerald-300">Đã duyệt học viên vào lớp.</p>
                   ) : item.resolved === "closed" ? (
                     <p className="text-xs font-bold text-slate-400">Yêu cầu này đã được xử lý.</p>
@@ -302,24 +326,35 @@ export default function NotificationsPage() {
                       Mở lớp để duyệt
                     </Link>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => void approveFromNotification(item)}
-                      disabled={approveState[item.id] === "busy"}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 min-h-10 px-3 text-xs font-black text-white transition-colors hover:bg-emerald-500 disabled:opacity-60"
-                    >
-                      {approveState[item.id] === "busy" ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <UserCheck className="h-3.5 w-3.5" />}
-                      Duyệt
-                    </button>
+                    <div className="flex gap-2 sm:justify-end">
+                      <button
+                        type="button"
+                        onClick={() => void rejectFromNotification(item)}
+                        disabled={approveState[item.id] === "busy"}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-rose-600 px-3 text-xs font-black text-white transition-colors hover:bg-rose-500 disabled:opacity-60"
+                      >
+                        <UserX className="h-3.5 w-3.5" />
+                        Từ chối
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void approveFromNotification(item)}
+                        disabled={approveState[item.id] === "busy"}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-black text-white transition-colors hover:bg-emerald-500 disabled:opacity-60"
+                      >
+                        {approveState[item.id] === "busy" ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <UserCheck className="h-3.5 w-3.5" />}
+                        Duyệt
+                      </button>
+                    </div>
                   )}
                   {approveState[item.id] === "error" && (
-                    <p className="mt-1 text-xs font-bold text-rose-300">Không duyệt được, mở lớp để duyệt thủ công.</p>
+                    <p className="mt-1 text-xs font-bold text-rose-300">Không xử lý được, mở lớp để duyệt thủ công.</p>
                   )}
                 </div>
               ) : null;
               const isInvite = item.kind === "class_suggest";
               const invite = isInvite ? (
-                <div className="-mt-1 pb-4 pl-12 pr-4">
+                <div className="-mt-1 pb-4 pl-12 pr-4 sm:mt-0 sm:shrink-0 sm:py-4 sm:pl-0 sm:text-right">
                   {joinState[item.id] === "sent" ? (
                     <p className="text-xs font-black text-emerald-300">Đã gửi yêu cầu, chờ giáo viên duyệt.</p>
                   ) : (
@@ -339,12 +374,12 @@ export default function NotificationsPage() {
                 </div>
               ) : null;
               return (isInvite || isJoinRequest || isBadge) ? (
-                <div key={item.id} className={item.readAt ? "" : "bg-sky-500/10"}>
+                <div key={item.id} className={`flex flex-col sm:flex-row sm:items-center ${item.readAt ? "" : "bg-sky-500/10"}`}>
                   {(isJoinRequest || isBadge) && item.link ? (
-                    <Link href={item.link} onClick={() => openItem(item)} className="block hover:bg-white/5">
+                    <Link href={item.link} onClick={() => openItem(item)} className="block min-w-0 flex-1 hover:bg-white/5">
                       {content}
                     </Link>
-                  ) : content}
+                  ) : <div className="min-w-0 flex-1">{content}</div>}
                   {invite || joinRequest || badgeBlock}
                 </div>
               ) : item.link ? (

@@ -598,6 +598,11 @@ export class ApiClient {
     await this.classRequest({ action: "approve", classId, memberId }, "Không duyệt được học viên.");
   }
 
+  /** Từ chối yêu cầu tham gia lớp; chỉ xoá khi yêu cầu còn chờ duyệt. */
+  public static async rejectClassMember(classId: string, memberId: string): Promise<void> {
+    await this.classRequest({ action: "reject", classId, memberId }, "Không từ chối được yêu cầu.");
+  }
+
   public static async getClassStudentProgress(classId: string, memberId: string): Promise<Record<string, { learning: number; due: number; known: number; unseen: number }>> {
     const data = await this.classRequest({ action: "student_progress", classId, memberId }, "Không tải được tiến độ học viên.");
     return data.assignments || {};
