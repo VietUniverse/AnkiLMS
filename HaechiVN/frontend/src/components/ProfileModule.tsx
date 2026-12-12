@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { BookOpen, CalendarDays, Flame, Gem, Mail, Mic2, NotebookPen, Play, Trophy, User, Zap } from "lucide-react";
+import { createPortal } from "react-dom";
+import { BookOpen, CalendarDays, Flame, Gem, LogOut, Mail, Mic2, NotebookPen, Play, Trophy, User, Zap } from "lucide-react";
 import { ApiClient, StudyProfileSummary, UserProfile } from "../lib/apiClient";
 import { ACHIEVEMENTS_DATA } from "../data/achievementsData";
 import { getStudyRank } from "../lib/studyRanks";
@@ -54,6 +55,13 @@ export const ProfileModule: React.FC<ProfileModuleProps> = ({ currentUser, onOpe
   const [heatmapData, setHeatmapData] = useState<Awaited<ReturnType<typeof ApiClient.getHeatmapData>>>([]);
   const [claimedBadgeIds, setClaimedBadgeIds] = useState<Set<string>>(new Set());
   const [confirmingLogout, setConfirmingLogout] = useState(false);
+  // Esc đóng hộp xác nhận đăng xuất.
+  useEffect(() => {
+    if (!confirmingLogout) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setConfirmingLogout(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [confirmingLogout]);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -133,7 +141,7 @@ export const ProfileModule: React.FC<ProfileModuleProps> = ({ currentUser, onOpe
 
           <div className="flex justify-center gap-2 sm:flex-col">
             <Link href="/profile/settings" className="rounded-xl bg-sky-700 px-4 py-2 text-center text-xs font-bold text-white transition hover:bg-sky-800">Cài đặt</Link>
-            <button type="button" onClick={() => setConfirmingLogout(true)} className="rounded-xl border border-rose-200 dark:border-rose-500/30 px-4 py-2 text-center text-xs font-bold text-rose-600 dark:text-rose-400 transition hover:bg-rose-50 dark:hover:bg-rose-500/10">Đăng xuất</button>
+            <button type="button" onClick={() => setConfirmingLogout(true)} className="rounded-xl bg-rose-50 px-4 py-2 text-center text-xs font-bold text-rose-600 transition hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-400 dark:hover:bg-rose-500/25">Đăng xuất</button>
           </div>
         </div>
       </section>
@@ -211,42 +219,51 @@ export const ProfileModule: React.FC<ProfileModuleProps> = ({ currentUser, onOpe
         </section>
       </div>
 
-      {confirmingLogout && (
+      {/* Portal ra body: khung trang có animation transform làm "fixed" bị neo theo khung, không phủ cả màn hình. */}
+      {confirmingLogout && createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-stone-950/60 p-4 animate-fadeIn"
           onClick={() => setConfirmingLogout(false)}
         >
           <div
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="profile-logout-title"
-            className="w-full max-w-xs space-y-4 rounded-2xl border border-stone-200 bg-white p-5 text-stone-900 shadow-2xl dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+            aria-describedby="profile-logout-desc"
+            tabIndex={-1}
+            autoFocus
+            className="w-full max-w-sm rounded-2xl bg-white p-6 text-stone-900 outline-none dark:bg-stone-900 dark:text-stone-100"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="space-y-1">
-              <h2 id="profile-logout-title" className="text-base font-black">Đăng xuất?</h2>
-              <p className="text-xs text-stone-500 dark:text-stone-400">Bạn có chắc chắn muốn đăng xuất khỏi tài khoản không?</p>
-            </div>
-            <div className="flex gap-2">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400">
+              <LogOut className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h2 id="profile-logout-title" className="mt-4 text-lg font-bold">Đăng xuất khỏi HaechiVN?</h2>
+            <p id="profile-logout-desc" className="mt-1.5 text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+              Tiến độ học đã lưu trên tài khoản. Đăng nhập lại là học tiếp được.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-2">
               <button
-                autoFocus
+                type="button"
                 onClick={() => setConfirmingLogout(false)}
-                className="flex-1 cursor-pointer rounded-xl border-0 bg-stone-100 py-2 text-xs font-bold text-stone-700 transition hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
+                className="h-11 cursor-pointer rounded-xl bg-stone-100 text-sm font-semibold text-stone-700 transition hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
               >
                 Huỷ
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setConfirmingLogout(false);
                   onLogout();
                 }}
-                className="flex-1 cursor-pointer rounded-xl border-0 bg-rose-500 py-2 text-xs font-bold text-white transition hover:bg-rose-600"
+                className="h-11 cursor-pointer rounded-xl bg-rose-600 text-sm font-semibold text-white transition hover:bg-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-stone-900"
               >
                 Đăng xuất
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
