@@ -208,8 +208,9 @@ const normalizeAssignmentSearch = (value: string) =>
 
 const assignmentDeckLabel = (deck: AssignmentDeckOption) => {
   if (!deck.book) return deck.name;
-  const shortName = deck.name.split(" · ").slice(1, 3).join(" · ") || deck.name;
-  return `${deck.topic} · ${shortName}`;
+  // Tiêu đề bài tập ngăn bằng " - "; tên bộ thẻ nội bộ vẫn ngăn bằng " · ".
+  const shortName = deck.name.split(" · ").slice(1, 3).join(" - ") || deck.name;
+  return `${deck.topic} - ${shortName}`;
 };
 
 const assignmentDeckValue = (deck: AssignmentDeckOption) =>

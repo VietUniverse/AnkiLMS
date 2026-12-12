@@ -215,10 +215,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
             if (trimmedCards.length === 0) continue;
             const asgId = `asg_${crypto.randomUUID().replace(/-/g, "")}`;
             const dueDate = new Date(Date.now() + (30 + lessonIdx * 3) * 86_400_000).toISOString().slice(0, 10);
-            const fullTitle = `Quyển ${bookNumber} · ${lessonTitle}`;
+            const fullTitle = `${ththBookName(bookNumber)} - ${lessonTitle}`;
             statements.push(
               env.DB.prepare("INSERT INTO class_assignments (id, class_id, title, deck_name, due_date, created_by, deck_json, total_cards) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-                .bind(asgId, classId, fullTitle, fullTitle, dueDate, admin.id, JSON.stringify(trimmedCards), trimmedCards.length),
+                .bind(asgId, classId, fullTitle, `Quyển ${bookNumber} · ${lessonTitle}`, dueDate, admin.id, JSON.stringify(trimmedCards), trimmedCards.length),
             );
           }
         }
@@ -284,7 +284,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         };
       });
 
-      const title = customTitle || (deckId ? matchedDecks[0]?.name.replace(/^Tiếng Hàn Tổng Hợp::Quyển 0?(\d+)/, (_, n) => ththBookName(Number(n))).replaceAll("::", " · ") : lessonPrefix ? `${ththBookName(bookNumber)} · ${lessonPrefix}` : ththBookName(bookNumber));
+      const title = customTitle || (deckId ? matchedDecks[0]?.name.replace(/^Tiếng Hàn Tổng Hợp::Quyển 0?(\d+)/, (_, n) => ththBookName(Number(n))).replaceAll("::", " - ") : lessonPrefix ? `${ththBookName(bookNumber)} - ${lessonPrefix}` : ththBookName(bookNumber));
       const asgId = `asg_${crypto.randomUUID().replace(/-/g, "")}`;
       await env.DB.prepare(
         "INSERT INTO class_assignments (id, class_id, title, deck_name, due_date, created_by, deck_json, total_cards) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
