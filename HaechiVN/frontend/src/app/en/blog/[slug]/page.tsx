@@ -55,6 +55,8 @@ export default async function BlogPostEnPage({ params }: { params: Promise<{ slu
         sections: en.sections,
         faq: en.faq,
         sources: vi.sources,
+        // File tải kèm dùng chung với bản Việt (nhãn xem ở mục Tải về).
+        files: vi.files,
         // Giữ đích của nút CTA, chỉ đổi nhãn sang tiếng Anh.
         cta: vi.cta ? { href: vi.cta.href, label: "Start learning" } : undefined,
         related: relatedPostSlugs(slug, 4, (s) => Boolean(BLOG_POSTS_EN[s])).map((s) => ({ href: `/en/blog/${s}`, title: BLOG_POSTS_EN[s].title })),

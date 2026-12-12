@@ -54,6 +54,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         sections: post.sections,
         faq: post.faq,
         sources: post.sources,
+        files: post.files,
         cta: post.cta,
         related: relatedPostSlugs(post.slug).map((slug) => ({ href: `/blog/${slug}`, title: blogPostBySlug(slug)!.title })),
       }}

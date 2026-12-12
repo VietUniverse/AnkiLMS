@@ -20,6 +20,7 @@ export interface BlogArticleView {
   sections: BlogSection[];
   faq?: BlogFaq[];
   sources?: BlogSource[];
+  files?: { label: string; href: string }[];
   cta?: { href: string; label: string };
   related?: { href: string; title: string }[];
 }
@@ -186,6 +187,16 @@ export function BlogArticle({ view, lang }: { view: BlogArticleView; lang: BlogL
                           <p>{richText(f.a)}</p>
                         </div>
                       ))}
+                    </section>
+                  ) : null}
+                  {view.files?.length ? (
+                    <section className="flex flex-col gap-3">
+                      <h2 id="tai-ve" className="font-extrabold text-[var(--ta-fg)]" style={H2}>{lang === "en" ? "Downloads" : "Tải về"}</h2>
+                      <ul className="flex flex-col gap-2" style={{ fontSize: 17, lineHeight: 1.6 }}>
+                        {view.files.map((f) => (
+                          <li key={f.href}><a href={f.href} download className="font-bold underline underline-offset-2 hover:text-[var(--ta-accent)]">{f.label}</a></li>
+                        ))}
+                      </ul>
                     </section>
                   ) : null}
                   {view.sources?.length ? (

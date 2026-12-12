@@ -47,6 +47,8 @@ export interface BlogPost {
   updated?: string;
   author: string;
   sections: BlogSection[];
+  /** File tải kèm (PDF nằm trong public/). */
+  files?: { label: string; href: string }[];
   faq?: BlogFaq[];
   sources?: BlogSource[];
   /** Danh mục trên trang /blog (id trong BLOG_CATEGORIES). */
@@ -1122,7 +1124,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Đề thi tiếng Hàn tốt nghiệp THPT các năm: đề minh họa, đề chính thức và đáp án",
     description: "Tổng hợp đề thi môn Tiếng Hàn tốt nghiệp THPT: đề minh họa 2021, đề chính thức và đáp án 2025, 2026, đề tham khảo. Cấu trúc đề 40 câu trắc nghiệm và cách ôn, kèm lựa chọn miễn thi bằng TOPIK 3.",
     date: "2026-12-06",
-    updated: "2026-12-06",
+    updated: "2026-12-12",
     author: "Đội ngũ HaechiVN",
     cta: { href: "/flashcards", label: "Ôn từ vựng tiếng Hàn" },
     sections: [
@@ -1133,7 +1135,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: "Đề thi tiếng Hàn THPT các năm",
-        paragraphs: ["Đề và đáp án do Bộ GD&ĐT công bố, được các trang dưới đây đăng lại (link ở mục Nguồn tham khảo):"],
+        paragraphs: ["**HaechiVN đã có sẵn file PDF đề chính thức 2025 (mã đề 1725 và 1726) ở mục Tải về cuối bài này** — tải xuống làm ngay, đáp án do Bộ GD&ĐT công bố kèm theo. Các năm còn lại xem ở các trang dưới đây (link ở mục Nguồn tham khảo):"],
         table: {
           head: ["Năm", "Loại đề", "Xem ở đâu"],
           rows: [
@@ -1167,7 +1169,11 @@ export const BLOG_POSTS: BlogPost[] = [
     faq: [
       { q: "Đề tiếng Hàn THPT có bao nhiêu câu?", a: "Từ kỳ thi 2025, đề gồm **40 câu trắc nghiệm**." },
       { q: "Có TOPIK thì có phải thi tiếng Hàn THPT không?", a: "Có **TOPIK cấp 3 trở lên** thì được **miễn thi** môn Ngoại ngữ khi xét tốt nghiệp THPT (từ 24/4/2026), nhưng không được quy đổi thành 10 điểm." },
-      { q: "Tìm đề minh họa tiếng Hàn THPT ở đâu?", a: "Đề minh họa năm 2021 của Bộ GD&ĐT có kèm đáp án; đề chính thức 2025 và 2026 được đăng lại trên các trang như Giáp Phú, VnDoc." },
+      { q: "Tìm đề minh họa tiếng Hàn THPT ở đâu?", a: "Đề minh họa năm 2021 của Bộ GD&ĐT có kèm đáp án; đề chính thức 2025 và 2026 được đăng lại trên các trang như Giáp Phú, VnDoc. **HaechiVN có sẵn file PDF đề chính thức 2025 (mã 1725 và 1726) ở mục Tải về cuối bài này.**" },
+    ],
+    files: [
+      { label: "Đề thi chính thức tốt nghiệp THPT 2025 môn Tiếng Hàn — mã đề 1725 (PDF)", href: "/de-thi-tieng-han-thpt/de-thi-tieng-han-thpt-2025-ma-1725.pdf" },
+      { label: "Đề thi chính thức tốt nghiệp THPT 2025 môn Tiếng Hàn — mã đề 1726 (PDF)", href: "/de-thi-tieng-han-thpt/de-thi-tieng-han-thpt-2025-ma-1726.pdf" },
     ],
     sources: [SOURCES.giaphuThpt2026, SOURCES.giaphuThpt2025, SOURCES.vndocThpt, SOURCES.vietjackThamKhao, SOURCES.sofl2021, SOURCES.nhandanMienThi],
   },
