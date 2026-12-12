@@ -39,11 +39,11 @@ const HIDDEN_EXPLORE_IDS = new Set([
 ]);
 
 
-type SortKey = "name" | "level" | "cards";
+type SortKey = "name" | "level" | "cards" | "adds";
 const LEVEL_ORDER: Record<string, number> = { "Sơ cấp": 0, "Trung cấp": 1, "Cao cấp": 2, "Mọi cấp độ": 3 };
 const deckCardCount = (d: CuratedDeckItem) => d.cardCount ?? d.cards.length;
-// Desktop: bảng 4 cột (tên | cấp độ | số thẻ | hành động). Mobile: danh sách một cột, cấp độ và số thẻ nằm dưới tên.
-const ROW_GRID = "sm:grid sm:grid-cols-[minmax(0,1fr)_6rem_4.5rem_6.5rem] items-center gap-3";
+// Desktop: bảng 5 cột (tên | cấp độ | số thẻ | số lượt tải | hành động). Mobile: danh sách một cột, cấp độ và số thẻ nằm dưới tên.
+const ROW_GRID = "sm:grid sm:grid-cols-[minmax(0,1fr)_6rem_4.5rem_4rem_6.5rem] items-center gap-3";
 
 export default function ExplorePage() {
   const { userDecks, handleDeckImported, handleRemoveDeck, currentUser, handleOpenAuth } = useApp();
@@ -55,6 +55,7 @@ export default function ExplorePage() {
   const [courseDecks, setCourseDecks] = useState<TopikDeck[]>([]);
   const [seoulDecks, setSeoulDecks] = useState<CuratedDeckItem[]>([]);
   const [sharedDecks, setSharedDecks] = useState<CuratedDeckItem[]>([]);
+  const [addCounts, setAddCounts] = useState<Record<string, number>>({});
   const [deckOverrides, setDeckOverrides] = useState<Array<{ sharedId: string; deckId: string; title: string; description: string; visibility: "public" | "private"; cardCount: number }>>([]);
 
   useEffect(() => {
@@ -80,6 +81,8 @@ export default function ExplorePage() {
     });
     void fetch("/api/explore/deck-overrides", { cache: "no-store" }).then((r) => r.ok ? r.json() : null)
       .then((data) => { if (mounted) setDeckOverrides(data?.overrides || []); }).catch(() => undefined);
+    void fetch("/api/explore/deck-adds").then((r) => r.ok ? r.json() : null)
+      .then((data) => { if (mounted) setAddCounts(data?.counts || {}); }).catch(() => undefined);
     return () => { mounted = false; };
   }, []);
 
@@ -145,6 +148,10 @@ export default function ExplorePage() {
       }
     }
     handleDeckImported(curatedDeckToAnkiDeck(currentDeck));
+    if (!isDeckAdded(deck)) {
+      setAddCounts((c) => ({ ...c, [deck.id]: (c[deck.id] || 0) + 1 }));
+      void fetch("/api/explore/deck-adds", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ deckId: deck.id }) }).catch(() => undefined);
+    }
     setAddedNotice(`Đã thêm bộ thẻ "${deckDisplayTitle(currentDeck.title)}" vào Kho thẻ!`);
     setTimeout(() => setAddedNotice(null), 3500);
   };
@@ -175,9 +182,11 @@ export default function ExplorePage() {
         ? a.title.localeCompare(b.title, "vi")
         : sort.key === "level"
           ? (LEVEL_ORDER[a.level] ?? 9) - (LEVEL_ORDER[b.level] ?? 9)
-          : deckCardCount(a) - deckCardCount(b);
+          : sort.key === "adds"
+            ? (addCounts[a.id] || 0) - (addCounts[b.id] || 0)
+            : deckCardCount(a) - deckCardCount(b);
     return [...filteredDecks].sort((a, b) => sign * cmp(a, b));
-  }, [filteredDecks, sort]);
+  }, [filteredDecks, sort, addCounts]);
 
   const toggleSort = (key: SortKey) =>
     setSort((prev) => (prev?.key === key ? { key, dir: prev.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
@@ -264,6 +273,7 @@ export default function ExplorePage() {
           {isCommunity && deck.author?.name ? `bởi ${deck.author.name}` : deck.level}
         </span>
         <span className="hidden sm:block text-xs text-stone-500 dark:text-stone-400 tabular-nums text-right">{deckCardCount(deck)}</span>
+        <span className="hidden sm:block text-xs text-stone-500 dark:text-stone-400 tabular-nums text-right">{(addCounts[deck.id] || 0).toLocaleString("vi-VN")}</span>
 
         {added ? (
           <div className="relative z-10 flex items-center justify-end gap-0.5 shrink-0">
@@ -440,6 +450,7 @@ export default function ExplorePage() {
               <div className="pl-8">{sortHeader("name", "Tên")}</div>
               <div>{sortHeader("level", "Cấp độ")}</div>
               <div className="text-right">{sortHeader("cards", "Thẻ", "justify-end w-full")}</div>
+              <div className="text-right">{sortHeader("adds", "Tải", "justify-end w-full")}</div>
               <span />
             </div>
             {groupedDecks ? (
