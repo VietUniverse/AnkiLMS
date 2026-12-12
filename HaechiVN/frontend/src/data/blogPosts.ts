@@ -87,6 +87,7 @@ const SOURCES = {
   koreanetSka: { title: "Korea.net (18/09/2026), Kỳ thi SKA đầu tiên tại Iran", url: "https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=299761" },
   skaOfficial: { title: "Quỹ Học viện Sejong, Trang chính thức SKA", url: "https://ska.ksif.or.kr/" },
   vndocThpt: { title: "VnDoc, Đáp án đề thi tốt nghiệp THPT môn Tiếng Hàn", url: "https://vndoc.com/dap-an-de-thi-thpt-quoc-gia-mon-tieng-han-347154" },
+  theKoreanSchoolThpt2025: { title: "The Korean School, Đề thi tốt nghiệp THPT môn Tiếng Hàn 2025", url: "https://thekoreanschool.com/tai-lieu-tks/tai-lieu-khac/de-thi-tot-nghiep-thpt-mon-tieng-han-2025/" },
   giaphuThpt2026: { title: "Giáp Phú, Đề thi tốt nghiệp THPT môn Tiếng Hàn 2026 (đề chính thức)", url: "https://diemthi.giaphugroup.com/de-thi/thpt/chinh-thuc/2026/tieng-han-quoc/" },
   giaphuThpt2025: { title: "Giáp Phú, Đề thi tốt nghiệp THPT môn Tiếng Hàn 2025 (đề chính thức)", url: "https://diemthi.giaphugroup.com/de-thi/thpt/chinh-thuc/2025/tieng-han-quoc/" },
   sofl2021: { title: "SOFL, Đề thi mẫu THPT tiếng Hàn của Bộ GD&ĐT năm 2021 (có đáp án)", url: "https://trungtamtienghan.edu.vn/blog/de-thi-mau-thpt-tieng-han-cua-bo-gd-dt-co-dap-an-1693/" },
@@ -1175,7 +1176,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: "Đề thi chính thức tốt nghiệp THPT 2025 môn Tiếng Hàn — mã đề 1725 (PDF)", href: "/de-thi-tieng-han-thpt/de-thi-tieng-han-thpt-2025-ma-1725.pdf" },
       { label: "Đề thi chính thức tốt nghiệp THPT 2025 môn Tiếng Hàn — mã đề 1726 (PDF)", href: "/de-thi-tieng-han-thpt/de-thi-tieng-han-thpt-2025-ma-1726.pdf" },
     ],
-    sources: [SOURCES.giaphuThpt2026, SOURCES.giaphuThpt2025, SOURCES.vndocThpt, SOURCES.vietjackThamKhao, SOURCES.sofl2021, SOURCES.nhandanMienThi],
+    sources: [SOURCES.theKoreanSchoolThpt2025, SOURCES.giaphuThpt2026, SOURCES.giaphuThpt2025, SOURCES.vndocThpt, SOURCES.vietjackThamKhao, SOURCES.sofl2021, SOURCES.nhandanMienThi],
   },
   {
     slug: "topik-3-mien-thi-ngoai-ngu-tot-nghiep-thpt",
